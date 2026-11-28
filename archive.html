@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>归档库 · 具身智能全景台</title>
+<meta name="description" content="信源归档：每次抓取的新条目只增不删，可按渠道、来源、关键词检索。" />
+<meta name="theme-color" content="#05060a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="is-booting" data-page="archive">
+<script src="assets/shell.js"></script>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
+  <main class="main" id="main">
+    <header class="page-hero">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><a href="learn.html">学习</a><span>/</span><b>归档库</b></nav>
+      <div class="page-hero-grid">
+        <div class="hero-copy">
+          <h1>归档库</h1>
+          <p class="page-lead">抓到的条目不再被下一次覆盖：只增不删、按 url 去重，记录首次/最近出现时间。可按渠道、来源与关键词检索。</p>
+          <div class="page-meta"><span class="pm"><b data-c="archive">0</b> 条归档</span><span class="pm" id="arcChannels">—</span><span class="pm" id="arcSpan">—</span></div>
+        </div>
+        <aside class="hero-panel" aria-label="本页概览"><div class="hp-head"><span class="hp-live">ARCHIVE</span><b>本地</b></div><div class="hp-rows" id="arcStats"></div></aside>
+      </div>
+    </header>
+    <div class="page-body">
+      <section class="section" id="archive" data-nav="归档库">
+        <div class="arc-tools reveal">
+          <input id="arcSearch" class="arc-input" type="search" placeholder="搜索标题 / 来源…" aria-label="搜索归档" />
+          <div class="chips" id="arcChips" role="group" aria-label="按渠道筛选"></div>
+          <select id="arcSource" class="arc-select" aria-label="按来源筛选"><option value="">全部来源</option></select>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <thead><tr><th>首次</th><th>渠道</th><th>来源</th><th>标题</th></tr></thead>
+            <tbody id="arcBody"></tbody>
+          </table>
+        </div>
+        <p class="sub-note" id="arcNote">—</p>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/papers.js"></script>
+<script src="assets/routes.js"></script>
+<script src="assets/feed.js"></script>
+<script src="assets/archive.js"></script>
+<script src="assets/digest.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>更新与维护 · 具身智能全景台</title>
+<meta name="description" content="这一站是“活”的：所有内容集中在 assets/data.js，改数据不动结构。这里是在线状态、三种更新方式、变更记录与来源。" />
+<meta name="theme-color" content="#05060a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="is-booting" data-page="about">
+<script src="assets/shell.js"></script>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
+  <main class="main" id="main">
+        <header class="page-hero">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="index.html">总览</a><span>/</span><b>09 更新与维护</b>
+      </nav>
+      <h1>更新与维护</h1>
+      <p class="page-lead">这一站是“活”的：所有内容集中在 assets/data.js，改数据不动结构。这里是在线状态、三种更新方式、变更记录与来源。</p>
+      <div class="page-meta"><span class="pm"><b>3</b> 种更新方式</span><span class="pm"><b data-c="changelog">2</b> 次变更</span><span class="pm"><b data-c="sources">6</b> 条来源</span><span class="pm"><b data-c="reviewDays">30</b> 天后复核</span></div>
+    </header>
+    <div class="page-body">
+      <h2 class="sr-only">数据源与变更记录</h2>
+<!-- ======================= 11 维护 ======================= -->
+    <section class="section" id="updates" data-nav="更新与维护">
+      <div class="status-grid">
+        <div class="glass card reveal">
+          <div class="card-cap">数据源状态</div>
+          <dl class="status-list">
+            <div><dt>当前版本</dt><dd id="srcVersion">—</dd></div>
+            <div><dt>快照日期</dt><dd id="srcDate">—</dd></div>
+            <div><dt>生效来源</dt><dd id="srcOrigin">—</dd></div>
+            <div><dt>新鲜度</dt><dd id="srcFresh">—</dd></div>
+            <div><dt>上次检查</dt><dd id="srcChecked">—</dd></div>
+          </dl>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="refreshDataBtn" type="button">立即检查更新</button>
+            <button class="btn btn-ghost btn-sm" id="clearOverrideBtn" type="button" hidden>清除本地覆盖</button>
+          </div>
+        </div>
+
+        <div class="glass card reveal">
+          <div class="card-cap">三种更新方式</div>
+          <ol class="numlist">
+            <li><b>手改。</b>编辑 <code>assets/data.js</code> 的 <code>meta</code> 与对应数组，刷新即生效。</li>
+            <li><b>半自动。</b>改完运行 <code>node scripts/build-data-json.mjs</code>，生成 <code>data.json</code> 作为在线数据源。</li>
+            <li><b>全自动。</b>定时任务跑下面的研究 Prompt，直接产出新的 <code>data.json</code>，页面自动提示升级。</li>
+          </ol>
+          <p class="table-foot">HTTP 环境下，页面会优先读取 <code>assets/data.json</code>；协议版本更新时会弹出升级提示，而不是静默替换。</p>
+        </div>
+      </div>
+
+      <div class="glass card reveal">
+        <div class="card-cap">可复用的研究更新 Prompt <button class="copy-btn" data-copy="promptText" type="button">复制</button></div>
+        <pre class="code" id="promptText">你在维护一份具身智能研究快照（JSON）。请只更新发生变化的字段，并保持 schema 不变：
+1. 读取现有 data.json，保留 meta.version 语义（YYYY.MM.n）。
+2. 检索最近 30 天的公开信息，重点核对：新公司/新模型、评测榜单口径变化、开源课程与数据集更新。
+3. 每条记录必须能落到一个可访问的一手链接；无法核实的标注 conf: "mid" 或 "low"。
+4. 不修改不改动的条目，不改变字段顺序；在 changelog 顶部追加一条记录，写清“改了什么、为什么”。
+5. 输出完整 JSON（不是 diff），并把 nextReview 顺延 45 天。
+约束：不要编造估值、量产台数与榜单分数；不确定就写“待核”。</pre>
+      </div>
+
+      <h3 class="sub-head reveal">变更记录</h3>
+      <div class="timeline" id="changelogList"></div>
+
+      <h3 class="sub-head reveal">参考来源</h3>
+      <ul class="sources" id="sourceList"></ul>
+
+      <div class="callout reveal">
+        <b>免责声明</b>
+        <p id="caveatText">—</p>
+      </div>
+    </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/papers.js"></script>
+<script src="assets/routes.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>WOLF-VLA:把 VLA 推向全身人形运动控制 · 具身智能全景台</title>
+<meta name="description" content="WOLF-VLA(arXiv 2606.25591)面向 whole-body humanoid locomotion and manipulation,把 VLA 从机械臂操作推进到人形全身移动操作场景,关注语言/视觉条件下的全身运动生成与控制。" />
+<meta name="theme-color" content="#05060a" />
+<link rel="icon" href="../../assets/favicon.svg" />
+<link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body class="is-booting" data-page="paper">
+<script>window.EA_PAPER = {"track": "vla", "group": "细读 · 连续 · 扩散/流匹配", "title": "WOLF-VLA:把 VLA 推向全身人形运动控制", "file": "vla/wolf-vla.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/wolf-vla"};</script>
+<script src="../../assets/shell.js"></script>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
+  <main class="main" id="main">
+    <header class="page-hero paper-hero">
+      <nav class="crumbs" aria-label="面包屑"></nav>
+      <h1>WOLF-VLA:把 VLA 推向全身人形运动控制</h1>
+      <p class="page-lead"><span class="paper-group">细读 · 连续 · 扩散/流匹配</span> · 正文来自「具身星图」，快照 2026-08-19</p>
+      <div class="page-meta"><span class="pm"><b>724</b> 字</span><span class="pm"><b>0</b> 张表</span><span class="pm"><b>0</b> 张图</span></div>
+    </header>
+    <div class="source-note">原文：<a href="wolf-vla.html">具身星图 · vla/papers/wolf-vla</a>（研究参考，版权归原作者）</div>
+    <article class="paper-content">
+<div class="vp-doc _embodied-ai-learning_vla_papers_wolf-vla" data-v-39a288b8="" style="position:relative;"><div><blockquote><p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2606.25591" rel="noopener noreferrer" target="_blank">2606.25591</a> | <strong>时间</strong>: 2026.06 | <strong>路线</strong>: VLA · 人形全身控制 <a href="../topic/vla.html">← 返回 VLA 总览</a> · <a href="robots.html">实验机器人本体</a></p></blockquote><h2 id="tl-dr" tabindex="-1">TL;DR </h2><p>WOLF-VLA 的重要性在于任务边界:它不是桌面机械臂 VLA,而是面向 <strong>whole-body humanoid</strong> 的语言视觉动作模型。人形机器人不只要伸手抓物,还要移动、保持平衡、协调躯干和上肢,控制问题比 7-DoF 机械臂更硬。</p><p>这使它成为 VLA 从 manipulation 扩展到 humanoid loco-manipulation 的候选节点。</p><h2 id="问题" tabindex="-1">问题 </h2><p>人形全身 VLA 同时面对三类耦合:</p><ul><li><strong>移动与操作耦合</strong>:脚步、躯干和手臂必须协同。</li><li><strong>平衡与接触耦合</strong>:动作不能只追求末端目标,还要保持全身稳定。</li><li><strong>语义与低层控制耦合</strong>:语言目标需要落到高维全身动作。</li></ul><p>桌面 VLA 的 action chunk 思路不能直接解决这些问题。</p><h2 id="方法位置" tabindex="-1">方法位置 </h2><div class="mermaid"></div><p>本站把它放在 <strong>连续动作 / 人形全身控制</strong> 线,与 <a href="../wam/motionwam.html">MotionWAM</a> 形成 VLA/WAM 两种人形移动操作路线的对照。</p><h2 id="谱系位置" tabindex="-1">谱系位置 </h2><ul><li>与 <a href="groot-n1.html">GR00T N1</a>:GR00T 是 NVIDIA 工业级人形 VLA 代表;WOLF-VLA 是新近学术候选。</li><li>与 <a href="../wam/motionwam.html">MotionWAM</a>:二者都面向 humanoid loco-manipulation,但 MotionWAM 更强调世界-动作模型与视频世界模型特征。</li><li>与 <a href="robots.html">实验机器人本体</a>:提示 VLA 谱系必须从单臂/双臂扩到全身本体。</li></ul><h2 id="局限与待核" tabindex="-1">局限与待核 </h2><ul><li>人形任务结果极易受硬件、低层控制器和安全约束影响,不能只看模型名。</li><li>若动作空间依赖强低层 MPC/WBC,需要明确 VLA 输出到控制器的接口。</li><li>预印本自评需要等待代码、视频和更多真实部署细节。</li></ul><h2 id="来源" tabindex="-1">来源 </h2><ul><li>arXiv:<a href="https://arxiv.org/abs/2606.25591" rel="noopener noreferrer" target="_blank">2606.25591</a>.</li></ul></div></div>
+    </article>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../../assets/data.js"></script>
+<script src="../../assets/papers.js"></script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

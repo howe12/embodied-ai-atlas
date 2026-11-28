@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>VLA · 具身智能全景台</title>
+<meta name="description" content="视觉-语言-动作模型：55 篇论文索引、五条路线、模型版图与评测入口。" />
+<meta name="theme-color" content="#05060a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="is-booting" data-page="vla">
+<script src="assets/shell.js"></script>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
+  <main class="main" id="main">
+    <header class="page-hero">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><b>VLA</b></nav>
+      <div class="page-hero-grid">
+        <div class="hero-copy">
+      <h1>VLA</h1>
+      <p class="page-lead">视觉-语言-动作模型：从 RT-2 的离散 token，到 π0 的流匹配、双系统分层，再到 2026 年的在线 RL 与推理加速。这里收 55 篇论文索引与模型版图。</p>
+      <div class="page-meta"><span class="pm"><b data-c="papersVla">55</b> 篇论文</span><span class="pm"><b data-c="groupsVla">5</b> 条路线</span><span class="pm"><b data-c="vlaModels">8</b> 个模型</span><span class="pm"><b data-c="benchmarks">21</b> 个基准</span></div>
+        </div>
+        <aside class="hero-panel" id="pagePanel" aria-label="本页概览"></aside>
+      </div>
+    </header>
+    <div class="page-body">
+      <h2 class="sr-only">VLA 路线、论文与模型</h2>
+      <header class="block-head">
+        <span class="block-num">01</span>
+        <div><h2>路线与必读</h2><p>先建立骨架，再按需下钻；七篇读完就有完整主线。</p></div>
+      </header>
+      <section class="section" id="vla-route" data-nav="路线与必读">
+        <div class="route-grid"><a class="route-card reveal" href="library/topic/vla.html">
+          <span class="rc-idx">01</span><b>总报告</b><span>五阶段主线与全景</span><i>↗</i>
+        </a><a class="route-card reveal" href="library/vla/rt2.html">
+          <span class="rc-idx">02</span><b>RT-2</b><span>动作即文本 token 的范式奠基</span><i>↗</i>
+        </a><a class="route-card reveal" href="library/vla/pi0.html">
+          <span class="rc-idx">03</span><b>π0</b><span>流匹配 + 动作块的代表作</span><i>↗</i>
+        </a><a class="route-card reveal" href="library/vla/openvla.html">
+          <span class="rc-idx">04</span><b>OpenVLA</b><span>开源平民化基线</span><i>↗</i>
+        </a><a class="route-card reveal" href="library/vla/openvla-oft.html">
+          <span class="rc-idx">05</span><b>OpenVLA-OFT</b><span>离散 vs 连续的最硬定量证据</span><i>↗</i>
+        </a><a class="route-card reveal" href="library/vla/pi05.html">
+          <span class="rc-idx">06</span><b>π0.5</b><span>双系统 / 分层 + 开放世界泛化</span><i>↗</i>
+        </a>
+          <a class="route-card reveal" href="benchmarks.html">
+            <span class="rc-idx">07</span><b>数据集与基准</b><span>先学会怎么读一个分数</span><i>→</i>
+          </a>
+        </div>
+        <div class="callout reveal">
+          <b>读法</b>
+          <p>每篇细读结构统一：TL;DR → 要解决的问题 → 方法与架构 → 实验结果表 → 局限。先看 TL;DR 和实验表，再决定要不要读方法。</p>
+        </div>
+      </section>
+      <header class="block-head">
+        <span class="block-num">02</span>
+        <div><h2>框架演进</h2><p>五年换了五次骨架。每次更替都不是因为新论文更好看，而是上一代在频率、精度、泛化上撞了墙。</p></div>
+      </header>
+      <section class="section" id="vla-framework" data-nav="框架演进">
+        <div class="phase-list">
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">01</span><span class="ph-era">2022–2023</span><span class="ph-tag">离散 token</span></div>
+            <h3>把动作当成词，交给 LLM 自己生成</h3>
+            <p>每个动作维度离散成 token，和语言放进同一条自回归序列。RT-1 证明大规模示教可行，RT-2 把 VLM 的网页知识带进动作，OpenVLA 把它做成开源基线。</p>
+            <div class="ph-model">代表：RT-1 · RT-2 · OpenVLA</div>
+            <div class="ph-why"><b>为什么被换掉</b><span>量化丢精度、串行解码慢，50Hz 灵巧操作撑不住；动作被切成词之后，连续的多峰分布也表达不了。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">02</span><span class="ph-era">2023–2024</span><span class="ph-tag">连续生成</span></div>
+            <h3>扩散 / 流匹配，一次生成一段动作</h3>
+            <p>不再逐 token 解码，而是用扩散或流匹配直接生成连续动作块。Diffusion Policy 奠定连续控制，Octo 做多本体，π0 用流匹配 + 动作专家把频率推到 50Hz。</p>
+            <div class="ph-model">代表：Diffusion Policy · Octo · π0</div>
+            <div class="ph-why"><b>为什么被换掉</b><span>多步去噪的推理成本高；纯生成模型对语言指令的跟随和长程规划仍弱，于是开始叠 VLM 与分层。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">03</span><span class="ph-era">2024–2025</span><span class="ph-tag">混合回归</span></div>
+            <h3>连续回归头 + 大模型，先把推理提速</h3>
+            <p>OpenVLA-OFT 用并行解码 + 连续回归头，把推理提速一个量级；π0.5 把高层语义与低层动作拆开训练；WALL-OSS 走梯度桥接。</p>
+            <div class="ph-model">代表：OpenVLA-OFT · π0.5 · WALL-OSS</div>
+            <div class="ph-why"><b>为什么被换掉</b><span>回归头表达多峰动作的能力弱，遇到“同一个场景两种做法”会平均成中间态；分层与 RL 因此接棒。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">04</span><span class="ph-era">2024–2026</span><span class="ph-tag">分层 / 双系统</span></div>
+            <h3>慢思考 + 快执行，拆成两个模型</h3>
+            <p>System 2 用 VLM 做任务分解与语义推理，System 1 用高频策略做动作。Helix 上身 200Hz、GO-1 用 ViLLA 潜动作、GR00T N1 双系统、Gemini Robotics 推理与执行分离。</p>
+            <div class="ph-model">代表：Helix · GO-1 · GR00T N1 · Gemini Robotics</div>
+            <div class="ph-why"><b>为什么被换掉</b><span>两个模型之间的接口、延迟与一致性很难调；上层改一句话，下层可能整段动作都要重算。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">05</span><span class="ph-era">2025–2026</span><span class="ph-tag">后训练 / 新范式</span></div>
+            <h3>在线 RL、记忆、跨本体</h3>
+            <p>监督数据的上限开始显现：SimpleVLA-RL 用在线 RL 自我纠错，RL Token 把 RL 接进 VLA，MemoryVLA 补长程记忆，RDT / X-Tokenizer 做跨本体动作表示。</p>
+            <div class="ph-model">代表：SimpleVLA-RL · RL Token · MemoryVLA · RDT-1B</div>
+            <div class="ph-why"><b>还没解决的问题</b><span>RL 的稳定性与真机安全、记忆的检索成本、跨本体迁移后的精度损失，都还没有统一答案。</span></div>
+          </article>
+        </div>
+
+        <div class="driver-grid">
+          <div class="driver"><b>频率</b><span>自回归逐 token 解码，和 50Hz 控制 Loop 天然冲突；连续生成与动作块就是为频率而生。</span></div>
+          <div class="driver"><b>精度</b><span>离散化把连续动作压成有限词表，精细装配首先丢的就是分辨率。</span></div>
+          <div class="driver"><b>泛化</b><span>网页知识能救语义，但救不了接触与力控；分层是把两类能力分开。</span></div>
+          <div class="driver"><b>数据效率</b><span>真机数据贵，跨本体、仿真、RL 都是在换数据来源，而不是换模型结构。</span></div>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <thead><tr><th>代际</th><th>动作表示</th><th>控制频率</th><th>数据需求</th><th>代表</th><th>主要局限</th></tr></thead>
+            <tbody>
+              <tr><td>离散 token</td><td>动作词表</td><td>低（&lt;10Hz）</td><td>大规模示教</td><td>RT-1 / RT-2</td><td>量化误差、解码慢</td></tr>
+              <tr><td>连续生成</td><td>扩散 / 流匹配</td><td>中高（10–50Hz）</td><td>示教 + 多本体</td><td>Diffusion Policy / π0</td><td>多步推理、长程弱</td></tr>
+              <tr><td>混合回归</td><td>连续回归头</td><td>高（50Hz）</td><td>示教 + 微调</td><td>OpenVLA-OFT / π0.5</td><td>多峰表达弱</td></tr>
+              <tr><td>分层双系统</td><td>潜动作 / 高层指令</td><td>高频下层</td><td>分层标注</td><td>Helix / GR00T N1</td><td>接口与延迟</td></tr>
+              <tr><td>后训练</td><td>策略 + 价值</td><td>视任务</td><td>在线交互</td><td>SimpleVLA-RL / RL Token</td><td>稳定性、安全</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sub-note reveal">想按时间看单篇：<a class="inline-link" href="library/vla/timeline.html">发展时间线</a> · <a class="inline-link" href="library/vla/dual-system-architecture.html">双系统 / 分层架构原理</a> · <a class="inline-link" href="library/topic/vla.html">VLA 主报告</a></p>
+      </section>
+      <header class="block-head">
+        <span class="block-num">03</span>
+        <div><h2>论文库</h2><p>55 篇细读的索引，按动作表示分五组；正文已镜像到本站。</p></div>
+      </header>
+      <section class="section" id="vla-papers" data-nav="论文库 55 篇">
+        <div class="paper-toolbar">
+          <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+            <input id="vlaPaperFilter" type="search" placeholder="筛选论文 / 机构 / 关键词…" autocomplete="off" /></label>
+          <span class="paper-count" id="vlaPaperCount"></span>
+        </div>
+        <div class="paper-groups" id="vla-paperList"></div>
+        <p class="table-foot">索引来自 <a class="inline-link" href="https://zhuyun97.github.io/embodied-ai-learning/" target="_blank" rel="noopener noreferrer">具身星图</a>（2026-08-19 快照），点击进入本站镜像正文；每页顶部保留原文链接。</p>
+      </section>
+      <header class="block-head">
+        <span class="block-num">04</span>
+        <div><h2>模型版图</h2><p>这一轨道上的代表模型，点卡片进官方页面或开源清单。</p></div>
+      </header>
+      <section class="section" id="vla-models" data-nav="模型版图">
+        <div class="family-list" id="vla-modelList"></div>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/papers.js"></script>
+<script src="assets/routes.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

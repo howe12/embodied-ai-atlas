@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>模型怎么组织 · 具身智能全景台</title>
+<meta name="description" content="单体、双系统、分层、MoE、记忆：五种模型组织方式的机制、频率、接口、代价与选型。" />
+<meta name="theme-color" content="#05060a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="is-booting" data-page="route-architecture">
+<script src="assets/shell.js"></script>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
+  <main class="main" id="main">
+    <header class="page-hero">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><a href="routes.html">路线</a><span>/</span><b>模型组织</b></nav>
+      <h1>模型怎么组织</h1>
+      <p class="page-lead">一个模型端到端，还是拆成“慢思考 + 快执行”？拆开之后，又按什么切、接口放哪、谁来训？这决定了延迟、泛化和可维护性。</p>
+      <div class="page-meta">
+        <span class="pm"><b>5</b> 条路线</span>
+        <span class="pm"><b>8</b> 个对比维度</span>
+        <span class="pm"><b>12</b> 篇代表</span>
+        <span class="pm"><b>5</b> 类失败</span>
+      </div>
+    </header>
+    <div class="page-body">
+      <h2 class="sr-only">模型组织路线</h2>
+
+      <header class="block-head">
+        <span class="block-num">01</span>
+        <div><h2>问题与硬约束</h2><p>机器人要同时“想得慢”和“反应快”，一个网络很难用同一个频率干两件事。</p></div>
+      </header>
+      <section class="section" id="arch-problem" data-nav="问题与约束">
+        <p class="prose reveal">语言推理是低频、串行、需要世界知识的；平衡与接触控制是高频、闭环、需要毫秒级反馈的。把两者塞进一个网络，要么推理拖慢控制，要么控制压窄推理。模型组织，本质上是在决定 <strong>把哪些能力放在一起、在哪里切开、切开后怎么接</strong>。</p>
+        <div class="driver-grid">
+          <div class="driver"><b>频率差</b><span>高层推理 1–10Hz，底层控制 50–200Hz；差一个数量级以上。</span></div>
+          <div class="driver"><b>训练信号</b><span>语言/网页数据训语义，真机示教训动作；两类数据不同源。</span></div>
+          <div class="driver"><b>接口</b><span>切在不同位置，接口就是语言、子任务、潜变量或动作 token。</span></div>
+          <div class="driver"><b>参数预算</b><span>端侧 1–8B、云端 8–100B+；组织方式决定能不能塞进机器人。</span></div>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">02</span>
+        <div><h2>五条路线</h2><p>从“一个模型全包”到“多个模块各管一段”，切分依据不同。</p></div>
+      </header>
+      <section class="section" id="arch-branches" data-nav="五条路线">
+        <div class="phase-list">
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">01</span><span class="ph-era">2022–</span><span class="ph-tag">单体端到端</span></div>
+            <h3>一个网络，输入图像和语言，直接出动作</h3>
+            <p>RT-2 把动作当 token 混进 VLM，OpenVLA 做开源基线，π0 用流匹配 + 动作专家仍保持单体。没有模块边界，也就没有接口损失。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/rt2.html">RT-2</a> · <a class="inline-link" href="library/vla/openvla.html">OpenVLA</a> · <a class="inline-link" href="library/vla/pi0.html">π0</a></div>
+            <div class="ph-why"><b>代价</b><span>推理与控制共享同一条前向，慢；长程规划弱；换任务容易灾难性遗忘。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">02</span><span class="ph-era">2024–</span><span class="ph-tag">双系统</span></div>
+            <h3>慢思考 + 快执行，按频率切成两个模型</h3>
+            <p>System 2 用 VLM 做语义推理与任务分解，System 1 用高频策略做动作。Helix 上身 200Hz，GR00T N1 用 Eagle-2 + 扩散 Transformer，Gemini Robotics 把 ER 与 VLA 分开。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/helix.html">Helix</a> · <a class="inline-link" href="library/vla/groot-n1.html">GR00T N1</a> · <a class="inline-link" href="library/vla/gemini-robotics.html">Gemini Robotics</a></div>
+            <div class="ph-why"><b>代价</b><span>接口要对齐、延迟会叠加；上层改一句话，下层可能整段动作重算。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">03</span><span class="ph-era">2024–</span><span class="ph-tag">分层</span></div>
+            <h3>按抽象层级切：任务 → 子任务 → 动作</h3>
+            <p>GO-1 用 ViLLA 先出潜动作计划再解码，π0.5 先预测子任务再执行，SteerVLA 用可操控的分层结构。层级越清楚，长程任务越容易组合。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/go-1.html">GO-1</a> · <a class="inline-link" href="library/vla/pi05.html">π0.5</a> · <a class="inline-link" href="library/vla/steervla.html">SteerVLA</a></div>
+            <div class="ph-why"><b>代价</b><span>高层计划可能根本不可执行；误差逐层放大，调试要逐层看。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">04</span><span class="ph-era">2025–</span><span class="ph-tag">MoE / 多专家</span></div>
+            <h3>多个专家 + 路由，按技能分工</h3>
+            <p>AtomicVLA 用技能引导的 MoE，OmniVLA-RL 用 MoT 三专家 + 在线 RL，MotuBrain 用三流 MoT。容量上去了，单次激活的计算量不必同比例上涨。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/atomicvla.html">AtomicVLA</a> · <a class="inline-link" href="library/vla/omnivla-rl.html">OmniVLA-RL</a> · MotuBrain</div>
+            <div class="ph-why"><b>代价</b><span>路由会塌缩到少数专家；专家之间的数据分配很难均衡。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">05</span><span class="ph-era">2025–</span><span class="ph-tag">记忆增强</span></div>
+            <h3>外挂记忆，补长程状态</h3>
+            <p>MemoryVLA 加感知与工作记忆，HiMem-WAM 做分层记忆门控，RynnBrain 把 System-2 基座与记忆结合。解决“看过、做过，但忘了”的问题。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/memoryvla.html">MemoryVLA</a> · HiMem-WAM · <a class="inline-link" href="library/vla/rynnbrain.html">RynnBrain</a></div>
+            <div class="ph-why"><b>代价</b><span>检索错了比没有更糟；记忆污染与上下文膨胀都会拖慢推理。</span></div>
+          </article>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">03</span>
+        <div><h2>双系统 vs 分层</h2><p>最容易混的一对：一个按频率切，一个按抽象层级切；两者可以叠加。</p></div>
+      </header>
+      <section class="section" id="arch-distinction" data-nav="双系统 vs 分层">
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <thead><tr><th>维度</th><th>双系统</th><th>分层</th></tr></thead>
+            <tbody>
+              <tr><td>切分依据</td><td>频率 / 速度</td><td>抽象层级</td></tr>
+              <tr><td>典型切分</td><td>慢思考 VLM / 快执行策略</td><td>任务 / 子任务 / 动作</td></tr>
+              <tr><td>模型数量</td><td>通常两个</td><td>可以一个，也可以两个</td></tr>
+              <tr><td>接口</td><td>潜变量、动作 token、语言指令</td><td>子任务、目标、语言计划</td></tr>
+              <tr><td>典型失败</td><td>接口延迟、两模型不一致</td><td>计划不可执行、误差逐层放大</td></tr>
+              <tr><td>代表</td><td>Helix / GR00T N1 / Gemini</td><td>GO-1 / π0.5 / SteerVLA</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout reveal">
+          <b>一句话判断</b>
+          <p>如果换的是“<strong>谁想、谁做</strong>”，那是双系统；如果换的是“<strong>想多粗、做多细</strong>”，那是分层。π0.5 两者都占：高层出子任务（分层），低层高频执行（双系统）。</p>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">04</span>
+        <div><h2>差异矩阵</h2><p>同一组维度横向比；频率与参数量为量级，随实现浮动。</p></div>
+      </header>
+      <section class="section" id="arch-matrix" data-nav="差异矩阵">
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <thead><tr><th>路线</th><th>模型数</th><th>推理路径</th><th>控制频率</th><th>训练方式</th><th>接口</th><th>可解释性</th><th>主要代价</th></tr></thead>
+            <tbody>
+              <tr><td>单体</td><td>1</td><td>单次前向</td><td>中（受推理限制）</td><td>端到端联合</td><td>无（内部）</td><td>低</td><td>慢、长程弱</td></tr>
+              <tr><td>双系统</td><td>2</td><td>S2 → S1</td><td>高（S1 50–200Hz）</td><td>分开训 / 联合微调</td><td>潜变量 / 动作 token</td><td>中</td><td>接口与延迟</td></tr>
+              <tr><td>分层</td><td>1–2</td><td>计划 → 执行</td><td>高（底层）</td><td>分阶段</td><td>子任务 / 目标</td><td>中高</td><td>误差累积</td></tr>
+              <tr><td>MoE</td><td>1（多专家）</td><td>路由 → 专家</td><td>中高</td><td>联合 + 负载均衡</td><td>隐式</td><td>低</td><td>路由塌缩</td></tr>
+              <tr><td>记忆增强</td><td>1 + 存储</td><td>检索 → 策略</td><td>中</td><td>联合 + 检索训练</td><td>记忆向量</td><td>低</td><td>检索错误</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">05</span>
+        <div><h2>怎么选</h2><p>先看任务长度、频率和算力，再看要不要语言推理。</p></div>
+      </header>
+      <section class="section" id="arch-choose" data-nav="怎么选">
+        <div class="decision-grid">
+          <div class="decision"><span>单任务、低延迟、算力紧</span><b>单体</b><p>一个 1–8B 模型，端侧一次前向。</p></div>
+          <div class="decision"><span>语言推理 + 高频控制（人形 / 全身）</span><b>双系统</b><p>S2 低频想，S1 高频做，接口要窄。</p></div>
+          <div class="decision"><span>长程多步骤、要组合技能</span><b>分层</b><p>子任务粒度越清楚，长程越稳。</p></div>
+          <div class="decision"><span>多技能互相干扰、容量不够</span><b>MoE</b><p>技能路由 + 负载均衡，先保覆盖。</p></div>
+          <div class="decision"><span>长程状态、少样本复用</span><b>记忆增强</b><p>外挂记忆，先解决“忘”。</p></div>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">06</span>
+        <div><h2>失败模式</h2><p>组织方式选错，表现往往不是“效果差”，而是“延迟、抖动、忘事”。</p></div>
+      </header>
+      <section class="section" id="arch-failures" data-nav="失败模式">
+        <div class="fail-grid">
+          <div class="fail"><b>单体</b><span>推理拖慢控制，动作迟滞；换任务后旧技能遗忘。</span><i>先量端到端延迟，再谈模型大小</i></div>
+          <div class="fail"><b>双系统</b><span>S2 改一句话，S1 整段动作重算；两模型对同一场景理解不一致。</span><i>缩小接口带宽，加一致性约束</i></div>
+          <div class="fail"><b>分层</b><span>高层计划不可执行；子任务边界模糊，底层反复切换。</span><i>用可执行性校验计划</i></div>
+          <div class="fail"><b>MoE</b><span>路由塌缩到两三个专家；长尾技能没人接。</span><i>看路由熵与专家负载</i></div>
+          <div class="fail"><b>记忆</b><span>检索到错误记忆；旧记忆污染新任务。</span><i>加记忆写入与淘汰策略</i></div>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">07</span>
+        <div><h2>开放问题</h2><p>组织方式还没收敛，2026 年仍在反复。</p></div>
+      </header>
+      <section class="section" id="arch-open" data-nav="开放问题">
+        <ul class="open-list reveal">
+          <li>端到端单体能不能靠规模和 RL 追上双系统？目前长程仍是短板。</li>
+          <li>双系统的接口该用什么：语言、子任务、潜变量，还是动作 token？</li>
+          <li>分层里的“子任务”由谁定义？人工标注、模型自生成，还是数据驱动？</li>
+          <li>MoE 在真机上的路由稳定性，是否比实验室差很多？</li>
+          <li>记忆应该写进参数、写进上下文，还是放在外部检索？</li>
+        </ul>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">08</span>
+        <div><h2>代表工作</h2><p>按组织方式分组，点进去是站内镜像正文。</p></div>
+      </header>
+      <section class="section" id="arch-works" data-nav="代表工作">
+        <div class="work-grid">
+          <a class="work" href="library/vla/rt2.html"><b>RT-2</b><span>单体 · 动作即 token</span></a>
+          <a class="work" href="library/vla/openvla.html"><b>OpenVLA</b><span>单体 · 开源基线</span></a>
+          <a class="work" href="library/vla/pi0.html"><b>π0</b><span>单体 · 流匹配</span></a>
+          <a class="work" href="library/vla/helix.html"><b>Helix</b><span>双系统 · 200Hz 上身</span></a>
+          <a class="work" href="library/vla/groot-n1.html"><b>GR00T N1</b><span>双系统 · Eagle-2 + DiT</span></a>
+          <a class="work" href="library/vla/gemini-robotics.html"><b>Gemini Robotics</b><span>双系统 · ER + VLA</span></a>
+          <a class="work" href="library/vla/go-1.html"><b>GO-1</b><span>分层 · ViLLA 潜动作</span></a>
+          <a class="work" href="library/vla/pi05.html"><b>π0.5</b><span>分层 + 双系统</span></a>
+          <a class="work" href="library/vla/steervla.html"><b>SteerVLA</b><span>分层 · 可操控</span></a>
+          <a class="work" href="library/vla/atomicvla.html"><b>AtomicVLA</b><span>MoE · 技能路由</span></a>
+          <a class="work" href="library/vla/omnivla-rl.html"><b>OmniVLA-RL</b><span>MoE · 三专家 + RL</span></a>
+          <a class="work" href="library/vla/memoryvla.html"><b>MemoryVLA</b><span>记忆 · 感知 + 工作记忆</span></a>
+        </div>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/routes.js"></script>
+<script src="assets/papers.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+[
+  {
+    "title": "RePace: Reasoning about Demonstration Speedup for Faster Vision-Language-Action Policies",
+    "url": "http://arxiv.org/abs/2611.34864v1",
+    "date": "2026-11-25",
+    "summary": "Since vision-language-action (VLA) policies can inherit the slow pace of human demonstrations, accelerating these demonstrations before fine-tuning can lead to faster VLA policies without an additional speed-selection mo",
+    "source": "arXiv cs.RO",
+    "channel": "论文"
+  },
+  {
+    "title": "BOP-Refer: Benchmark for Monocular 3D and 2D Object Grounding",
+    "url": "http://arxiv.org/abs/2611.34862v1",
+    "date": "2026-11-25",
+    "summary": "We introduce BOP-Refer, the first benchmark for monocular 3D and 2D grounding of everyday and industrial objects sourced from 9 diverse BOP datasets. We pair images from these datasets with VLM-generated and human-verifi",
+    "source": "arXiv cs.RO",
+    "channel": "论文"
+  },
+  {
+    "title": "Real2SimLab: A Unified Platform for Real-to-Simulation Transfer",
+    "url": "http://arxiv.org/abs/2611.34849v1",
+    "date": "2026-11-25",
+    "summary": "Real-to-simulation transfer, which builds simulations from real-world observations, has long been studied in research and industry. Recently, coding agents have become capable of generating simulation programs from video",
+    "source": "arXiv cs.RO",
+    "channel": "论文"
+  },
+  {
+    "title": "HOG-WAM: Improving Visual Robustness through Future Gradient Prediction",
+    "url": "http://arxiv.org/abs/2611.34811v1",
+    "date": "2026-11-25",
+    "summary": "World-action models jointly predict future observations and actions, yet visual corruption can disrupt the resulting policies. We introduce HOG-WAM, which adds future Histograms of Oriented Gradients (HOG) as structural ",
+    "source": "arXiv cs.RO",
+    "channel": "论文"
+  },
+  {
+    "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
+    "url": "http://arxiv.org/abs/2611.34778v1",
+    "date": "2026-11-25",
+    "summary": "Recent vision-language models (VLMs) can act as robot-use agents that understand diverse scenes and control robots through policy code and tools. However, they predict 3D gripper poses poorly even with extended reasoning",
+    "source": "arXiv cs.RO",
+    "channel": "论文"
+  },
+  {
+    "title": "Anytime-Valid Sequential Verification for Sensing-Efficient Robot Navigation under Perception Uncertainty",
+    "url": "http://arxiv.org/abs/2611.34764v1",
+    "date": "2026-11-25",
+    "summary": "When a robot navigates an unfamiliar grid, noisy sensor readings can make it hard to tell whether the cells along its next move are free. Additional scans can reduce that uncertainty, but a fixed scan count spends the sa",
+    "source": "arXiv cs.RO",
+    "channel": "论文"
+  },
+  {
+    "title": "SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulator",
+    "url": "http://arxiv.org/abs/2611.34750v1",
+    "date": "2026-11-25",
+    "summary": "LLM agents have made remarkable progress in robot manipulation, yet they suffer from expensive inference, dense step-by-step control, and tool bottlenecks. We introduce SOLVE, a training-free, versatile and efficient age",
+    "source": "arXiv cs.RO",
+    "channel": "论文"
+  },
+  {
+    "title": "How Well Do Vision-Language Scene Graphs Serve as Memory for Embodied Question Answering?",
+    "url": "http://arxiv.org/abs/2611.34745v1",
+    "date": "2026-11-25",
+    "summary": "Embodied QA needs memory, but answer accuracy mixes retained evidence, reading errors and question priors. For a simulated multi-room scene-graph pipeline we define answerability: the fraction of questions a fixed rule-b",
+    "source": "arXiv cs.RO",
+    "channel": "论文"
+  },
+  {
+    "title": "ELMO: Emergent Representations In Imitation Learning Via Dynamic Hierarchical Action Chunking",
+    "url": "http://arxiv.org/abs/2611.34741v1",
+    "date": "2026-11-25",
+    "summary": "Robot trajectories naturally decompose into variable-length phases with distinct semantic intents, such as reaching, grasping, and lifting. However, training policies to minimize MSE treats all actions as equal, obscurin",
+    "source": "arXiv cs.RO",
+    "channel": "论文"
+  },
+  {
+    "title": "Antigravity 实用技巧：在 GEMINI.md 加一句话让模型边干活边汇报",
+    "url": "https://aihot.news/items/tiqf353lek6sib8ktn8uvc6nc",
+    "date": "2026-11-27",
+    "summary": "卡兹克分享一个 Antigravity 使用技巧，针对模型长时间闷头干活不输出信息的问题，只需在 GEMINI.md 中加一句话，要求动手前说要做什么、有发现、换方向、卡住或连干四五步时再说一句，即可获得类似 Claude 或 Codex 那种实时汇报进度的交互体验。",
+    "source": "AIHOT 精选",
+    "channel": "精选"
+  },
+  {
+    "title": "OpenBMB 点评 InternLM 基于 MiniCPM-o 4.5 打造的 Sage-Interaction",
+    "url": "https://aihot.news/items/l9md8ugx8e2zlm5g1tuqthmaw",
+    "date": "2026-11-27",
+    "summary": "OpenBMB 转发并点评上海人工智能实验室 InternLM 团队发布的开源全双工语音视频模型 Sage-Interaction，该模型基于 MiniCPM-o 4.5 构建。OpenBMB 称赞其边说边听、在不打断对话的情况下把复杂任务交给后端模型，是迈向更自然 AI 交互的一步，并向 InternLM 团队致意。",
+    "source": "AIHOT 精选",
+    "channel": "精选"
+  },
+  {
+    "title": "实测支付宝 SkillPay：手把手教你怎么把 Skill 挂上去卖钱",
+    "url": "https://aihot.news/items/cdkswjz368inpelrz3f52rekx",
+    "date": "2026-11-26",
+    "summary": "作者完整实测支付宝 SkillPay 平台的 Skill 变现流程，该平台7月上线，支持买断和订阅两种售卖模式。买断制将 Skill 完整内容交付本地，订阅制把 Skill 保留在云端沙盒中、Agent 看不到明文；买断定价 0.01-50 元，订阅按周月季度收费上限 50 元，免费试用最低 5 次。",
+    "source": "AIHOT 精选",
+    "channel": "精选"
+  },
+  {
+    "title": "Philipp Schmid 撰文解释为何在 Skills 与 CLI 兴起后仍更看好 MCP",
+    "url": "https://aihot.news/items/jcdfpftbam647yhc210dbace9",
+    "date": "2026-11-26",
+    "summary": "Philipp Schmid 撰文解释为何在 Skills 和 CLI 流行后依然看好 MCP：Linear 和 Notion 的 agent 每周创建约 240 万条 issue 和页面，Atlassian 每天 MCP 工具调用超 500 万次，其中 44% 用户来自软件团队之外，Notion 报告 60 倍 MCP 流量增长。",
+    "source": "AIHOT 精选",
+    "channel": "精选"
+  },
+  {
+    "title": "OEMpocalypse Part 2：利用 Knox DualDAR 漏洞链 root Galaxy S23 与 S26 旗舰机",
+    "url": "https://aihot.news/items/g5yjacklnlbp3v51hkzciksjy",
+    "date": "2026-11-26",
+    "summary": "Calif Research 发布 OEMpocalypse 系列第二篇，通过 Knox DualDAR 的 confused-deputy 漏洞与内核驱动页 UAF 组成两阶段利用链，从零权限应用在 Galaxy S23、S26 EU、S26 US 和 S26 Ultra 四款机型上高可靠获取 root。",
+    "source": "AIHOT 精选",
+    "channel": "精选"
+  },
+  {
+    "title": "Karpathy 用 Claude Code 和 Opus 5.5 把美国真实数据做成文明风格游戏地图",
+    "url": "https://aihot.news/items/gc4qp85ij5qzhu53qzkg8quqj",
+    "date": "2026-11-26",
+    "summary": "Karpathy 分享用 Claude Code 桌面版加 Opus 5.5（开启 ultracode）构建的美国文明风格游戏地图，7 小时生成 45K 行代码，整合 Census、BEA、BLS、EIA、NOAA 等 31 个真实数据源，统一到 25 km 六边形网格。GDP 映射为金产量、城市按真实产业分化，含 19 个视图、524 个都市的 City ",
+    "source": "AIHOT 精选",
+    "channel": "精选"
+  }
+]

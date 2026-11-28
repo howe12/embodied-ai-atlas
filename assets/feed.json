@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-11-28",
-  "count": 166,
+  "count": 251,
   "errors": [],
   "items": [
     {
@@ -239,15 +239,7 @@
       "title": "Nvidia 暂停向东南亚四国发运服务器",
       "url": "https://aihot.news/items/rlt60gq96bl1cf5b88o8rbj30",
       "date": "2026-11-27",
-      "summary": "热度 16 · 3 源",
-      "source": "AIHOT 热点榜",
-      "channel": "热点"
-    },
-    {
-      "title": "OpenAI修复GPT-6.2计费错误并补偿用户",
-      "url": "https://aihot.news/items/reedvq9m1fb7xktmvk0dnqqpk",
-      "date": "2026-11-26",
-      "summary": "热度 17 · 1 源",
+      "summary": "热度 15 · 3 源",
       "source": "AIHOT 热点榜",
       "channel": "热点"
     },
@@ -256,6 +248,14 @@
       "url": "https://aihot.news/items/srpo49fnds5wrj0b8csrot4ve",
       "date": "2026-11-27",
       "summary": "热度 16 · 2 源",
+      "source": "AIHOT 热点榜",
+      "channel": "热点"
+    },
+    {
+      "title": "OpenAI修复GPT-6.2计费错误并补偿用户",
+      "url": "https://aihot.news/items/reedvq9m1fb7xktmvk0dnqqpk",
+      "date": "2026-11-26",
+      "summary": "热度 16 · 1 源",
       "source": "AIHOT 热点榜",
       "channel": "热点"
     },
@@ -1071,7 +1071,7 @@
       "title": "模特七海发博表示 「我的脸已经成 AI 短剧里的赛博恶役」，AI 融脸为什么维权难？",
       "url": "https://www.zhihu.com/question/2109242936701478400",
       "date": "",
-      "summary": "343 万热度",
+      "summary": "338 万热度",
       "source": "知乎热榜",
       "channel": "知乎"
     },
@@ -1079,7 +1079,7 @@
       "title": "中国一旦解决EUV光刻机技术，高端芯片能实现白菜价吗？",
       "url": "https://www.zhihu.com/question/2020866489717139000",
       "date": "",
-      "summary": "220 万热度",
+      "summary": "263 万热度",
       "source": "知乎热榜",
       "channel": "知乎"
     },
@@ -1087,7 +1087,7 @@
       "title": "安徽、上海等地借助 AI 抓贪官，具体是怎么抓的？有哪些优点和局限性？该如何应对不断变化的作案手法？",
       "url": "https://www.zhihu.com/question/2109199188017635800",
       "date": "",
-      "summary": "201 万热度",
+      "summary": "204 万热度",
       "source": "知乎热榜",
       "channel": "知乎"
     },
@@ -1330,6 +1330,686 @@
       "summary": "Zxx · 赞 665",
       "source": "小红书",
       "channel": "小红书"
+    },
+    {
+      "title": "Ask HN: How do you maintain APIs",
+      "url": "https://news.ycombinator.com/item?id=50676068",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Tencent's AI Drug Outperforms Wegovy at 1/10th Dosage in Animal Tests (Mice)",
+      "url": "https://www.chosun.com/english/industry-en/2026/11/26/6TSYNQAYTJGF7ATXYVJQIV2IHU/",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Has AI just cracked Internet encryption? Rumoured 'bombshell' stuns scientists",
+      "url": "https://www.nature.com/articles/d41586-026-03875-6",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Show HN: Fleetlayer – Framework for running many AI agents on multiple machines",
+      "url": "https://fleetlayer.ai/",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Stanford physicist proposes a quantum gravity theory built with GPT-6 Astra",
+      "url": "https://mlq.ai/news/stanford-physicist-proposes-a-quantum-gravity-theory-built-with-gpt-6-astra/",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Is WPML Worth It? I Tested It Against an AI Plugin on a WooCommerce Shop [video]",
+      "url": "https://www.youtube.com/watch?v=mwNzLRrlWnw",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Cowork – Self-hosted task queue and orchestration server for AI coding agents",
+      "url": "https://github.com/slashman413/cowork",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Ask HN: Has AI started impacting hiring in your org?",
+      "url": "https://news.ycombinator.com/item?id=50675580",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Zero-egress ~0.04ms 6-layer deterministic firewall for AI agent payouts",
+      "url": "https://news.ycombinator.com/item?id=50675433",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "To Think or Not to Think: AI tools and the loss of engineering fundamentals",
+      "url": "https://ristonthomas.com/essays/to_think_or_not_to_think/",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Cory Doctorow: Taylorism and AI's shared sales-pitch",
+      "url": "https://pluralistic.net/2026/11/27/taylor-made/",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "'The taste layer of the internet ': Reddit's COO on why AI needs humans",
+      "url": "https://www.euronews.com/2026/11/26/the-taste-layer-of-the-internet-reddits-coo-on-why-ai-needs-humans",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "AI labs sitting on 'bombshell' revelations, experts warn",
+      "url": "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Why AI is solving maths' hardest problems. Here's why you should care",
+      "url": "https://news.sky.com/video/why-ai-is-solving-maths-hardest-problems-heres-why-you-should-care-13617298",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Nvidia and Kioxia 1.1PB SSD Memory Experiment Could Transform AI Infrastructure",
+      "url": "https://www.gizmoweek.com/gpu-memory-nvme-ssds/",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Building a better Dependabot with AI agents",
+      "url": "https://cdm.dev/blog/better-dependabot/",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "The exploding coding data market",
+      "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Show HN: A web scraper for your AI agents",
+      "url": "https://atlas-compiler.com/",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "OpenAI claims to have solved a 57-year-old math problem at the heart of AI",
+      "url": "https://thenewstack.io/openai-matrix-multiplication-exponent/",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Google adding official Google AI plan support to Pi coding agent",
+      "url": "https://github.com/earendil-works/pi/pull/12614",
+      "date": "2026-11-28",
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
+    },
+    {
+      "title": "Dead Keys: I Brought Back the Typing Games. Kiro Did the Heavy Lifting.",
+      "url": "https://dev.to/earlgreyhot1701d/dead-keys-i-brought-back-the-typing-games-kiro-did-the-heavy-lifting-5gc2",
+      "date": "2026-11-21",
+      "summary": "The keys you miss become the lesson.   TL;DR: Dead Keys is my entry for the Kiroween 2026 hackathon,...",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "The Chairs Are Back. The Coffee Is On. ☕",
+      "url": "https://dev.to/thethirdcup/the-chairs-are-back-the-coffee-is-on-243p",
+      "date": "2026-11-21",
+      "summary": "Welcome to The Third Cup.           The Renovation Is Done. We're Open Again!   Finally, the...",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "Nostalgia and the AI Productivity Paradox",
+      "url": "https://dev.to/gramli/nostalgia-and-the-ai-productivity-paradox-4f33",
+      "date": "2026-11-26",
+      "summary": "There is something strangely nostalgic about November 2026.  GTA VI has finally arrived after 13...",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "I Built AI Test Automation. Today, I Went Back to Manual Testing.",
+      "url": "https://dev.to/thethirdcup/i-built-ai-test-automation-today-i-went-back-to-manual-testing-mlh",
+      "date": "2026-11-26",
+      "summary": "Today, I manually tested a project.  It doesn't sound like anything special.  After all, I've been...",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "On reviewing AI-generated code",
+      "url": "https://dev.to/nfrankel/on-reviewing-ai-generated-code-3olj",
+      "date": "2026-11-26",
+      "summary": "I see a lot of posts from developers who insist on reviewing every single line of code that AI agents...",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "Lazy Senior Dev Mode Made My App Smaller. Was It Better?",
+      "url": "https://dev.to/necoz/lazy-senior-dev-mode-made-my-app-smaller-was-it-better-90i",
+      "date": "2026-11-25",
+      "summary": "Raise your hand if you've been curious about Ponytail. 🙋 Same spec, same model, same prompt. One...",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "Why Your AI Release Notes Hallucinate: The \"Why vs What\" Problem in Git History",
+      "url": "https://dev.to/necoz/why-your-ai-release-notes-hallucinate-the-why-vs-what-problem-in-git-history-5ch0",
+      "date": "2026-11-24",
+      "summary": "Passing raw git diffs to LLMs produces plausible but hallucinated changelogs. Here is why extracting the real \"why\" requires linked issues and counterfactual evals.",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "I Let Claude Code Create My AWS Account",
+      "url": "https://dev.to/aws/i-let-claude-code-create-my-aws-account-12gb",
+      "date": "2026-11-24",
+      "summary": "Every time I've helped someone start on AWS, the same thing happens. They're keen, they have an idea,...",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "I Made My RAG Safer. It Got Worse Under Load",
+      "url": "https://dev.to/ayush_singh321/i-made-my-rag-safer-it-got-worse-under-load-3olm",
+      "date": "2026-11-22",
+      "summary": "RAG isn't dead, but unverified RAG should be. Here's what checking every sentence actually cost me on...",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "Proofreader vs. Rewriter vs. Prompt API: Test the Task, Not the Demo",
+      "url": "https://dev.to/gde/proofreader-vs-rewriter-vs-prompt-api-test-the-task-not-the-demo-pi9",
+      "date": "2026-11-23",
+      "summary": "“Make this message better” is not one task. It can mean correcting a spelling mistake, changing the...",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "Stop AI Agents Acting on Bluffs? A Strands Decider 2B Tool Gate Test",
+      "url": "https://dev.to/aws-builders/stop-ai-agents-acting-on-bluffs-a-strands-decider-2b-tool-gate-test-5004",
+      "date": "2026-11-25",
+      "summary": "I tested Strands Decider 2B as an AI agent tool gate on 16 refund cases against Nova Pro as a judge: accuracy, thresholds, injection, latency, cost.",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "8 Best MCP Gateways",
+      "url": "https://dev.to/varshithvhegde/8-best-mcp-gateways-4ddf",
+      "date": "2026-11-23",
+      "summary": "Connecting one agent to one MCP server is easy. You paste a URL, approve a prompt, and the agent...",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "How I built my own OS",
+      "url": "https://dev.to/cloudwerx/how-i-built-my-own-os-942",
+      "date": "2026-11-27",
+      "summary": "I run my own operating system now. Not a fork with a new wallpaper and a different logo in the...",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "Can Your Agent Review Your Cloud Architecture?",
+      "url": "https://dev.to/aws/can-your-agent-review-your-cloud-architecture-4coh",
+      "date": "2026-11-25",
+      "summary": "A Well-Architected review used to be a multi-day effort when I was a solutions architect. The Agent Toolkit for AWS ships a real Well-Architected skill that reads your code, pulls ",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "Part 7: What Reading the Code Could Never Find",
+      "url": "https://dev.to/ndcodes/part-7-what-reading-the-code-could-never-find-8c1",
+      "date": "2026-11-25",
+      "summary": "This is the last part of a series on building an HL7 v2-to-FHIR R4 interoperability service in...",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "Curb impacts of AI on programming to maintain EU sovereignty",
+      "url": "https://www.draketo.de/software/curb-ai-impact",
+      "date": "2026-11-27",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "The need for a formally verifiable mainstream programming language",
+      "url": "https://blainehansen.me/post/mainstream-verifiable-language/",
+      "date": "2026-11-26",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Matrix Multiplication is Θ(n^2.25)",
+      "url": "https://raw.githubusercontent.com/openai/math/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
+      "date": "2026-11-24",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "9/UX: a Macintosh-inspired desktop for 9front",
+      "url": "https://progrium.github.io/9ux/",
+      "date": "2026-11-24",
+      "summary": "I have written a story about this on the Register, but of course I can't post that here.\r\n\r\nI think this is a quite astonishing effort and could make 9front _considerably_ more usa",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Rebuilding my local voice assistant pipeline",
+      "url": "https://blog.platypush.tech/article/Rewriting-my-voice-assistant-pipeline",
+      "date": "2026-11-19",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "The sleep framework: A new way for LLMs to retain knowledge in continual learning",
+      "url": "https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/",
+      "date": "2026-11-18",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Energy-Based Reasoners: Your Recurrent Reasoner Should Be an Energy-Based Model",
+      "url": "https://energy-based-reasoners.github.io/",
+      "date": "2026-11-18",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Program-as-Weights: A Programming Paradigm for Fuzzy Functions",
+      "url": "https://arxiv.org/abs/2607.02512",
+      "date": "2026-11-17",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "The Little Book of Generative AI Foundations: An Intuitive Mathematical Primer",
+      "url": "https://arxiv.org/abs/2605.29713",
+      "date": "2026-11-13",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "You could have invented transformers from memory",
+      "url": "https://alexwang.ai/posts/associative-memory/",
+      "date": "2026-11-13",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "e-means: 10x faster k-means at equal loss",
+      "url": "https://e-means.github.io/",
+      "date": "2026-11-13",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "libreagi - save OS models",
+      "url": "https://libreagi.com/",
+      "date": "2026-11-12",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Writing a SIGGRAPH paper from scratch",
+      "url": "https://alexandergoslin.me/writing-a-siggraph-paper-from-scratch/",
+      "date": "2026-11-11",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Online learning on the programmable dataplane (2022)",
+      "url": "https://theses.gla.ac.uk/83235/3/2022SimpsonPhD.pdf",
+      "date": "2026-11-10",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Catching prompt injections hidden in PDFs",
+      "url": "https://tomclancy.info/joshua-judges-ruth.html",
+      "date": "2026-11-07",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Firecracker VM Escape: PwnEscape Part 2",
+      "url": "https://pwn.ai/blog/firecracker-escape",
+      "date": "2026-11-07",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Reflections on Rust in the LLM Age",
+      "url": "https://www.youtube.com/watch?v=5D7QPOIZ7gY",
+      "date": "2026-11-05",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights",
+      "url": "https://rikiyat.github.io/blog/weight-space-programming/",
+      "date": "2026-11-02",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "An easy way to try local AI with braindead-local-intelligence",
+      "url": "https://dataswamp.org/~solene/2026-11-01-braindead-local-intelligence.html",
+      "date": "2026-11-01",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Let’s Build a Brain",
+      "url": "https://aatishb.com/myriad/lets-build-a-brain/",
+      "date": "2026-10-31",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Building fine-grained version control for agents with Rust and Durable Objects",
+      "url": "https://delta.dev/blog/fine-grained-version-control-for-agents",
+      "date": "2026-10-30",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Qwenputer: a fully functioning, deterministic RISC-V CPU inside Qwen3.5",
+      "url": "https://divagr.com/blog/qwenputer",
+      "date": "2026-10-29",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Fuzzers vs. AI: Comparing Fuzzilli and BigSleep on JavaScript Engines",
+      "url": "https://projectzero.google/2026/10/fuzzing-v-AI.html",
+      "date": "2026-10-27",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation",
+      "url": "https://arxiv.org/abs/2610.14162",
+      "date": "2026-10-23",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "AI: EU Member States approve “digital expropriation” of Europeans for AI companies",
+      "url": "https://noyb.eu/en/ai-eu-member-states-approve-digital-expropriation-europeans-ai-companies",
+      "date": "2026-10-23",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "AI CLI 工具社区动态日报 2026-11-28",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-11-28/ai-cli",
+      "date": "Sat, 28 Nov 2026",
+      "summary": "",
+      "source": "agents-radar 简报",
+      "channel": "简报"
+    },
+    {
+      "title": "AI CLI Tools Digest 2026-11-28",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-11-28/ai-cli-en",
+      "date": "Sat, 28 Nov 2026",
+      "summary": "",
+      "source": "agents-radar 简报",
+      "channel": "简报"
+    },
+    {
+      "title": "AI Agents 生态日报 2026-11-28",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-11-28/ai-agents",
+      "date": "Sat, 28 Nov 2026",
+      "summary": "",
+      "source": "agents-radar 简报",
+      "channel": "简报"
+    },
+    {
+      "title": "AI Agents Ecosystem Digest 2026-11-28",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-11-28/ai-agents-en",
+      "date": "Sat, 28 Nov 2026",
+      "summary": "",
+      "source": "agents-radar 简报",
+      "channel": "简报"
+    },
+    {
+      "title": "AI 基础设施日报 2026-11-28",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-11-28/ai-infra",
+      "date": "Sat, 28 Nov 2026",
+      "summary": "",
+      "source": "agents-radar 简报",
+      "channel": "简报"
+    },
+    {
+      "title": "AI Infrastructure Digest 2026-11-28",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-11-28/ai-infra-en",
+      "date": "Sat, 28 Nov 2026",
+      "summary": "",
+      "source": "agents-radar 简报",
+      "channel": "简报"
+    },
+    {
+      "title": "AI 开源趋势日报 2026-11-28",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-11-28/ai-trending",
+      "date": "Sat, 28 Nov 2026",
+      "summary": "",
+      "source": "agents-radar 简报",
+      "channel": "简报"
+    },
+    {
+      "title": "AI Open Source Trends 2026-11-28",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-11-28/ai-trending-en",
+      "date": "Sat, 28 Nov 2026",
+      "summary": "",
+      "source": "agents-radar 简报",
+      "channel": "简报"
+    },
+    {
+      "title": "Hacker News AI 社区动态日报 2026-11-28",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-11-28/ai-hn",
+      "date": "Sat, 28 Nov 2026",
+      "summary": "",
+      "source": "agents-radar 简报",
+      "channel": "简报"
+    },
+    {
+      "title": "Hacker News AI Community Digest 2026-11-28",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-11-28/ai-hn-en",
+      "date": "Sat, 28 Nov 2026",
+      "summary": "",
+      "source": "agents-radar 简报",
+      "channel": "简报"
+    },
+    {
+      "title": "thinkingmachines/Inkling-2-Mini",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "date": "",
+      "summary": "likes 6516 · downloads 155741",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "unsloth/Inkling-2-Mini-GGUF",
+      "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "date": "",
+      "summary": "likes 1626 · downloads 3302340",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "SulphurAI/Sulphur-3",
+      "url": "https://huggingface.co/SulphurAI/Sulphur-3",
+      "date": "",
+      "summary": "likes 1394 · downloads 539421",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "date": "",
+      "summary": "likes 656 · downloads 382546",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+      "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+      "date": "",
+      "summary": "likes 1050 · downloads 1059763",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "inworld/voice-isolator",
+      "url": "https://huggingface.co/inworld/voice-isolator",
+      "date": "",
+      "summary": "likes 1018 · downloads 20510",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "Lightricks/LTX-2.5",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5",
+      "date": "",
+      "summary": "likes 13763 · downloads 3080701",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "llamaindex/OCRia-nano-1",
+      "url": "https://huggingface.co/llamaindex/OCRia-nano-1",
+      "date": "",
+      "summary": "likes 371 · downloads 626",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "nvidia/Nemotron-Labs-Image-30B-A3B",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
+      "date": "",
+      "summary": "likes 348 · downloads 1692",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "date": "",
+      "summary": "likes 299 · downloads 24931",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "strata-engine/Inkling-2-Mini-Strata",
+      "url": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
+      "date": "",
+      "summary": "likes 312 · downloads 4532",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "sand-ai/MAGI-2-preview",
+      "url": "https://huggingface.co/sand-ai/MAGI-2-preview",
+      "date": "",
+      "summary": "likes 377 · downloads 0",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "apple/DepthPro2",
+      "url": "https://huggingface.co/apple/DepthPro2",
+      "date": "",
+      "summary": "likes 1369 · downloads 0",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "kandinskylab/Kandinsky-ImageSR-2.0",
+      "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+      "date": "",
+      "summary": "likes 211 · downloads 582",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "baidu/ERNIE-5.5-Flash-Preview",
+      "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+      "date": "",
+      "summary": "likes 394 · downloads 2609",
+      "source": "HF 热门模型",
+      "channel": "模型"
     }
   ]
 }

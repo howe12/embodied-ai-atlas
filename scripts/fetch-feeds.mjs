@@ -26,6 +26,18 @@ async function get(url, useProxy) {
   return r.text();
 }
 
+function parseRss(xml, src) {
+  const out = [];
+  const items = xml.match(/<item[\s>][\s\S]*?<\/item>/g) || [];
+  for (const it of items) {
+    const title = strip((it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '').replace(/<!\[CDATA\[(.*?)\]\]>/, '$1');
+    const link = ((it.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || '').trim();
+    const date = ((it.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || '').slice(0, 16);
+    if (title && link) out.push({ title, url: link, date, summary: '', source: src.name, channel: src.channel });
+    if (out.length >= 10) break;
+  }
+  return out;
+}
 function parseJson(txt, src) {
   const d = JSON.parse(txt);
   if (src.parser === 'hot') return (d.items || []).map((x) => ({
@@ -34,6 +46,18 @@ function parseJson(txt, src) {
   if (src.parser === 'items') return (d.items || []).map((x) => ({
     title: x.title, url: (x.links && (x.links.aihot || x.links.original)) || ('https://aihot.news/items/' + x.id), date: (x.publishedAt || x.latestAt || '').slice(0, 10),
     summary: (x.summary || '').slice(0, 180), source: src.name, channel: src.channel }));
+  if (src.parser === 'hn') return (d.hits || []).map((h) => ({
+    title: h.title, url: h.url || ('https://news.ycombinator.com/item?id=' + h.objectID),
+    date: (h.created_at || '').slice(0, 10), summary: '', source: src.name, channel: src.channel }));
+  if (src.parser === 'devto') return (Array.isArray(d) ? d : []).map((a) => ({
+    title: a.title, url: a.url, date: (a.published_at || '').slice(0, 10),
+    summary: (a.description || '').slice(0, 180), source: src.name, channel: src.channel }));
+  if (src.parser === 'lobsters') return (Array.isArray(d) ? d : []).map((a) => ({
+    title: a.title, url: a.url || a.short_id_url, date: (a.created_at || '').slice(0, 10),
+    summary: (a.description_plain || '').slice(0, 180), source: src.name, channel: src.channel }));
+  if (src.parser === 'hfmodels') return (Array.isArray(d) ? d : []).map((m) => ({
+    title: m.id, url: 'https://huggingface.co/' + m.id, date: '',
+    summary: `likes ${m.likes || 0} · downloads ${m.downloads || 0}`, source: src.name, channel: src.channel }));
   if (src.parser === 'zhihu') {
     const rows = (d.data || []).map((x) => {
       const t = x.target || {};
@@ -143,6 +167,7 @@ for (const src of sources) {
     const base = new URL(src.url).origin + '/';
     const got = src.type === 'atom' ? parseAtom(txt, src)
       : src.type === 'json' ? parseJson(txt, src)
+      : src.type === 'rss' ? parseRss(txt, src)
       : src.type === 'stories' ? parseStories(txt, src)
       : src.type === 'github' ? parseGithub(txt, src)
       : src.type === 'hf' ? parseHF(txt, src)

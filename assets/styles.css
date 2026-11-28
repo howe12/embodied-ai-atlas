@@ -2924,3 +2924,7 @@ tr.date-row span { font-size: 10px; color: var(--faint); }
 .obs h3 a:hover { color: var(--accent); }
 .obs-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border: 1px solid color-mix(in oklab, var(--accent) 40%, var(--line)); border-radius: 4px; font-family: var(--font-mono); font-size: 8.5px; color: var(--accent); vertical-align: 1px; }
 .obs-badge:hover { background: color-mix(in oklab, var(--accent) 12%, transparent); }
+.arc-dates { display: flex; gap: 6px; align-items: center; }
+.arc-nav { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--glass); color: var(--muted); cursor: pointer; }
+.arc-nav:hover:not(:disabled) { color: var(--accent); border-color: color-mix(in oklab, var(--accent) 40%, var(--line)); }
+.arc-nav:disabled { opacity: .4; cursor: default; }

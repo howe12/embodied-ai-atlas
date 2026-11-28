@@ -33,6 +33,16 @@ window.EA_FEEDS = {
       filter: ['机器人', '具身', '人形', '大模型', 'AI', '智能体', '自动驾驶', '机械臂', '芯片', '算力'] },
     { id: 'xhs', name: '小红书', channel: '小红书', type: 'local', file: 'xhs.json', enabled: true,
       note: '复用本机登录 profile（scripts/xhs-login.mjs 扫码一次）；匿名访问被安全限制' },
+    { id: 'hn-ai', name: 'Hacker News', channel: '社区', type: 'json', parser: 'hn', enabled: true,
+      url: 'https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story&hitsPerPage=20', note: '过去 24h AI 热帖（Algolia）' },
+    { id: 'devto-ai', name: 'Dev.to', channel: '社区', type: 'json', parser: 'devto', enabled: true,
+      url: 'https://dev.to/api/articles?tag=ai&top=7&per_page=15', note: '7 天内 AI 标签热门' },
+    { id: 'lobsters-ai', name: 'Lobste.rs', channel: '社区', type: 'json', parser: 'lobsters', enabled: true,
+      url: 'https://lobste.rs/t/ai.json', note: 'AI 标签最新' },
+    { id: 'agents-radar', name: 'agents-radar 简报', channel: '简报', type: 'rss', parser: 'rss', enabled: true,
+      url: 'https://duanyytop.github.io/agents-radar/feed.xml', note: '每日 AI 生态简报（双语）' },
+    { id: 'hf-models', name: 'HF 热门模型', channel: '模型', type: 'json', parser: 'hfmodels', enabled: true, proxy: true,
+      url: 'https://huggingface.co/api/models?sort=likes7d&direction=-1&limit=15', note: '按周点赞排序（经 Clash）' },
     { id: 's2', name: 'Semantic Scholar', channel: '论文', type: 'api', enabled: false,
       url: 'https://api.semanticscholar.org/graph/v1/paper/search?query=vision+language+action', note: '限流 429，待申请 key' }
   ]

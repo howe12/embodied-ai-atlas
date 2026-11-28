@@ -1,0 +1,106 @@
+[
+  {
+    "title": "Pretrained Tabular Features and the Measurement of Financial Proximity",
+    "url": "https://huggingface.co/papers/2611.31491",
+    "date": "2026-11-22",
+    "summary": "Using frozen internal representations of tabular foundation models as financial dissimilarity measures in a spatial asset-pricing model yields positive estimated gains over direct ",
+    "source": "HuggingFace Daily",
+    "channel": "模型"
+  },
+  {
+    "title": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
+    "url": "https://huggingface.co/papers/2611.28849",
+    "date": "2026-11-20",
+    "summary": "When visual context makes an ordinary request unsafe to answer as asked, a blanket refusal may leave the user's need unresolved. Choosing how to help requires distinguishing an est",
+    "source": "HuggingFace Daily",
+    "channel": "模型"
+  },
+  {
+    "title": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
+    "url": "https://huggingface.co/papers/2611.31619",
+    "date": "2026-11-22",
+    "summary": "A tool called Vernier measures the smallest score difference a time-series forecasting leaderboard can distinguish, showing that most boards cannot separate top entries and that ra",
+    "source": "HuggingFace Daily",
+    "channel": "模型"
+  },
+  {
+    "title": "Generation as Reverse Encoding",
+    "url": "https://huggingface.co/papers/2611.34782",
+    "date": "2026-11-24",
+    "summary": "A generative framework reuses a frozen encoder’s intermediate representations as staged targets and shares a DiT backbone to reduce training and sampling cost while preserving imag",
+    "source": "HuggingFace Daily",
+    "channel": "模型"
+  },
+  {
+    "title": "When an AI agent makes a mistake in a database, what decides the damage?",
+    "url": "https://huggingface.co/papers/2611.30483",
+    "date": "2026-11-22",
+    "summary": "AI agents now run statements against production databases, and several of the incidents that followed deleted production data, which came back only through backups or the provider'",
+    "source": "HuggingFace Daily",
+    "channel": "模型"
+  },
+  {
+    "title": "Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation",
+    "url": "https://huggingface.co/papers/2611.32238",
+    "date": "2026-11-23",
+    "summary": "A method that explicitly shapes and expands the handoff boundary of visuomotor policies improves coordination between multimodal agents and robot policies, yielding higher success ",
+    "source": "HuggingFace Daily",
+    "channel": "模型"
+  },
+  {
+    "title": "Reading, Not Adapting: Unlocking Frozen Visual Knowledge for AI-Generated Image Detection",
+    "url": "https://huggingface.co/papers/2611.34719",
+    "date": "2026-11-24",
+    "summary": "A frozen vision foundation model can be read out through staged cross-view attention and learnable fusion queries to generalize detection across unseen image generators with very f",
+    "source": "HuggingFace Daily",
+    "channel": "模型"
+  },
+  {
+    "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+    "url": "https://huggingface.co/papers/2611.34232",
+    "date": "2026-11-24",
+    "summary": "A live cross-platform benchmark evaluates computer-using agents on long-horizon workflows across Windows, Ubuntu, macOS, iOS, Android, and Web, showing that current agents remain f",
+    "source": "HuggingFace Daily",
+    "channel": "模型"
+  },
+  {
+    "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+    "url": "https://huggingface.co/papers/2611.34852",
+    "date": "2026-11-24",
+    "summary": "Deep research agents gather information from multiple sources and synthesize it into reports on complex, open-ended questions. Existing benchmarks assess report quality along sever",
+    "source": "HuggingFace Daily",
+    "channel": "模型"
+  },
+  {
+    "title": "Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration",
+    "url": "https://huggingface.co/papers/2611.32993",
+    "date": "2026-11-23",
+    "summary": "Structured clinical decisions from volumetric computed tomography (CT) require anatomically grounded predictions and calibrated confidence estimates. However, existing 3D medical m",
+    "source": "HuggingFace Daily",
+    "channel": "模型"
+  },
+  {
+    "title": "StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation",
+    "url": "https://huggingface.co/papers/2611.34290",
+    "date": "2026-11-24",
+    "summary": "StateWeaver improves long-video generation by preserving cross-shot consistency and updating visual references through active state tracking and hierarchical collaboration.",
+    "source": "HuggingFace Daily",
+    "channel": "模型"
+  },
+  {
+    "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+    "url": "https://huggingface.co/papers/2611.34813",
+    "date": "2026-11-24",
+    "summary": "Video generation models are increasingly evaluated as visual reasoners: given a first frame and a natural-language prompt, can the model produce the video in which the specified ta",
+    "source": "HuggingFace Daily",
+    "channel": "模型"
+  },
+  {
+    "title": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
+    "url": "https://huggingface.co/papers/2611.34693",
+    "date": "2026-11-24",
+    "summary": "A fine-grained speculative streaming framework prepares action-conditioned video futures during playback to reduce input-to-display latency in interactive world models while sustai",
+    "source": "HuggingFace Daily",
+    "channel": "模型"
+  }
+]

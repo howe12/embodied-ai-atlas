@@ -30,7 +30,12 @@
         <div class="arc-tools reveal">
           <input id="arcSearch" class="arc-input" type="search" placeholder="搜索标题 / 来源…" aria-label="搜索归档" />
           <div class="chips" id="arcChips" role="group" aria-label="按渠道筛选"></div>
-          <div class="chips" id="arcDates" role="group" aria-label="按日期筛选"></div>
+          <div class="arc-dates" role="group" aria-label="按日期查看">
+            <button class="arc-nav" id="arcPrev" type="button" aria-label="前一天">←</button>
+            <select id="arcDateSelect" class="arc-select" aria-label="选择日期"></select>
+            <button class="arc-nav" id="arcNext" type="button" aria-label="后一天">→</button>
+            <button class="chip" id="arcToday" type="button">今天</button>
+          </div>
           <select id="arcSource" class="arc-select" aria-label="按来源筛选"><option value="">全部来源</option></select>
         </div>
         <div class="table-wrap reveal">

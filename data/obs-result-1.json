@@ -1,0 +1,242 @@
+[
+  {
+    "title": "RePace: Reasoning about Demonstration Speedup for Faster Vision-Language-Action Policies",
+    "url": "http://arxiv.org/abs/2611.34864v1",
+    "date": "2026-11-25",
+    "layer": "数据与评测 · 演示数据",
+    "problem": "人类演示的节奏偏慢，VLA 策略微调后会继承这种慢速；而“该加速多少”又缺少免人工选择的机制。",
+    "idea": "在微调之前先对演示做加速，并把加速倍率的推理纳入流程，从而省去额外的速度选择模块。",
+    "innovation": "相对需要额外 speed-selection module 的提速做法，把提速前移到演示数据一侧，由推理给出加速幅度。",
+    "knowledge": [
+      "VLA 策略会继承演示的执行节奏",
+      "演示加速发生在微调之前，属数据侧干预",
+      "目标是省去独立的速度选择模块"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "BOP-Refer: Benchmark for Monocular 3D and 2D Object Grounding",
+    "url": "http://arxiv.org/abs/2611.34862v1",
+    "date": "2026-11-25",
+    "layer": "感知 · 单目物体定位",
+    "problem": "缺少统一评测单目 2D/3D 日常与工业物体 grounding 的基准，模型能力难以横向比较。",
+    "idea": "构建 BOP-Refer，首个基于 9 个 BOP 数据集的单目 3D 与 2D 物体 grounding 基准。",
+    "innovation": "相对散落在单一数据集上的定位评测，首次把 9 个 BOP 数据集统一进同一个 2D/3D grounding 基准。",
+    "knowledge": [
+      "BOP 指常见物体位姿数据集系列",
+      "基准同时覆盖 2D 与 3D grounding",
+      "标注由 VLM 生成并经人工核验"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Real2SimLab: A Unified Platform for Real-to-Simulation Transfer",
+    "url": "http://arxiv.org/abs/2611.34849v1",
+    "date": "2026-11-25",
+    "layer": "数据与评测 · 仿真",
+    "problem": "从真实观测构建仿真的 real-to-sim 迁移长期被研究，但流程碎片化、缺少统一平台。",
+    "idea": "提出 Real2SimLab 统一平台，把“由视频生成仿真程序”的 coding agent 接入 real-to-sim 流程。",
+    "innovation": "相对各自搭建的 real-to-sim 流水线，把可从视频生成仿真程序的 coding agent 收进一个统一平台。",
+    "knowledge": [
+      "real-to-sim 指用真实观测构建仿真",
+      "coding agent 可由视频生成仿真程序",
+      "平台目标是统一 real-to-sim 迁移流程"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "HOG-WAM: Improving Visual Robustness through Future Gradient Prediction",
+    "url": "http://arxiv.org/abs/2611.34811v1",
+    "date": "2026-11-25",
+    "layer": "感知 · 视觉鲁棒表征",
+    "problem": "world-action 模型联合预测未来观测与动作，但视觉损坏会破坏由此得到的策略。",
+    "idea": "HOG-WAM 把未来帧的 HOG（方向梯度直方图）作为结构性预测目标加入世界-动作模型。",
+    "innovation": "相对只联合预测未来观测与动作的 world-action 模型，增加 HOG 这一结构化监督信号以抵抗视觉损坏。",
+    "knowledge": [
+      "HOG = Histograms of Oriented Gradients，方向梯度直方图",
+      "world-action 模型同时预测未来观测与动作",
+      "结构化梯度特征可补偿 RGB 视觉损坏"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
+    "url": "http://arxiv.org/abs/2611.34778v1",
+    "date": "2026-11-25",
+    "layer": "交互与智能体 · 机器人智能体",
+    "problem": "VLM 可作为 robot-use agent 通过策略代码与工具操控机器人，但即便延长推理仍难以预测 3D 夹爪位姿。",
+    "idea": "以大规模研究系统考察 robot-use agent 的 harness（外壳/脚手架）设计。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "robot-use agent 通过策略代码与工具控制机器人",
+      "3D 夹爪位姿预测是 VLM 的短板",
+      "harness 设计是本文的研究变量"
+    ],
+    "confidence": "low",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Anytime-Valid Sequential Verification for Sensing-Efficient Robot Navigation under Perception Uncertainty",
+    "url": "http://arxiv.org/abs/2611.34764v1",
+    "date": "2026-11-25",
+    "layer": "规划与导航 · 感知不确定性",
+    "problem": "陌生栅格中噪声传感器读数使“下一格是否可通行”难判；固定扫描次数要么浪费感知、要么不足以降不确定。",
+    "idea": "用 anytime-valid 的序贯校验按需增加扫描，在给定置信下判定待通行格子的可通行性。",
+    "innovation": "相对固定扫描次数的做法，改为序贯且随时有效的统计校验，让扫描量随不确定性自适应。",
+    "knowledge": [
+      "anytime-valid 指可在任意时刻查看而不失效的统计保证",
+      "固定扫描预算在易/难格子上分配失衡",
+      "感知预算应与剩余不确定性挂钩"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulator",
+    "url": "http://arxiv.org/abs/2611.34750v1",
+    "date": "2026-11-25",
+    "layer": "控制 · 关键位姿",
+    "problem": "LLM 智能体做机器人操作时推理昂贵、依赖稠密逐步控制，并受工具瓶颈限制。",
+    "idea": "SOLVE 用稀疏且有序的关键位姿（keyposes）驱动 LLM 智能体，训练-free 地完成操作。",
+    "innovation": "相对稠密逐步控制的 LLM 操作智能体，改为稀疏有序的关键位姿序列，降低推理与工具调用开销。",
+    "knowledge": [
+      "keypose = 关键位姿，稀疏动作锚点",
+      "training-free 指无需额外训练",
+      "稠密逐步控制是推理成本的主要来源"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "How Well Do Vision-Language Scene Graphs Serve as Memory for Embodied Question Answering?",
+    "url": "http://arxiv.org/abs/2611.34745v1",
+    "date": "2026-11-25",
+    "layer": "感知 · 场景图记忆",
+    "problem": "具身问答需要记忆，但答题准确率混杂了证据是否被保留、读取错误与问题先验，无法判断记忆本身的好坏。",
+    "idea": "在模拟多房间场景图流水线上定义 answerability：固定规则型答题器能够答对的题目比例。",
+    "innovation": "相对直接用答题准确率评价记忆，改用剥离读取误差与问题先验的 answerability 指标。",
+    "knowledge": [
+      "answerability = 固定规则答题器可答对的题目占比",
+      "答题准确率 = 记忆保留 + 读取误差 + 问题先验的混合量",
+      "场景图作为具身问答的外部记忆载体"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "ELMO: Emergent Representations In Imitation Learning Via Dynamic Hierarchical Action Chunking",
+    "url": "http://arxiv.org/abs/2611.34741v1",
+    "date": "2026-11-25",
+    "layer": "控制 · 动作表示",
+    "problem": "机器人轨迹天然分成变长且语义不同的阶段（reach/grasp/lift），但以 MSE 训练会把所有动作等同看待、掩盖阶段结构。",
+    "idea": "ELMO 用动态分层动作分块（dynamic hierarchical action chunking）在模仿学习中形成分层表示。",
+    "innovation": "相对以 MSE 为目标、对所有动作等权处理的模仿学习，按语义阶段做变长分层分块。",
+    "knowledge": [
+      "action chunking = 把连续动作切成块来预测",
+      "轨迹阶段长度可变且语义不同",
+      "MSE 目标对动作等权，会掩盖阶段结构"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Antigravity 实用技巧：在 GEMINI.md 加一句话让模型边干活边汇报",
+    "url": "https://aihot.news/items/tiqf353lek6sib8ktn8uvc6nc",
+    "date": "2026-11-27",
+    "layer": "交互与智能体 · 编码智能体交互",
+    "problem": "模型长时间闷头执行却不输出信息，用户看不到它要做什么、发现了什么、是否卡住。",
+    "idea": "在 GEMINI.md 中加一句约定：动手前说明要做什么，有发现、换方向、卡住或连做四五步时再汇报。",
+    "innovation": "相对 Antigravity 默认的静默执行，用一句提示规则换来类似 Claude/Codex 的实时进度汇报体验。",
+    "knowledge": [
+      "GEMINI.md 是 Antigravity 的全局指令文件",
+      "汇报时机可作为提示词约定",
+      "连做四五步是触发汇报的阈值之一"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "OpenBMB 点评 InternLM 基于 MiniCPM-o 4.5 打造的 Sage-Interaction",
+    "url": "https://aihot.news/items/l9md8ugx8e2zlm5g1tuqthmaw",
+    "date": "2026-11-27",
+    "layer": "交互 · 全双工语音",
+    "problem": "传统语音交互要等对方说完再回应，处理复杂任务会打断对话节奏。",
+    "idea": "InternLM 基于 MiniCPM-o 4.5 开源全双工语音视频模型 Sage-Interaction，边说边听并把复杂任务交给后端模型。",
+    "innovation": "摘要未给出对比（仅说明其基于 MiniCPM-o 4.5 构建）",
+    "knowledge": [
+      "全双工 = 边说边听、可同时收发",
+      "复杂任务可转交后端模型处理",
+      "基座模型为 MiniCPM-o 4.5"
+    ],
+    "confidence": "low",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "实测支付宝 SkillPay：手把手教你怎么把 Skill 挂上去卖钱",
+    "url": "https://aihot.news/items/cdkswjz368inpelrz3f52rekx",
+    "date": "2026-11-26",
+    "layer": "生态与商业化 · 技能交易",
+    "problem": "Skill 创作者缺少变现渠道，且明文交付实现与保护实现之间存在矛盾。",
+    "idea": "支付宝 SkillPay 提供买断与订阅两种售卖模式：买断把 Skill 交付本地，订阅把它留在云端沙盒且 Agent 看不到明文。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "买断定价区间 0.01–50 元",
+      "订阅按周/月/季收费，上限 50 元",
+      "订阅制在云端沙盒运行、不交付明文"
+    ],
+    "confidence": "low",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Philipp Schmid 撰文解释为何在 Skills 与 CLI 兴起后仍更看好 MCP",
+    "url": "https://aihot.news/items/jcdfpftbam647yhc210dbace9",
+    "date": "2026-11-26",
+    "layer": "交互与智能体 · 工具协议生态",
+    "problem": "Skills 与 CLI 兴起后，MCP 是否仍有必要成为争议，需要看真实采用规模而非工具形态之争。",
+    "idea": "用 adoption 数据论证 MCP 仍是 agent 接入外部系统的主干协议。",
+    "innovation": "相对“Skills/CLI 会取代 MCP”的判断，用调用量与用户结构数据反证 MCP 生态仍在扩张。",
+    "knowledge": [
+      "Linear/Notion 的 agent 每周约创建 240 万条 issue 与页面",
+      "Atlassian 每天 MCP 工具调用超 500 万次",
+      "Notion 的 MCP 流量增长 60 倍，44% 用户来自软件团队之外"
+    ],
+    "confidence": "high",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "OEMpocalypse Part 2：利用 Knox DualDAR 漏洞链 root Galaxy S23 与 S26 旗舰机",
+    "url": "https://aihot.news/items/g5yjacklnlbp3v51hkzciksjy",
+    "date": "2026-11-26",
+    "layer": "安全 · 移动端提权",
+    "problem": "厂商安全模块与内核驱动本身可成为攻击面，使零权限应用有机会直达 root。",
+    "idea": "把 Knox DualDAR 的 confused-deputy 漏洞与内核驱动页 UAF 串成两阶段利用链，在 Galaxy S23/S26 系列上取得 root。",
+    "innovation": "相对单点漏洞利用，把“借高权限组件代行”与“内核页 UAF”组合成两阶段链，跨四款机型稳定提权。",
+    "knowledge": [
+      "confused-deputy = 诱使高权限组件代为执行操作",
+      "UAF = use-after-free，内存释放后被重用",
+      "两阶段链：先借权限，再用内核 UAF 提权"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Karpathy 用 Claude Code 和 Opus 5.5 把美国真实数据做成文明风格游戏地图",
+    "url": "https://aihot.news/items/gc4qp85ij5qzhu53qzkg8quqj",
+    "date": "2026-11-26",
+    "layer": "应用与工具 · 代码智能体",
+    "problem": "把 31 个异构真实数据源整合成统一、可交互的地理经济可视化，人工成本极高。",
+    "idea": "用 Claude Code 桌面版加 Opus 5.5（开 ultracode）在 7 小时内生成 45K 行代码，做出美国文明风格游戏地图。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "以 25 km 六边形网格作为统一空间单元",
+      "整合 Census/BEA/BLS/EIA/NOAA 等 31 个数据源",
+      "产出含 19 个视图与 524 个都市条目"
+    ],
+    "confidence": "low",
+    "basis": "arXiv 摘要"
+  }
+]

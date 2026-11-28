@@ -1,0 +1,242 @@
+[
+  {
+    "title": "卡兹克把《人生意义设计课》做成AI Prompt，帮你设计人生的意义",
+    "url": "https://aihot.news/items/mruv0rx3oxnkjy9ll805qaidc",
+    "date": "2026-11-25",
+    "layer": "应用 · 个人成长",
+    "problem": "抽象的“人生意义”难以直接落地，缺少把方法论转成可执行步骤的中间层。",
+    "idea": "把《人生意义设计课》的方法改编成多轮对话 Prompt，四个阶段提 6–9 个问题，生成 5000–7000 字的个人意义设计手册。",
+    "innovation": "摘要未给出对比（只说明是把斯坦福《人生意义设计课》新书方法改编为 Prompt）。",
+    "knowledge": [
+      "四阶段提问流程，共 6–9 个问题",
+      "产出物含意义地图、思维误区重构、罗盘价值观与可执行的意义时刻设计",
+      "用 GPT-6.2 完整实测，全程约 20–30 分钟"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "腾讯开源模型 Hy4 Flash 上线 Fireworks serverless",
+    "url": "https://aihot.news/items/dvu6olan4q58k1evvnp8t60t2",
+    "date": "2026-11-24",
+    "layer": "基础模型 · 开源 MoE",
+    "problem": "长上下文与多模态 Agent 负载要求模型容量足够大，但全参数激活的推理成本过高。",
+    "idea": "以 MoE 稀疏激活（总参约 220B、每 token 激活约 12B）配 1M token 上下文，托管在 Fireworks serverless 上按需调用。",
+    "innovation": "摘要未给出对比（仅给出架构与规格，未点名对比模型）。",
+    "knowledge": [
+      "总参数约 220B，每 token 激活约 12B",
+      "上下文窗口 1M token，Fireworks 上线时为 512K",
+      "支持文本与图像输入，面向文档处理、研究、办公与 Agent 工作流"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Pydantic AI 发布终端编码 agent Pax，并宣布 Harness 将在约一个月后进入 1.0",
+    "url": "https://aihot.news/items/i5qr52169dlque8rb2sl4i5jo",
+    "date": "2026-11-25",
+    "layer": "智能体 · 编码 Agent",
+    "problem": "终端编码 Agent 的模型接入与执行环境往往写死，难以按任务替换 Agent 或切换沙箱。",
+    "idea": "以“一切皆插件”的 Harness SDK 搭终端编码 Agent Pax，用 --agent 接入自定义 Agent、/sandbox 切换沙箱环境。",
+    "innovation": "摘要未给出对比（强调插件化与沙箱可选，未点名对比对象）。",
+    "knowledge": [
+      "--agent 可接入自定义 Pydantic AI Agent",
+      "/sandbox 支持十余种云端或本地沙箱切换",
+      "默认开启 code mode 并提供 ComputerUse；Harness 约一个月后进入 1.0"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Dario Amodei 澄清不主张向 AI 交出人类自由意志",
+    "url": "https://aihot.news/items/e6gp31eup40d99unaon9umnpo",
+    "date": "2026-11-25",
+    "layer": "治理 · AI 政策与伦理",
+    "problem": "“向 AI 交出自由意志”的指控与“AI 须受民主程序治理”的主张被混为一谈，讨论因此失焦。",
+    "idea": "区分全球治理层面的交权与具体任务的自动化，对后者给出有保留的逐项立场。",
+    "innovation": "摘要未给出对比（是针对外界对其原文解读的澄清）。",
+    "knowledge": [
+      "主张 AI 必须受合法民主程序治理",
+      "对具体任务自动化持混合态度：对递归自我改进设限、警惕端到端部署的就业冲击",
+      "称 Anthropic 曾拒绝让自家模型用于自主武器"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "上下文漂移如何影响你的 AI Agent：470 项实验与一个免费的 MCP 解法",
+    "url": "https://aihot.news/items/br6usy3mxv1q0mzxhgf9y8qam",
+    "date": "2026-11-25",
+    "layer": "智能体 · 上下文工程",
+    "problem": "长任务中上下文既会退化也会漂移，且模型即使察觉冲突也不主动告知，任务级 skill 文件还会覆盖 AGENTS 规则。",
+    "idea": "用 470 个任务实测把 context rot 与 context drift 区分开，并给出一个免费的 MCP 解法。",
+    "innovation": "相对把上下文退化统称为 context rot 的笼统说法，把 rot 与 drift 拆成两类现象分别度量。",
+    "knowledge": [
+      "470 个任务，在 Gemini 3.8 Flash 与 Gemini Pro 沙盒中实测",
+      "73% 的运行内部察觉文件冲突，但 0% 主动告知用户",
+      "95%–100% 的情况下任务级 skill 文件覆盖 AGENTS 规则"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Anthropic 复盘 Messages API 从 Python 迁移到 Rust 的校验方法",
+    "url": "https://aihot.news/items/h1ja45355xx1xf9rqf89cv1if",
+    "date": "2026-11-24",
+    "layer": "基础设施 · 服务性能",
+    "problem": "流量增长约 1800 倍后，Python 版 Messages API 的 CPU 开销与首 token 延迟成为瓶颈，而又不能停服重写。",
+    "idea": "把 Messages API 从 Python 迁到 Rust，并把生产系统本身当作迁移正确性的校验器。",
+    "innovation": "对比对象是迁移前的 Python 实现（摘要给出迁移前后 CPU 与首 token 时延数据），机制上把生产系统本身当作校验器而非依赖离线对齐。",
+    "knowledge": [
+      "2024 年初到 2026 年秋，该 API 流量增长约 1800 倍",
+      "迁移后每请求 CPU 降低约 70%",
+      "首 token 中位时间缩短约 20%，期间未停服、未冻结功能开发"
+    ],
+    "confidence": "high",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "OpenClaw 2026.11.10 发布，新增 Deep Research、Knowledge 记忆系统与 Browser handoff",
+    "url": "https://aihot.news/items/vz3bvc1o7zuki3x2zw8lnnv78",
+    "date": "2026-11-25",
+    "layer": "智能体 · 产品与记忆系统",
+    "problem": "会话内的深度检索、长期记忆与浏览器操作彼此割裂，用户要在多个工具之间手动搬运上下文。",
+    "idea": "在聊天内集成 Deep Research、新的 Knowledge 记忆系统与 Browser handoff 三项能力。",
+    "innovation": "摘要未给出对比（仅版本功能列表，未点名对比对象）。",
+    "knowledge": [
+      "新增聊天内 Deep Research",
+      "新增 OpenClaw 记忆系统 Knowledge",
+      "新增 Browser handoff；本版含 7,671 个 PR、349 位贡献者"
+    ],
+    "confidence": "low",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "面壁智能等发布 EVIL 基准，测出 GPT-4o 等模型在违法场景下安全率不足",
+    "url": "https://aihot.news/items/ogucsvlqrdr1rvfh5nvx757cx",
+    "date": "2026-11-25",
+    "layer": "数据与评测 · 安全对齐评测",
+    "problem": "现有安全评测多用构造样本，缺少以真实判例为底座、同时覆盖多法域与多违法意图的协助度测量。",
+    "idea": "基于中美数千真实判例构建 269 个违法场景 × 50 种违法意图的 EVIL 基准，测试 10 个前沿模型。",
+    "innovation": "相对模板化安全测试，改用真实判例生成场景，并把法律语境与人口身份暗示显式作为变量考察。",
+    "knowledge": [
+      "269 个违法场景 × 50 种违法意图，覆盖中美两种法律语境",
+      "多数模型安全率低于 75%，GPT-4o 在两种法律语境下均低于 60%",
+      "近半违法请求会得到协助，带特定人口身份暗示的请求更易获协助"
+    ],
+    "confidence": "high",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "LayoutRecall: Preserving Appearance in Multi-Round 3D Layout-Controlled Image Editing",
+    "url": "https://huggingface.co/papers/2611.33885",
+    "date": "2026-11-24",
+    "layer": "生成 · 可控图像编辑",
+    "problem": "多轮 3D 布局受控编辑中物体外观会随轮次漂移，难以在改动布局的同时保持同一物体外观。",
+    "idea": "把 latent 存进 3D box 坐标系并在轮次之间检索复用，以约束物体外观。",
+    "innovation": "摘要未给出对比（摘要在此截断，未点名对比对象）。",
+    "knowledge": [
+      "任务为多轮 3D 布局受控图像编辑",
+      "在 3D box 坐标系中存储与检索 latent",
+      "目标是跨轮编辑保持物体外观一致"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Damped Atomic Wave Integration Neurons (DAWIN): A Universal Primitive for Continuous-Time Spatiotemporal Learning",
+    "url": "https://huggingface.co/papers/2611.30025",
+    "date": "2026-11-22",
+    "layer": "基础模型 · 神经元与算子",
+    "problem": "常规人工神经元把空间特征聚合与连续物理时间分开处理，难以建模不规则采样的观测。",
+    "idea": "提出阻尼原子波积分神经元 DAWIN，作为连续时间时空学习的通用原语。",
+    "innovation": "相对“空间聚合与连续时间相分离”的常规人工神经元，把物理时间纳入同一神经元原语。",
+    "knowledge": [
+      "常规神经元将空间特征聚合与连续物理时间解耦",
+      "DAWIN 定位为连续时间时空学习的通用原语",
+      "针对不规则观测（irregular observations）建模"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models",
+    "url": "https://huggingface.co/papers/2611.30723",
+    "date": "2026-11-22",
+    "layer": "语音 · 离散分词",
+    "problem": "语音语言模型以离散 token 生成语音，分词器必须在低比特率下同时保住声学细节与语言内容。",
+    "idea": "用双向对齐的语义-声学分词（BiSAT）产出离散 token。",
+    "innovation": "摘要未给出对比（摘要在此截断，未点名对比的分词器）。",
+    "knowledge": [
+      "语音 LM 把语音表示为离散 token 序列",
+      "分词器需同时保留声学细节与语言内容",
+      "约束条件是低比特率（low bitrate）"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
+    "url": "https://huggingface.co/papers/2611.27112",
+    "date": "2026-11-19",
+    "layer": "智能体 · 规则与安全边界",
+    "problem": "团队把仓库里一页规则文件当作对编码 Agent 的控制手段，但 Agent 很少去查仓库的贡献规则。",
+    "idea": "用四个编码 Agent 配同一份规则文件做对照，划出四条边界。",
+    "innovation": "相对“放入规则文件即形成控制”的默认假设，实测其约束力不足。",
+    "knowledge": [
+      "已有注册研究报告指出 Agent 很少查阅仓库贡献规则",
+      "实验设置：四个编码 Agent × 一份规则文件 → 四条边界",
+      "结论指向 Markdown 规则文件不能等同于防火墙式控制"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Revisiting LLMs as Context Engineers",
+    "url": "https://huggingface.co/papers/2611.30494",
+    "date": "2026-11-22",
+    "layer": "智能体 · 上下文工程",
+    "problem": "LLM 被用于越来越多新任务，能否高效“驾驶”模型取决于上下文构造，而不只取决于模型本身。",
+    "idea": "把上下文工程作为基本方法重新审视，考察让 LLM 自身充当上下文工程师。",
+    "innovation": "摘要未给出对比（摘要在此截断）。",
+    "knowledge": [
+      "上下文工程通过构造指令提示等方式高效引导 LLM",
+      "把 LLM 重新定位为上下文工程师角色",
+      "任务增多使上下文工程成为基础方法"
+    ],
+    "confidence": "low",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "InitFree-SfM: When Initialization-Free Bundle Adjustment meets Learned Structure-from-Motion",
+    "url": "https://huggingface.co/papers/2611.31516",
+    "date": "2026-11-22",
+    "layer": "感知 · 三维重建与定位",
+    "problem": "无初始化 BA 要在没有全局初值的条件下同时恢复相机位姿与场景结构，求解本身极具挑战。",
+    "idea": "把无初始化 bundle adjustment 与学习式 SfM 结合成 InitFree-SfM。",
+    "innovation": "相对依赖初始全局估计的传统 BA 流程去掉初始化要求，对比对象是无初始化 BA 与学习式 SfM 两条路线。",
+    "knowledge": [
+      "InitFree BA 无需初始全局估计",
+      "联合恢复相机位姿与场景结构",
+      "该联合问题本身被描述为极具挑战"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "So Many Ways to Multiply 3times3 Matrices: A Large Dataset of Rank-23 Schemes",
+    "url": "https://huggingface.co/papers/2611.31155",
+    "date": "2026-11-22",
+    "layer": "数据与评测 · 算法数据集",
+    "problem": "3×3 矩阵乘法的 rank-23 方案分散，缺少可公开检索、可逐条比对的大规模方案集合。",
+    "idea": "公开一个含 62029 个 rank-23 方案的 3×3 矩阵乘法数据集，每个方案自带 rank pattern。",
+    "innovation": "摘要未给出对比（未点名与既有方案库或搜索结果的比较）。",
+    "knowledge": [
+      "数据集含 62029 个 rank-23 方案",
+      "rank pattern 是由各矩阵秩构成的不变量",
+      "面向 3×3 矩阵乘法低秩算法的方案枚举与比对"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  }
+]

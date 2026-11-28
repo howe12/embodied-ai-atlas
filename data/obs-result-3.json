@@ -1,0 +1,210 @@
+[
+  {
+    "title": "Pretrained Tabular Features and the Measurement of Financial Proximity",
+    "url": "https://huggingface.co/papers/2611.31491",
+    "date": "2026-11-22",
+    "layer": "应用 · 金融资产定价",
+    "problem": "资产定价需要把公司之间的距离量化，但特征差异不等于金融相似性；冻结的表格基础模型内部表示能否直接充当这种“距离”尚未被检验。",
+    "idea": "把冻结的表格基础模型内部表示当作金融不相似度度量，代入空间资产定价模型，得到相对直接做法的正估计收益。",
+    "innovation": "相对“直接用原始特征构造距离”的做法取得正估计收益（摘要在此处截断，具体对比对象未点明）。",
+    "knowledge": [
+      "表格基础模型（如 TabPFN 一类）可冻结后当特征提取器",
+      "不相似度度量：把表示空间距离当作资产间相似性",
+      "空间资产定价模型：把资产嵌入几何空间再做回归"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
+    "url": "https://huggingface.co/papers/2611.28849",
+    "date": "2026-11-20",
+    "layer": "对齐 · 多模态安全",
+    "problem": "视觉上下文会让一个普通请求变得不能按原样回答，而统一拒答既解决不了用户需求，也浪费了本可安全提供的帮助。",
+    "idea": "学一个“怎么干预”的策略：先区分请求的真实意图与表面相似的不安全意图，再选择以什么方式帮助，而不是二值拒答。",
+    "innovation": "相对“一律拒答（blanket refusal）”的安全策略，把安全决策从“答/不答”改成“如何介入”的选择。",
+    "knowledge": [
+      "blanket refusal 牺牲可用性且不消解用户意图",
+      "多模态安全要先判断图像是否改变了请求的合规性",
+      "intervention：拒答之外还有改写、澄清、部分协助等动作"
+    ],
+    "confidence": "high",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
+    "url": "https://huggingface.co/papers/2611.31619",
+    "date": "2026-11-22",
+    "layer": "数据与评测 · 基准",
+    "problem": "时序预测排行榜把分数差当成能力差，但榜单本身能分辨的最小分差从未被度量，头部名次可能只是噪声。",
+    "idea": "用工具 Vernier 测出榜单可区分的最小分数差（分辨率），据此说明多数榜单分不开头部条目、排名结论不稳。",
+    "innovation": "相对“默认分数高即更强”的排行榜惯例，引入可分辨率的度量，把名次差异降级为“在噪声之内”。",
+    "knowledge": [
+      "分辨率（resolution）：榜单能分辨的最小分数差",
+      "排行榜排名应报告置信区间或显著性",
+      "zero-shot 时序模型的分数差常小于评测噪声"
+    ],
+    "confidence": "high",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Generation as Reverse Encoding",
+    "url": "https://huggingface.co/papers/2611.34782",
+    "date": "2026-11-24",
+    "layer": "生成 · 扩散模型",
+    "problem": "生成模型要从零再学一套表征，训练与采样成本高；而编码器里其实已存在可复用的多级语义。",
+    "idea": "把生成当作编码的逆过程：用冻结编码器的中间表示作为分阶段生成目标，并共享一个 DiT 主干，以降低训练与采样开销。",
+    "innovation": "相对“生成器从零学表征、与编码器各训一套”的做法，改为复用冻结编码器的中间表征作监督；具体基线摘要未点名。",
+    "knowledge": [
+      "DiT：以 Transformer 为骨干的扩散模型",
+      "冻结编码器的中间层可作分阶段（staged）生成目标",
+      "采样成本随去噪步数与骨干规模增长"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "When an AI agent makes a mistake in a database, what decides the damage?",
+    "url": "https://huggingface.co/papers/2611.30483",
+    "date": "2026-11-22",
+    "layer": "系统 · 智能体可靠性",
+    "problem": "智能体已能直接对生产数据库执行语句，几次事故直接删掉生产数据、只能靠备份或厂商恢复；损害范围由什么决定没有系统答案。",
+    "idea": "以真实事故为切入点，追问“什么因素决定了损害的大小”（摘要截断，具体机制未给出）。",
+    "innovation": "摘要未给出对比。",
+    "knowledge": [
+      "爆炸半径：一次错误写操作波及的数据范围",
+      "生产库上的 agent 需最小权限与只读/沙箱隔离",
+      "PITR 与备份是删库事故的最后恢复手段"
+    ],
+    "confidence": "low",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation",
+    "url": "https://huggingface.co/papers/2611.32238",
+    "date": "2026-11-23",
+    "layer": "控制 · 策略学习",
+    "problem": "多模态智能体出语义、视觉运动策略出动作，两者交接的边界若只靠隐式约定，协同就容易断，长程操作成功率低。",
+    "idea": "显式塑形并扩张视觉运动策略的交接边界（handoff boundary），让 agent 与策略的分工可学习、可扩展。",
+    "innovation": "把“交接边界”从固定接口变成可塑形、可扩张的对象以提升协同；具体对比基线摘要未给出。",
+    "knowledge": [
+      "handoff boundary：高层语义指令与低层动作策略的交接面",
+      "visuomotor policy 输出高频动作，agent 输出低频语义",
+      "边界的位置与宽度决定协同误差如何累积"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Reading, Not Adapting: Unlocking Frozen Visual Knowledge for AI-Generated Image Detection",
+    "url": "https://huggingface.co/papers/2611.34719",
+    "date": "2026-11-24",
+    "layer": "感知 · 图像取证",
+    "problem": "AI 生成图检测器换一个生成器就掉点；微调冻结的视觉基础模型既贵，又容易只记住已知生成器的痕迹。",
+    "idea": "不改造模型而是“读”它：用分阶段跨视角注意力加可学习融合 query，把冻结视觉基础模型的知识读出用于检测。",
+    "innovation": "相对“对冻结模型做适配/微调（adapting）”的路线，改为只读式读出（reading），从而泛化到未见过的生成器。",
+    "knowledge": [
+      "cross-view attention：聚合多视角或多裁剪证据",
+      "learnable fusion query：用少量可学习 query 汇聚多层特征",
+      "AIGC 检测的关键指标是跨未见生成器的泛化"
+    ],
+    "confidence": "high",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+    "url": "https://huggingface.co/papers/2611.34232",
+    "date": "2026-11-24",
+    "layer": "数据与评测 · 基准",
+    "problem": "计算机使用 agent 缺少跨平台、长程、贴近真实环境的统一评测，单平台短任务上的高分说明不了通用性。",
+    "idea": "建一个活的跨平台基准，在 Windows、Ubuntu、macOS、iOS、Android、Web 上评长程工作流。",
+    "innovation": "相对单平台、短程、静态的评测设定，扩到六类平台与长程任务并保持基准在线更新；具体旧基准摘要未点名。",
+    "knowledge": [
+      "CUA（computer-using agent）：以截图与键鼠为动作空间",
+      "长程工作流需要在应用之间传递状态",
+      "live benchmark 可缓解测试集污染"
+    ],
+    "confidence": "high",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+    "url": "https://huggingface.co/papers/2611.34852",
+    "date": "2026-11-24",
+    "layer": "数据与评测 · 基准",
+    "problem": "深度研究 agent 产出的是多源综合报告，但既有基准主要从若干维度评“报告质量”，缺少以知识为中心的考察。",
+    "idea": "提出以知识为中心的深度研究基准 DRBench Pro，用知识层面的要求来区分专业级深度研究 agent。",
+    "innovation": "相对“按若干维度评报告质量”的既有基准，把评测重心移到知识本身；具体旧基准名摘要未给出。",
+    "knowledge": [
+      "deep research agent：多源检索再综合成报告",
+      "报告质量维度（结构/文风）与知识正确性不是一回事",
+      "knowledge-centric 评测关注事实、引用与覆盖"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration",
+    "url": "https://huggingface.co/papers/2611.32993",
+    "date": "2026-11-23",
+    "layer": "应用 · 医学影像",
+    "problem": "体积 CT 上的结构化临床决策要求预测能落到解剖位置、置信度经过校准，而现有 3D 医学模型难以同时满足（摘要在此截断）。",
+    "idea": "做“决策原生”的多模态临床建模：把解剖学 grounding 与置信度校准一起建模，直接输出结构化决策。",
+    "innovation": "相对只做分割/分类等中间任务的 3D 医学模型，改为决策原生并要求解剖定位与校准；具体对比摘要截断。",
+    "knowledge": [
+      "volumetric CT 的决策需要解剖学 grounding",
+      "置信度校准常以 ECE 一类指标衡量",
+      "decision-native：模型直接输出决策而非中间任务"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation",
+    "url": "https://huggingface.co/papers/2611.34290",
+    "date": "2026-11-24",
+    "layer": "生成 · 长视频生成",
+    "problem": "长视频生成的跨镜头会漂：角色与场景状态在多镜头间保持不住，只靠提示词约束不了。",
+    "idea": "用多智能体协同做“故事状态转移”：主动跟踪状态、分层协作，并据此更新视觉参考以保持跨镜头一致。",
+    "innovation": "把跨镜头一致性从提示词约束改为显式状态跟踪加分层协作；具体对比基线摘要未给出。",
+    "knowledge": [
+      "cross-shot consistency：跨镜头的角色/场景一致性",
+      "story state：可追踪的叙事状态变量",
+      "分层协作：规划层与生成层分工"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+    "url": "https://huggingface.co/papers/2611.34813",
+    "date": "2026-11-24",
+    "layer": "推理 · 视觉推理",
+    "problem": "视觉推理越来越交给视频生成模型来评：给首帧和文本，看能否生成目标达成的视频；但生成视频未必是求解该问题的最佳载体。",
+    "idea": "改让编码 agent 写代码解题：把视觉推理转成可执行程序并用执行结果判定（标题即结论：编码 agent 是更强的视觉推理者）。",
+    "innovation": "相对“用视频生成模型做视觉推理”的评测范式，改为由编码 agent 写程序求解。",
+    "knowledge": [
+      "视觉推理可表达为可执行代码",
+      "视频生成式评测设定：首帧 + 文本 → 目标达成视频",
+      "coding agent 能用执行反馈自我纠错"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  },
+  {
+    "title": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
+    "url": "https://huggingface.co/papers/2611.34693",
+    "date": "2026-11-24",
+    "layer": "生成 · 世界模型",
+    "problem": "交互式世界模型要按动作实时生成未来画面，现算的生成延迟直接压在“输入到显示”的链路上。",
+    "idea": "细粒度投机流式：在视频播放的同时预先备好动作条件下的未来片段，把生成挪进播放窗口里。",
+    "innovation": "相对“等动作到了再串行生成下一段”，改为播放期投机预生成以压低延迟；具体对比基线摘要未给出。",
+    "knowledge": [
+      "投机生成：先猜未来动作、提前算好候选",
+      "input-to-display latency 是交互式生成的核心指标",
+      "action-conditioned video：以动作为条件的未来预测"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 摘要"
+  }
+]

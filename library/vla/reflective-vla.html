@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Reflective VLA:用行动后果作为上下文的反思式策略 · 具身智能全景台</title>
+<meta name="description" content="Reflective VLA(arXiv 2606.25215)把 observation-action-consequence 组织成上下文,让 VLA 在执行前后利用行动后果进行反思式决策,与 MemoryVLA、ECoT 和在线自适应路线相邻。" />
+<meta name="theme-color" content="#05060a" />
+<link rel="icon" href="../../assets/favicon.svg" />
+<link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body class="is-booting" data-page="paper">
+<script>window.EA_PAPER = {"track": "vla", "group": "细读 · 新范式探索", "title": "Reflective VLA:用行动后果作为上下文的反思式策略", "file": "vla/reflective-vla.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/reflective-vla"};</script>
+<script src="../../assets/shell.js"></script>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
+  <main class="main" id="main">
+    <header class="page-hero paper-hero">
+      <nav class="crumbs" aria-label="面包屑"></nav>
+      <h1>Reflective VLA:用行动后果作为上下文的反思式策略</h1>
+      <p class="page-lead"><span class="paper-group">细读 · 新范式探索</span> · 正文来自「具身星图」，快照 2026-08-19</p>
+      <div class="page-meta"><span class="pm"><b>890</b> 字</span><span class="pm"><b>0</b> 张表</span><span class="pm"><b>0</b> 张图</span></div>
+    </header>
+    <div class="source-note">原文：<a href="reflective-vla.html">具身星图 · vla/papers/reflective-vla</a>（研究参考，版权归原作者）</div>
+    <article class="paper-content">
+<div class="vp-doc _embodied-ai-learning_vla_papers_reflective-vla" data-v-39a288b8="" style="position:relative;"><div><blockquote><p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2606.25215" rel="noopener noreferrer" target="_blank">2606.25215</a>(<em>Reflective VLA: Learning from Observation-Action-Consequence Contexts</em>) | <strong>时间</strong>: 2026.06 | <strong>路线</strong>: VLA · 记忆 / 反思 / 上下文学习 <a href="../topic/vla.html">← 返回 VLA 总览</a> · <a href="memoryvla.html">MemoryVLA</a></p></blockquote><h2 id="tl-dr" tabindex="-1">TL;DR </h2><p>Reflective VLA 把 VLA 的输入从“当前观测 + 指令”扩展成 <strong>observation-action-consequence</strong> 上下文:不仅看自己做了什么动作,还看动作造成了什么结果。这个设定让模型能在上下文里学到“刚才为什么失败/为什么有效”,从而调整下一步。</p><p>它不是普通 CoT,因为重点不是生成一段语言解释,而是把行动后果作为策略上下文的一部分。</p><h2 id="问题" tabindex="-1">问题 </h2><p>传统 VLA 很像单步反应器:看到当前图像和任务,直接输出动作。长程任务里,真正重要的是历史:</p><ul><li>哪一步已经完成?</li><li>上一步动作有没有推动目标物?</li><li>失败是因为抓偏、力度不够,还是目标判断错了?</li></ul><p>如果模型看不到 action consequence,它就很难从自己的执行轨迹里纠错。</p><h2 id="方法位置" tabindex="-1">方法位置 </h2><div class="mermaid"></div><p>站内归为 <strong>新范式探索 / 反思上下文</strong>。它与记忆增强 VLA 相邻,但粒度更偏“动作后果链”。</p><h2 id="谱系位置" tabindex="-1">谱系位置 </h2><ul><li>与 <a href="memoryvla.html">MemoryVLA</a> / <a href="memoryvla-plusplus.html">MemoryVLA++</a>:MemoryVLA 保存历史感知/认知状态;Reflective VLA 强调历史动作造成的 consequence。</li><li>与 <a href="ecot.html">ECoT</a>:ECoT 借助具身推理文本;Reflective VLA 更像把交互因果直接放进上下文。</li><li>与 <a href="road-vla.html">ROAD-VLA</a>:ROAD-VLA 把在线经验写回训练;Reflective VLA 先在上下文内利用经验。</li></ul><h2 id="局限与待核" tabindex="-1">局限与待核 </h2><ul><li>O-A-C 上下文长度增长会带来推理成本和历史压缩问题。</li><li>consequence 如何标注或抽取,直接决定模型能否学到有效反思。</li><li>若任务反馈稀疏或视觉变化不明显,后果信号可能很弱。</li></ul><h2 id="来源" tabindex="-1">来源 </h2><ul><li>arXiv:<a href="https://arxiv.org/abs/2606.25215" rel="noopener noreferrer" target="_blank">2606.25215</a> <em>Reflective VLA: Learning from Observation-Action-Consequence Contexts</em>.</li></ul></div></div>
+    </article>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../../assets/data.js"></script>
+<script src="../../assets/papers.js"></script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

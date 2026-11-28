@@ -393,9 +393,8 @@
     document.head.appendChild(l);
   }
 
-  const PAPER_BASE = window.EA_PAPER_BASE !== undefined
-    ? window.EA_PAPER_BASE
-    : (location.hostname.endsWith('github.io') ? 'https://zhuyun97.github.io/embodied-ai-learning/' : '');
+  // 默认站内；如需外链上游，显式设置 window.EA_PAPER_BASE 即可
+  const PAPER_BASE = window.EA_PAPER_BASE || '';
   function paperHref(href) {
     if (!PAPER_BASE || !href || !href.startsWith('library/')) return href;
     const m = href.match(/^library\/(vla|wam)\/(.+)\.html$/);

@@ -13,6 +13,8 @@
     "xhs:login": "python3 scripts/xhs-login.py",
     "xhs": "python3 scripts/fetch-xhs.py",
     "weread:login": "python3 scripts/weread-login.py",
-    "weread": "python3 scripts/fetch-weread.py"
+    "weread": "python3 scripts/fetch-weread.py",
+    "obs:queue": "node scripts/observe-queue.mjs",
+    "obs:merge": "node scripts/observe-merge.mjs"
   }
 }

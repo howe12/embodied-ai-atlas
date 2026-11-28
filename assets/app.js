@@ -323,18 +323,45 @@
     const host = $('#obsList');
     const O = window.EA_OBS;
     if (!host || !O) return;
-    host.innerHTML = O.map((o) => `
-      <article class="obs reveal">
+    const isPage = document.body.dataset.page === 'interpretations';
+    const filters = $('#obsFilters');
+    const layers = [...new Set(O.map((o) => String(o.layer || '').split(' · ')[0]))];
+    let cur = '全部';
+    const card = (o) => `
+      <article class="obs reveal" id="o-${esc(encodeURIComponent(o.url || o.id))}">
         <div class="obs-top"><span class="ph-tag">${esc(o.layer)}</span><span class="dg-date">${esc(o.date)}</span></div>
-        <h3>${esc(o.title)}</h3>
+        <h3><a href="${esc(o.url)}"${o.url && o.url.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(o.title)}</a></h3>
         <dl class="obs-dl">
+          <dt>属于哪一层</dt><dd>${esc(o.layer)}</dd>
           <dt>根本问题</dt><dd>${esc(o.problem)}</dd>
           <dt>提出了什么</dt><dd>${esc(o.idea)}</dd>
-          <dt>相对谁改了什么</dt><dd>${esc(o.innovation)}</dd>
+          <dt>相对谁改了什么假设</dt><dd>${esc(o.innovation)}</dd>
         </dl>
         <div class="obs-k"><b>知识点</b>${(o.knowledge || []).map((k) => `<span>${esc(k)}</span>`).join('')}</div>
-        <a class="obs-src" href="../${esc(o.source)}">来源 →</a>
-      </article>`).join('');
+        <div class="obs-foot"><span>依据：${esc(o.basis || '—')}</span><span>置信：${esc(o.confidence || '—')}</span></div>
+      </article>`;
+    const draw = () => {
+      const rows = O.filter((o) => cur === '全部' || String(o.layer || '').startsWith(cur));
+      host.innerHTML = (isPage ? rows : rows.slice(0, 4)).map(card).join('');
+    };
+    if (isPage && filters) {
+      filters.innerHTML = ['全部', ...layers].map((l) => `<button class="chip ${l === cur ? 'is-active' : ''}" data-l="${esc(l)}" type="button">${esc(l)}</button>`).join('');
+      filters.addEventListener('click', (e) => {
+        const b = e.target.closest('.chip'); if (!b) return;
+        cur = b.dataset.l; filters.querySelectorAll('.chip').forEach((x) => x.classList.toggle('is-active', x === b)); draw();
+      });
+      const st = $('#obsStats');
+      if (st) st.innerHTML = [['解读', O.length], ['层级', layers.length], ['高置信', O.filter((o) => o.confidence === 'high').length]].map(([k, v]) => `<div class="hp-row"><span>${k}</span><b>${v}</b></div>`).join('');
+      const ol = $('#obsLayers'); if (ol) ol.textContent = layers.length + ' 个层级';
+      const ob = $('#obsBasis'); if (ob) ob.textContent = [...new Set(O.map((o) => o.basis))].join(' / ');
+    }
+    draw();
+  }
+
+  function obsBadge(url) {
+    const O = window.EA_OBS || [];
+    if (!O.some((o) => o.url === url)) return '';
+    return ` <a class="obs-badge" href="interpretations.html#o-${encodeURIComponent(url)}">四问</a>`;
   }
 
   function renderFeedInsights() {
@@ -380,7 +407,7 @@
       F.items.forEach((it) => { (by[it.channel] = by[it.channel] || []).push(it); });
       fl.innerHTML = Object.entries(by).map(([ch, items]) => `
         <div class="feed-group"><div class="hp-sub">${esc(ch)} · ${items.length}</div>
-          ${items.slice(0, 10).map((it) => `<div class="dp-row feed-row"><a href="${it.url}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a><i>${esc(it.source)}${it.date ? ' · ' + it.date : ''}</i></div>`).join('')}
+          ${items.slice(0, 10).map((it) => `<div class="dp-row feed-row"><a href="${it.url}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>${obsBadge(it.url)}<i>${esc(it.source)}${it.date ? ' · ' + it.date : ''}</i></div>`).join('')}
         </div>`).join('');
       const st = $('#feedStat'); if (st) st.textContent = F.count + ' 条 · ' + Object.keys(by).length + ' 渠道';
       const fd = $('#feedDate'); if (fd) fd.textContent = F.updatedAt;
@@ -422,7 +449,7 @@
           <td class="mono">${esc(x.firstSeen || '')}</td>
           <td>${esc(x.channel || '')}</td>
           <td class="dim">${esc(x.source || '')}</td>
-          <td><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></td>
+          <td><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>${obsBadge(x.url)}</td>
         </tr>`).join('')}`).join('');
       const note = $('#arcNote'); if (note) note.textContent = `显示 ${Math.min(rows.length, 300)} / ${rows.length} 条（归档共 ${items.length}）`;
     };
@@ -1409,6 +1436,7 @@
       scoresVerified: (DATA.scores||[]).filter((x)=>x.conf==='high').length,
       scoresWarn: (DATA.scores||[]).filter((x)=>x.conf==='warn').length,
       digest: (window.EA_DIGEST||[]).length,
+      obs: (window.EA_OBS||[]).length,
       archive: (window.EA_ARCHIVE||{}).count || 0,
       urls: DATA.companies.filter((c) => c.url).length,
       forms: DATA.forms.length,

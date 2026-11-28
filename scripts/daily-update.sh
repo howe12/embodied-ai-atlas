@@ -9,6 +9,7 @@ LOG="${ATLAS_LOG:-$HOME/.dsh/logs/atlas-daily.log}"
   [ -d "$HOME/.dsh/weread-profile" ] && python3 scripts/fetch-weread.py >>"$LOG" 2>&1 || true
   node scripts/fetch-feeds.mjs
   node scripts/archive.mjs
+  node scripts/observe-queue.mjs
   python3 scripts/archive-db.py sync
   node scripts/build-data-json.mjs
   node scripts/pack-site.mjs

@@ -2919,3 +2919,8 @@ tr.date-row td { background: color-mix(in oklab, var(--accent) 7%, transparent);
 tr.date-row b { font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
 tr.date-row span { font-size: 10px; color: var(--faint); }
 #arcDates { margin-top: 2px; }
+.obs-foot { display: flex; gap: 14px; margin-top: 8px; font-family: var(--font-mono); font-size: 9px; color: var(--faint); }
+.obs h3 a { color: inherit; text-decoration: none; }
+.obs h3 a:hover { color: var(--accent); }
+.obs-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border: 1px solid color-mix(in oklab, var(--accent) 40%, var(--line)); border-radius: 4px; font-family: var(--font-mono); font-size: 8.5px; color: var(--accent); vertical-align: 1px; }
+.obs-badge:hover { background: color-mix(in oklab, var(--accent) 12%, transparent); }

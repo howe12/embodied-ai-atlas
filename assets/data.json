@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "2026.11.33",
+    "version": "2026.11.34",
     "updatedAt": "2026-11-05",
     "nextReview": "2026-12-05",
     "staleAfterDays": 45,
@@ -2991,6 +2991,17 @@
     ]
   },
   "changelog": [
+    {
+      "v": "2026.11.34",
+      "date": "2026-11-28",
+      "tag": "发布",
+      "items": [
+        "fork 上游 具身星图（howe12/embodied-ai-learning）；上游无 LICENSE，公开版不转载",
+        "部署开关：github.io 上论文链接自动改写为上游 /vla/papers/<slug>，本地仍用镜像",
+        "library/ 排除出 git（约 13MB），GitHub Pages 仅发布自有内容",
+        "SQLite FTS5 全文检索进入日更；新增第一性原理观察区块"
+      ]
+    },
     {
       "v": "2026.11.33",
       "date": "2026-11-28",

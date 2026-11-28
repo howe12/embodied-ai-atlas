@@ -400,6 +400,8 @@
     if (!PAPER_BASE || !href || !href.startsWith('library/')) return href;
     const m = href.match(/^library\/(vla|wam)\/(.+)\.html$/);
     if (m) return PAPER_BASE + m[1] + '/papers/' + m[2];
+    const t = href.match(/^library\/topic\/(vla|wam|eco)\.html$/);
+    if (t) return PAPER_BASE + ({ vla: 'vla/', wam: 'wam/', eco: 'ecosystem/' })[t[1]];
     if (href.startsWith('library/topic/')) return PAPER_BASE;
     return href;
   }

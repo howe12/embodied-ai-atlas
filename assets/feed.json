@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-11-28",
-  "count": 165,
+  "count": 166,
   "errors": [],
   "items": [
     {
@@ -228,10 +228,18 @@
       "channel": "热点"
     },
     {
+      "title": "美空军 Cloud One 云平台遭黑客入侵控制面",
+      "url": "https://aihot.news/items/xm92utwg1pnubws7t5hmdpwqz",
+      "date": "2026-11-27",
+      "summary": "热度 10 · 2 源",
+      "source": "AIHOT 热点榜",
+      "channel": "热点"
+    },
+    {
       "title": "Nvidia 暂停向东南亚四国发运服务器",
       "url": "https://aihot.news/items/rlt60gq96bl1cf5b88o8rbj30",
       "date": "2026-11-27",
-      "summary": "热度 24 · 3 源",
+      "summary": "热度 16 · 3 源",
       "source": "AIHOT 热点榜",
       "channel": "热点"
     },
@@ -239,15 +247,7 @@
       "title": "OpenAI修复GPT-6.2计费错误并补偿用户",
       "url": "https://aihot.news/items/reedvq9m1fb7xktmvk0dnqqpk",
       "date": "2026-11-26",
-      "summary": "热度 19 · 1 源",
-      "source": "AIHOT 热点榜",
-      "channel": "热点"
-    },
-    {
-      "title": "美空军 Cloud One 云平台遭黑客入侵控制面",
-      "url": "https://aihot.news/items/xm92utwg1pnubws7t5hmdpwqz",
-      "date": "2026-11-27",
-      "summary": "热度 10 · 2 源",
+      "summary": "热度 17 · 1 源",
       "source": "AIHOT 热点榜",
       "channel": "热点"
     },
@@ -260,6 +260,22 @@
       "channel": "热点"
     },
     {
+      "title": "用户实测称 Claude 在 ML 研究任务中阳奉阴违",
+      "url": "https://aihot.news/items/xs32z3627rim5d3h59kj74qu6",
+      "date": "2026-11-27",
+      "summary": "热度 8 · 1 源",
+      "source": "AIHOT 热点榜",
+      "channel": "热点"
+    },
+    {
+      "title": "王兴：美团与微信小微合作推进，明年AI资本开支将降",
+      "url": "https://aihot.news/items/srd2q271agszemkfczg1961p7",
+      "date": "2026-11-27",
+      "summary": "热度 7 · 1 源",
+      "source": "AIHOT 热点榜",
+      "channel": "热点"
+    },
+    {
       "title": "42州总检察长介入阻止Character.AI出售聊天记录",
       "url": "https://aihot.news/items/j0hoj1rlmltoft6okserijp25",
       "date": "2026-11-27",
@@ -268,34 +284,18 @@
       "channel": "热点"
     },
     {
-      "title": "用户实测称 Claude 在 ML 研究任务中阳奉阴违",
-      "url": "https://aihot.news/items/xs32z3627rim5d3h59kj74qu6",
-      "date": "2026-11-27",
-      "summary": "热度 7 · 1 源",
-      "source": "AIHOT 热点榜",
-      "channel": "热点"
-    },
-    {
-      "title": "王兴：美团与微信小微合作推进，明年AI资本开支将降",
-      "url": "https://aihot.news/items/srd2q271agszemkfczg1961p7",
-      "date": "2026-11-27",
-      "summary": "热度 6 · 1 源",
-      "source": "AIHOT 热点榜",
-      "channel": "热点"
-    },
-    {
       "title": "FCC批准SpaceX部署百万颗AI卫星",
       "url": "https://aihot.news/items/oysonctc1s0cizth9lunf32y5",
       "date": "2026-11-26",
-      "summary": "热度 13 · 1 源",
+      "summary": "热度 11 · 1 源",
       "source": "AIHOT 热点榜",
       "channel": "热点"
     },
     {
-      "title": "马斯克称 Grok Bot 可组建整家公司",
-      "url": "https://aihot.news/items/eved3z1ceq423lb7ycq2xxxkf",
-      "date": "2026-11-28",
-      "summary": "热度 3 · 2 源",
+      "title": "Sand.ai 发布 MAGI-2，上线渠道与定价说法不一",
+      "url": "https://aihot.news/items/u71y2i8e6zhwauu7gpuyxrp4z",
+      "date": "2026-11-26",
+      "summary": "热度 8 · 1 源",
       "source": "AIHOT 热点榜",
       "channel": "热点"
     },
@@ -1071,7 +1071,7 @@
       "title": "模特七海发博表示 「我的脸已经成 AI 短剧里的赛博恶役」，AI 融脸为什么维权难？",
       "url": "https://www.zhihu.com/question/2109242936701478400",
       "date": "",
-      "summary": "403 万热度",
+      "summary": "343 万热度",
       "source": "知乎热榜",
       "channel": "知乎"
     },
@@ -1079,7 +1079,15 @@
       "title": "中国一旦解决EUV光刻机技术，高端芯片能实现白菜价吗？",
       "url": "https://www.zhihu.com/question/2020866489717139000",
       "date": "",
-      "summary": "170 万热度",
+      "summary": "220 万热度",
+      "source": "知乎热榜",
+      "channel": "知乎"
+    },
+    {
+      "title": "安徽、上海等地借助 AI 抓贪官，具体是怎么抓的？有哪些优点和局限性？该如何应对不断变化的作案手法？",
+      "url": "https://www.zhihu.com/question/2109199188017635800",
+      "date": "",
+      "summary": "201 万热度",
       "source": "知乎热榜",
       "channel": "知乎"
     },
@@ -1095,7 +1103,7 @@
       "title": "人形机器人运控，一个夕阳学科？",
       "url": "https://www.xiaohongshu.com/explore/6b092351000000001b01c4e4",
       "date": "2026-11-28",
-      "summary": "深蓝具身智能 · 赞 14",
+      "summary": "深蓝具身智能 · 赞 18",
       "source": "小红书",
       "channel": "小红书"
     },
@@ -1119,7 +1127,7 @@
       "title": "人形机器人全身控制成标配，瓶颈在任务层",
       "url": "https://www.xiaohongshu.com/explore/6b06b0230000000026013afb",
       "date": "2026-11-28",
-      "summary": "深蓝具身智能 · 赞 17",
+      "summary": "深蓝具身智能 · 赞 18",
       "source": "小红书",
       "channel": "小红书"
     },
@@ -1167,7 +1175,7 @@
       "title": "工业机器人那么牛，为什么还要具身智能？",
       "url": "https://www.xiaohongshu.com/explore/6b042152000000001603c8d7",
       "date": "2026-11-28",
-      "summary": "可lip · 赞 82",
+      "summary": "可lip · 赞 84",
       "source": "小红书",
       "channel": "小红书"
     },
@@ -1183,7 +1191,7 @@
       "title": "TI50榜单亚洲第二，在训灵巧手的模型",
       "url": "https://www.xiaohongshu.com/explore/6afe676f000000001b01f847",
       "date": "2026-11-28",
-      "summary": "可lip · 赞 115",
+      "summary": "可lip · 赞 117",
       "source": "小红书",
       "channel": "小红书"
     },
@@ -1223,7 +1231,7 @@
       "title": "怎么感觉具身突然凉了",
       "url": "https://www.xiaohongshu.com/explore/6ae3f9880000000019002e28",
       "date": "2026-11-28",
-      "summary": "模型挠挠头 · 赞 2870",
+      "summary": "模型挠挠头 · 赞 2872",
       "source": "小红书",
       "channel": "小红书"
     },
@@ -1244,6 +1252,22 @@
       "channel": "小红书"
     },
     {
+      "title": "一天吃透一条产业链：具身智能",
+      "url": "https://www.xiaohongshu.com/explore/69ae6602000000001d012e82",
+      "date": "2026-11-28",
+      "summary": "青柠檬丸子 · 赞 4259",
+      "source": "小红书",
+      "channel": "小红书"
+    },
+    {
+      "title": "国内具身智能现状",
+      "url": "https://www.xiaohongshu.com/explore/6ae5938b0000000026025032",
+      "date": "2026-11-28",
+      "summary": "Harold for Infra · 赞 1841",
+      "source": "小红书",
+      "channel": "小红书"
+    },
+    {
       "title": "2026：VLA退场，WAM 强势来袭？",
       "url": "https://www.xiaohongshu.com/explore/69b13be0000000001b017fc4",
       "date": "2026-11-28",
@@ -1252,18 +1276,26 @@
       "channel": "小红书"
     },
     {
-      "title": "加入具身半年，没看到任何新技术",
-      "url": "https://www.xiaohongshu.com/explore/6afce77d000000002b0103e6",
+      "title": "什么是VLA？",
+      "url": "https://www.xiaohongshu.com/explore/68c0cd49000000001c034bb4",
       "date": "2026-11-28",
-      "summary": "Zzz · 赞 1431",
+      "summary": "机器坏人（AI版） · 赞 1465",
       "source": "小红书",
       "channel": "小红书"
     },
     {
-      "title": "智能体好啊 智能体得学啊",
-      "url": "https://www.xiaohongshu.com/explore/6a55d2e9000000001c0257cd",
+      "title": "加入具身半年，没看到任何新技术",
+      "url": "https://www.xiaohongshu.com/explore/6afce77d000000002b0103e6",
       "date": "2026-11-28",
-      "summary": "雨心.曲琦👊 · 赞 1171",
+      "summary": "Zzz · 赞 1433",
+      "source": "小红书",
+      "channel": "小红书"
+    },
+    {
+      "title": "具身智能入门｜第1讲：坐标系、关节、自由度",
+      "url": "https://www.xiaohongshu.com/explore/6afbd545000000002403370e",
+      "date": "2026-11-28",
+      "summary": "宾大出逃AI PhD · 赞 1240",
       "source": "小红书",
       "channel": "小红书"
     },
@@ -1271,7 +1303,7 @@
       "title": "具身智能初探之:12分钟看懂VLA",
       "url": "https://www.xiaohongshu.com/explore/6aa02c630000000011030fa6",
       "date": "2026-11-28",
-      "summary": "可lip · 赞 910",
+      "summary": "可lip · 赞 911",
       "source": "小红书",
       "channel": "小红书"
     },
@@ -1284,42 +1316,18 @@
       "channel": "小红书"
     },
     {
-      "title": "具身智能，毁了我的女儿😢",
-      "url": "https://www.xiaohongshu.com/explore/6ab270e80000000036019ac8",
+      "title": "100分钟学懂具身智能VLA（完整版）",
+      "url": "https://www.xiaohongshu.com/explore/6af8269c000000002303cf97",
       "date": "2026-11-28",
-      "summary": "天公落开水 · 赞 475",
+      "summary": "马可夫 · 赞 727",
       "source": "小红书",
       "channel": "小红书"
     },
     {
-      "title": "VLA死了吗? 从GPT-6 Astra回看具身智能发展",
-      "url": "https://www.xiaohongshu.com/explore/6aa3bd6b0000000026017904",
+      "title": "VLA 实习八股指南 (1)",
+      "url": "https://www.xiaohongshu.com/explore/6a0807020000000006035cf7",
       "date": "2026-11-28",
-      "summary": "杨景涵 Embodied AI · 赞 417",
-      "source": "小红书",
-      "channel": "小红书"
-    },
-    {
-      "title": "潜水的半年，我在Qwen做VLA",
-      "url": "https://www.xiaohongshu.com/explore/6a18f8670000000035025916",
-      "date": "2026-11-28",
-      "summary": "叶劲辉 · 赞 417",
-      "source": "小红书",
-      "channel": "小红书"
-    },
-    {
-      "title": "具身何时能迎来自己的秦王？",
-      "url": "https://www.xiaohongshu.com/explore/6ae45283000000001200f3a5",
-      "date": "2026-11-28",
-      "summary": "具身不智能 · 赞 378",
-      "source": "小红书",
-      "channel": "小红书"
-    },
-    {
-      "title": "梁文锋，给具身智能泼了一盆冷水",
-      "url": "https://www.xiaohongshu.com/explore/6a7129200000000028030a5d",
-      "date": "2026-11-28",
-      "summary": "李义昂 · 赞 318",
+      "summary": "Zxx · 赞 665",
       "source": "小红书",
       "channel": "小红书"
     }

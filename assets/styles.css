@@ -2913,3 +2913,9 @@ body { font-size: 16.5px; }
 .obs-k span::before { content: "·"; position: absolute; left: 0; color: var(--accent); }
 .obs-src { display: inline-block; margin-top: 10px; font-size: 11px; color: var(--accent); }
 @media (max-width: 900px) { .obs-list { grid-template-columns: 1fr; } }
+
+/* archive date groups */
+tr.date-row td { background: color-mix(in oklab, var(--accent) 7%, transparent); border-top: 1px solid var(--line); padding: 8px 10px; }
+tr.date-row b { font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
+tr.date-row span { font-size: 10px; color: var(--faint); }
+#arcDates { margin-top: 2px; }

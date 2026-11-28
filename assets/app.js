@@ -406,22 +406,41 @@
     const sel = $('#arcSource');
     if (sel && sel.options.length <= 1) sources.forEach((s) => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
     const chips = $('#arcChips');
-    let cur = '全部', q = '', src = '';
+    const datesHost = $('#arcDates');
+    const allDates = [...new Set(items.map((x) => x.firstSeen).filter(Boolean))].sort().reverse();
+    let cur = '全部', q = '', src = '', day = '';
     const draw = () => {
       const rows = items.filter((x) => (cur === '全部' || x.channel === cur)
+        && (!day || x.firstSeen === day)
         && (!src || x.source === src)
         && (!q || (x.title + ' ' + (x.source || '')).toLowerCase().includes(q.toLowerCase())));
-      body.innerHTML = rows.slice(0, 300).map((x) => `<tr>
-        <td class="mono">${esc(x.firstSeen || '')}</td>
-        <td>${esc(x.channel || '')}</td>
-        <td class="dim">${esc(x.source || '')}</td>
-        <td><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></td>
-      </tr>`).join('');
+      const byDay = {};
+      rows.forEach((x) => { (byDay[x.firstSeen || '未知'] = byDay[x.firstSeen || '未知'] || []).push(x); });
+      body.innerHTML = Object.entries(byDay).sort((a, b) => b[0].localeCompare(a[0])).map(([d, list]) => `
+        <tr class="date-row"><td colspan="4"><b id="d-${esc(d)}">${esc(d)}</b><span> · ${list.length} 条</span></td></tr>
+        ${list.slice(0, 300).map((x) => `<tr>
+          <td class="mono">${esc(x.firstSeen || '')}</td>
+          <td>${esc(x.channel || '')}</td>
+          <td class="dim">${esc(x.source || '')}</td>
+          <td><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></td>
+        </tr>`).join('')}`).join('');
       const note = $('#arcNote'); if (note) note.textContent = `显示 ${Math.min(rows.length, 300)} / ${rows.length} 条（归档共 ${items.length}）`;
     };
     if (chips) {
       chips.innerHTML = ['全部', ...channels].map((c) => `<button class="chip ${c === cur ? 'is-active' : ''}" data-ch="${esc(c)}" type="button">${esc(c)}</button>`).join('');
       chips.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; cur = b.dataset.ch; chips.querySelectorAll('.chip').forEach((x) => x.classList.toggle('is-active', x === b)); draw(); });
+    }
+    if (datesHost) {
+      const renderDates = () => {
+        datesHost.innerHTML = `<button class="chip ${day === '' ? 'is-active' : ''}" data-day="" type="button">全部日期</button>`
+          + allDates.map((d) => `<button class="chip ${day === d ? 'is-active' : ''}" data-day="${esc(d)}" type="button">${esc(d.slice(5))}<small>${items.filter((x) => x.firstSeen === d).length}</small></button>`).join('');
+      };
+      renderDates();
+      datesHost.addEventListener('click', (e) => {
+        const b = e.target.closest('.chip'); if (!b) return;
+        day = b.dataset.day; renderDates(); draw();
+        if (day) { const el = document.getElementById('d-' + day); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+      });
     }
     const search = $('#arcSearch');
     if (search) search.addEventListener('input', () => { q = search.value; draw(); });

@@ -12,5 +12,11 @@ LOG="${ATLAS_LOG:-$HOME/.dsh/logs/atlas-daily.log}"
   python3 scripts/archive-db.py sync
   node scripts/build-data-json.mjs
   node scripts/pack-site.mjs
+  # 提交并推送（公开站才会更新）；失败不影响本地
+  if ! git diff --quiet || ! git diff --cached --quiet; then
+    git add -A
+    git -c user.name="huohaijie" -c user.email="10360882+huo-haijie@user.noreply.gitee.com" commit -qm "daily update $(date '+%F')"
+    https_proxy="${CLASH_PROXY:-http://127.0.0.1:7897}" git push origin main || echo "[push failed]"
+  fi
   echo "[$(date '+%F %T')] done"
 } >>"$LOG" 2>&1

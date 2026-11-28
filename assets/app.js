@@ -168,7 +168,7 @@
     cv.addEventListener('mousemove', (e) => { hover = pick(e); if (drag) { drag.x = e.clientX - cv.getBoundingClientRect().left; drag.y = e.clientY - cv.getBoundingClientRect().top; } cv.style.cursor = hover ? 'pointer' : 'default'; });
     cv.addEventListener('mousedown', (e) => { drag = pick(e); });
     window.addEventListener('mouseup', () => { drag = null; });
-    cv.addEventListener('click', (e) => { const n = pick(e); if (n && n.href) location.href = n.href; });
+    cv.addEventListener('click', (e) => { const n = pick(e); if (n && n.href) location.href = (window.EA_PAPER_HREF ? window.EA_PAPER_HREF(n.href) : n.href); });
     const legend = $('#graphLegend');
     if (legend) legend.innerHTML = Object.keys(types).map((t) => `<button class="chip ${active.has(t) ? 'is-active' : ''}" data-t="${t}" type="button"><i style="background:${types[t]}"></i>${names[t]}</button>`).join('');
     legend.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; const t = b.dataset.t; active.has(t) ? active.delete(t) : active.add(t); b.classList.toggle('is-active'); });

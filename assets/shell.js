@@ -484,8 +484,8 @@
     D.forms.forEach((f) => searchIndex.push({ group: '形态', title: f.name, sub: f.en, href: 'capability.html#forms', kw: [f.desc, f.who].join(' ') }));
     const P = window.EA_PAPERS;
     if (P) {
-      P.vla.forEach((x) => searchIndex.push({ group: '论文 · VLA', title: x.title, sub: x.group.replace(/^细读 · /, ''), href: x.url, kw: x.title + ' ' + x.group + ' vla' }));
-      P.wam.forEach((x) => searchIndex.push({ group: '论文 · WAM', title: x.title, sub: x.group.replace(/^细读 · /, ''), href: x.url, kw: x.title + ' ' + x.group + ' wam' }));
+      P.vla.forEach((x) => searchIndex.push({ group: '论文 · VLA', title: x.title, sub: x.group.replace(/^细读 · /, ''), href: paperHref(x.url), kw: x.title + ' ' + x.group + ' vla' }));
+      P.wam.forEach((x) => searchIndex.push({ group: '论文 · WAM', title: x.title, sub: x.group.replace(/^细读 · /, ''), href: paperHref(x.url), kw: x.title + ' ' + x.group + ' wam' }));
     }
   }
 
@@ -572,7 +572,7 @@
     c.hidden = true;
     document.body.style.overflow = '';
   }
-  function go(href) {
+  function go(href) { location.href = paperHref(href); return;
     closeCmdk();
     setTimeout(() => { location.href = /^https?:/.test(href) ? href : ROOT + href; }, 60);
   }
@@ -706,6 +706,7 @@
   }
   window.EA_OBSERVE_REVEALS = observeReveals;
   window.EA_REWRITE_PAPERS = rewritePaperLinks;
+  window.EA_PAPER_HREF = paperHref;
 
   /* ---------------------------------------------------------------- bind */
   function bindGlobal() {
@@ -825,6 +826,10 @@
 
     loadDisplayFont();
     rewritePaperLinks();
+    new MutationObserver(() => {
+      rewritePaperLinks();
+      document.querySelectorAll('[data-href^="library/"]').forEach((el) => { el.setAttribute('data-href', paperHref(el.getAttribute('data-href'))); });
+    }).observe(document.body, { childList: true, subtree: true });
     buildToTop();
     buildCrumbs();
     buildSidebar();

@@ -1453,6 +1453,7 @@
     renderFeed();
     renderFeedInsights();
     renderObservations();
+    if (window.EA_REWRITE_PAPERS) window.EA_REWRITE_PAPERS(document);
     renderPagePanel();
     renderPaperLoc();
     renderModelRelations();

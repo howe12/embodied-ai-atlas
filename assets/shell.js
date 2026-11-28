@@ -393,6 +393,23 @@
     document.head.appendChild(l);
   }
 
+  const PAPER_BASE = window.EA_PAPER_BASE !== undefined
+    ? window.EA_PAPER_BASE
+    : (location.hostname.endsWith('github.io') ? 'https://zhuyun97.github.io/embodied-ai-learning/' : '');
+  function paperHref(href) {
+    if (!PAPER_BASE || !href || !href.startsWith('library/')) return href;
+    const m = href.match(/^library\/(vla|wam)\/(.+)\.html$/);
+    if (m) return PAPER_BASE + m[1] + '/papers/' + m[2];
+    if (href.startsWith('library/topic/')) return PAPER_BASE;
+    return href;
+  }
+  function rewritePaperLinks(root) {
+    (root || document).querySelectorAll('a[href^="library/"]').forEach((a) => {
+      const next = paperHref(a.getAttribute('href'));
+      if (next !== a.getAttribute('href')) { a.setAttribute('href', next); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener noreferrer'); }
+    });
+  }
+
   function buildToTop() {
     const b = document.createElement('button');
     b.id = 'toTop'; b.type = 'button'; b.setAttribute('aria-label', '返回顶部'); b.textContent = '↑';
@@ -686,6 +703,7 @@
     nodes.forEach((n) => revealObserver.observe(n));
   }
   window.EA_OBSERVE_REVEALS = observeReveals;
+  window.EA_REWRITE_PAPERS = rewritePaperLinks;
 
   /* ---------------------------------------------------------------- bind */
   function bindGlobal() {
@@ -804,6 +822,7 @@
       <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON.up}</svg></button>`);
 
     loadDisplayFont();
+    rewritePaperLinks();
     buildToTop();
     buildCrumbs();
     buildSidebar();

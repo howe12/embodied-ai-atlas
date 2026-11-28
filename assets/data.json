@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "2026.11.32",
+    "version": "2026.11.33",
     "updatedAt": "2026-11-05",
     "nextReview": "2026-12-05",
     "staleAfterDays": 45,
@@ -2991,6 +2991,17 @@
     ]
   },
   "changelog": [
+    {
+      "v": "2026.11.33",
+      "date": "2026-11-28",
+      "tag": "检索与观察",
+      "items": [
+        "归档迁 SQLite（FTS5 trigram）：data/archive.db，支持中文全文检索与按渠道过滤",
+        "新增「第一性原理观察」：层级分类 / 根本问题 / 提出了什么 / 相对谁改了什么 + 知识点",
+        "准备 GitHub Pages：.github/workflows/pages.yml + .nojekyll + .gitignore，已本地提交",
+        "日更串联 archive.mjs → archive-db.py sync"
+      ]
+    },
     {
       "v": "2026.11.32",
       "date": "2026-11-28",

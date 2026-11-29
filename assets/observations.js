@@ -917,5 +917,95 @@ window.EA_OBS = [
       "action-conditioned video：以动作为条件的未来预测"
     ],
     "confidence": "mid"
+  },
+  {
+    "id": "obs-1",
+    "date": "2026-11-24",
+    "channel": "论文",
+    "basis": "Dev.to 摘要",
+    "title": "Why Your AI Release Notes Hallucinate: The \"Why vs What\" Problem in Git History",
+    "url": "https://dev.to/necoz/why-your-ai-release-notes-hallucinate-the-why-vs-what-problem-in-git-history-5ch0",
+    "layer": "数据与评测 · 发布说明与评估",
+    "problem": "把原始 git diff 直接喂给 LLM，会得到貌似合理但虚构的 changelog；因为 diff 只有“改了什么”，没有“为什么改”。",
+    "idea": "要提取真实的 why，必须补上关联 issue/PR 等意图来源，并用反事实评测检验生成的说明是否忠实。",
+    "innovation": "相对“diff → 摘要”的单步做法，把意图来源（linked issues）与反事实评估纳入流水线。",
+    "knowledge": [
+      "git diff 只含 what，why 在 issue/PR/提交讨论里",
+      "反事实评测：改一个前提，看结论是否还成立",
+      "摘要幻觉多来自缺失上下文而非模型能力"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-2",
+    "date": "2026-11-25",
+    "channel": "论文",
+    "basis": "Dev.to 摘要",
+    "title": "Stop AI Agents Acting on Bluffs? A Strands Decider 2B Tool Gate Test",
+    "url": "https://dev.to/aws-builders/stop-ai-agents-acting-on-bluffs-a-strands-decider-2b-tool-gate-test-5004",
+    "layer": "系统 · 智能体工具调用",
+    "problem": "Agent 在证据不足时仍“虚张声势”地调用工具，造成误操作；需要一道独立的工具门控来判断该不该调用。",
+    "idea": "用 Strands Decider 2B 作为工具门控，在 16 个退款案例上与 Nova Pro judge 对比，测准确率、阈值、注入、延迟与成本。",
+    "innovation": "相对让主模型直接决定工具调用，引入小模型 gate，并把注入/延迟/成本纳入评测。",
+    "knowledge": [
+      "tool gate：调用前的独立许可层",
+      "judge model 与被评模型分离可降低自评偏差",
+      "prompt injection 是工具门控的主要攻击面"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-3",
+    "date": "2026-11-27",
+    "channel": "论文",
+    "basis": "Dev.to 摘要",
+    "title": "Zero Repeat Regressions: The Golden Metric & The Future of Agentic Trust",
+    "url": "https://dev.to/gde/zero-repeat-regressions-the-golden-metric-the-future-of-agentic-trust-4857",
+    "layer": "系统 · 可靠性与评测",
+    "problem": "修一个坏一个的“重复回归”会侵蚀对 agent 的信任；多数投票不是工程判断，无法保证不复发。",
+    "idea": "用 375 张工单的实证账本、Boehm 缺陷成本曲线与 4 层验证栈，提出以“零重复回归”作为信任指标。",
+    "innovation": "相对“多数投票/主观感觉”，把重复回归率变成可度量、可追责的工程指标。",
+    "knowledge": [
+      "Boehm 曲线：缺陷越晚发现，修复成本按 1:500:25000 放大",
+      "4 层验证栈：单测/集成/系统/验收",
+      "重复回归率比一次通过率更能反映信任"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-4",
+    "date": "2026-11-25",
+    "channel": "论文",
+    "basis": "Dev.to 摘要",
+    "title": "Can Your Agent Review Your Cloud Architecture?",
+    "url": "https://dev.to/aws/can-your-agent-review-your-cloud-architecture-4coh",
+    "layer": "应用 · 云架构评审",
+    "problem": "Well-Architected 评审过去是数天的人工工作，难以规模化，也难在每次变更后重跑。",
+    "idea": "Agent Toolkit for AWS 提供 Well-Architected skill，读取代码与配置，按六支柱给出评审。",
+    "innovation": "相对人工评审，把评审知识封装为可复用的 agent skill，随代码变更自动重跑。",
+    "knowledge": [
+      "Well-Architected 六支柱：可靠性/安全/性能/成本/运维/可持续",
+      "agent skill 把领域知识封装成可调用能力",
+      "评审输入是代码与云配置，而非文档"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-5",
+    "date": "2026-11-24",
+    "channel": "论文",
+    "basis": "摘要（与具身不直接相关）",
+    "title": "9/UX: a Macintosh-inspired desktop for 9front",
+    "url": "https://progrium.github.io/9ux/",
+    "layer": "交互 · 桌面环境",
+    "problem": "9front 的 rio 桌面可用性差，普通用户难以上手。",
+    "idea": "用 Macintosh 经典桌面隐喻重做 9front 的交互层。",
+    "innovation": "相对原生 rio，借用成熟桌面隐喻降低学习成本；与具身智能无直接关系。",
+    "knowledge": [
+      "9front 是 Plan 9 的社区衍生",
+      "rio 是 Plan 9 的窗口系统",
+      "经典桌面隐喻降低上手门槛"
+    ],
+    "confidence": "low"
   }
 ];

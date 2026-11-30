@@ -3098,3 +3098,13 @@ tr.date-row span { font-size: 10px; color: var(--faint); }
   background: repeating-linear-gradient(90deg, rgba(91,233,255,.3) 0 1px, transparent 1px 11px);
 }
 .space-hud span { position: absolute; right: 0; bottom: 0; font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .08em; color: rgba(91,233,255,.55); }
+
+/* compact footer + side status */
+.side-status { margin: 12px 0 4px; padding: 6px 10px; border-top: 1px solid var(--line-soft); font-family: var(--font-mono); font-size: 9px; color: var(--faint); letter-spacing: .02em; }
+.side-status b { color: var(--muted); font-weight: 500; }
+.side-status a { color: var(--accent); }
+.side-foot { margin: 0 0 8px; padding: 0 10px; font-size: 9px; color: var(--faint); }
+.footer { padding: 18px 0 26px; border-top: 1px solid var(--line-soft); }
+.footer-line { font-family: var(--font-mono); font-size: 9.5px; color: var(--faint); letter-spacing: .03em; }
+.footer-line a { color: var(--accent); }
+.footer-mark { display: none; }

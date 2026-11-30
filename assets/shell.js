@@ -298,16 +298,7 @@
           <div class="side-cap" style="margin:18px 0 6px">本页目录</div>
           ${toc || '<p class="side-foot" style="padding:0 10px">本页无小节</p>'}
         </nav>
-        <div class="side-panel">
-          <div class="side-panel-head"><span>快照状态</span><span class="badge" id="sideVersion">v—</span></div>
-          <ul class="side-meta">
-            <li><span>更新于</span><b id="sideUpdated">—</b></li>
-            <li><span>下次复核</span><b id="sideReview">—</b></li>
-            <li><span>企业条目</span><b id="sideCount">—</b></li>
-          </ul>
-          <button class="btn btn-ghost btn-sm" id="checkUpdateBtn" type="button">检查数据更新</button>
-        </div>
-        <p class="side-foot">正文来自「具身星图」，仅供研究参考。<kbd>/</kbd> 搜索</p>`;
+        <p class="side-status">快照 <b id="sideVersion">v—</b> · 更新 <b id="sideUpdated">—</b> · <a href="${ROOT}about.html">维护说明</a></p>`;
       return;
     }
     const home = PAGES.find((p) => p.id === 'home');
@@ -341,16 +332,8 @@
     html += `<div class="sidenav-sep"></div><a class="page-link${page.id === 'about' ? ' is-active' : ''}" href="${about.file}"><span class="t">更新与维护</span><span class="dots"></span></a>`;
     html += '</nav>';
     html += `
-      <div class="side-panel">
-        <div class="side-panel-head"><span>快照状态</span><span class="badge" id="sideVersion">v—</span></div>
-        <ul class="side-meta">
-          <li><span>更新于</span><b id="sideUpdated">—</b></li>
-          <li><span>下次复核</span><b id="sideReview">—</b></li>
-          <li><span>企业条目</span><b id="sideCount">—</b></li>
-        </ul>
-        <button class="btn btn-ghost btn-sm" id="checkUpdateBtn" type="button">检查数据更新</button>
-      </div>
-      <p class="side-foot">内容为研究快照，引用前请核对一手来源。<kbd>/</kbd> 搜索 · <kbd>T</kbd> 换肤</p>`;
+      <p class="side-status">快照 <b id="sideVersion">v—</b> · 更新 <b id="sideUpdated">—</b> · <a href="${ROOT}about.html">维护说明</a></p>
+      <p class="side-foot">研究快照 · 引用请核对来源</p>`;
     host.innerHTML = html;
   }
 
@@ -362,9 +345,7 @@
     const d = D ? D.meta.updatedAt : '—';
     if (foot) {
       foot.innerHTML = `
-        <div class="footer-mark" aria-hidden="true"></div>
-        <p>具身智能全景台 · ${esc(v)} · 数据更新 ${esc(d)}</p>
-        <p class="footer-sub">研究快照，非官方排名。转载或引用请保留口径与来源。</p>`;
+        <p class="footer-line">具身智能全景台 · ${esc(v)} · 更新 ${esc(d)} · 研究快照 · <a href="${ROOT}about.html">维护说明</a></p>`;
     }
   }
 

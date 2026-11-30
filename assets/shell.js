@@ -709,6 +709,22 @@
     }
     nodes.forEach((n) => revealObserver.observe(n));
   }
+  // 动态插入的 .reveal 也要被观察，否则筛选后新卡片会停在 opacity:0
+  function watchNewReveals() {
+    if (typeof MutationObserver === 'undefined') return;
+    new MutationObserver((muts) => {
+      let hit = false;
+      for (const m of muts) {
+        for (const n of m.addedNodes) {
+          if (n.nodeType !== 1) continue;
+          if (n.matches?.('.reveal:not(.in)') || n.querySelector?.('.reveal:not(.in)')) { hit = true; break; }
+        }
+        if (hit) break;
+      }
+      if (hit) observeReveals(document);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
   window.EA_OBSERVE_REVEALS = observeReveals;
   window.EA_REWRITE_PAPERS = rewritePaperLinks;
   window.EA_PAPER_HREF = paperHref;
@@ -849,6 +865,7 @@
     initReveal();
     document.body.classList.add('reveal-ready');
     observeReveals(document);
+    watchNewReveals();
 
     onScroll();
 

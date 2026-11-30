@@ -5,12 +5,13 @@
   const obsByUrl = Object.fromEntries(O.map((o) => [o.url, o]));
   const absCount = (id) => Object.values(A).filter((x) => (x.anchor || []).includes(id)).length;
   const nameOf = (id) => (C.find((c) => c.id === id) || {}).name || id;
-  let filter = '全部', q = '';
+  const layerParam = new URLSearchParams(location.search).get('layer');
+  let filter = LAYERS.includes(layerParam) ? layerParam : '全部', q = '';
   const filters = $('#filters');
 
   ['全部', ...LAYERS].forEach((t) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip-pixel' + (t === '全部' ? ' on' : '');
+    b.type = 'button'; b.className = 'chip-pixel' + (t === filter ? ' on' : '');
     b.textContent = t === '全部' ? '全部 · ALL' : t;
     b.addEventListener('click', () => {
       filter = t;

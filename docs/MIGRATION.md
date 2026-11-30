@@ -1,6 +1,6 @@
 # 像素化迁移计划（v1.0）
 
-> 进度：P0–P3 已完成；下一批 P4（catalog / about / graph / space）。
+> 进度：P0–P4 已完成；下一批 P5（library 121 页 + 全站验收）。
 >
 > 目标：把 main 上剩余的 20 个栏目页 + 121 个 library 镜像页，从旧深色 HUD 迁移到 Rover 像素 + 纸张体系，**URL 不变、内容不减、可分批次上线**。
 
@@ -120,7 +120,7 @@
 - 先做 `longform.js` + 对照矩阵；路线页共用一套模板。
 - 验收：锚点、TOC、表格横向滚动、论文筛选/排序、旧 URL 兼容。
 
-### P4：工具与 3D（第四批）
+### P4：工具与 3D（已完成）
 - 页面：`catalog`、`about`、`space`、`graph`。
 - 3D 改为纸白/钴蓝配色，保留 Three.js；graph 可先 Canvas/SVG。
 - 验收：2D 回退、移动端降级、键盘可达。

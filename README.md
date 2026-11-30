@@ -38,12 +38,16 @@
 | `route-architecture.html` | 模型组织：单体/双系统/分层/MoE/记忆 |
 | `route-training.html` | 怎么训练：6 条路线与真实配方 |
 | `route-realtime.html` | 怎么做到实时：延迟预算与 6 条加速路线 |
+| `catalog.html` | 全站目录：25 个页面、6 个分组、搜索 |
+| `about.html` | 更新与维护：数据源状态、变更记录、来源与免责声明 |
+| `graph.html` | 关系图：63 节点 / 106 边，纸面力导向图 |
+| `space.html` | 3D 空间：25 页面 + 32 概念，纸白/钴蓝配色 |
 
 旧版保留为 `*-classic.html`（首页、概念、解读、企业、基准、成绩、动态、归档），便于回退。
 
 ### 迁移中（旧版）
 
-`graph` `catalog` `about` `space`，以及 `library/` 下的 121 个镜像正文页。
+`library/` 下的 121 个镜像正文页。
 
 ---
 

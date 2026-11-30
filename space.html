@@ -1,67 +1,35 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>空间 · 具身智能全景台</title>
-<meta name="description" content="站点级 3D 空间：领域、页面、概念与对照关系，可旋转、缩放、搜索与跳转。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/styles.css?v=2026.11.49" />
-</head>
-<body class="is-booting" data-page="space">
-<script src="assets/shell.js?v=2026.11.49"></script>
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero space-hero">
-      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><b>空间</b></nav>
-      <div class="page-hero-grid">
-        <div class="hero-copy">
-          <h1>空间</h1>
-          <p class="page-lead">把六个领域、23 个页面与 32 个概念放进同一个三维空间：拖动旋转、滚轮缩放、点击飞行，搜索直达。</p>
-        </div>
-        <aside class="hero-panel" aria-label="本页概览"><div class="hp-head"><span class="hp-live">SPACE</span><b>3D</b></div><div class="hp-rows" id="spaceStats"></div></aside>
-      </div>
-    </header>
-    <div class="page-body space-body">
-      <section class="section" id="space" data-nav="3D 空间">
-        <div class="space-toolbar">
-          <input id="spaceSearch" class="arc-input" type="search" placeholder="搜索页面或概念，回车飞行…" aria-label="搜索节点" />
-          <button class="arc-nav" id="spaceReset" type="button" title="重置视角">↺</button>
-          <button class="chip" id="spaceLabels" type="button">标签</button>
-          <a class="chip" href="concepts.html">2D 概念库</a>
-          <a class="chip" href="catalog.html">目录</a>
-          <span class="space-hint">拖动旋转 · 滚轮缩放 · 点击节点</span>
-        </div>
-        <div class="space-stage" id="spaceStage">
-          <div class="space-canvas-wrap" id="spaceCanvasWrap">
-            <div class="space-hud" aria-hidden="true"><i></i><i></i><i></i><i></i><span id="spaceReadout">NODES — · EDGES —</span></div>
-            <canvas id="spaceCanvas"></canvas>
-            <div class="space-labels" id="spaceLabelsLayer" aria-hidden="true"></div>
-            <div class="space-fallback" id="spaceFallback" hidden>
-              <p>当前环境不支持 WebGL。可改用 2D 视图：</p>
-              <p><a class="inline-link" href="concepts.html">概念库</a> · <a class="inline-link" href="catalog.html">目录</a></p>
-            </div>
-          </div>
-          <aside class="space-panel" id="spacePanel" hidden></aside>
-        </div>
-        <div class="space-legend" id="spaceLegend"></div>
-      </section>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>空间 · 具身智能全景台</title><meta name="description" content="站点级 3D 空间：领域、页面与概念，可旋转、缩放、搜索与跳转。">
+<link rel="stylesheet" href="assets/pixel/pixel.css"></head>
+<body class="content-body">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head">
+    <div><p class="eyebrow">TOOLS / SPACE</p><h1>空间</h1>
+      <p>把 6 个领域、25 个页面与 32 个概念放进同一个三维空间：拖动旋转、滚轮缩放、点击飞行，搜索直达。</p></div>
+    <div class="page-stats"><div><b>25</b>页面</div><div><b>32</b>概念</div><div><b>3D</b>空间</div></div>
+  </section>
+  <div class="space-toolbar">
+    <input id="spaceSearch" class="arc-input" type="search" placeholder="搜索页面或概念，回车飞行…" aria-label="搜索节点">
+    <button class="arc-nav" id="spaceReset" type="button" title="重置视角">↺</button>
+    <button class="chip" id="spaceLabels" type="button">标签</button>
+    <a class="chip" href="concepts.html">2D 概念库</a>
+    <a class="chip" href="catalog.html">目录</a>
+  </div>
+  <div class="space-stage" id="spaceStage">
+    <div class="space-canvas-wrap" id="spaceCanvasWrap">
+      <div class="space-hud" aria-hidden="true"><span id="spaceReadout">NODES — · EDGES —</span></div>
+      <canvas id="spaceCanvas"></canvas>
+      <div class="space-labels" id="spaceLabelsLayer" aria-hidden="true"></div>
+      <div class="space-fallback" id="spaceFallback" hidden><p>当前环境不支持 WebGL。可改用 2D 视图：</p><p><a href="concepts.html">概念库</a> · <a href="catalog.html">目录</a></p></div>
     </div>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-<script src="assets/data.js?v=2026.11.49"></script>
-<script src="assets/papers.js?v=2026.11.49"></script>
-<script src="assets/routes.js?v=2026.11.49"></script>
-<script src="assets/feed.js?v=2026.11.49"></script>
-<script src="assets/archive.js?v=2026.11.49"></script>
-<script src="assets/observations.js?v=2026.11.49"></script>
-<script src="assets/absorption.js?v=2026.11.49"></script>
-<script src="assets/concepts.js?v=2026.11.49"></script>
-<script src="assets/app.js?v=2026.11.49"></script>
-<script src="assets/vendor/three.min.js"></script>
-<script src="assets/space.js?v=2026.11.49"></script>
-</body>
-</html>
+    <aside class="space-panel" id="spacePanel" hidden></aside>
+  </div>
+  <div class="space-legend" id="spaceLegend"></div>
+  <div class="space-legend" id="spaceStats"></div>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="assets/data.js"></script><script src="assets/concepts.js"></script><script src="assets/pixel/shell.js"></script><script src="assets/pixel/space-data.js"></script><script src="assets/vendor/three.min.js"></script><script src="assets/pixel/space-paper.js"></script><script src="assets/pixel/nav.js"></script>
+</body></html>

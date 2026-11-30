@@ -73,7 +73,8 @@
     const mat = new THREE.MeshStandardMaterial({ color: o.color, emissive: o.color, emissiveIntensity: 0.18, roughness: 0.55, metalness: 0.08, transparent: true, opacity: o.type === 'page' ? 0.9 : 0.96 });
     const wire = new THREE.MeshBasicMaterial({ color: o.color, wireframe: true, transparent: true, opacity: 0.22 });
     const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(o.pos[0], o.pos[1], o.pos[2]);
+    const targetPos = new THREE.Vector3(o.pos[0], o.pos[1], o.pos[2]);
+    mesh.position.copy(targetPos);
     mesh.userData.node = o;
     mesh.add(new THREE.Mesh(geo, wire));
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: o.color, transparent: true, opacity: o.type === 'concept' ? 0.35 : 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -93,7 +94,7 @@
     el.className = 'space-label ' + o.type;
     el.textContent = o.label;
     labelsLayer.appendChild(el);
-    const node = { ...o, mesh, el, base: o.size };
+    const node = { ...o, mesh, el, base: o.size, target: targetPos };
     nodes.push(node); meshes.push(mesh);
     return node;
   };
@@ -130,7 +131,24 @@
       pos: [Math.cos(aa) * r, y, Math.sin(aa) * r], meta: { kind: 'concept', concept: c, areaId, count } });
     conceptNodes[c.id] = n;
   });
+  // data tick rings（按吸收卡数量）
+  const tickRings = [];
+  Object.entries(conceptNodes).forEach(([cid, n]) => {
+    const count = n.meta.count || 0;
+    const ticks = Math.min(12, Math.max(1, count));
+    const verts = [];
+    for (let i = 0; i < ticks; i++) {
+      const a = (i / ticks) * Math.PI * 2, r0 = n.size * 1.9, r1 = r0 + (count ? 1.6 : 0.7);
+      verts.push(Math.cos(a) * r0, 0, Math.sin(a) * r0, Math.cos(a) * r1, 0, Math.sin(a) * r1);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(verts), 3));
+    const ring = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: count ? 0xffc46b : 0x5be9ff, transparent: true, opacity: count ? 0.75 : 0.18, blending: THREE.AdditiveBlending, depthWrite: false }));
+    n.mesh.add(ring); tickRings.push(ring);
+  });
 
+  // boot
+  const bootStart = performance.now();
+  nodes.forEach((n) => { n.mesh.position.set(0, 0, 0); n.mesh.scale.setScalar(0.001); });
   // edges
   const edgePairs = [];
   const link = (a, b) => { if (a && b) edgePairs.push([a, b]); };
@@ -146,8 +164,21 @@
   });
   const edgeGeo = new THREE.BufferGeometry();
   edgeGeo.setAttribute('position', new THREE.BufferAttribute(edgePos, 3));
-  const edgeMat = new THREE.LineBasicMaterial({ color: 0x36e6ff, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false });
-  root.add(new THREE.LineSegments(edgeGeo, edgeMat));
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x36e6ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const edgeLines = new THREE.LineSegments(edgeGeo, edgeMat);
+  root.add(edgeLines);
+  const flows = [];
+  edgePairs.forEach(([a, b], i) => {
+    flows.push({ a, b, phase: Math.random(), speed: 0.12 + Math.random() * 0.12, idx: flows.length });
+    flows.push({ a, b, phase: (Math.random() + 0.5) % 1, speed: 0.12 + Math.random() * 0.12, idx: flows.length });
+  });
+  const flowPos = new Float32Array(flows.length * 3);
+  const flowGeo = new THREE.BufferGeometry();
+  flowGeo.setAttribute('position', new THREE.BufferAttribute(flowPos, 3));
+  const flowPts = new THREE.Points(flowGeo, new THREE.PointsMaterial({ color: 0xbdf6ff, size: 1.8, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
+  root.add(flowPts);
+  const sweep = new THREE.Mesh(new THREE.RingGeometry(24, 258, 96, 1, 0, Math.PI / 3), new THREE.MeshBasicMaterial({ color: 0x5be9ff, transparent: true, opacity: 0.10, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+  sweep.rotation.x = -Math.PI / 2; sweep.position.y = -92; scene.add(sweep);
 
   // camera state
   const target = new THREE.Vector3(0, 0, 0);
@@ -156,7 +187,7 @@
   const camPos = new THREE.Vector3();
   const fitView = () => {
     const box = new THREE.Box3();
-    nodes.forEach((n) => box.expandByPoint(n.mesh.position));
+    nodes.forEach((n) => box.expandByPoint(n.target));
     const center = box.getCenter(new THREE.Vector3());
     const sph = box.getBoundingSphere(new THREE.Sphere());
     const fov = camera.fov * Math.PI / 180;
@@ -303,6 +334,7 @@
   // legend
   const legend = $('#spaceLegend');
   if (legend) legend.innerHTML = AREAS.map((a, i) => `<span><i style="background:#${AREA_COLORS[i % AREA_COLORS.length].toString(16).padStart(6, '0')}"></i>${esc(a.title)}</span>`).join('');
+  const ro = document.getElementById('spaceReadout'); if (ro) ro.textContent = 'NODES ' + nodes.length + ' · EDGES ' + edgePairs.length;
   if (stats) stats.innerHTML = [['节点', nodes.length], ['连边', edgePairs.length], ['概念', CONCEPTS.length]].map(([k, v]) => `<div class="hp-row"><span>${k}</span><b>${v}</b></div>`).join('');
 
   // labels update
@@ -310,10 +342,10 @@
   const updateLabels = () => {
     const w = wrap.clientWidth, h = wrap.clientHeight;
     nodes.forEach((n) => {
-      v.set(n.pos[0], n.pos[1], n.pos[2]).project(camera);
+      v.copy(n.mesh.position).project(camera);
       const dist = camera.position.distanceTo(n.mesh.position);
       const behind = v.z > 1;
-      const show = !behind && (n.type === 'root' || n.type === 'area' || n === hovered || n === selected || (n.type === 'page' && dist < 320) || (n.type === 'concept' && dist < 220));
+      const show = n.mesh.scale.x > 0.9 && !behind && (n.type === 'root' || n.type === 'area' || n === hovered || n === selected || (n.type === 'page' && dist < 320) || (n.type === 'concept' && dist < 220));
       if (!show) { n.el.style.opacity = '0'; return; }
       const x = (v.x * 0.5 + 0.5) * w, y = (-v.y * 0.5 + 0.5) * h;
       n.el.style.transform = `translate(-50%,${n.type === 'area' ? '-250%' : '-200%'}) translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
@@ -333,9 +365,27 @@
     const sv = new THREE.Vector3();
     nodes.forEach((n) => { const s = n === hovered ? 1.35 : n === selected ? 1.25 : 1; n.mesh.scale.lerp(sv.set(s, s, s), 0.2); });
     updateLabels();
+    const now = performance.now();
+    const bt = now - bootStart;
+    nodes.forEach((n, i) => {
+      const k = Math.max(0, Math.min(1, (bt - i * 9) / 850));
+      const e = 1 - Math.pow(1 - k, 3);
+      n.mesh.position.copy(n.target).multiplyScalar(e);
+      n.mesh.scale.setScalar(Math.max(0.001, e));
+    });
+    edgeMat.opacity = Math.max(0, Math.min(0.3, (bt - 500) / 900 * 0.3));
+    const tmp = new THREE.Vector3();
+    flows.forEach((f, i) => {
+      const t = ((now / 1000) * f.speed + f.phase) % 1;
+      tmp.copy(f.a.mesh.position).lerp(f.b.mesh.position, t);
+      flowPos[i * 3] = tmp.x; flowPos[i * 3 + 1] = tmp.y; flowPos[i * 3 + 2] = tmp.z;
+    });
+    flowGeo.attributes.position.needsUpdate = true;
+    tickRings.forEach((r, i) => { r.rotation.y += 0.002 * (i % 2 ? -1 : 1); });
+    sweep.rotation.z += 0.004;
     rings.forEach((r) => { r.mesh.rotation.z += 0.003 * r.speed * (r.axis % 2 ? -1 : 1); });
     particles.rotation.y += 0.0006;
-    const t = (performance.now() % 3000) / 3000; pulse.scale.setScalar(30 + t * 190); pulse.material.opacity = 0.45 * (1 - t);
+    const t2 = (now % 3000) / 3000; pulse.scale.setScalar(30 + t2 * 190); pulse.material.opacity = 0.45 * (1 - t2);
     if (halo.visible) halo.lookAt(camera.position);
     renderer.render(scene, camera);
   };

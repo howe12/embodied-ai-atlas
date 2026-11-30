@@ -16,6 +16,7 @@ window.EA_SPACE_HOME = function () {
   const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(180, 260, 160); scene.add(key);
   const AREAS = (window.EA && window.EA.AREAS) || [];
   const CONCEPTS = window.EA_CONCEPTS || [];
+  const ABS = window.EA_ABSORB || {};
   const COLORS = [0x5be9ff, 0x7fe3ff, 0x4fd6ff, 0x9ff1ff, 0x6fe0ff, 0x8aeaff];
   const LAYER_AREA = { '感知与定位': 'vla', '动作与控制': 'vla', '模型组织': 'wam', '数据': 'data', '评测': 'data', '系统与部署': 'eco' };
   const glowTex = (() => {
@@ -30,10 +31,18 @@ window.EA_SPACE_HOME = function () {
   const add = (o) => {
     const geo = o.type === 'root' ? new THREE.IcosahedronGeometry(o.size, 1) : o.type === 'area' ? new THREE.SphereGeometry(o.size, 20, 14) : new THREE.IcosahedronGeometry(o.size, 0);
     const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: o.color, emissive: o.color, emissiveIntensity: 0.25, roughness: 0.5, metalness: 0.1, flatShading: true }));
-    mesh.position.set(o.pos[0], o.pos[1], o.pos[2]); mesh.userData.node = o;
+    mesh.position.set(o.pos[0], o.pos[1], o.pos[2]); mesh.userData.node = o; const target = new THREE.Vector3(o.pos[0], o.pos[1], o.pos[2]);
     mesh.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xd9f7ff, wireframe: true, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false })));
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: o.color, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false }));
     glow.scale.setScalar(o.size * 6); mesh.add(glow);
+    if (o.type === 'concept') {
+      const count = Object.values(ABS).filter((x) => (x.anchor || []).includes(o.id)).length;
+      const ticks = Math.min(12, Math.max(1, count));
+      const verts = [];
+      for (let i = 0; i < ticks; i++) { const a = (i / ticks) * Math.PI * 2, r0 = o.size * 1.9, r1 = r0 + 0.8; verts.push(Math.cos(a) * r0, 0, Math.sin(a) * r0, Math.cos(a) * r1, 0, Math.sin(a) * r1); }
+      const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(verts), 3));
+      mesh.add(new THREE.LineSegments(tg, new THREE.LineBasicMaterial({ color: count ? 0xffc46b : 0x5be9ff, transparent: true, opacity: count ? 0.7 : 0.16, blending: THREE.AdditiveBlending, depthWrite: false })));
+    }
     if (o.type === 'area') {
       mesh.add(new THREE.Mesh(new THREE.SphereGeometry(o.size * 1.35, 16, 12), new THREE.MeshBasicMaterial({ color: 0xd9f7ff, wireframe: true, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false })));
       for (let k = 0; k < 2; k++) {
@@ -44,7 +53,7 @@ window.EA_SPACE_HOME = function () {
     if (o.type === 'area') {
       const el = document.createElement('div'); el.className = 'hs-label'; el.textContent = o.label; labelLayer.appendChild(el); labels.push({ el, pos: o.pos });
     }
-    root.add(mesh); nodes.push(o); meshes.push(mesh);
+    o.target = target; o.mesh = mesh; root.add(mesh); nodes.push(o); meshes.push(mesh);
     return o;
   };
   const rootN = add({ id: 'root', type: 'root', label: '具身智能全景台', color: 0xffb454, size: 7, pos: [0, 0, 0] });
@@ -60,8 +69,10 @@ window.EA_SPACE_HOME = function () {
     add({ id: c.id, type: 'concept', label: c.name, color: COLORS[AREAS.findIndex((a) => a.id === aid) % COLORS.length], size: 2.6,
       pos: [Math.cos(ang) * 118, -34 + (k % 3) * 8, Math.sin(ang) * 118] });
   });
+  const bootStart = performance.now();
+  nodes.forEach((n) => { n.mesh.position.set(0, 0, 0); n.mesh.scale.setScalar(0.001); });
   const pairs = [];
-  AREAS.forEach((a) => { if (areaPos[a.id]) pairs.push([0, areaPos[a.id]]); });
+  AREAS.forEach((a) => { if (areaPos[a.id]) pairs.push([rootN, areaPos[a.id]]); });
   CONCEPTS.forEach((c) => { const aid = LAYER_AREA[c.layer] || 'vla'; const cn = nodes.find((n) => n.type === 'concept' && n.id === c.id); if (areaPos[aid] && cn) pairs.push([areaPos[aid], cn]); });
   const ep = new Float32Array(pairs.length * 6);
   pairs.forEach(([a, b], i) => { if (!a || !b) return; ep.set([a.pos[0], a.pos[1], a.pos[2], b.pos[0], b.pos[1], b.pos[2]], i * 6); });
@@ -73,6 +84,13 @@ window.EA_SPACE_HOME = function () {
   const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x36e6ff, size: 1.2, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false })); scene.add(particles);
   const pulse = new THREE.Mesh(new THREE.RingGeometry(0.96, 1.0, 64), new THREE.MeshBasicMaterial({ color: 0x5be9ff, transparent: true, opacity: 0.45, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
   pulse.rotation.x = -Math.PI / 2; pulse.position.y = -12; scene.add(pulse);
+  const flows = [];
+  pairs.forEach(([a, b]) => { flows.push({ a, b, phase: Math.random(), speed: 0.12 + Math.random() * 0.1 }); flows.push({ a, b, phase: (Math.random() + 0.5) % 1, speed: 0.12 + Math.random() * 0.1 }); });
+  const flowPos = new Float32Array(flows.length * 3);
+  const flowGeo = new THREE.BufferGeometry(); flowGeo.setAttribute('position', new THREE.BufferAttribute(flowPos, 3));
+  scene.add(new THREE.Points(flowGeo, new THREE.PointsMaterial({ color: 0xbdf6ff, size: 1.5, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false })));
+  const sweep = new THREE.Mesh(new THREE.RingGeometry(18, 190, 96, 1, 0, Math.PI / 3), new THREE.MeshBasicMaterial({ color: 0x5be9ff, transparent: true, opacity: 0.10, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+  sweep.rotation.x = -Math.PI / 2; sweep.position.y = -70; scene.add(sweep);
   let theta = 0.9, phi = 1.02, radius = 245, dragging = null, spin = true, moved = 0;
   const cam = new THREE.Vector3();
   const resize = () => { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
@@ -91,6 +109,12 @@ window.EA_SPACE_HOME = function () {
   const v = new THREE.Vector3();
   const loop = () => {
     requestAnimationFrame(loop);
+    const now = performance.now(), bt = now - bootStart;
+    nodes.forEach((n, i) => { const k = Math.max(0, Math.min(1, (bt - i * 10) / 900)); const e = 1 - Math.pow(1 - k, 3); n.mesh.position.copy(n.target).multiplyScalar(e); n.mesh.scale.setScalar(Math.max(0.001, e)); });
+    const tmp = new THREE.Vector3();
+    flows.forEach((f, i) => { const t = ((now / 1000) * f.speed + f.phase) % 1; tmp.copy(f.a.mesh.position).lerp(f.b.mesh.position, t); flowPos[i * 3] = tmp.x; flowPos[i * 3 + 1] = tmp.y; flowPos[i * 3 + 2] = tmp.z; });
+    flowGeo.attributes.position.needsUpdate = true;
+    sweep.rotation.z += 0.004;
     if (spin && !dragging) theta += 0.0016;
     cam.set(radius * Math.sin(phi) * Math.cos(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.sin(theta));
     camera.position.copy(cam); camera.lookAt(0, -10, 0);
@@ -98,7 +122,8 @@ window.EA_SPACE_HOME = function () {
     particles.rotation.y += 0.0007;
     const t = (performance.now() % 3000) / 3000; pulse.scale.setScalar(20 + t * 130); pulse.material.opacity = 0.4 * (1 - t);
     labels.forEach((l) => {
-      v.set(l.pos[0], l.pos[1], l.pos[2]).project(camera);
+      const ln = nodes.find((n) => n.type === 'area' && n.label === l.el.textContent);
+      v.copy(ln ? ln.mesh.position : new THREE.Vector3(l.pos[0], l.pos[1], l.pos[2])).project(camera);
       const dist = camera.position.distanceTo(new THREE.Vector3(l.pos[0], l.pos[1], l.pos[2]));
       l.el.style.opacity = v.z > 1 ? '0' : String(Math.max(0.4, Math.min(1, 1 - (dist - 120) / 300)));
       l.el.style.transform = `translate(-50%,-160%) translate(${((v.x * 0.5 + 0.5) * host.clientWidth).toFixed(1)}px,${((-v.y * 0.5 + 0.5) * host.clientHeight).toFixed(1)}px)`;

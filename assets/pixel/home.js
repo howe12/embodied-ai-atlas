@@ -83,9 +83,18 @@
   }
 
   // ---------- panel ----------
-  function renderCards(list) {
+  function renderCards(list, mode, fallback) {
     const box = $('#cards'); box.innerHTML = '';
     (list || []).forEach((c, i) => {
+      if (mode === 'place' && (c.href || fallback)) {
+        const a = document.createElement('a');
+        a.className = 'card nav-card'; a.href = c.href || fallback;
+        a.innerHTML = `<span class="num">${String(i + 1).padStart(2, '0')}</span>
+          <h3>${c.t}</h3><p>${c.d}</p>
+          <span class="go">打开页面 →</span>`;
+        box.appendChild(a);
+        return;
+      }
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'card'; b.setAttribute('aria-expanded', 'false');
       b.innerHTML = `<span class="num">${String(i + 1).padStart(2, '0')}</span><span class="plus">+</span>
@@ -140,7 +149,7 @@
     $('#dLink').textContent = scene === 'home' ? '知识脉络' : '语义 / 预测';
     $('#dEnter').href = item.href || '#';
     $('#dEnter').textContent = scene === 'home' ? '进入该领域 →' : '进入完整 hub →';
-    renderCards(item.concepts); renderRecent(item); renderStrip(i);
+    renderCards(item.concepts, scene === 'home' ? 'place' : 'hub', item.href); renderRecent(item); renderStrip(i);
     detail.hidden = false; panelOpen = true; sheet.dataset.num = String(i + 1).padStart(2, '0');
     document.body.style.overflow = 'hidden';
     const vpw = innerWidth, vph = innerHeight;

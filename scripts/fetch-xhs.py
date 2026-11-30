@@ -22,7 +22,9 @@ CARD_JS = """() => [...document.querySelectorAll('section.note-item')].map(c => 
   const title = (c.querySelector('.title')?.innerText || '').replace(/\\s+/g,' ').trim();
   const author = (a?.innerText || '').split('\\n')[0].trim();
   const likes = parseInt((c.querySelector('.like-wrapper')?.innerText || '0').replace(/[^0-9]/g,'')) || 0;
-  return { id, title, author, authorHref: a?.getAttribute('href') || '', likes };
+  const noteA = c.querySelector('a.cover[href*="xsec_token"]') || c.querySelector('a[href*="xsec_token"]') || c.querySelector('a[href*="/explore/"]');
+  const noteHref = noteA ? noteA.getAttribute('href') : '';
+  return { id, title, author, authorHref: a?.getAttribute('href') || '', noteHref, likes };
 })"""
 
 def load(p, default):
@@ -47,17 +49,21 @@ def add(g, src):
     g["title"] = t
     if not g.get("author") and src != "关键词搜索": g["author"] = src
     seen.add(g["id"])
-    items.append({"title": g["title"], "url": "https://www.xiaohongshu.com/explore/" + g["id"],
+    href = g.get("noteHref") or ""
+    m = re.search(r"/([0-9a-f]{24})\?xsec_token=([^&]+)", href)
+    url = (f"https://www.xiaohongshu.com/explore/{m.group(1)}?xsec_token={m.group(2)}&xsec_source=pc_user" if m else ("https://www.xiaohongshu.com/explore/" + g["id"]))
+    items.append({"title": g["title"], "url": url,
                   "author": g["author"], "likes": g["likes"], "channel": "小红书", "source": src,
                   "date": date.today().isoformat()})
 
 with sync_playwright() as p:
     ctx = p.chromium.launch_persistent_context(PROFILE, headless=True, executable_path="/usr/bin/google-chrome",
-        args=["--no-sandbox"], viewport={"width": 1280, "height": 900}, locale="zh-CN")
+        args=["--no-sandbox"], viewport={"width": 1280, "height": 900}, locale="zh-CN", timezone_id="Asia/Shanghai",
+        user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
     pg = ctx.pages[0] if ctx.pages else ctx.new_page()
 
     # 1) 关注博主
-    for c in creators[:20]:
+    for c in creators[:30]:
         try:
             pg.goto(c["url"], wait_until="domcontentloaded", timeout=30000)
             pg.wait_for_timeout(2500); pg.mouse.wheel(0, 800); pg.wait_for_timeout(1000)
@@ -92,7 +98,7 @@ with sync_playwright() as p:
 
 creator_items = [x for x in items if x["source"] != "关键词搜索"]
 kw_items = [x for x in items if x["source"] == "关键词搜索"]
-final = creator_items[:20] + sorted(kw_items, key=lambda x: x["likes"], reverse=True)[:10]
+final = creator_items[:36] + sorted(kw_items, key=lambda x: x["likes"], reverse=True)[:10]
 save(OUT, {"updatedAt": date.today().isoformat(), "items": final})
 save(CAND, {"updatedAt": date.today().isoformat(),
             "candidates": sorted(cand.values(), key=lambda x: x["likes"], reverse=True)[:20]})

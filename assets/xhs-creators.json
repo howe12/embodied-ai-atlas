@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-28",
-  "note": "关注博主列表，可增删；url 含 xsec_token，过期后重新发现即可",
+  "updatedAt": "2026-11-30",
+  "note": "关注博主列表（来自账号2的具身相关关注），可增删；抓取时从主页卡片提取 xsec_token",
   "creators": [
     {
       "name": "深蓝具身智能",
@@ -21,6 +21,74 @@
     {
       "name": "高常杰Will",
       "url": "https://www.xiaohongshu.com/user/profile/58fca47c7fc5b87ccf76c3c2?channel_type=web_search_result_notes&parent_page_channel_type=web_profile_board&xsec_token=ABGya0lzi1lEqhYgeG-ztoUNB_I9-CuXBHNAU6Im3vAqQ=&xsec_source=pc_search"
+    },
+    {
+      "name": "陈老师具身智能xbotics",
+      "url": "https://www.xiaohongshu.com/user/profile/67fe8a090000000007001435"
+    },
+    {
+      "name": "Dexmal 原力灵机",
+      "url": "https://www.xiaohongshu.com/user/profile/68c79405000000000302d493"
+    },
+    {
+      "name": "王兴兴 宇树",
+      "url": "https://www.xiaohongshu.com/user/profile/5f3b7ec60000000001006b4c"
+    },
+    {
+      "name": "同济-MIT刘老师",
+      "url": "https://www.xiaohongshu.com/user/profile/6208a8bb000000001000f700"
+    },
+    {
+      "name": "具身智能小黑子",
+      "url": "https://www.xiaohongshu.com/user/profile/69a571ae0000000021024f7a"
+    },
+    {
+      "name": "贝塞克机器人 | Besek",
+      "url": "https://www.xiaohongshu.com/user/profile/610e67ae0000000001002de0"
+    },
+    {
+      "name": "具身智能之心",
+      "url": "https://www.xiaohongshu.com/user/profile/5ad4ac3a11be104c2e8ab247"
+    },
+    {
+      "name": "机器人罗伯特🤖",
+      "url": "https://www.xiaohongshu.com/user/profile/67a59a34000000000e02e87a"
+    },
+    {
+      "name": "EmbodiCamp具身智汇",
+      "url": "https://www.xiaohongshu.com/user/profile/68f0d9df000000003201e646"
+    },
+    {
+      "name": "多模空间",
+      "url": "https://www.xiaohongshu.com/user/profile/689f465b000000001802fe30"
+    },
+    {
+      "name": "小波特的具身日记",
+      "url": "https://www.xiaohongshu.com/user/profile/66d661ee000000001d031195"
+    },
+    {
+      "name": "York Yang-Dyna Robotics",
+      "url": "https://www.xiaohongshu.com/user/profile/64d2010c0000000011000680"
+    },
+    {
+      "name": "NotBot",
+      "url": "https://www.xiaohongshu.com/user/profile/6529519a000000002a0189a0"
+    },
+    {
+      "name": "许华哲Harry",
+      "url": "https://www.xiaohongshu.com/user/profile/670450b5000000001d020d62"
+    },
+    {
+      "name": "同济子豪兄",
+      "url": "https://www.xiaohongshu.com/user/profile/5c40841f00000000060287ea"
+    },
+    {
+      "name": "Datawhale具身智能开源",
+      "url": "https://www.xiaohongshu.com/user/profile/6534a6e4000000000400a3a6"
+    },
+    {
+      "name": "智源具身智能",
+      "url": "https://www.xiaohongshu.com/user/profile/6374ddf0000000001f01eaa7"
     }
   ]
 }

@@ -6,6 +6,7 @@ LOG="${ATLAS_LOG:-$HOME/.dsh/logs/atlas-daily.log}"
 {
   echo "[$(date '+%F %T')] start"
   python3 scripts/fetch-xhs.py >>"$LOG" 2>&1 || true
+  python3 scripts/fetch-xhs-content.py 12 >>"$LOG" 2>&1 || true
   [ -d "$HOME/.dsh/weread-profile" ] && python3 scripts/fetch-weread.py >>"$LOG" 2>&1 || true
   node scripts/fetch-feeds.mjs
   node scripts/archive.mjs

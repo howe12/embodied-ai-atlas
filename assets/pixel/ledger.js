@@ -42,7 +42,10 @@ window.PixelLedger = (() => {
       if (!r.length) { bodyEl.innerHTML = '<p class="empty-pixel">没有匹配的条目。换个筛选或关键词。</p>'; return; }
       if (cfg.view === 'table') {
         bodyEl.innerHTML = `<div class="p-table-wrap"><table class="p-table"><thead><tr>${cfg.columns.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${slice.map((x, i) => `<tr data-i="${i}">${cfg.row(x)}</tr>`).join('')}</tbody></table></div>`;
-        bodyEl.querySelectorAll('tbody tr').forEach((tr) => tr.addEventListener('click', () => openDetail(slice[Number(tr.dataset.i)])));
+        bodyEl.querySelectorAll('tbody tr').forEach((tr) => {
+          [...tr.children].forEach((td, i) => { td.dataset.label = cfg.columns[i] || ''; });
+          tr.addEventListener('click', () => openDetail(slice[Number(tr.dataset.i)]));
+        });
       } else {
         bodyEl.innerHTML = `<section class="ledger">${slice.map((x, i) => `<article class="p-card" data-i="${i}" tabindex="0" role="button">${cfg.card(x)}</article>`).join('')}</section>`;
         bodyEl.querySelectorAll('.p-card').forEach((el) => {

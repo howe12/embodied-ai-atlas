@@ -57,9 +57,10 @@
       g.fillStyle = '#fff'; g.fillRect(0, 0, cols, rows);
       g.setTransform(cols / W, 0, 0, rows / H, 0, 0);
       const a = 2 * Math.PI * t / o.loop;
-      const hw = W * (o.hw || .53);
+      const portrait = H > W * 1.05;
+      const hw = W * (portrait ? .9 : (o.hw || .53));
       const hh = hw * (.40 * 1520) / (.47 * 2688);
-      const cy = H * (o.cy || .67);
+      const cy = H * (portrait ? .64 : (o.cy || .67));
       [0, Math.PI].forEach((ph, k) => {
         const left = k === 0;
         const reach = (.035 * Math.sin(a + ph) + .012 * Math.sin(2 * a + 1.3 + ph)) * W;
@@ -80,6 +81,7 @@
       if (!ready || !W) return;
       t = ((t % o.loop) + o.loop) % o.loop;
       drawHands(gA, t, 'A'); drawHands(gB, t, 'B');
+      const portrait = H > W * 1.05;
       const a = gA.getImageData(0, 0, cols, rows).data;
       const b = gB.getImageData(0, 0, cols, rows).data;
       const mL = mixAt(t, 6.2, 14.6, 1.6), mR = mixAt(t, 2.4, 10.4, 1.6);
@@ -102,8 +104,8 @@
           const cx = Math.abs((i + .5) / cols - .5);
           v *= smooth(.035, .11, cx);
           if (o.quiet) {
-            const ex = ((i + .5) / cols - .5) / (o.qx || .33);
-            const ey = ((j + .5) * rowStep / H - (o.qy || .41)) / (o.qyR || .15);
+            const ex = ((i + .5) / cols - .5) / (portrait ? .5 : (o.qx || .33));
+            const ey = ((j + .5) * rowStep / H - (portrait ? .30 : (o.qy || .41))) / (portrait ? .13 : (o.qyR || .15));
             v *= smooth(.85, 1.2, Math.hypot(ex, ey));
           }
           if (m > .001 && m < .999 && Math.abs(seed - m) < .12) {

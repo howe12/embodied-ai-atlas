@@ -66,10 +66,24 @@ async def main():
         # desktop + mobile overflow
         for path, sel, count in PAGES:
             for w, h in [(1440, 900), (390, 844)]:
-                pg = await b.new_page(viewport={'width': w, 'height': h})
+                pg = await b.new_page(viewport={'width': w, 'height': h}, has_touch=(w == 390))
                 probs = await check(pg, path, sel, count if w == 1440 else None)
                 if w == 390:
                     probs = [x for x in probs if 'count' not in x]
+                if w == 390:
+                    # mobile nav + touch targets
+                    small = await pg.evaluate('''() => [...document.querySelectorAll('.nav-toggle,.chip-pixel,.search-pixel,.close,.deck-arrow')]
+                      .filter(e => e.offsetParent !== null).map(e => { const r = e.getBoundingClientRect(); return [e.className, r.width, r.height]; })
+                      .filter(([, w, h]) => w < 40 || h < 40)''')
+                    if small: probs.append('touch ' + str(small[:2]))
+                    if await pg.locator('.nav-toggle').count():
+                        await pg.locator('.nav-toggle').click(); await pg.wait_for_timeout(150)
+                        if not await pg.evaluate("document.querySelector('header.nav-open') && [...document.querySelectorAll('header.nav-open nav a')].filter(a=>a.offsetParent).length >= 4"):
+                            probs.append('mobile menu')
+                        await pg.locator('.nav-toggle').click()
+                    if path in ('benchmarks.html', 'leaderboard.html'):
+                        if await pg.evaluate("getComputedStyle(document.querySelector('.p-table')).display") != 'block':
+                            probs.append('table not cards')
                 state = 'PASS' if not probs else 'FAIL ' + '; '.join(probs)
                 print(f'{path:24} {w:4} {state}')
                 bad += bool(probs)

@@ -8,10 +8,10 @@ window.ROVER_DATA = {
     { id:'embodied', name:'具身技术', en:'EMBODIED TECH', color:1, href:'embodied.html',
       desc:'从身体开始：本体与硬件 → 感知 → 动作 → VLA/WAM → 仿真 → 路线。先问“有什么身体”，再问“用什么模型”。',
       concepts:[
-        {t:'本体与硬件',d:'形态、执行器、传感器、灵巧手与算力。',e:'身体决定动作空间与成本上限。'},
-        {t:'感知与定位',d:'视觉、深度、SLAM、触觉与状态估计。',e:'把物理世界变成可查询的状态。'},
-        {t:'动作与控制',d:'离散/连续/流匹配、WBC、MPC。',e:'把意图变成可执行轨迹。'},
-        {t:'VLA / WAM',d:'视觉-语言-动作模型与世界-动作模型。',e:'两条主线：语言泛化 vs 物理预测。'}
+        {t:'本体与硬件',d:'形态、执行器、传感器、灵巧手与算力。',e:'身体决定动作空间与成本上限。',href:'embodied.html'},
+        {t:'感知与定位',d:'视觉、深度、SLAM、触觉与状态估计。',e:'把物理世界变成可查询的状态。',href:'embodied.html'},
+        {t:'动作与控制',d:'离散/连续/流匹配、WBC、MPC。',e:'把意图变成可执行轨迹。',href:'embodied.html'},
+        {t:'VLA / WAM',d:'视觉-语言-动作模型与世界-动作模型。',e:'两条主线：语言泛化 vs 物理预测。',href:'embodied.html'}
       ]},
     { id:'data', name:'数据与评测', en:'DATA / EVAL', color:2, href:'data.html',
       desc:'数据从哪来、怎么采、怎么配比；21 个基准与 27 条成绩，读表前先看口径。',

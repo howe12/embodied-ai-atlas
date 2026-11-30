@@ -294,4 +294,6 @@
 
   renderScene();
   place();
+  const qsScene = new URLSearchParams(location.search).get('scene');
+  if (qsScene === 'upstream') setTimeout(() => switchScene('upstream'), 60);
 })();

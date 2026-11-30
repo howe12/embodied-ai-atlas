@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>动作怎么表示 · 具身智能全景台</title>
+<meta name="description" content="离散 token、连续回归、扩散、流匹配、潜动作：五条动作表示路线的机制、频率、代表工作、代价与选型。" />
+<meta name="theme-color" content="#05060a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css?v=2026.11.43" />
+</head>
+<body class="is-booting" data-page="route-action">
+<script src="assets/shell.js?v=2026.11.43"></script>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
+  <main class="main" id="main">
+    <header class="page-hero">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><a href="routes.html">路线</a><span>/</span><b>动作表示</b></nav>
+      <h1>动作怎么表示</h1>
+      <p class="page-lead">同一个连续动作，被写成词、回归成向量、去噪成块、流成场、压成潜变量——五种写法决定了频率、精度和多峰表达的上限。</p>
+      <div class="page-meta">
+        <span class="pm"><b>5</b> 条路线</span>
+        <span class="pm"><b>8</b> 个对比维度</span>
+        <span class="pm"><b>11</b> 篇代表</span>
+        <span class="pm"><b>5</b> 类失败</span>
+      </div>
+    </header>
+    <div class="page-body">
+      <h2 class="sr-only">动作表示路线</h2>
+
+      <header class="block-head">
+        <span class="block-num">01</span>
+        <div><h2>问题与硬约束</h2><p>不是“选个模型”的问题，是三个物理约束在打架。</p></div>
+      </header>
+      <section class="section" id="action-problem" data-nav="问题与约束">
+        <p class="prose reveal">机器人控制要求的是 <strong>连续、高频、多峰</strong> 的动作：电机指令是连续量；灵巧操作要 30–50Hz；同一个场景往往有不止一种正确做法。语言模型擅长的是离散、串行、单峰的 token 生成——两者的接口就是“动作表示”。每一次框架更替，本质上都是在换这个接口。</p>
+        <div class="driver-grid">
+          <div class="driver"><b>精度</b><span>离散化把连续动作压成有限词表，精细装配先丢分辨率。</span></div>
+          <div class="driver"><b>多峰</b><span>一个场景两种做法，回归会平均成中间态，生成式才能保留多解。</span></div>
+          <div class="driver"><b>频率</b><span>逐 token 解码与 50Hz 控制 Loop 天然冲突；动作块与少步生成就是为频率而生。</span></div>
+          <div class="driver"><b>数据</b><span>动作真值越贵，越倾向用视频预训练、潜动作或跨本体迁移。</span></div>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">02</span>
+        <div><h2>五条路线</h2><p>按出现时间排；每条都标“机制—代表—代价”。</p></div>
+      </header>
+      <section class="section" id="action-branches" data-nav="五条路线">
+        <div class="phase-list">
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">01</span><span class="ph-era">2022–2023</span><span class="ph-tag">离散 token</span></div>
+            <h3>把每一维动作分桶成词，和语言一起自回归</h3>
+            <p>动作维度离散化后进词表，模型像生成句子一样生成动作序列。好处是直接复用 VLM 的接口与多任务能力，坏处是量化误差和串行解码。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/rt2.html">RT-2</a> · <a class="inline-link" href="library/vla/openvla.html">OpenVLA</a></div>
+            <div class="ph-why"><b>代价</b><span>分桶丢精度；序列越长越慢；动作块难以表达。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">02</span><span class="ph-era">2023–</span><span class="ph-tag">连续回归</span></div>
+            <h3>一次前向，直接回归连续动作向量</h3>
+            <p>用 MSE / L1 直接回归动作或动作块，推理只有一步。OpenVLA-OFT 用并行解码 + 回归头把推理提速一个量级；ACT 用动作分块 Transformer 做回归。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/openvla-oft.html">OpenVLA-OFT</a> · ACT</div>
+            <div class="ph-why"><b>代价</b><span>多峰场景会把两种正确做法平均成错误中间态；对多解任务不友好。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">03</span><span class="ph-era">2023–</span><span class="ph-tag">扩散</span></div>
+            <h3>从噪声里迭代去噪出一段动作</h3>
+            <p>Diffusion Policy 把动作生成建模成去噪过程，能表达多峰分布；Octo 做多本体，CogACT 把认知与扩散结合。动作块让它在时间上更连贯。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/diffusion-policy.html">Diffusion Policy</a> · <a class="inline-link" href="library/vla/octo.html">Octo</a> · <a class="inline-link" href="library/vla/cogact.html">CogACT</a></div>
+            <div class="ph-why"><b>代价</b><span>10–100 步去噪，实时性差；步数少了动作会不连贯。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">04</span><span class="ph-era">2024–</span><span class="ph-tag">流匹配</span></div>
+            <h3>学一个连续向量场，少步走到动作</h3>
+            <p>π0 用流匹配 + 动作专家，把生成步数压到 10 步以内，支撑 50Hz 灵巧操作；π0.5 在其上做分层与开放世界泛化，GR00T N1 走双系统 + 扩散 Transformer。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/pi0.html">π0</a> · <a class="inline-link" href="library/vla/pi05.html">π0.5</a> · GR00T N1</div>
+            <div class="ph-why"><b>代价</b><span>训练稳定性要求高；需要动作专家与较大的模型容量。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">05</span><span class="ph-era">2024–</span><span class="ph-tag">潜动作</span></div>
+            <h3>先学一个潜动作空间，再规划或解码</h3>
+            <p>GO-1 用 ViLLA 的潜动作做规划，LAPA 在潜动作空间预训练，X-Tokenizer 把动作分词成语义接口。好处是能利用无动作视频、跨本体迁移。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/go-1.html">GO-1</a> · <a class="inline-link" href="library/wam/lapa.html">LAPA</a> · <a class="inline-link" href="library/vla/x-tokenizer.html">X-Tokenizer</a></div>
+            <div class="ph-why"><b>代价</b><span>两阶段误差累积；潜空间不可解释，调试困难。</span></div>
+          </article>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">03</span>
+        <div><h2>差异矩阵</h2><p>同一组维度横向比，差异才看得出来；频率为量级，随实现浮动。</p></div>
+      </header>
+      <section class="section" id="action-matrix" data-nav="差异矩阵">
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <thead><tr><th>路线</th><th>输出</th><th>生成方式</th><th>频率</th><th>多峰</th><th>训练信号</th><th>推理成本</th><th>典型失败</th></tr></thead>
+            <tbody>
+              <tr><td>离散 token</td><td>动作词表</td><td>自回归</td><td>低 &lt;10Hz</td><td>弱</td><td>示教</td><td>低（串行）</td><td>量化抖动</td></tr>
+              <tr><td>连续回归</td><td>连续向量</td><td>单步回归</td><td>高 50Hz+</td><td>弱</td><td>示教</td><td>最低</td><td>多峰平均</td></tr>
+              <tr><td>扩散</td><td>动作块</td><td>多步去噪</td><td>中 10–30Hz</td><td>强</td><td>示教</td><td>中高（10–100 步）</td><td>推理超时</td></tr>
+              <tr><td>流匹配</td><td>动作块</td><td>少步向量场</td><td>高 50Hz</td><td>强</td><td>示教 + 微调</td><td>中（≤10 步）</td><td>训练不稳</td></tr>
+              <tr><td>潜动作</td><td>潜变量</td><td>两阶段</td><td>高</td><td>中</td><td>视频 / 示教</td><td>低（解码）</td><td>解码误差累积</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">04</span>
+        <div><h2>怎么选</h2><p>先看约束，再看路线；没有“最好”，只有“当前约束下最合适”。</p></div>
+      </header>
+      <section class="section" id="action-choose" data-nav="怎么选">
+        <div class="decision-grid">
+          <div class="decision"><span>要 ≥30Hz，且一个场景多种做法</span><b>流匹配</b><p>π0 / π0.5 系：少步生成 + 动作块。</p></div>
+          <div class="decision"><span>要极低延迟，动作确定性高</span><b>连续回归</b><p>OFT / ACT：单步前向，代价是多峰表达。</p></div>
+          <div class="decision"><span>离线或可慢推理，多解精细操作</span><b>扩散</b><p>DP / Octo：质量优先，步数换时间。</p></div>
+          <div class="decision"><span>跨本体、缺动作标注</span><b>潜动作</b><p>GO-1 / LAPA：先用视频学表征，再解码。</p></div>
+          <div class="decision"><span>复用 LLM、低频语义任务</span><b>离散 token</b><p>RT-2 / OpenVLA：接口最自然，精度最弱。</p></div>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">05</span>
+        <div><h2>失败模式</h2><p>每条路线的典型翻车方式，比“成功率”更能指导调试。</p></div>
+      </header>
+      <section class="section" id="action-failures" data-nav="失败模式">
+        <div class="fail-grid">
+          <div class="fail"><b>离散 token</b><span>动作在相邻桶之间跳，表现为高频抖动；长序列还会失步。</span><i>先查分桶数与动作块长度</i></div>
+          <div class="fail"><b>连续回归</b><span>两个正确方案之间“卡住”，输出中间态，哪边都不像。</span><i>换生成式头，或加模式 token</i></div>
+          <div class="fail"><b>扩散</b><span>推理超时；步数不足时动作不连贯、末端抖动。</span><i>蒸馏到少步，或加动作块一致性</i></div>
+          <div class="fail"><b>流匹配</b><span>训练不稳、速度场漂移；换本体后动作尺度失真。</span><i>检查动作归一化与专家容量</i></div>
+          <div class="fail"><b>潜动作</b><span>解码误差累积；潜空间不可解释，出错难定位。</span><i>加中间监督或可视化探针</i></div>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">06</span>
+        <div><h2>开放问题</h2><p>还没有统一答案，也是 2026 年最值得盯的方向。</p></div>
+      </header>
+      <section class="section" id="action-open" data-nav="开放问题">
+        <ul class="open-list reveal">
+          <li>连续生成 + 在线 RL 怎么稳？目前 RL 多在离散或回归头上验证。</li>
+          <li>动作块长度与反应延迟的 Pareto 前沿在哪？块越长越稳，但越不跟手。</li>
+          <li>跨本体要不要统一动作词表？统一了损失精度，不统一又难迁移。</li>
+          <li>生成步数能否压到 1–2 步还不掉精度？蒸馏与流匹配都在试。</li>
+          <li>动作表示和世界模型怎么合流？WAM 的“预测再动作”正在反过来影响表示。</li>
+        </ul>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">07</span>
+        <div><h2>代表工作</h2><p>按路线分组，点进去是站内镜像正文。</p></div>
+      </header>
+      <section class="section" id="action-works" data-nav="代表工作">
+        <div class="work-grid">
+          <a class="work" href="library/vla/rt2.html"><b>RT-2</b><span>离散 token · 范式奠基</span></a>
+          <a class="work" href="library/vla/openvla.html"><b>OpenVLA</b><span>离散 token · 开源基线</span></a>
+          <a class="work" href="library/vla/openvla-oft.html"><b>OpenVLA-OFT</b><span>连续回归 · 并行解码</span></a>
+          <a class="work" href="library/vla/diffusion-policy.html"><b>Diffusion Policy</b><span>扩散 · 连续奠基</span></a>
+          <a class="work" href="library/vla/octo.html"><b>Octo</b><span>扩散 · 多本体</span></a>
+          <a class="work" href="library/vla/cogact.html"><b>CogACT</b><span>扩散 · 认知 + 动作</span></a>
+          <a class="work" href="library/vla/pi0.html"><b>π0</b><span>流匹配 · 50Hz</span></a>
+          <a class="work" href="library/vla/pi05.html"><b>π0.5</b><span>流匹配 · 分层</span></a>
+          <a class="work" href="library/vla/go-1.html"><b>GO-1</b><span>潜动作 · ViLLA</span></a>
+          <a class="work" href="library/wam/lapa.html"><b>LAPA</b><span>潜动作 · 视频预训练</span></a>
+          <a class="work" href="library/vla/x-tokenizer.html"><b>X-Tokenizer</b><span>潜动作 · 语义分词</span></a>
+        </div>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+
+<script src="assets/data.js?v=2026.11.43"></script>
+<script src="assets/routes.js?v=2026.11.43"></script>
+<script src="assets/papers.js?v=2026.11.43"></script>
+<script src="assets/app.js?v=2026.11.43"></script>
+</body>
+</html>

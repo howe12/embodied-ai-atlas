@@ -19,3 +19,11 @@ window.PixelShell = (() => {
   }
   return { mount };
 })();
+
+/* 自动填充：页面只放 <header id="pixelHeader"> 时也能显示导航 */
+document.addEventListener('DOMContentLoaded', () => {
+  const h = document.getElementById('pixelHeader');
+  if (h && !h.children.length) window.PixelShell.mount(null);
+  const f = document.getElementById('pixelFooter');
+  if (f && !f.children.length) f.innerHTML = '<p class="pager-line"><span>具身智能全景台 · v2027.01-pixel</span><a href="catalog.html">全站目录 →</a></p>';
+});

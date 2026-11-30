@@ -1,40 +1,23 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>怎么训练 · 具身智能全景台</title>
-<meta name="description" content="行为克隆、协同训练、仿真预训练、在线 RL、蒸馏、世界模型预训练：六条训练路线的信号、成本、稳定性与选型。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="route-training">
-<script src="assets/shell.js?v=2026.11.43"></script>
-
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero">
-      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><a href="routes.html">路线</a><span>/</span><b>怎么训练</b></nav>
-      <h1>怎么训练</h1>
-      <p class="page-lead">只有示教够不够？不够。但 RL、蒸馏、世界模型预训练也不是替代品——它们补的是不同的缺口，真实配方通常是串联，不是六选一。</p>
-      <div class="page-meta">
-        <span class="pm"><b>6</b> 条路线</span>
-        <span class="pm"><b>8</b> 个对比维度</span>
-        <span class="pm"><b>12</b> 篇代表</span>
-        <span class="pm"><b>6</b> 类失败</span>
-      </div>
-    </header>
-    <div class="page-body">
-      <h2 class="sr-only">训练路线</h2>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怎么训练 · 具身智能全景台</title><meta name="description" content="只有示教够不够？不够。但 RL、蒸馏、世界模型预训练也不是替代品——它们补的是不同的缺口，真实配方通常是串联，不是六选一。">
+<link rel="stylesheet" href="assets/pixel/pixel.css"></head>
+<body class="content-body">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">ROUTE / TRAINING</p><h1>怎么训练</h1><p>只有示教够不够？不够。但 RL、蒸馏、世界模型预训练也不是替代品——它们补的是不同的缺口，真实配方通常是串联，不是六选一。</p><p class="paper-meta">ROUTE 03 · 返回 <a href="routes.html">路线总览</a></p></div>
+  <div class="page-stats"><div><b>6</b>条路线</div><div><b>8</b>个对比维度</div><div><b>12</b>篇代表</div><div><b>6</b>类失败</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#train-problem">问题与硬约束</a><a href="#train-branches">六条路线</a><a href="#train-recipe">真实配方：串起来用</a><a href="#train-matrix">差异矩阵</a><a href="#train-choose">怎么选</a><a href="#train-failures">失败模式</a><a href="#train-open">开放问题</a><a href="#train-works">代表工作</a></nav>
+  <article class="paper-legacy">
+      
 
       <header class="block-head">
         <span class="block-num">01</span>
         <div><h2>问题与硬约束</h2><p>训练路线的选择，本质是“用哪种信号补哪类数据缺口”。</p></div>
       </header>
       <section class="section" id="train-problem" data-nav="问题与约束">
-        <p class="prose reveal">示教数据贵、只覆盖成功、和部署时的分布不一致；RL 能自我纠错，但要奖励、要交互、真机上还有安全风险；视频和仿真数据便宜，却和动作不对齐。没有一种信号同时解决 <strong>成本、覆盖、纠错</strong> 三件事，所以真实系统往往叠着用。</p>
+        <p class="prose">示教数据贵、只覆盖成功、和部署时的分布不一致；RL 能自我纠错，但要奖励、要交互、真机上还有安全风险；视频和仿真数据便宜，却和动作不对齐。没有一种信号同时解决 <strong>成本、覆盖、纠错</strong> 三件事，所以真实系统往往叠着用。</p>
         <div class="driver-grid">
           <div class="driver"><b>数据成本</b><span>真机示教按条计费，几百条才到可交付；仿真与视频便宜一个量级。</span></div>
           <div class="driver"><b>分布偏移</b><span>示教只走成功路径，部署时会遇到没见过的状态，BC 不会恢复。</span></div>
@@ -106,7 +89,7 @@
           <div class="recipe"><span>STEP 4</span><b>RL 后训练</b><p>用奖励/验证器补纠错，突破示教上限</p></div>
           <div class="recipe"><span>STEP 5</span><b>蒸馏上端</b><p>量化 + 少步 + 小模型，压进端侧</p></div>
         </div>
-        <div class="callout reveal">
+        <div class="callout">
           <b>不是每一步都必须</b>
           <p>数据充足、任务窄，STEP 1–3 就够；要超越示教才上 STEP 4；端侧部署才需要 STEP 5。反过来，跳过 STEP 2 直接真机 BC，最常见的结果是“演示能跑、换场景就废”。</p>
         </div>
@@ -117,7 +100,7 @@
         <div><h2>差异矩阵</h2><p>同一组维度横向比；成本与稳定性为相对判断。</p></div>
       </header>
       <section class="section" id="train-matrix" data-nav="差异矩阵">
-        <div class="table-wrap reveal">
+        <div class="table-wrap">
           <table class="data-table">
             <thead><tr><th>路线</th><th>监督信号</th><th>数据来源</th><th>是否交互</th><th>稳定性</th><th>成本</th><th>代表</th><th>主要局限</th></tr></thead>
             <tbody>
@@ -167,7 +150,7 @@
         <div><h2>开放问题</h2><p>训练范式的分歧，比模型结构更大。</p></div>
       </header>
       <section class="section" id="train-open" data-nav="开放问题">
-        <ul class="open-list reveal">
+        <ul class="open-list">
           <li>没有可靠 reward 时，RL 还能不能做？偏好学习与 verifier 是当前的两条路。</li>
           <li>跨本体数据的“最优配比”存在吗？还是只能按任务试？</li>
           <li>蒸馏能不能保住多峰？多数小模型最后都变得“保守”。</li>
@@ -197,13 +180,8 @@
         </div>
       </section>
     </div>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-
-<script src="assets/data.js?v=2026.11.43"></script>
-<script src="assets/routes.js?v=2026.11.43"></script>
-<script src="assets/papers.js?v=2026.11.43"></script>
-<script src="assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+    </article>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="assets/pixel/shell.js"></script><script src="assets/pixel/nav.js"></script>
+</body></html>

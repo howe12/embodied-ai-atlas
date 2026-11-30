@@ -1,40 +1,23 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>怎么做到实时 · 具身智能全景台</title>
-<meta name="description" content="动作块、并行解码、量化编译、异步流水线、少步蒸馏、双系统：六条实时化路线的收益、代价与选型。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="route-realtime">
-<script src="assets/shell.js?v=2026.11.43"></script>
-
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero">
-      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><a href="routes.html">路线</a><span>/</span><b>怎么做到实时</b></nav>
-      <h1>怎么做到实时</h1>
-      <p class="page-lead">50Hz 控制 Loop 只有 20ms 预算。模型再强，延迟压不下来就上不了产线。实时化不是“把模型变小”，而是六层手段的组合。</p>
-      <div class="page-meta">
-        <span class="pm"><b>6</b> 条路线</span>
-        <span class="pm"><b>95</b> ms 端到端基线</span>
-        <span class="pm"><b>11</b> 篇代表</span>
-        <span class="pm"><b>6</b> 类失败</span>
-      </div>
-    </header>
-    <div class="page-body">
-      <h2 class="sr-only">实时化路线</h2>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怎么做到实时 · 具身智能全景台</title><meta name="description" content="50Hz 控制 Loop 只有 20ms 预算。模型再强，延迟压不下来就上不了产线。实时化不是“把模型变小”，而是六层手段的组合。">
+<link rel="stylesheet" href="assets/pixel/pixel.css"></head>
+<body class="content-body">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">ROUTE / REALTIME</p><h1>怎么做到实时</h1><p>50Hz 控制 Loop 只有 20ms 预算。模型再强，延迟压不下来就上不了产线。实时化不是“把模型变小”，而是六层手段的组合。</p><p class="paper-meta">ROUTE 04 · 返回 <a href="routes.html">路线总览</a></p></div>
+  <div class="page-stats"><div><b>6</b>条路线</div><div><b>95</b>ms 端到端基线</div><div><b>11</b>篇代表</div><div><b>6</b>类失败</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#rt-problem">问题与硬约束</a><a href="#rt-budget">95ms 花在哪</a><a href="#rt-branches">六条路线</a><a href="#rt-matrix">差异矩阵</a><a href="#rt-choose">怎么选</a><a href="#rt-failures">失败模式</a><a href="#rt-open">开放问题</a><a href="#rt-works">代表工作</a></nav>
+  <article class="paper-legacy">
+      
 
       <header class="block-head">
         <span class="block-num">01</span>
         <div><h2>问题与硬约束</h2><p>延迟不是一个数字，是一条链；先看预算花在哪，再决定砍哪一段。</p></div>
       </header>
       <section class="section" id="rt-problem" data-nav="问题与约束">
-        <p class="prose reveal">实时性的矛盾在于：<strong>大模型推理是几十到几百毫秒，控制回路是 5–20 毫秒</strong>。你不可能让 VLM 每个控制周期都跑一遍，所以只能在时间（动作块）、token（并行解码）、数值（量化）、系统（异步）、模型（蒸馏）、架构（双系统）六个层面做文章。</p>
+        <p class="prose">实时性的矛盾在于：<strong>大模型推理是几十到几百毫秒，控制回路是 5–20 毫秒</strong>。你不可能让 VLM 每个控制周期都跑一遍，所以只能在时间（动作块）、token（并行解码）、数值（量化）、系统（异步）、模型（蒸馏）、架构（双系统）六个层面做文章。</p>
         <div class="driver-grid">
           <div class="driver"><b>延迟预算</b><span>相机 33ms 已占三分之一；模型推理只剩几十毫秒。</span></div>
           <div class="driver"><b>控制频率</b><span>灵巧操作 30–50Hz，人形平衡 100–200Hz，周期越短越难。</span></div>
@@ -49,7 +32,7 @@
       </header>
       <section class="section" id="rt-budget" data-nav="延迟预算">
         <div class="rt-budget" id="rtBudget"></div>
-        <p class="sub-note reveal">预算数据与 <a class="inline-link" href="models.html#models">技术底座</a> 同源；工业相机 + 硬件触发可把感知段压到 15ms 以内。</p>
+        <p class="sub-note">预算数据与 <a class="inline-link" href="models.html#models">技术底座</a> 同源；工业相机 + 硬件触发可把感知段压到 15ms 以内。</p>
       </section>
 
       <header class="block-head">
@@ -108,7 +91,7 @@
         <div><h2>差异矩阵</h2><p>收益与代价都按“相对量级”写；具体数字随硬件和实现浮动。</p></div>
       </header>
       <section class="section" id="rt-matrix" data-nav="差异矩阵">
-        <div class="table-wrap reveal">
+        <div class="table-wrap">
           <table class="data-table">
             <thead><tr><th>路线</th><th>加速层</th><th>典型收益</th><th>反应性影响</th><th>质量影响</th><th>难度</th><th>代表</th></tr></thead>
             <tbody>
@@ -158,7 +141,7 @@
         <div><h2>开放问题</h2><p>延迟与反应性的 Pareto，还没有通用解。</p></div>
       </header>
       <section class="section" id="rt-open" data-nav="开放问题">
-        <ul class="open-list reveal">
+        <ul class="open-list">
           <li>动作块长度与反应延迟的 Pareto 前沿在哪？块越长越稳，越不跟手。</li>
           <li>异步执行下，如何保证“用旧观测算新动作”的一致性？</li>
           <li>端侧 7B 模型实时可行吗？还是只能 1–3B + 蒸馏？</li>
@@ -187,13 +170,8 @@
         </div>
       </section>
     </div>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-
-<script src="assets/data.js?v=2026.11.43"></script>
-<script src="assets/routes.js?v=2026.11.43"></script>
-<script src="assets/papers.js?v=2026.11.43"></script>
-<script src="assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+    </article>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="assets/pixel/shell.js"></script><script src="assets/pixel/nav.js"></script>
+</body></html>

@@ -1,40 +1,23 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>模型怎么组织 · 具身智能全景台</title>
-<meta name="description" content="单体、双系统、分层、MoE、记忆：五种模型组织方式的机制、频率、接口、代价与选型。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="route-architecture">
-<script src="assets/shell.js?v=2026.11.43"></script>
-
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero">
-      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><a href="routes.html">路线</a><span>/</span><b>模型组织</b></nav>
-      <h1>模型怎么组织</h1>
-      <p class="page-lead">一个模型端到端，还是拆成“慢思考 + 快执行”？拆开之后，又按什么切、接口放哪、谁来训？这决定了延迟、泛化和可维护性。</p>
-      <div class="page-meta">
-        <span class="pm"><b>5</b> 条路线</span>
-        <span class="pm"><b>8</b> 个对比维度</span>
-        <span class="pm"><b>12</b> 篇代表</span>
-        <span class="pm"><b>5</b> 类失败</span>
-      </div>
-    </header>
-    <div class="page-body">
-      <h2 class="sr-only">模型组织路线</h2>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型怎么组织 · 具身智能全景台</title><meta name="description" content="一个模型端到端，还是拆成“慢思考 + 快执行”？拆开之后，又按什么切、接口放哪、谁来训？这决定了延迟、泛化和可维护性。">
+<link rel="stylesheet" href="assets/pixel/pixel.css"></head>
+<body class="content-body">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">ROUTE / ARCHITECTURE</p><h1>模型怎么组织</h1><p>一个模型端到端，还是拆成“慢思考 + 快执行”？拆开之后，又按什么切、接口放哪、谁来训？这决定了延迟、泛化和可维护性。</p><p class="paper-meta">ROUTE 02 · 返回 <a href="routes.html">路线总览</a></p></div>
+  <div class="page-stats"><div><b>5</b>条路线</div><div><b>8</b>个对比维度</div><div><b>12</b>篇代表</div><div><b>5</b>类失败</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#arch-problem">问题与硬约束</a><a href="#arch-branches">五条路线</a><a href="#arch-distinction">双系统 vs 分层</a><a href="#arch-matrix">差异矩阵</a><a href="#arch-choose">怎么选</a><a href="#arch-failures">失败模式</a><a href="#arch-open">开放问题</a><a href="#arch-works">代表工作</a></nav>
+  <article class="paper-legacy">
+      
 
       <header class="block-head">
         <span class="block-num">01</span>
         <div><h2>问题与硬约束</h2><p>机器人要同时“想得慢”和“反应快”，一个网络很难用同一个频率干两件事。</p></div>
       </header>
       <section class="section" id="arch-problem" data-nav="问题与约束">
-        <p class="prose reveal">语言推理是低频、串行、需要世界知识的；平衡与接触控制是高频、闭环、需要毫秒级反馈的。把两者塞进一个网络，要么推理拖慢控制，要么控制压窄推理。模型组织，本质上是在决定 <strong>把哪些能力放在一起、在哪里切开、切开后怎么接</strong>。</p>
+        <p class="prose">语言推理是低频、串行、需要世界知识的；平衡与接触控制是高频、闭环、需要毫秒级反馈的。把两者塞进一个网络，要么推理拖慢控制，要么控制压窄推理。模型组织，本质上是在决定 <strong>把哪些能力放在一起、在哪里切开、切开后怎么接</strong>。</p>
         <div class="driver-grid">
           <div class="driver"><b>频率差</b><span>高层推理 1–10Hz，底层控制 50–200Hz；差一个数量级以上。</span></div>
           <div class="driver"><b>训练信号</b><span>语言/网页数据训语义，真机示教训动作；两类数据不同源。</span></div>
@@ -92,7 +75,7 @@
         <div><h2>双系统 vs 分层</h2><p>最容易混的一对：一个按频率切，一个按抽象层级切；两者可以叠加。</p></div>
       </header>
       <section class="section" id="arch-distinction" data-nav="双系统 vs 分层">
-        <div class="table-wrap reveal">
+        <div class="table-wrap">
           <table class="data-table">
             <thead><tr><th>维度</th><th>双系统</th><th>分层</th></tr></thead>
             <tbody>
@@ -105,7 +88,7 @@
             </tbody>
           </table>
         </div>
-        <div class="callout reveal">
+        <div class="callout">
           <b>一句话判断</b>
           <p>如果换的是“<strong>谁想、谁做</strong>”，那是双系统；如果换的是“<strong>想多粗、做多细</strong>”，那是分层。π0.5 两者都占：高层出子任务（分层），低层高频执行（双系统）。</p>
         </div>
@@ -116,7 +99,7 @@
         <div><h2>差异矩阵</h2><p>同一组维度横向比；频率与参数量为量级，随实现浮动。</p></div>
       </header>
       <section class="section" id="arch-matrix" data-nav="差异矩阵">
-        <div class="table-wrap reveal">
+        <div class="table-wrap">
           <table class="data-table">
             <thead><tr><th>路线</th><th>模型数</th><th>推理路径</th><th>控制频率</th><th>训练方式</th><th>接口</th><th>可解释性</th><th>主要代价</th></tr></thead>
             <tbody>
@@ -163,7 +146,7 @@
         <div><h2>开放问题</h2><p>组织方式还没收敛，2026 年仍在反复。</p></div>
       </header>
       <section class="section" id="arch-open" data-nav="开放问题">
-        <ul class="open-list reveal">
+        <ul class="open-list">
           <li>端到端单体能不能靠规模和 RL 追上双系统？目前长程仍是短板。</li>
           <li>双系统的接口该用什么：语言、子任务、潜变量，还是动作 token？</li>
           <li>分层里的“子任务”由谁定义？人工标注、模型自生成，还是数据驱动？</li>
@@ -193,13 +176,8 @@
         </div>
       </section>
     </div>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-
-<script src="assets/data.js?v=2026.11.43"></script>
-<script src="assets/routes.js?v=2026.11.43"></script>
-<script src="assets/papers.js?v=2026.11.43"></script>
-<script src="assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+    </article>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="assets/pixel/shell.js"></script><script src="assets/pixel/nav.js"></script>
+</body></html>

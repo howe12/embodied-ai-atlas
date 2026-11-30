@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>怎么训练 · 具身智能全景台</title>
+<meta name="description" content="行为克隆、协同训练、仿真预训练、在线 RL、蒸馏、世界模型预训练：六条训练路线的信号、成本、稳定性与选型。" />
+<meta name="theme-color" content="#05060a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css?v=2026.11.43" />
+</head>
+<body class="is-booting" data-page="route-training">
+<script src="assets/shell.js?v=2026.11.43"></script>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
+  <main class="main" id="main">
+    <header class="page-hero">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><a href="routes.html">路线</a><span>/</span><b>怎么训练</b></nav>
+      <h1>怎么训练</h1>
+      <p class="page-lead">只有示教够不够？不够。但 RL、蒸馏、世界模型预训练也不是替代品——它们补的是不同的缺口，真实配方通常是串联，不是六选一。</p>
+      <div class="page-meta">
+        <span class="pm"><b>6</b> 条路线</span>
+        <span class="pm"><b>8</b> 个对比维度</span>
+        <span class="pm"><b>12</b> 篇代表</span>
+        <span class="pm"><b>6</b> 类失败</span>
+      </div>
+    </header>
+    <div class="page-body">
+      <h2 class="sr-only">训练路线</h2>
+
+      <header class="block-head">
+        <span class="block-num">01</span>
+        <div><h2>问题与硬约束</h2><p>训练路线的选择，本质是“用哪种信号补哪类数据缺口”。</p></div>
+      </header>
+      <section class="section" id="train-problem" data-nav="问题与约束">
+        <p class="prose reveal">示教数据贵、只覆盖成功、和部署时的分布不一致；RL 能自我纠错，但要奖励、要交互、真机上还有安全风险；视频和仿真数据便宜，却和动作不对齐。没有一种信号同时解决 <strong>成本、覆盖、纠错</strong> 三件事，所以真实系统往往叠着用。</p>
+        <div class="driver-grid">
+          <div class="driver"><b>数据成本</b><span>真机示教按条计费，几百条才到可交付；仿真与视频便宜一个量级。</span></div>
+          <div class="driver"><b>分布偏移</b><span>示教只走成功路径，部署时会遇到没见过的状态，BC 不会恢复。</span></div>
+          <div class="driver"><b>奖励与验证</b><span>RL 需要 reward 或 verifier；真机上试错有物理代价。</span></div>
+          <div class="driver"><b>安全与算力</b><span>在线交互昂贵且危险；离线训练便宜但上限受数据限制。</span></div>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">02</span>
+        <div><h2>六条路线</h2><p>按“用什么信号”分，不按模型分。</p></div>
+      </header>
+      <section class="section" id="train-branches" data-nav="六条路线">
+        <div class="phase-list">
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">01</span><span class="ph-era">2022–</span><span class="ph-tag">行为克隆</span></div>
+            <h3>监督学习：看什么状态，就模仿什么动作</h3>
+            <p>最主流也最稳的起点。RT-1 / RT-2 用大规模示教，OpenVLA 做开源基线，π0 用流匹配头提升表达。训练稳定、可复现，但只学到示教分布。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/rt2.html">RT-2</a> · <a class="inline-link" href="library/vla/openvla.html">OpenVLA</a> · <a class="inline-link" href="library/vla/pi0.html">π0</a></div>
+            <div class="ph-why"><b>代价</b><span>分布偏移下不会恢复；只覆盖成功路径；数据越多越贵。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">02</span><span class="ph-era">2023–</span><span class="ph-tag">协同训练</span></div>
+            <h3>多源数据混着训：机器人 + 网络 + 其他本体</h3>
+            <p>Octo 混多本体数据，π0 做跨本体，RT-2 把网页视觉语言知识带进来。目的是用便宜数据补覆盖，用机器人数据补动作。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/octo.html">Octo</a> · <a class="inline-link" href="library/vla/pi0.html">π0</a> · <a class="inline-link" href="library/vla/pi05.html">π0.5</a></div>
+            <div class="ph-why"><b>代价</b><span>配比难调；不同本体/域之间会负迁移，动作尺度要先统一。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">03</span><span class="ph-era">2023–</span><span class="ph-tag">仿真预训练 + 真机微调</span></div>
+            <h3>先在仿真里学，再用少量真机对齐</h3>
+            <p>GR00T N1 用 Isaac 仿真 + 合成数据，再真机微调；这是“数据不够、仿真来凑”的标准做法，也是 sim2real 研究的主战场。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/groot-n1.html">GR00T N1</a> · Isaac / MuJoCo 管线</div>
+            <div class="ph-why"><b>代价</b><span>视觉与物理 gap；真机微调太少会过拟合，太多又回到数据贵。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">04</span><span class="ph-era">2025–</span><span class="ph-tag">在线 RL / 后训练</span></div>
+            <h3>用奖励或验证器，让模型自己纠错</h3>
+            <p>SimpleVLA-RL 用在线 RL 自我改进，RL Token 把 RL 接进 VLA 的 token 空间，OmniVLA-RL 把三专家与 RL 结合，FORCE 做强化微调。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/simplevla-rl.html">SimpleVLA-RL</a> · <a class="inline-link" href="library/vla/rl-token.html">RL Token</a> · <a class="inline-link" href="library/vla/omnivla-rl.html">OmniVLA-RL</a> · <a class="inline-link" href="library/vla/force-vla.html">FORCE</a></div>
+            <div class="ph-why"><b>代价</b><span>奖励设计难、训练易崩；真机上试错有安全与损耗成本。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">05</span><span class="ph-era">2024–</span><span class="ph-tag">蒸馏与压缩</span></div>
+            <h3>把大模型的能力压进小模型 / 少步数</h3>
+            <p>SmolVLA、TinyVLA 走小型高效路线，蒸馏把教师轨迹或软标签压给学生，配合量化与少步生成，目标是端侧可跑。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/smolvla.html">SmolVLA</a> · <a class="inline-link" href="library/vla/tinyvla.html">TinyVLA</a></div>
+            <div class="ph-why"><b>代价</b><span>容量损失；多峰能力最先被压掉，动作变得“保守但迟钝”。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">06</span><span class="ph-era">2024–</span><span class="ph-tag">世界模型预训练</span></div>
+            <h3>先用无动作视频学“世界怎么变”</h3>
+            <p>GR-1 用视频生成预训练，LAPA 在潜动作空间预训练，Cosmos 做世界基座。动作标签少的时候，用预测任务先把表征学出来。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/wam/gr-1.html">GR-1</a> · <a class="inline-link" href="library/wam/lapa.html">LAPA</a> · Cosmos</div>
+            <div class="ph-why"><b>代价</b><span>预测目标与动作目标错位；学到的表征不一定对控制有用。</span></div>
+          </article>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">03</span>
+        <div><h2>真实配方：串起来用</h2><p>六条路线不是互斥选项；一个可落地的顺序通常是这样。</p></div>
+      </header>
+      <section class="section" id="train-recipe" data-nav="真实配方">
+        <div class="recipe-flow">
+          <div class="recipe"><span>STEP 1</span><b>表征预训练</b><p>视频 / 世界模型 / 仿真，先把视觉与动力学学出来</p></div>
+          <div class="recipe"><span>STEP 2</span><b>多源协同 BC</b><p>多本体 + 示教 + 辅助数据，学动作分布</p></div>
+          <div class="recipe"><span>STEP 3</span><b>真机微调</b><p>目标本体上的少量高质量示教，对齐尺度与延迟</p></div>
+          <div class="recipe"><span>STEP 4</span><b>RL 后训练</b><p>用奖励/验证器补纠错，突破示教上限</p></div>
+          <div class="recipe"><span>STEP 5</span><b>蒸馏上端</b><p>量化 + 少步 + 小模型，压进端侧</p></div>
+        </div>
+        <div class="callout reveal">
+          <b>不是每一步都必须</b>
+          <p>数据充足、任务窄，STEP 1–3 就够；要超越示教才上 STEP 4；端侧部署才需要 STEP 5。反过来，跳过 STEP 2 直接真机 BC，最常见的结果是“演示能跑、换场景就废”。</p>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">04</span>
+        <div><h2>差异矩阵</h2><p>同一组维度横向比；成本与稳定性为相对判断。</p></div>
+      </header>
+      <section class="section" id="train-matrix" data-nav="差异矩阵">
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <thead><tr><th>路线</th><th>监督信号</th><th>数据来源</th><th>是否交互</th><th>稳定性</th><th>成本</th><th>代表</th><th>主要局限</th></tr></thead>
+            <tbody>
+              <tr><td>行为克隆</td><td>动作标签</td><td>真机示教</td><td>否</td><td>高</td><td>中（数据贵）</td><td>RT-2 / OpenVLA</td><td>分布偏移</td></tr>
+              <tr><td>协同训练</td><td>动作 + 辅助</td><td>多本体 / 网络 / 仿真</td><td>否</td><td>中</td><td>高（配比）</td><td>Octo / π0</td><td>负迁移</td></tr>
+              <tr><td>Sim2real</td><td>动作标签</td><td>仿真 + 少量真机</td><td>否</td><td>中</td><td>低（仿真）</td><td>GR00T N1</td><td>视觉/物理 gap</td></tr>
+              <tr><td>在线 RL</td><td>奖励 / 验证</td><td>真机 / 仿真交互</td><td>是</td><td>低</td><td>高（交互）</td><td>SimpleVLA-RL</td><td>reward hacking</td></tr>
+              <tr><td>蒸馏</td><td>教师输出</td><td>教师轨迹</td><td>否</td><td>高</td><td>低</td><td>SmolVLA / TinyVLA</td><td>容量损失</td></tr>
+              <tr><td>世界模型预训练</td><td>视频预测</td><td>无标注视频</td><td>否</td><td>中</td><td>中</td><td>GR-1 / LAPA</td><td>目标错位</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">05</span>
+        <div><h2>怎么选</h2><p>先看“缺什么”，再选“补什么”。</p></div>
+      </header>
+      <section class="section" id="train-choose" data-nav="怎么选">
+        <div class="decision-grid six">
+          <div class="decision"><span>有示教、要快速上线</span><b>行为克隆</b><p>先跑通闭环，再谈泛化。</p></div>
+          <div class="decision"><span>数据少、场景多、要泛化</span><b>协同训练</b><p>多本体 + 网络数据，配比是关键。</p></div>
+          <div class="decision"><span>仿真可用、真机数据贵</span><b>Sim2real</b><p>仿真预训练 + 少量真机对齐。</p></div>
+          <div class="decision"><span>有 reward / verifier，要超越示教</span><b>在线 RL</b><p>先仿真或受控环境，再上真机。</p></div>
+          <div class="decision"><span>要端侧实时</span><b>蒸馏</b><p>少步 + 量化 + 小模型。</p></div>
+          <div class="decision"><span>有大量无动作视频</span><b>世界模型预训练</b><p>先学表征，再少量动作对齐。</p></div>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">06</span>
+        <div><h2>失败模式</h2><p>训练路线选错的代价，通常不是“分数低”，而是“上线后不会恢复”。</p></div>
+      </header>
+      <section class="section" id="train-failures" data-nav="失败模式">
+        <div class="fail-grid six">
+          <div class="fail"><b>行为克隆</b><span>只学成功路径，遇到偏差不会恢复；数据越采越像，泛化越差。</span><i>加失败数据与 DAgger 式纠偏</i></div>
+          <div class="fail"><b>协同训练</b><span>配比失衡导致负迁移；动作尺度没统一，学出“平均动作”。</span><i>先统一动作空间，再调配比</i></div>
+          <div class="fail"><b>Sim2real</b><span>视觉/物理 gap 大；真机微调过拟合到几个场景。</span><i>域随机化 + 真机覆盖多样</i></div>
+          <div class="fail"><b>在线 RL</b><span>reward hacking；训练崩；真机上动作危险。</span><i>仿真先行，加安全约束与回滚</i></div>
+          <div class="fail"><b>蒸馏</b><span>多峰能力被压掉，动作保守迟滞；小模型记不住长程。</span><i>保留生成头，分阶段蒸馏</i></div>
+          <div class="fail"><b>世界模型预训练</b><span>预测很准但控制没用；误差在闭环里累积。</span><i>加动作条件与闭环验证</i></div>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">07</span>
+        <div><h2>开放问题</h2><p>训练范式的分歧，比模型结构更大。</p></div>
+      </header>
+      <section class="section" id="train-open" data-nav="开放问题">
+        <ul class="open-list reveal">
+          <li>没有可靠 reward 时，RL 还能不能做？偏好学习与 verifier 是当前的两条路。</li>
+          <li>跨本体数据的“最优配比”存在吗？还是只能按任务试？</li>
+          <li>蒸馏能不能保住多峰？多数小模型最后都变得“保守”。</li>
+          <li>世界模型预训练什么时候真正超过纯 BC？目前证据还不一致。</li>
+          <li>真机 RL 的安全边界在哪？工业场景能不能接受在线试错？</li>
+        </ul>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">08</span>
+        <div><h2>代表工作</h2><p>按训练信号分组，点进去是站内镜像正文。</p></div>
+      </header>
+      <section class="section" id="train-works" data-nav="代表工作">
+        <div class="work-grid">
+          <a class="work" href="library/vla/rt2.html"><b>RT-2</b><span>BC + 网页协同</span></a>
+          <a class="work" href="library/vla/openvla.html"><b>OpenVLA</b><span>BC · 开源基线</span></a>
+          <a class="work" href="library/vla/octo.html"><b>Octo</b><span>多本体协同</span></a>
+          <a class="work" href="library/vla/pi0.html"><b>π0</b><span>跨本体 · 流匹配</span></a>
+          <a class="work" href="library/vla/pi05.html"><b>π0.5</b><span>协同 + 分层</span></a>
+          <a class="work" href="library/vla/groot-n1.html"><b>GR00T N1</b><span>仿真 + 真机</span></a>
+          <a class="work" href="library/vla/simplevla-rl.html"><b>SimpleVLA-RL</b><span>在线 RL</span></a>
+          <a class="work" href="library/vla/rl-token.html"><b>RL Token</b><span>RL 接进 VLA</span></a>
+          <a class="work" href="library/vla/omnivla-rl.html"><b>OmniVLA-RL</b><span>三专家 + RL</span></a>
+          <a class="work" href="library/vla/force-vla.html"><b>FORCE</b><span>强化微调</span></a>
+          <a class="work" href="library/vla/smolvla.html"><b>SmolVLA</b><span>小型高效</span></a>
+          <a class="work" href="library/wam/gr-1.html"><b>GR-1</b><span>视频预训练</span></a>
+        </div>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+
+<script src="assets/data.js?v=2026.11.43"></script>
+<script src="assets/routes.js?v=2026.11.43"></script>
+<script src="assets/papers.js?v=2026.11.43"></script>
+<script src="assets/app.js?v=2026.11.43"></script>
+</body>
+</html>

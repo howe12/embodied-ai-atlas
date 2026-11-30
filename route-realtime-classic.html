@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>怎么做到实时 · 具身智能全景台</title>
+<meta name="description" content="动作块、并行解码、量化编译、异步流水线、少步蒸馏、双系统：六条实时化路线的收益、代价与选型。" />
+<meta name="theme-color" content="#05060a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css?v=2026.11.43" />
+</head>
+<body class="is-booting" data-page="route-realtime">
+<script src="assets/shell.js?v=2026.11.43"></script>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
+  <main class="main" id="main">
+    <header class="page-hero">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><a href="routes.html">路线</a><span>/</span><b>怎么做到实时</b></nav>
+      <h1>怎么做到实时</h1>
+      <p class="page-lead">50Hz 控制 Loop 只有 20ms 预算。模型再强，延迟压不下来就上不了产线。实时化不是“把模型变小”，而是六层手段的组合。</p>
+      <div class="page-meta">
+        <span class="pm"><b>6</b> 条路线</span>
+        <span class="pm"><b>95</b> ms 端到端基线</span>
+        <span class="pm"><b>11</b> 篇代表</span>
+        <span class="pm"><b>6</b> 类失败</span>
+      </div>
+    </header>
+    <div class="page-body">
+      <h2 class="sr-only">实时化路线</h2>
+
+      <header class="block-head">
+        <span class="block-num">01</span>
+        <div><h2>问题与硬约束</h2><p>延迟不是一个数字，是一条链；先看预算花在哪，再决定砍哪一段。</p></div>
+      </header>
+      <section class="section" id="rt-problem" data-nav="问题与约束">
+        <p class="prose reveal">实时性的矛盾在于：<strong>大模型推理是几十到几百毫秒，控制回路是 5–20 毫秒</strong>。你不可能让 VLM 每个控制周期都跑一遍，所以只能在时间（动作块）、token（并行解码）、数值（量化）、系统（异步）、模型（蒸馏）、架构（双系统）六个层面做文章。</p>
+        <div class="driver-grid">
+          <div class="driver"><b>延迟预算</b><span>相机 33ms 已占三分之一；模型推理只剩几十毫秒。</span></div>
+          <div class="driver"><b>控制频率</b><span>灵巧操作 30–50Hz，人形平衡 100–200Hz，周期越短越难。</span></div>
+          <div class="driver"><b>算力功耗</b><span>端侧 Jetson Orin 级别，7B 模型想都别想，1–3B 才现实。</span></div>
+          <div class="driver"><b>反应性</b><span>动作块越长越稳，但块内不响应；这是实时化的核心取舍。</span></div>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">02</span>
+        <div><h2>95ms 花在哪</h2><p>一条典型的 30fps 相机链路；每一段都能压缩，但压缩方式不同。</p></div>
+      </header>
+      <section class="section" id="rt-budget" data-nav="延迟预算">
+        <div class="rt-budget" id="rtBudget"></div>
+        <p class="sub-note reveal">预算数据与 <a class="inline-link" href="models.html#models">技术底座</a> 同源；工业相机 + 硬件触发可把感知段压到 15ms 以内。</p>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">03</span>
+        <div><h2>六条路线</h2><p>按“在哪一层省时间”分，不是按模型分。</p></div>
+      </header>
+      <section class="section" id="rt-branches" data-nav="六条路线">
+        <div class="phase-list">
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">01</span><span class="ph-era">2023–</span><span class="ph-tag">动作块</span></div>
+            <h3>一次预测 N 步，执行完再推理下一次</h3>
+            <p>把推理频率从控制频率里解耦：模型每 N 个周期跑一次，中间开环执行。Diffusion Policy、ACT、π0 都用动作块，是最简单也最有效的第一招。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/diffusion-policy.html">Diffusion Policy</a> · <a class="inline-link" href="library/vla/pi0.html">π0</a></div>
+            <div class="ph-why"><b>代价</b><span>块内不响应外界变化；块边界容易跳变，长块尤其明显。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">02</span><span class="ph-era">2024–</span><span class="ph-tag">并行解码</span></div>
+            <h3>动作 token 一次全出，不逐个自回归</h3>
+            <p>OpenVLA-OFT 用并行解码 + 连续回归头，把推理提速一个量级；FAST 用离散动作分词器配合并行生成。本质是牺牲 token 间的条件依赖换吞吐。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/openvla-oft.html">OpenVLA-OFT</a> · <a class="inline-link" href="library/vla/pi0-fast.html">π0-FAST</a></div>
+            <div class="ph-why"><b>代价</b><span>动作维度间可能不连贯，复杂动作块质量下降。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">03</span><span class="ph-era">2024–</span><span class="ph-tag">量化与编译</span></div>
+            <h3>FP16 → INT8/FP8，图编译 + 算子融合</h3>
+            <p>TensorRT / ONNX Runtime 把视觉编码和动作头编译成融合图，再配合 INT8 校准，端侧常见 2–4× 加速，且不改变模型结构。</p>
+            <div class="ph-model">代表：TensorRT / ONNX Runtime / Jetson 部署链</div>
+            <div class="ph-why"><b>代价</b><span>校准集偏差会让长尾场景抖动；量化误差在灵巧手上更明显。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">04</span><span class="ph-era">2024–2025</span><span class="ph-tag">异步流水线</span></div>
+            <h3>推理与执行重叠，用旧观测算新动作</h3>
+            <p>策略在后台按自己的节奏推理，控制器持续插值执行；Real-Time Chunking 一类方法在块之间做重叠与对齐，把推理延迟藏进执行时间里。</p>
+            <div class="ph-model">代表：RTC / 异步推理框架</div>
+            <div class="ph-why"><b>代价</b><span>观测过期导致时序错位；块切换处需要一致性约束。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">05</span><span class="ph-era">2024–</span><span class="ph-tag">少步蒸馏</span></div>
+            <h3>把 10–100 步去噪压到 1–4 步</h3>
+            <p>扩散/流匹配的推理成本主要在步数；蒸馏到少步、或直接用回归头替代生成头，能把动作头从 14ms 压到 5ms 级别。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/pi0.html">π0</a> 流匹配少步 · <a class="inline-link" href="library/vla/faster.html">FASTER</a></div>
+            <div class="ph-why"><b>代价</b><span>多峰能力最先被压掉；步数太少动作会变粗糙。</span></div>
+          </article>
+          <article class="phase">
+            <div class="ph-top"><span class="ph-num">06</span><span class="ph-era">2024–</span><span class="ph-tag">双系统 / 分层</span></div>
+            <h3>慢思考低频，快执行高频</h3>
+            <p>把语言推理放到 1–10Hz 的 System 2，把动作交给 50–200Hz 的 System 1。Helix 上身 200Hz，GR00T N1 用双系统，Gemini Robotics 把 ER 与 VLA 分开。</p>
+            <div class="ph-model">代表：<a class="inline-link" href="library/vla/helix.html">Helix</a> · <a class="inline-link" href="library/vla/groot-n1.html">GR00T N1</a></div>
+            <div class="ph-why"><b>代价</b><span>接口延迟叠加；两模型的时序对齐比单模型难得多。</span></div>
+          </article>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">04</span>
+        <div><h2>差异矩阵</h2><p>收益与代价都按“相对量级”写；具体数字随硬件和实现浮动。</p></div>
+      </header>
+      <section class="section" id="rt-matrix" data-nav="差异矩阵">
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <thead><tr><th>路线</th><th>加速层</th><th>典型收益</th><th>反应性影响</th><th>质量影响</th><th>难度</th><th>代表</th></tr></thead>
+            <tbody>
+              <tr><td>动作块</td><td>时间</td><td>推理频率降 10–50×</td><td>块内不响应</td><td>边界跳变</td><td>低</td><td>DP / π0</td></tr>
+              <tr><td>并行解码</td><td>token</td><td>约 26×（OFT）</td><td>无</td><td>动作不连贯</td><td>中</td><td>OFT / FAST</td></tr>
+              <tr><td>量化编译</td><td>数值</td><td>2–4×</td><td>无</td><td>长尾抖动</td><td>中</td><td>TensorRT / INT8</td></tr>
+              <tr><td>异步流水线</td><td>系统</td><td>吞吐 1.5–2×</td><td>用旧观测</td><td>时序错位</td><td>高</td><td>RTC</td></tr>
+              <tr><td>少步蒸馏</td><td>模型</td><td>去噪步数降 5–10×</td><td>无</td><td>多峰丢失</td><td>高</td><td>流蒸馏 / FASTER</td></tr>
+              <tr><td>双系统</td><td>架构</td><td>S1 可到 200Hz</td><td>取决于接口</td><td>对齐误差</td><td>高</td><td>Helix / GR00T</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">05</span>
+        <div><h2>怎么选</h2><p>先量预算，再选手段；通常是叠加，不是单选。</p></div>
+      </header>
+      <section class="section" id="rt-choose" data-nav="怎么选">
+        <div class="decision-grid six">
+          <div class="decision"><span>模型大、控制频率高</span><b>动作块 + 并行解码</b><p>先把推理次数和 token 数降下来。</p></div>
+          <div class="decision"><span>端侧算力紧</span><b>量化 + 编译</b><p>不改结构，TensorRT/INT8 先榨一轮。</p></div>
+          <div class="decision"><span>块边界抖动明显</span><b>异步 + 重叠执行</b><p>让推理藏进执行时间，块间对齐。</p></div>
+          <div class="decision"><span>去噪步数多、动作头慢</span><b>少步蒸馏</b><p>把 10 步压到 1–4 步。</p></div>
+          <div class="decision"><span>语言推理 + 高频控制</span><b>双系统</b><p>S2 低频想，S1 高频做。</p></div>
+          <div class="decision"><span>全链路超预算</span><b>先砍感知</b><p>相机 33ms 是最大单段，硬件触发 + 工业相机。</p></div>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">06</span>
+        <div><h2>失败模式</h2><p>实时化踩坑，通常表现为“延迟达标了，但动作变差”。</p></div>
+      </header>
+      <section class="section" id="rt-failures" data-nav="失败模式">
+        <div class="fail-grid six">
+          <div class="fail"><b>动作块</b><span>块内遇到扰动不响应；块边界动作跳变、末端抖动。</span><i>缩短块长，或块间重叠插值</i></div>
+          <div class="fail"><b>并行解码</b><span>动作维度互相矛盾，轨迹不连贯；精细操作先崩。</span><i>保留少量自回归或加一致性损失</i></div>
+          <div class="fail"><b>量化编译</b><span>校准集没覆盖长尾，换光照/物体后抖动。</span><i>扩充校准集，逐层敏感度分析</i></div>
+          <div class="fail"><b>异步流水线</b><span>用 100ms 前的观测算动作，快速运动时时序错位。</span><i>加时间戳对齐与预测补偿</i></div>
+          <div class="fail"><b>少步蒸馏</b><span>多峰被压平，动作变保守；复杂任务成功率下降。</span><i>分阶段蒸馏，保留生成头</i></div>
+          <div class="fail"><b>双系统</b><span>接口延迟叠加；S2 改指令后 S1 整段重算。</span><i>缩小接口带宽，加缓存与平滑</i></div>
+        </div>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">07</span>
+        <div><h2>开放问题</h2><p>延迟与反应性的 Pareto，还没有通用解。</p></div>
+      </header>
+      <section class="section" id="rt-open" data-nav="开放问题">
+        <ul class="open-list reveal">
+          <li>动作块长度与反应延迟的 Pareto 前沿在哪？块越长越稳，越不跟手。</li>
+          <li>异步执行下，如何保证“用旧观测算新动作”的一致性？</li>
+          <li>端侧 7B 模型实时可行吗？还是只能 1–3B + 蒸馏？</li>
+          <li>4bit 量化对灵巧操作的影响，有没有系统结论？</li>
+          <li>事件相机 / 低延迟感知，会不会改写整条延迟预算？</li>
+        </ul>
+      </section>
+
+      <header class="block-head">
+        <span class="block-num">08</span>
+        <div><h2>代表工作</h2><p>按加速层分组，点进去是站内镜像正文。</p></div>
+      </header>
+      <section class="section" id="rt-works" data-nav="代表工作">
+        <div class="work-grid">
+          <a class="work" href="library/vla/diffusion-policy.html"><b>Diffusion Policy</b><span>动作块 · 去噪</span></a>
+          <a class="work" href="library/vla/octo.html"><b>Octo</b><span>动作块 · 多本体</span></a>
+          <a class="work" href="library/vla/pi0.html"><b>π0</b><span>流匹配 · 少步</span></a>
+          <a class="work" href="library/vla/pi05.html"><b>π0.5</b><span>分层 · 高频下层</span></a>
+          <a class="work" href="library/vla/openvla-oft.html"><b>OpenVLA-OFT</b><span>并行解码 · 26×</span></a>
+          <a class="work" href="library/vla/pi0-fast.html"><b>π0-FAST</b><span>离散分词 · 并行</span></a>
+          <a class="work" href="library/vla/faster.html"><b>FASTER</b><span>流匹配实时加速</span></a>
+          <a class="work" href="library/vla/helix.html"><b>Helix</b><span>双系统 · 200Hz</span></a>
+          <a class="work" href="library/vla/groot-n1.html"><b>GR00T N1</b><span>双系统 · DiT</span></a>
+          <a class="work" href="library/vla/smolvla.html"><b>SmolVLA</b><span>小模型 · 端侧</span></a>
+          <a class="work" href="library/vla/tinyvla.html"><b>TinyVLA</b><span>小模型 · 高效</span></a>
+        </div>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+
+<script src="assets/data.js?v=2026.11.43"></script>
+<script src="assets/routes.js?v=2026.11.43"></script>
+<script src="assets/papers.js?v=2026.11.43"></script>
+<script src="assets/app.js?v=2026.11.43"></script>
+</body>
+</html>

@@ -1,40 +1,23 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>动作怎么表示 · 具身智能全景台</title>
-<meta name="description" content="离散 token、连续回归、扩散、流匹配、潜动作：五条动作表示路线的机制、频率、代表工作、代价与选型。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="route-action">
-<script src="assets/shell.js?v=2026.11.43"></script>
-
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero">
-      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><a href="routes.html">路线</a><span>/</span><b>动作表示</b></nav>
-      <h1>动作怎么表示</h1>
-      <p class="page-lead">同一个连续动作，被写成词、回归成向量、去噪成块、流成场、压成潜变量——五种写法决定了频率、精度和多峰表达的上限。</p>
-      <div class="page-meta">
-        <span class="pm"><b>5</b> 条路线</span>
-        <span class="pm"><b>8</b> 个对比维度</span>
-        <span class="pm"><b>11</b> 篇代表</span>
-        <span class="pm"><b>5</b> 类失败</span>
-      </div>
-    </header>
-    <div class="page-body">
-      <h2 class="sr-only">动作表示路线</h2>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动作怎么表示 · 具身智能全景台</title><meta name="description" content="同一个连续动作，被写成词、回归成向量、去噪成块、流成场、压成潜变量——五种写法决定了频率、精度和多峰表达的上限。">
+<link rel="stylesheet" href="assets/pixel/pixel.css"></head>
+<body class="content-body">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">ROUTE / ACTION</p><h1>动作怎么表示</h1><p>同一个连续动作，被写成词、回归成向量、去噪成块、流成场、压成潜变量——五种写法决定了频率、精度和多峰表达的上限。</p><p class="paper-meta">ROUTE 01 · 返回 <a href="routes.html">路线总览</a></p></div>
+  <div class="page-stats"><div><b>5</b>条路线</div><div><b>8</b>个对比维度</div><div><b>11</b>篇代表</div><div><b>5</b>类失败</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#action-problem">问题与硬约束</a><a href="#action-branches">五条路线</a><a href="#action-matrix">差异矩阵</a><a href="#action-choose">怎么选</a><a href="#action-failures">失败模式</a><a href="#action-open">开放问题</a><a href="#action-works">代表工作</a></nav>
+  <article class="paper-legacy">
+      
 
       <header class="block-head">
         <span class="block-num">01</span>
         <div><h2>问题与硬约束</h2><p>不是“选个模型”的问题，是三个物理约束在打架。</p></div>
       </header>
       <section class="section" id="action-problem" data-nav="问题与约束">
-        <p class="prose reveal">机器人控制要求的是 <strong>连续、高频、多峰</strong> 的动作：电机指令是连续量；灵巧操作要 30–50Hz；同一个场景往往有不止一种正确做法。语言模型擅长的是离散、串行、单峰的 token 生成——两者的接口就是“动作表示”。每一次框架更替，本质上都是在换这个接口。</p>
+        <p class="prose">机器人控制要求的是 <strong>连续、高频、多峰</strong> 的动作：电机指令是连续量；灵巧操作要 30–50Hz；同一个场景往往有不止一种正确做法。语言模型擅长的是离散、串行、单峰的 token 生成——两者的接口就是“动作表示”。每一次框架更替，本质上都是在换这个接口。</p>
         <div class="driver-grid">
           <div class="driver"><b>精度</b><span>离散化把连续动作压成有限词表，精细装配先丢分辨率。</span></div>
           <div class="driver"><b>多峰</b><span>一个场景两种做法，回归会平均成中间态，生成式才能保留多解。</span></div>
@@ -92,7 +75,7 @@
         <div><h2>差异矩阵</h2><p>同一组维度横向比，差异才看得出来；频率为量级，随实现浮动。</p></div>
       </header>
       <section class="section" id="action-matrix" data-nav="差异矩阵">
-        <div class="table-wrap reveal">
+        <div class="table-wrap">
           <table class="data-table">
             <thead><tr><th>路线</th><th>输出</th><th>生成方式</th><th>频率</th><th>多峰</th><th>训练信号</th><th>推理成本</th><th>典型失败</th></tr></thead>
             <tbody>
@@ -139,7 +122,7 @@
         <div><h2>开放问题</h2><p>还没有统一答案，也是 2026 年最值得盯的方向。</p></div>
       </header>
       <section class="section" id="action-open" data-nav="开放问题">
-        <ul class="open-list reveal">
+        <ul class="open-list">
           <li>连续生成 + 在线 RL 怎么稳？目前 RL 多在离散或回归头上验证。</li>
           <li>动作块长度与反应延迟的 Pareto 前沿在哪？块越长越稳，但越不跟手。</li>
           <li>跨本体要不要统一动作词表？统一了损失精度，不统一又难迁移。</li>
@@ -168,13 +151,8 @@
         </div>
       </section>
     </div>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-
-<script src="assets/data.js?v=2026.11.43"></script>
-<script src="assets/routes.js?v=2026.11.43"></script>
-<script src="assets/papers.js?v=2026.11.43"></script>
-<script src="assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+    </article>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="assets/pixel/shell.js"></script><script src="assets/pixel/nav.js"></script>
+</body></html>

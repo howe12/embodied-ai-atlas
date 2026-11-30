@@ -17,6 +17,7 @@
   ];
 
   const PAGES = [
+    { id: 'space', file: 'space.html', area: null, title: '空间', sections: [{ id: 'space', t: '3D 空间' }], related: [{ p: 'concepts', why: '概念库' }, { p: 'catalog', why: '全站目录' }] },
     { id: 'catalog', file: 'catalog.html', area: null, title: '目录', sections: [], related: [{ p: 'home', why: '回到总览' }] },
     { id: 'home', file: 'index.html', area: null, title: '总览', sections: [{ id: 'dashboard', t: '仪表总览' }, { id: 'live', t: '最新收录' }, { id: 'chapters', t: '六个领域' }],
       related: [{ p: 'companies', why: '先看产业图谱' }, { p: 'vla', why: '再看技术主线' }] },
@@ -135,7 +136,7 @@
   const navLinks = AREAS.map((a) => {
     const active = page.area === a.id;
     return `<a href="${ROOT}${a.file}"${active ? ' class="is-active" aria-current="true"' : ''}>${a.title}</a>`;
-  }).join('') + `<a href="${ROOT}catalog.html"${page.id === 'catalog' ? ' class="is-active" aria-current="true"' : ''}>目录</a>`;
+  }).join('') + `<a href="${ROOT}space.html"${page.id === 'space' ? ' class="is-active" aria-current="true"' : ''}>空间</a>` + `<a href="${ROOT}catalog.html"${page.id === 'catalog' ? ' class="is-active" aria-current="true"' : ''}>目录</a>`;
 
   const topbarHTML = `
   <header class="topbar" id="topbar">
@@ -334,6 +335,7 @@
       }
     } else {
       html += `<div class="area-label is-current">总览</div>`;
+      html += `<a class="page-link sub${page.id === 'space' ? ' is-active' : ''}" href="${ROOT}space.html"><span class="t">3D 空间</span></a>`;
       html += `<a class="page-link sub${page.id === 'catalog' ? ' is-active' : ''}" href="${ROOT}catalog.html"><span class="t">全站目录</span></a>`;
     }
     html += `<div class="sidenav-sep"></div><a class="page-link${page.id === 'about' ? ' is-active' : ''}" href="${about.file}"><span class="t">更新与维护</span><span class="dots"></span></a>`;

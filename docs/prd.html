@@ -1,0 +1,1308 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>具身智能全景台 · PRD v1.0</title><style>
+:root{--bg:#05060a;--panel:#0a0e17;--ink:#e9edf7;--muted:#9aa4b8;--line:rgba(255,255,255,.1);--accent:#5eead4;--amber:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Inter","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:48px 28px 96px}
+h1{font-size:38px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}h2{font-size:26px;margin:48px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 8px;color:#dfe6f5}h4{font-size:15px;margin:20px 0 6px;color:var(--accent)}
+p,li{color:#cfd6e2}strong{color:#fff}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.14);padding:1px 5px;border-radius:4px}
+pre{background:#070b12;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;line-height:1.55}pre code{background:none;border:0;padding:0;font-size:12.5px;color:#bfe9ff}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:13.5px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:rgba(94,234,212,.06);color:#dff8f2;font-weight:600}
+blockquote{margin:16px 0;padding:10px 16px;border-left:2px solid var(--accent);background:rgba(94,234,212,.05);color:#d7e2ef}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+.meta{color:var(--muted);font-size:12px;margin-bottom:24px}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:24px 0 8px;font-size:13px}
+.toc ul{margin:6px 0 0;padding-left:18px}.toc li{margin:2px 0}
+@media print{body{background:#fff;color:#111}.wrap{max-width:none;padding:0}h2{page-break-after:avoid}pre,table{page-break-inside:avoid}}
+</style></head><body><div class="wrap">
+<div class="meta">具身智能全景台 · 产品需求文档 · v1.0 · 2026-11-30 · 站点 v2026.11.51</div>
+<h1 id="prd">具身智能全景台 · 产品需求文档（PRD）</h1>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档版本</td>
+<td>v1.2</td>
+</tr>
+<tr>
+<td>日期</td>
+<td>2026-11-30</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>方向已定，待设计稿</td>
+</tr>
+<tr>
+<td>站点版本</td>
+<td>v2026.11.51</td>
+</tr>
+<tr>
+<td>读者</td>
+<td>产品/设计 Agent/前端开发</td>
+</tr>
+<tr>
+<td>交付物</td>
+<td>本 PRD + Figma 设计稿 + 可执行验收清单</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="0">0. 一页摘要</h2>
+<p><strong>一句话</strong>：把具身智能的产业、技术路线、论文、数据、评测与概念，组织成一个<strong>可检索、可对照、可吸收</strong>的研究知识库，而不是新闻流。</p>
+<p><strong>当前形态</strong>：24 个静态页面、6 个领域、59 家企业、21 个基准、88 篇论文、32 个概念、83 条解读、5 张吸收卡、248 条动态、372 条归档；零依赖静态站，支持 <code>file://</code> 与 GitHub Pages。</p>
+<p><strong>核心问题</strong>：内容已经够多，但<strong>从“看到一条信息”到“挂到概念上、说清差异”的路径还不够短</strong>；导航、搜索、概念详情、可信度与移动端是下一阶段的主要瓶颈。</p>
+<p><strong>本 PRD 要解决</strong>：
+1. 用多级信息架构把 24 个页面收成 3 层心智模型；
+2. 用统一搜索 + 概念详情页 + 吸收卡流水线，把“知识闭环”做成产品能力；
+3. 给设计 Agent 一份可执行的页面清单、设计 token、线框与验收标准；
+4. 明确技术边界：静态、离线、无构建、3D 可选。</p>
+<p><strong>北极星指标</strong>：每周完成“新素材 → 锚定概念 → 说出差异”闭环的次数（当前仅 5 条吸收卡，目标 60% 新相关素材在 48h 内完成锚定）。</p>
+<hr />
+<h2 id="1">1. 背景与现状</h2>
+<h3 id="11">1.1 产品是什么</h3>
+<p>具身智能全景台（Embodied AI Atlas）是一个<strong>研究型知识库</strong>，服务于“理解一个报道/论文在说什么、提出什么概念、做了什么、是否可信、与我们已知的哪个知识点同族、差异在哪”。</p>
+<p>它不是：
+- 新闻门户（不追求分钟级更新）；
+- 排行榜（不提供官方排名）；
+- 课程平台（不卖课）；
+- 社交产品（不做 UGC 社区）。</p>
+<h3 id="12">1.2 现状盘点</h3>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>内容量</th>
+<th>页面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生态</td>
+<td>59 家企业、9 类本体、10 类任务、4 层验收、4 类部署、12 个开源模型</td>
+<td><code>companies</code> <code>capability</code> <code>models</code> <code>playbook</code></td>
+</tr>
+<tr>
+<td>路线</td>
+<td>8 个问题、41 条路线、关系图</td>
+<td><code>routes</code> <code>route-action</code> <code>route-architecture</code> <code>route-training</code> <code>route-realtime</code> <code>graph</code></td>
+</tr>
+<tr>
+<td>VLA</td>
+<td>55 篇论文</td>
+<td><code>vla</code></td>
+</tr>
+<tr>
+<td>WAM</td>
+<td>33 篇论文</td>
+<td><code>wam</code></td>
+</tr>
+<tr>
+<td>数据与评测</td>
+<td>9 种数据方法、21 个基准、27 条成绩、5 条读表规则</td>
+<td><code>data</code> <code>benchmarks</code> <code>leaderboard</code></td>
+</tr>
+<tr>
+<td>学习</td>
+<td>22 门课程、动态、归档、解读、概念</td>
+<td><code>learn</code> <code>feed</code> <code>archive</code> <code>interpretations</code> <code>concepts</code></td>
+</tr>
+<tr>
+<td>全局</td>
+<td>目录、关于、3D 空间</td>
+<td><code>catalog</code> <code>about</code> <code>space</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>内容流水线现状</strong>：
+- 多源抓取（arXiv/HF/Dev.to/GitHub/公众号/小红书/知乎）→ 正文 → 归档 → 解读队列 → 模型四问 → <code>observations.js</code>；
+- 吸收卡仍以人工为主（5 张），新增 <code>absorb-queue/merge</code> 脚本与 09:20 日更任务；
+- 公众号只取每个号最新一篇；小红书正文多为图片，只能拿标题/标签；
+- 全文仅本地保存，公开站只放摘要/解读。</p>
+<h3 id="13">1.3 诊断</h3>
+<p><strong>优势</strong>
+- 领域覆盖完整，产业—路线—论文—数据—评测—学习形成闭环；
+- 知识框架清晰：L1 条目、L2 主张/证据、L3 概念、L4 关系；
+- 静态、离线、零依赖，部署成本极低；
+- 3D 空间与 HUD 视觉形成辨识度；
+- 已有“吸收卡”这一差异化交互原型。</p>
+<p><strong>问题（按严重度）</strong></p>
+<table>
+<thead>
+<tr>
+<th>严重度</th>
+<th>问题</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>搜索只覆盖标题，找不到正文/概念/企业/基准</td>
+<td>用户只能靠目录翻页</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>概念没有独立详情页，只有卡片与锚点</td>
+<td>无法承载定义、对照、例证、吸收卡、相关页面</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>83 条解读仅 5 条有吸收卡</td>
+<td>“知识闭环”没有规模化</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>数据新鲜度不可见（页面 <code>updatedAt</code> 与新素材脱节）</td>
+<td>用户不知道内容是否可信/最新</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>24 页 + 顶栏 + 侧栏，仍存在“我在哪”的问题</td>
+<td>新用户学习成本高</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>移动端：3D 未优化、侧栏抽屉、表格横向滚动</td>
+<td>手机不可用</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>可信度只有“来源”，缺可复现性/适用范围</td>
+<td>“真实性”无法判断</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>设计语言在快速迭代后不统一（青色多版本、卡片/芯片样式多）</td>
+<td>视觉噪声</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>无学习路径、无复习、无收藏/进度</td>
+<td>不能支持长期学习</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>无管理界面，流水线靠脚本与人工</td>
+<td>维护成本高</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14">1.4 用户与场景</h3>
+<table>
+<thead>
+<tr>
+<th>用户</th>
+<th>场景</th>
+<th>关键任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研究者（核心）</td>
+<td>看到一篇新论文/推文</td>
+<td>判断它改了什么、和已知概念什么关系、是否可信</td>
+</tr>
+<tr>
+<td>团队新成员</td>
+<td>入职/转方向</td>
+<td>30 分钟内建立领域地图，知道先看哪 10 个页面</td>
+</tr>
+<tr>
+<td>外部读者</td>
+<td>搜索某个公司/概念</td>
+<td>快速找到定义、代表工作、对比路线</td>
+</tr>
+<tr>
+<td>维护者（你）</td>
+<td>每日更新</td>
+<td>审核候选、补吸收卡、修正概念</td>
+</tr>
+</tbody>
+</table>
+<p><strong>JTBD</strong>：
+- 当我看到一条具身智能信息时，我想在 2 分钟内知道它属于哪个概念、改了什么假设、是否值得深读。
+- 当我要向别人解释一个概念时，我想有一页能直接展示定义、对照、代表工作和常见误解。
+- 当我要判断一条信息是否可信时，我想看到来源、可复现性、适用范围，而不是一个“真实/虚假”标签。</p>
+<hr />
+<h2 id="2">2. 定位与目标</h2>
+<h3 id="21">2.1 定位</h3>
+<blockquote>
+<p><strong>具身智能的全景研究台</strong>：从产业图谱到论文细节，从概念定义到差异归因，帮助你把碎片信息挂到一张可复用的知识网上。</p>
+</blockquote>
+<h3 id="22">2.2 目标与非目标</h3>
+<p><strong>12 个月目标</strong>
+1. 概念从 32 → 50，形成 6 层稳定分类；
+2. 新相关素材 48h 内 60% 完成概念锚定与吸收卡；
+3. 统一搜索覆盖 6 类实体，首屏 1 次输入即可命中；
+4. 移动端可用：360px 无横向滚动，3D 可降级；
+5. 每条解读带来源/可复现性/适用范围三档可信度。</p>
+<p><strong>非目标</strong>
+- 不做实时新闻流；
+- 不做官方排行榜；
+- 不做用户注册/评论；
+- 不为 3D 牺牲可读性；
+- 不引入重型框架/构建链（保持静态）。</p>
+<h3 id="23">2.3 成功指标</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>指标</th>
+<th>目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>内容</td>
+<td>新相关素材 48h 吸收率</td>
+<td>≥60%</td>
+</tr>
+<tr>
+<td>内容</td>
+<td>概念覆盖率（解读带 anchor）</td>
+<td>≥70%</td>
+</tr>
+<tr>
+<td>质量</td>
+<td>站内 404</td>
+<td>0</td>
+</tr>
+<tr>
+<td>质量</td>
+<td>失效/过期数据标注</td>
+<td>100% 有“最后复核”</td>
+</tr>
+<tr>
+<td>体验</td>
+<td>搜索成功率（点击结果/搜索）</td>
+<td>≥50%</td>
+</tr>
+<tr>
+<td>体验</td>
+<td>概念页 → 吸收卡点击率</td>
+<td>≥25%</td>
+</tr>
+<tr>
+<td>性能</td>
+<td>LCP（4G）</td>
+<td>&lt;2.0s</td>
+</tr>
+<tr>
+<td>性能</td>
+<td>初始 JS（gzip，不含 3D）</td>
+<td>&lt;120KB</td>
+</tr>
+<tr>
+<td>无障碍</td>
+<td>WCAG 2.1 AA 关键项</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>静态站无账号体系，指标以隐私友好的聚合事件为准（可选 Plausible/Umami；不采集个人身份）。</p>
+</blockquote>
+<hr />
+<h2 id="3">3. 设计原则</h2>
+<ol>
+<li><strong>先读后炫</strong>：信息密度优先，3D/动效只做“空间感”，不遮挡正文。</li>
+<li><strong>2D 是主视图，3D 是探索模式</strong>：任何 3D 内容都有 2D 等价路径。</li>
+<li><strong>一屏一个主张</strong>：每页首屏回答“这是什么、为什么看、从哪开始”。</li>
+<li><strong>概念是骨架</strong>：所有素材最终要能挂到概念上；挂不上就进候选，不硬塞。</li>
+<li><strong>差异优先于定义</strong>：概念页必须回答“和谁像、哪里不同、为什么”。</li>
+<li><strong>可信度分维</strong>：来源、可复现性、适用范围分开呈现，不给单一“真实分”。</li>
+<li><strong>渐进披露</strong>：目录 → 页面 → 小节 → 实体 → 关系，逐层展开。</li>
+<li><strong>可离线</strong>：核心内容不依赖网络与后端；3D 失败自动回退。</li>
+<li><strong>克制动效</strong>：120/200/320ms 三档；尊重 <code>prefers-reduced-motion</code>。</li>
+<li><strong>可维护</strong>：数据与渲染分离；新增页面/概念不改渲染代码。</li>
+</ol>
+<hr />
+<h2 id="4">4. 多级信息架构</h2>
+<h3 id="41">4.1 四级模型</h3>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>内容</th>
+<th>载体</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0 领域</td>
+<td>6 个大类</td>
+<td>顶栏</td>
+<td>生态 / 路线 / VLA / WAM / 数据与评测 / 学习</td>
+</tr>
+<tr>
+<td>L1 页面</td>
+<td>24 个页面</td>
+<td>侧栏/目录</td>
+<td>企业图谱、路线总览</td>
+</tr>
+<tr>
+<td>L2 小节</td>
+<td>页面内锚点</td>
+<td>侧栏子链接</td>
+<td>“本体形态”“验收四层”</td>
+</tr>
+<tr>
+<td>L3 实体</td>
+<td>企业/论文/概念/基准/模型/解读</td>
+<td>卡片/表格/详情</td>
+<td>概念 <code>c-wam</code></td>
+</tr>
+<tr>
+<td>L4 关系</td>
+<td>对照/同族/差异/因果/演化</td>
+<td>吸收卡/关系图/3D 边</td>
+<td>“流匹配 vs 扩散策略”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>跨层能力</strong>：搜索、关系图、3D 空间、归档、动态、解读、概念库。</p>
+<h3 id="42-v126-8-hub">4.2 站点地图（v1.2：6 个场所 + 8 个上游 hub）</h3>
+<pre><code>首页（像素桌面）
+├─ 基础与上游（打开后是 8 个 hub 文件夹）
+│  ├─ 大模型与多模态（LLM/VLM）
+│  ├─ 生成与视频模型
+│  ├─ Agent 与工具使用
+│  ├─ 强化学习与决策
+│  ├─ 世界模型
+│  ├─ 算力与基础设施
+│  ├─ AI 安全与对齐
+│  └─ AGI 与智能边界
+├─ 具身技术
+│  ├─ 本体与硬件（第一位）
+│  ├─ 感知与定位
+│  ├─ 动作与控制
+│  ├─ VLA
+│  ├─ WAM
+│  ├─ 仿真与数据闭环
+│  └─ 路线图（原 routes / route-*）
+├─ 数据与评测
+│  ├─ 数据采集与配比
+│  ├─ 基准
+│  └─ 成绩榜
+├─ 工程与落地（暂一页四节）
+│  ├─ 系统集成
+│  ├─ 实时与部署
+│  ├─ 安全与可靠性
+│  └─ 成本与运维
+├─ 产业与生态
+│  ├─ 企业图谱
+│  ├─ 任务与场景
+│  ├─ 供应链
+│  └─ 政策与人才
+├─ 学习
+│  ├─ 学习路径（含课程资源）
+│  ├─ 概念库
+│  └─ 解读与吸收
+└─ 工具：更新（动态+归档）/ 空间 / 目录 / 关于
+</code></pre>
+<p><strong>为什么是 6 个场所</strong>：首页必须代表全站，而不是“上游专区”；8 个 hub 是「基础与上游」的内部层级，不是一级入口。</p>
+<h3 id="43-v12">4.3 页面职责（v1.2）</h3>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>页面</th>
+<th>首屏必须回答</th>
+<th>主 CTA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0</td>
+<td>首页桌面</td>
+<td>这个站有哪 6 个场所、从哪进</td>
+<td>打开「基础与上游」</td>
+</tr>
+<tr>
+<td>L0</td>
+<td>基础与上游</td>
+<td>8 个 hub 分别是什么、与具身什么关系</td>
+<td>打开一个 hub</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>具身技术</td>
+<td>身体、感知、动作、VLA/WAM 怎么串</td>
+<td>先看「本体与硬件」</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>数据与评测</td>
+<td>数据从哪来、怎么评、别混用什么</td>
+<td>看读表规则</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>工程与落地</td>
+<td>集成/实时/安全/成本四问</td>
+<td>看部署约束</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>产业与生态</td>
+<td>谁在做、卡在哪</td>
+<td>看企业图谱</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>学习</td>
+<td>从 0 到读论文的路径</td>
+<td>开始路径</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>概念库/解读/动态/归档</td>
+<td>具体概念、素材、时间线</td>
+<td>打开条目</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-schema">4.4 实体与关系（知识 schema）</h3>
+<pre><code class="language-text">Concept { id, name, en, layer, def, problem, contrast[], examples[] }
+Observation { url, title, source, date, group, fourQuestions{what, claim, method, truth}, credibility{source, reproducibility, scope} }
+Absorption { url, anchor[conceptId], same, delta, cause, transferable, evidence }
+Page { id, title, area, sections[], related[] }
+Company { name, region, form, task, stack, model }
+Benchmark { name, metric, dataset, protocol, caveat }
+</code></pre>
+<p><strong>关系类型</strong>：同族（same）、对照（contrast）、差异（delta）、因果（cause）、演化（evolution）、可迁移（transfer）。</p>
+<h3 id="45-url">4.5 URL / 锚点 / 筛选约定</h3>
+<ul>
+<li>页面：<code>/concepts.html</code>、<code>/space.html</code>（静态文件，保留 <code>file://</code> 可用）；</li>
+<li>概念锚点：<code>#c-&lt;id&gt;</code>；解读锚点：<code>#o-&lt;urlHash&gt;</code>；</li>
+<li>概念筛选：<code>interpretations.html?concept=&lt;id&gt;</code>；</li>
+<li>3D 直达：<code>space.html?view=map#map</code>；</li>
+<li>所有筛选状态尽量可分享（URL 参数），不要只存内存。</li>
+</ul>
+<hr />
+<h2 id="5">5. 功能需求</h2>
+<h3 id="51">5.1 优先级总表</h3>
+<table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>需求</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>统一搜索</td>
+<td>页面/概念/解读/论文/企业/基准 6 类实体</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>概念详情页</td>
+<td>定义/问题/对照/例证/吸收卡/相关页面</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>吸收卡流水线</td>
+<td>自动生成 + 人工复核 + 覆盖率看板</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>新鲜度标注</td>
+<td>每页/每条显示最后复核与来源状态</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>可信度三维</td>
+<td>来源/可复现性/适用范围</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>移动端基础</td>
+<td>导航、表格、3D 降级</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>学习路径</td>
+<td>从 0 到能读论文的 6 站路径</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>复习队列</td>
+<td>吸收卡间隔复习</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>数据流水线状态页</td>
+<td>今天抓了多少、失败多少、待审多少</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>3D 增强</td>
+<td>边高亮、移动端简化、搜索聚焦</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>语义搜索</td>
+<td>向量/嵌入，离线索引</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>管理界面</td>
+<td>候选概念/解读审核</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>导出/分享</td>
+<td>概念卡图片、Markdown</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52">5.2 模块需求</h3>
+<h4 id="521-p0">5.2.1 总览（P0）</h4>
+<ul>
+<li>首屏：一句话定位 + 3 个入口（空间/概念/动态）+ 今日更新数；</li>
+<li>仪表：企业/论文/概念/解读/吸收卡/动态 6 个数字，点击进入对应页；</li>
+<li>最新收录：12 条，显示渠道、标题、时间、是否有解读/吸收；</li>
+<li>3D 预览：懒加载，失败回退静态图/目录；</li>
+<li><strong>验收</strong>：首屏 1.5s 内可读；3D 不阻塞 LCP。</li>
+</ul>
+<h4 id="522-p0">5.2.2 概念库（P0）</h4>
+<ul>
+<li>6 层分组；筛选 chips 显示“显示 N / 32”；</li>
+<li>列表/思维导图/3D 三种视图；</li>
+<li>卡片：名称、英文、层、定义一句、对照 2 个、吸收卡数；</li>
+<li>点击卡片 → <strong>概念详情页</strong>（新增），不是只展开；</li>
+<li><strong>验收</strong>：筛选后卡片可见（opacity/高度），URL 可分享，返回保留筛选。</li>
+</ul>
+<h4 id="523-p0-concepthtmlid-conceptsidhtml">5.2.3 概念详情页（P0，新增 <code>concept.html?id=</code> 或 <code>concepts/&lt;id&gt;.html</code>）</h4>
+<p>必须包含：
+1. 定义（一句话 + 一段）；
+2. 根本问题；
+3. 与 2–4 个概念的对照表（同族/差异/代价）；
+4. 代表工作（论文/公司/基准）；
+5. 吸收卡列表（按时间/相关度）；
+6. 相关页面（路线/数据/评测）；
+7. 常见误解（可选）；
+8. 最后复核日期与维护者。</p>
+<h4 id="524-p0">5.2.4 解读与吸收（P0）</h4>
+<ul>
+<li>解读卡：四问（是什么/主张/怎么做/真实性）+ 来源 + 可信度三维；</li>
+<li>吸收卡：<code>same/delta/cause/transferable/evidence</code>，锚定 1–3 个概念；</li>
+<li>筛选：按层/概念/来源/是否有吸收；</li>
+<li>空状态：若无吸收，显示“待锚定”，可一键加入候选；</li>
+<li><strong>验收</strong>：每条解读最多 1 次点击到达概念详情；吸收卡锚点可跳转。</li>
+</ul>
+<h4 id="525-p0p1">5.2.5 动态与归档（P0/P1）</h4>
+<ul>
+<li>动态：按渠道分组，显示“新/已解读/已吸收”徽标；</li>
+<li>归档：日期选择、前后一天、渠道筛选、搜索；</li>
+<li>过期提示：公众号登录过期/小红书抓取失败时，页面显示“数据可能过期”；</li>
+<li><strong>验收</strong>：日期切换不刷新页面；URL 带日期可分享。</li>
+</ul>
+<h4 id="526-p0">5.2.6 搜索（P0）</h4>
+<ul>
+<li>入口：顶栏 <code>⌘K</code> / <code>/</code>；</li>
+<li>范围：页面、概念、解读、论文、企业、基准；</li>
+<li>结果分组、键盘上下/回车、最近搜索；</li>
+<li>空结果给“去目录/去概念库”；</li>
+<li><strong>验收</strong>：输入“流匹配”首条为概念；输入公司名首条为企业；Esc 关闭并还原焦点。</li>
+</ul>
+<h4 id="527-p1">5.2.7 空间（P1）</h4>
+<ul>
+<li>站点级 3D：6 领域 → 页面 → 概念；HUD、流动光点、刻度环、雷达、开机汇聚；</li>
+<li>交互：拖拽/滚轮/悬停/点击飞行/搜索/聚焦/重置；</li>
+<li>移动端：节点减半、关闭粒子、或直接 2D 回退；</li>
+<li><strong>验收</strong>：WebGL 不可用显示回退；桌面 60fps，移动 30fps 或降级；键盘可切换节点。</li>
+</ul>
+<h4 id="528-p2">5.2.8 目录/关于（P2）</h4>
+<ul>
+<li>目录：按领域分组的 24 个入口 + 一句说明；</li>
+<li>关于：来源、方法、更新节奏、免责声明、联系方式。</li>
+</ul>
+<h3 id="53">5.3 内容流水线需求</h3>
+<pre><code class="language-text">抓取 → 正文 → 归档 → 四问 → 锚定 → 吸收 → 合并 → 构建 → 发布
+</code></pre>
+<ul>
+<li>每日 08:00 抓取；08:40 四问；09:20 吸收；</li>
+<li>每条新素材：URL 去重、来源、日期、正文长度；</li>
+<li>模型输出必须 JSON schema 校验；失败进重试队列；</li>
+<li>人工复核：候选概念/低置信锚点；</li>
+<li>公开站只放摘要/解读；全文与 cookie 留在本地；</li>
+<li><strong>验收</strong>：每日运行 &lt;30min；重复率 0；失败有日志与页面提示。</li>
+</ul>
+<hr />
+<h2 id="6">6. 技术方案</h2>
+<h3 id="61">6.1 约束</h3>
+<ul>
+<li>纯静态、零运行时依赖、无构建步骤；</li>
+<li>必须支持 <code>file://</code> 打开与 GitHub Pages；</li>
+<li>数据与渲染分离；新增内容不改渲染代码；</li>
+<li>3D 仅按页懒加载；</li>
+<li>不引入后端/数据库（本地流水线除外）。</li>
+</ul>
+<h3 id="62">6.2 架构</h3>
+<pre><code>[数据源] arXiv/HF/Dev.to/GitHub/公众号/小红书/知乎
+      │  scripts/fetch-*.py|mjs
+      ▼
+[本地内容库] data/contents/*.txt + contents.json + archive.db(FTS5)
+      │  observe-queue / observe-merge / absorb-queue / absorb-merge
+      ▼
+[静态数据模块] assets/data.js papers.js routes.js observations.js absorption.js concepts.js feed.js archive.js
+      │
+      ▼
+[渲染层] shell.js（导航/主题/骨架/搜索） + app.js（页面模块） + space.js（3D，懒加载）
+      │
+      ▼
+[部署] GitHub Pages（main 分支）+ dist zip
+</code></pre>
+<h3 id="63">6.3 数据模型（关键字段）</h3>
+<pre><code class="language-js">// concepts.js
+{ id, name, en, layer, def, problem, contrast: [id], examples: [{t, href}] }
+
+// observations.js
+{ url, title, source, date, group, what, claim, method, truth,
+  credibility: { source: 'primary|secondary|social', reproducibility: 'code|protocol|none', scope: 'lab|product|claim' } }
+
+// absorption.js
+{ [url]: { anchor: [conceptId], same, delta, cause, transferable, evidence } }
+</code></pre>
+<h3 id="64">6.4 搜索方案</h3>
+<ul>
+<li>构建期生成 <code>assets/search-index.json</code>：<code>{id,type,title,text,url,concept}</code>；</li>
+<li>前端轻量倒排/前缀匹配（不引第三方，或 vendored Fuse.js &lt;20KB）；</li>
+<li>权重：标题 &gt; 概念名 &gt; 正文摘要 &gt; 标签；</li>
+<li>后续可升级为本地嵌入（Transformers.js）但不在 P0。</li>
+</ul>
+<h3 id="65-3d">6.5 3D 方案</h3>
+<ul>
+<li>Three.js r128 UMD 本地化（590KB），仅 <code>space.html</code> 与首页预览懒加载；</li>
+<li>程序化几何、无外部模型/贴图；HUD/粒子/雷达均为代码生成；</li>
+<li>渲染：<code>antialias</code>、<code>pixelRatio≤2</code>、雾、加色混合；</li>
+<li>降级：<code>WebGL</code> 失败 → 2D 目录/概念库；</li>
+<li>移动：节点减半、关闭粒子/雷达、或默认 2D。</li>
+</ul>
+<h3 id="66">6.6 性能预算</h3>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>预算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTML</td>
+<td>&lt;30KB/页</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>&lt;80KB（gzip）</td>
+</tr>
+<tr>
+<td>初始 JS</td>
+<td>&lt;120KB（gzip，不含 3D）</td>
+</tr>
+<tr>
+<td>3D 包</td>
+<td>&lt;650KB，懒加载</td>
+</tr>
+<tr>
+<td>LCP</td>
+<td>&lt;2.0s（4G）</td>
+</tr>
+<tr>
+<td>CLS</td>
+<td>&lt;0.1</td>
+</tr>
+<tr>
+<td>长任务</td>
+<td>&lt;200ms</td>
+</tr>
+</tbody>
+</table>
+<h3 id="67">6.7 部署与运维</h3>
+<ul>
+<li>GitHub Pages（main，legacy build）；推送后 30–40s 生效；</li>
+<li>本地预览：<code>python3 -m http.server 8137</code>；</li>
+<li>每日 cron：<code>scripts/daily-update.sh</code>；</li>
+<li>失败告警：日志 + feed 页状态条（P1）；</li>
+<li>安全：不提交全文/cookie/DB；<code>.gitignore</code> 覆盖 <code>data/contents/</code>、<code>*.db</code>、queue 文件；</li>
+<li>法律：<code>library/</code> 为上游镜像，公开前需确认授权；否则改为外链。</li>
+</ul>
+<hr />
+<h2 id="7">7. 设计系统与设计稿</h2>
+<h3 id="71">7.1 品牌与语气</h3>
+<ul>
+<li>名称：具身智能全景台 / Embodied AI Atlas；</li>
+<li>关键词：研究台、蓝图、HUD、冷静、克制、可读；</li>
+<li>语气：结论先行、少形容词、给证据与口径；</li>
+<li>视觉母题：深空蓝黑 + 青色数据线 + 琥珀强调 + 细网格/扫描线。</li>
+</ul>
+<h3 id="72-design-tokens">7.2 Design tokens（现状 + 建议统一）</h3>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>现值</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bg</code></td>
+<td><code>#05060a</code></td>
+<td>保留</td>
+</tr>
+<tr>
+<td><code>--ink</code></td>
+<td><code>#e9edf7</code></td>
+<td>保留</td>
+</tr>
+<tr>
+<td><code>--muted</code></td>
+<td><code>#8a93aa</code></td>
+<td>保留</td>
+</tr>
+<tr>
+<td><code>--accent</code></td>
+<td><code>#5eead4</code></td>
+<td><strong>统一主青</strong>（正文链接/按钮）</td>
+</tr>
+<tr>
+<td><code>--accent-3d</code></td>
+<td><code>#5be9ff</code> / 历史 <code>#22d3ee</code></td>
+<td>3D 专用，勿混用</td>
+</tr>
+<tr>
+<td><code>--amber</code></td>
+<td><code>#fbbf24</code></td>
+<td>选中/警示</td>
+</tr>
+<tr>
+<td><code>--line</code></td>
+<td><code>rgba(255,255,255,.09)</code></td>
+<td>保留</td>
+</tr>
+<tr>
+<td>圆角</td>
+<td>10/16/22/28</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>间距</td>
+<td>4/8/12/16/24/32/48</td>
+<td>明确 8pt 体系</td>
+</tr>
+</tbody>
+</table>
+<p><strong>问题</strong>：站内存在 <code>#22d3ee</code>、<code>#5eead4</code>、<code>#36e6ff</code>、<code>#5be9ff</code> 多种青，需在 Figma 里收敛为 2 个（正文青/3D 青）。</p>
+<h3 id="73">7.3 布局与栅格</h3>
+<ul>
+<li>顶栏 64px；侧栏 268px；内容最大 1180px；</li>
+<li>12 列栅格，gutter 24px；移动 4 列，gutter 16px；</li>
+<li>断点：360 / 768 / 1024 / 1440；</li>
+<li>阅读宽度：正文 68–76ch；表格允许横向滚动但首列固定。</li>
+</ul>
+<h3 id="74">7.4 字体与层级</h3>
+<ul>
+<li>正文：Inter / Noto Sans SC（系统回退）；</li>
+<li>等宽：JetBrains Mono；</li>
+<li>标题：H1 48/56、H2 28/36、H3 18/26、正文 14/24、注释 11/18；</li>
+<li>数字/标签用 mono，正文不用全大写。</li>
+</ul>
+<h3 id="75">7.5 组件清单</h3>
+<p>顶栏、侧栏、面包屑、页面 Hero、统计卡、筛选 chips、实体卡、表格、分页器、搜索面板、抽屉/浮层、空状态、加载骨架、错误条、HUD 角标、节点标签、吸收卡、概念对照表、可信度徽标、页脚。</p>
+<p>每个组件需有：默认/hover/focus/active/disabled/loading/empty/error 状态；键盘可达。</p>
+<h3 id="76">7.6 页面线框（设计稿要求）</h3>
+<h4 id="a-1440">A. 总览（1440）</h4>
+<pre><code>┌ Topbar 64 ───────────────────────────────────────────────┐
+│ Logo   生态 路线 VLA WAM 数据与评测 学习   空间 目录  ⌘K │
+├ Sidebar 268 ─┬ Main 1180 ────────────────────────────────┤
+│ 总览         │ H1 具身智能全景台            [v2026.11.51]│
+│ 目录         │ 一句话定位 / 两个 CTA                     │
+│ 生态         │ ┌ 6 个数字卡 ───────────────────────────┐ │
+│  企业图谱    │ └───────────────────────────────────────┘ │
+│  ...         │ 3D 预览（懒加载，失败回退）               │
+│              │ 最新收录 12 行（渠道/标题/解读/吸收）     │
+└──────────────┴───────────────────────────────────────────┘
+</code></pre>
+<h4 id="b-1440">B. 概念库（1440）</h4>
+<pre><code>H1 概念库   [32 概念][6 层][5 吸收]
+[全部][感知][动作][模型][数据][评测][系统]      [列表|导图|3D]  显示 32/32
+┌ 卡片 3×N ────────────────────────────────────────────────┐
+│ 层标签  名称 EN                        N 张吸收卡 →      │
+│ 定义一句                                                  │
+│ 根本问题：……                                              │
+│ 对照：A · B                                               │
+└──────────────────────────────────────────────────────────┘
+</code></pre>
+<h4 id="c-1440">C. 概念详情（新增，1440）</h4>
+<pre><code>面包屑 概念库 / 世界-动作模型
+H1 世界-动作模型  WAM             [层: 模型组织] [复核 11-30]
+一句话定义
+┌ 左 70% ────────────────────────┐ ┌ 右 30% ─────────────┐
+│ 根本问题                        │ │ 对照概念             │
+│ 对照表（同族/差异/代价）        │ │ 代表工作             │
+│ 吸收卡列表                      │ │ 相关页面             │
+│ 常见误解                        │ │ 维护信息             │
+└─────────────────────────────────┘ └─────────────────────┘
+</code></pre>
+<h4 id="d-1440">D. 解读库（1440）</h4>
+<pre><code>筛选：[全部层][有吸收][来源]                    搜索
+┌ 解读卡 ────────────────────────────────────────────────┐
+│ 来源 · 日期 · 可信度[一手/可复现/实验室]                 │
+│ 标题                                                    │
+│ 四问：是什么 / 主张 / 怎么做 / 真实性                    │
+│ 吸收：同族 · 差异 · 归因 · 可迁移        [查看概念 →]   │
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+<h4 id="e-1440">E. 空间（1440）</h4>
+<pre><code>[搜索节点…] [重置] [标签] [2D 概念库]        拖动旋转…
+┌ 画布 100% ──────────────────────────────┬ 详情栏 320 ──┐
+│ HUD 四角 + 刻度 + NODES/EDGES            │ 概念/页面    │
+│ 节点/光环/流动光点/雷达/刻度环           │ 相邻/吸收卡  │
+└──────────────────────────────────────────┴──────────────┘
+</code></pre>
+<h4 id="f-390">F. 移动端（390）</h4>
+<ul>
+<li>顶栏压缩为 Logo + 菜单 + 搜索；</li>
+<li>侧栏抽屉，当前领域手风琴；</li>
+<li>表格转卡片；3D 默认 2D，提供“尝试 3D”；</li>
+<li>触控目标 ≥44px；底部安全区。</li>
+</ul>
+<h3 id="77">7.7 动效与状态</h3>
+<ul>
+<li>时长：120（hover）/200（展开）/320（页面/飞行）；</li>
+<li>缓动：<code>cubic-bezier(.2,.7,.2,1)</code>；</li>
+<li>骨架屏：结构匹配真实布局，避免 CLS；</li>
+<li>空状态：一句解释 + 一个动作；</li>
+<li>错误：就地提示 + 重试，不用 alert；</li>
+<li><code>prefers-reduced-motion</code> 时关闭飞行/粒子。</li>
+</ul>
+<h3 id="78">7.8 无障碍</h3>
+<ul>
+<li>对比度：正文 ≥4.5:1，大字 ≥3:1；</li>
+<li>键盘：Tab 顺序、Esc 关闭、焦点可见；</li>
+<li>Canvas：提供文本替代与 2D 链接；</li>
+<li>图表：表格化数据；</li>
+<li>语言：<code>lang="zh-CN"</code>；标题层级不跳级。</li>
+</ul>
+<h3 id="79-agent">7.9 给设计 Agent 的交付清单</h3>
+<p>请提供：
+1. Figma 文件：<strong>8 个画板</strong>（总览桌面/移动、概念库、概念详情、解读、动态、归档、空间、搜索浮层）；
+2. 组件库：上述 20 个组件的 8 态；
+3. Token JSON（颜色/字号/间距/圆角/阴影）；
+4. 交互说明：筛选、搜索、3D 聚焦、空/错/加载；
+5. 响应式标注：1440 / 1024 / 390；
+6. 一页“设计决策”说明：为什么这样排、取舍是什么；
+7. 不要使用外部图片/复杂插画；视觉靠排版、线条、网格、光效。</p>
+<p><strong>约束</strong>：不改变现有 IA 的 6 领域与 24 页；新增概念详情页可作为第 25 页；不引入重资产；暗色为主，保留 calm 模式。</p>
+<hr />
+<h2 id="8">8. 验收标准</h2>
+<h3 id="81-givenwhenthen">8.1 功能验收（Given/When/Then）</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>场景</th>
+<th>通过标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>概念库筛选“感知与定位”</td>
+<td>显示 3 张卡，计数“3/32”，自动滚动到结果</td>
+</tr>
+<tr>
+<td>2</td>
+<td>打开 <code>concepts.html#c-wam</code></td>
+<td>页面滚动到该卡，高亮可见</td>
+</tr>
+<tr>
+<td>3</td>
+<td>概念卡点“N 张吸收卡”</td>
+<td>跳转解读库并只显示该概念的解读</td>
+</tr>
+<tr>
+<td>4</td>
+<td>搜索“流匹配”</td>
+<td>首条为概念，回车打开概念详情</td>
+</tr>
+<tr>
+<td>5</td>
+<td>搜索公司名</td>
+<td>首条为企业，回车打开企业卡</td>
+</tr>
+<tr>
+<td>6</td>
+<td>解读筛选“有吸收”</td>
+<td>仅显示有吸收卡的条目</td>
+</tr>
+<tr>
+<td>7</td>
+<td>归档切日期</td>
+<td>表格更新，URL 可分享，不刷新整页</td>
+</tr>
+<tr>
+<td>8</td>
+<td>空间 WebGL 失败</td>
+<td>显示回退与 2D 链接，不白屏</td>
+</tr>
+<tr>
+<td>9</td>
+<td>空间搜索“双系统”</td>
+<td>相机飞行、节点聚焦、详情栏打开</td>
+</tr>
+<tr>
+<td>10</td>
+<td>移动端 360px</td>
+<td>无横向滚动，导航可开合</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82">8.2 内容与数据</h3>
+<ul>
+<li>每条解读有 <code>source</code>、<code>date</code>、<code>credibility</code> 三字段；</li>
+<li>每条吸收卡 <code>anchor</code> 至少 1 个有效概念 id；</li>
+<li>页面/条目显示“最后复核”；</li>
+<li>站内链接 0 404（构建期检查）；</li>
+<li>重复 URL 0（按规范化 URL 去重）；</li>
+<li>过期数据有可见提示（公众号/小红书）。</li>
+</ul>
+<h3 id="83-lighthouse-4g">8.3 性能（Lighthouse 移动，4G 模拟）</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>≥85</td>
+</tr>
+<tr>
+<td>LCP</td>
+<td>&lt;2.0s</td>
+</tr>
+<tr>
+<td>CLS</td>
+<td>&lt;0.1</td>
+</tr>
+<tr>
+<td>TBT</td>
+<td>&lt;200ms</td>
+</tr>
+<tr>
+<td>初始 JS</td>
+<td>&lt;120KB gzip</td>
+</tr>
+<tr>
+<td>3D 首帧</td>
+<td>&lt;2.5s（点击后）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="84">8.4 兼容与离线</h3>
+<ul>
+<li>Chrome/Safari/Firefox 最近 2 版；</li>
+<li><code>file://</code> 打开首页、概念库、解读库可用；</li>
+<li>断网后已加载页面可读；3D 失败有回退；</li>
+<li>GitHub Pages 部署 60s 内生效。</li>
+</ul>
+<h3 id="85">8.5 无障碍</h3>
+<ul>
+<li>axe 扫描 0 critical；</li>
+<li>全站键盘可达；</li>
+<li>对比度达标；</li>
+<li><code>prefers-reduced-motion</code> 生效。</li>
+</ul>
+<h3 id="86-3d">8.6 3D 专项</h3>
+<ul>
+<li>桌面 60fps（59 节点/83 边）；</li>
+<li>移动 30fps 或自动降级；</li>
+<li>标签不重叠、不越界（抽检 10 个视角）；</li>
+<li>选中态明确（光环 + 其余压暗）；</li>
+<li>2D 等价路径可达所有概念。</li>
+</ul>
+<h3 id="87-dod">8.7 发布 DoD</h3>
+<ul>
+<li>版本号 + changelog；</li>
+<li>构建 zip 成功；</li>
+<li>部署后 3 个核心页烟测通过；</li>
+<li>截图归档（desktop/mobile）；</li>
+<li>设计稿与实现差异记录。</li>
+</ul>
+<hr />
+<h2 id="9">9. 路线图与协作</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>内容</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 设计</td>
+<td>本 PRD + Figma 8 画板 + token</td>
+<td>设计稿评审通过</td>
+</tr>
+<tr>
+<td>P1 基础</td>
+<td>统一搜索、概念详情页、新鲜度、移动导航</td>
+<td>v2026.12</td>
+</tr>
+<tr>
+<td>P2 闭环</td>
+<td>吸收卡流水线、可信度三维、复习队列</td>
+<td>v2027.01</td>
+</tr>
+<tr>
+<td>P3 空间</td>
+<td>3D 增强、移动降级、边高亮</td>
+<td>v2027.02</td>
+</tr>
+<tr>
+<td>P4 规模化</td>
+<td>语义搜索、管理界面、导出</td>
+<td>后续</td>
+</tr>
+</tbody>
+</table>
+<p><strong>协作流程</strong>：
+1. 你把 PRD 给设计 Agent；
+2. Agent 产出 Figma/线框 + 设计决策；
+3. 我们评审：是否服务阅读、是否可静态实现、是否移动可用；
+4. 我按 Figma 实现（HTML/CSS/JS，无构建）；
+5. 截图对比 + 验收清单逐项过；
+6. 上线并记录差异。</p>
+<hr />
+<h2 id="10">10. 风险与开放问题</h2>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>影响</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D 拖慢首屏</td>
+<td>LCP 变差</td>
+<td>仅按需懒加载，首页预览延迟</td>
+</tr>
+<tr>
+<td>内容版权</td>
+<td>不能公开全文</td>
+<td>公开摘要/解读，全文本地</td>
+</tr>
+<tr>
+<td>小红书图片笔记</td>
+<td>无法深度分析</td>
+<td>OCR 或只做标题级</td>
+</tr>
+<tr>
+<td>公众号只取最新</td>
+<td>漏历史</td>
+<td>自建 wewe-rss 或增加账号</td>
+</tr>
+<tr>
+<td>概念膨胀</td>
+<td>分类失控</td>
+<td>候选池 + 月度复核</td>
+</tr>
+<tr>
+<td>设计过度</td>
+<td>可读性下降</td>
+<td>2D 主视图，3D 可选</td>
+</tr>
+</tbody>
+</table>
+<p><strong>开放问题（请设计 Agent 回答）</strong>
+1. 总览首屏：3D 预览与“最新收录”谁优先？
+2. 概念详情：独立页 vs 右侧抽屉，哪个更适合对照阅读？
+3. 搜索：顶栏一个入口是否足够，是否需要独立搜索页？
+4. 移动端：3D 保留简化版，还是直接 2D？
+5. 视觉：青色收敛到几个层级？琥珀只用于什么？
+6. 信息密度：表格/卡片在 1440 下的最佳列数？</p>
+<hr />
+<h2 id="a-schema">附录 A：数据 schema（示例）</h2>
+<pre><code class="language-json">{
+  &quot;concept&quot;: {&quot;id&quot;:&quot;wam&quot;,&quot;name&quot;:&quot;世界-动作模型&quot;,&quot;en&quot;:&quot;World-Action Model&quot;,&quot;layer&quot;:&quot;模型组织&quot;,&quot;def&quot;:&quot;…&quot;,&quot;problem&quot;:&quot;…&quot;,&quot;contrast&quot;:[&quot;vla&quot;,&quot;world-model&quot;],&quot;examples&quot;:[{&quot;t&quot;:&quot;…&quot;,&quot;href&quot;:&quot;…&quot;}]},
+  &quot;observation&quot;: {&quot;url&quot;:&quot;…&quot;,&quot;title&quot;:&quot;…&quot;,&quot;source&quot;:&quot;arXiv&quot;,&quot;date&quot;:&quot;2026-11-30&quot;,&quot;group&quot;:&quot;论文&quot;,&quot;what&quot;:&quot;…&quot;,&quot;claim&quot;:&quot;…&quot;,&quot;method&quot;:&quot;…&quot;,&quot;truth&quot;:&quot;…&quot;,&quot;credibility&quot;:{&quot;source&quot;:&quot;primary&quot;,&quot;reproducibility&quot;:&quot;code&quot;,&quot;scope&quot;:&quot;lab&quot;}},
+  &quot;absorption&quot;: {&quot;anchor&quot;:[&quot;wam&quot;],&quot;same&quot;:&quot;…&quot;,&quot;delta&quot;:&quot;…&quot;,&quot;cause&quot;:&quot;…&quot;,&quot;transferable&quot;:&quot;…&quot;,&quot;evidence&quot;:&quot;…&quot;}
+}
+</code></pre>
+<h2 id="b">附录 B：术语</h2>
+<ul>
+<li><strong>吸收卡</strong>：把新素材挂到已有概念上，写清同族/差异/归因/可迁移。</li>
+<li><strong>可信度三维</strong>：来源等级、可复现性、适用范围。</li>
+<li><strong>L0–L4</strong>：领域/页面/小节/实体/关系。</li>
+<li><strong>2D 等价路径</strong>：任何 3D 可见内容都能在列表/详情中找到。</li>
+</ul>
+<h2 id="c">附录 C：现状文件</h2>
+<ul>
+<li>入口：<code>index.html</code>、<code>catalog.html</code></li>
+<li>渲染：<code>assets/shell.js</code>、<code>assets/app.js</code>、<code>assets/space.js</code></li>
+<li>数据：<code>assets/data.js</code>、<code>papers.js</code>、<code>routes.js</code>、<code>observations.js</code>、<code>absorption.js</code>、<code>concepts.js</code>、<code>feed.js</code>、<code>archive.js</code></li>
+<li>流水线：<code>scripts/fetch-*.py|mjs</code>、<code>observe-*.mjs</code>、<code>absorb-*.mjs</code>、<code>archive*.mjs</code>、<code>daily-update.sh</code></li>
+<li>样式：<code>assets/styles.css</code></li>
+</ul>
+<hr />
+<h2 id="11-v12-2026-11-30">11. v1.2 像素化改版决议（2026-11-30）</h2>
+<h3 id="111">11.1 已定方向</h3>
+<ol>
+<li><strong>全站改用 Rover Folio 风格</strong>：不再保留原深色 HUD/玻璃拟态。</li>
+<li><strong>首页 6 个场所</strong>：基础与上游、具身技术、数据与评测、工程与落地、产业与生态、学习。</li>
+<li><strong>基础与上游 = 8 个 hub 文件夹</strong>，点击后长成纸张面板。</li>
+<li><strong>MicroDuck</strong> 作为像素引导员，跳跃移动（5 帧）。</li>
+<li><strong>所有页面</strong>套用“像素外壳 + 纸张内容”，正文不像素化。</li>
+<li><strong>Three.js 只用于适合的空间表达</strong>（概念空间、卡片堆叠/关系图），不用于像素桌面。</li>
+</ol>
+<h3 id="112">11.2 五种页面模板</h3>
+<table>
+<thead>
+<tr>
+<th>模板</th>
+<th>用途</th>
+<th>像素层</th>
+<th>纸张层</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>桌面</td>
+<td>首页</td>
+<td>像素桌面、MicroDuck、6 场所文件夹</td>
+<td>无</td>
+</tr>
+<tr>
+<td>房间</td>
+<td>基础与上游/领域 hub</td>
+<td>文件夹、货架、物件</td>
+<td>点开 → 纸张面板</td>
+</tr>
+<tr>
+<td>账本</td>
+<td>企业、基准、成绩、归档</td>
+<td>像素标签、页码、印章</td>
+<td>表格/筛选/分页</td>
+</tr>
+<tr>
+<td>长文</td>
+<td>论文、解读、概念详情</td>
+<td>像素编号、边注、标签</td>
+<td>衬线正文、对照表、吸收卡</td>
+</tr>
+<tr>
+<td>工具</td>
+<td>搜索、关系图、3D 空间</td>
+<td>像素按钮、HUD 角标</td>
+<td>结果面板/画布</td>
+</tr>
+</tbody>
+</table>
+<h3 id="113-token">11.3 像素设计 token</h3>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>值</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--paper</code></td>
+<td><code>#E9F1FB</code></td>
+<td>桌面背景</td>
+</tr>
+<tr>
+<td><code>--sheet</code></td>
+<td><code>#F4F2ED</code></td>
+<td>纸张面板</td>
+</tr>
+<tr>
+<td><code>--ink</code></td>
+<td><code>#16224A</code></td>
+<td>文字/边框</td>
+</tr>
+<tr>
+<td><code>--cobalt</code></td>
+<td><code>#2F6FD0</code></td>
+<td>主强调/链接</td>
+</tr>
+<tr>
+<td><code>--orange</code></td>
+<td><code>#E8823C</code></td>
+<td>次强调</td>
+</tr>
+<tr>
+<td><code>--amber</code></td>
+<td><code>#E9A93B</code></td>
+<td>高亮</td>
+</tr>
+<tr>
+<td><code>--red</code></td>
+<td><code>#D95B4A</code></td>
+<td>警示</td>
+</tr>
+<tr>
+<td>边框</td>
+<td>2px 墨线</td>
+<td>卡片/按钮</td>
+</tr>
+<tr>
+<td>阴影</td>
+<td><code>5px 5px 0 var(--ink)</code></td>
+<td>硬阴影</td>
+</tr>
+<tr>
+<td>点阵</td>
+<td>16px</td>
+<td>桌面底纹</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>像素字体：Press Start 2P（拉丁）+ DotGothic16（CJK 标签）</li>
+<li>正文：Georgia / Noto Serif SC，14–16px/1.65</li>
+<li>禁用：渐变、玻璃拟态、模糊阴影、透明度淡入</li>
+<li>动效：mask/clip/scale；120/200/320ms；尊重 reduced motion</li>
+</ul>
+<h3 id="114-threejs">11.4 Three.js 使用边界</h3>
+<ul>
+<li>保留 <code>space.html</code> 概念空间，但配色改为纸白/钴蓝/琥珀，与全站统一；</li>
+<li>首页像素桌面用 2D Canvas/CSS，不用 Three.js；</li>
+<li>面板卡片堆叠、hub 关系图如需要真实透视，才引入 Three.js；</li>
+<li>任何 Three.js 页面必须有 2D 等价路径。</li>
+</ul>
+<h3 id="115">11.5 资产与分支</h3>
+<ul>
+<li>像素资产按 sheet 组织：<code>folders</code>（8 hub）、<code>places</code>（6 场所）、<code>microduck</code>（5 帧）；</li>
+<li>可替换为 AI 生成 sheet，保持格子尺寸/裁剪公式；</li>
+<li>开发在 <code>redesign/pixel</code> 分支，<code>main</code> 保持日更；预览 8138；验收后合并。</li>
+</ul>
+<h3 id="116">11.6 新增验收项</h3>
+<ul>
+<li>首页 6 个场所全部可见，点击「基础与上游」进入 8 hub 场景；</li>
+<li>8 个 hub 与 IA 树完全一致（8 个，不是 4 个分组）；</li>
+<li>任意页面无渐变/玻璃/模糊阴影/透明度淡入；</li>
+<li>正文对比度 ≥4.5:1，正文 14px 以上；</li>
+<li>移动端 390px 无横向滚动，文件夹 2 列，面板单列；</li>
+<li>3D 页面配色与全站一致，2D 路径可达。</li>
+</ul>
+</div></body></html>

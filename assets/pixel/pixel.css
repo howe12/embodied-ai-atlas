@@ -260,3 +260,34 @@ body.content-body{overflow:auto;height:auto;background:var(--paper)}
 .nav-card{display:block;text-decoration:none;color:inherit}
 .nav-card .go{display:inline-block;margin-top:12px;font-family:var(--pixel);font-size:8px;letter-spacing:.06em;color:var(--cobalt);border-bottom:2px solid currentColor;padding-bottom:2px}
 .nav-card:hover .go{color:var(--ink)}
+
+/* Rover-style stacked deck in place panels */
+.deck{display:flex;flex-direction:column;gap:12px}
+.deck-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--pixel);font-size:7px;letter-spacing:.1em;color:var(--muted);border-bottom:2px solid var(--ink);padding-bottom:8px}
+.deck-top b{font-family:var(--cjk);font-size:11px;letter-spacing:.04em;color:var(--ink);font-weight:400}
+.deck-stack{position:relative;height:432px;perspective:1100px}
+.deck-card{position:absolute;left:50%;top:50%;width:300px;height:392px;background:var(--cream);border:2px solid var(--ink);box-shadow:8px 8px 0 rgba(22,34,74,.92);padding:0;overflow:hidden;transform-origin:50% 85%;transition:transform .32s var(--ease);text-align:left}
+.deck-card:focus-visible{outline:3px solid var(--cobalt);outline-offset:4px}
+.deck-card .cover{position:relative;height:252px;background:var(--c1);border-bottom:2px solid var(--ink);overflow:hidden}
+.deck-card .cover .s1{position:absolute;right:-28px;top:-26px;width:150px;height:150px;border-radius:50%;background:var(--amber);border:2px solid var(--ink)}
+.deck-card .cover .s2{position:absolute;left:-10px;bottom:-14px;width:210px;height:130px;background:var(--ink);clip-path:polygon(0 55%,18% 20%,42% 62%,66% 8%,100% 48%,100% 100%,0 100%)}
+.deck-card .cover .s2::after{content:"";position:absolute;left:26px;top:22px;width:160px;height:8px;background:var(--paper);transform:rotate(-8deg)}
+.deck-card .cover-num{position:absolute;left:12px;top:10px;font-family:var(--pixel);font-size:9px;color:var(--paper);mix-blend-mode:difference}
+.deck-card .deck-label{padding:12px 14px 10px}
+.deck-card .deck-label b{font-family:var(--pixel);font-size:7px;color:var(--cobalt);letter-spacing:.08em}
+.deck-card .deck-label h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15;margin:6px 0 4px}
+.deck-card .deck-label p{font-family:var(--serif);font-size:12px;line-height:1.5;color:#3c465e;margin:0}
+.deck-bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.deck-arrow{width:36px;height:32px;border:2px solid var(--ink);background:var(--cream);font-family:var(--pixel);font-size:10px;box-shadow:3px 3px 0 rgba(22,34,74,.9);cursor:pointer}
+.deck-arrow:hover{background:var(--ink);color:var(--paper)}
+.deck-dots{display:flex;gap:5px}
+.deck-dots .dot{width:9px;height:9px;border:2px solid var(--ink);background:var(--cream);padding:0;cursor:pointer}
+.deck-dots .dot.on{background:var(--ink)}
+.deck-open{margin-left:auto;font-family:var(--pixel);font-size:8px;letter-spacing:.06em;color:var(--cobalt);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px}
+.deck-open:hover{color:var(--ink)}
+@media (max-width:980px){
+  .deck-stack{height:372px}
+  .deck-card{width:min(280px,80vw);height:340px}
+  .deck-card .cover{height:210px}
+  .deck-card .deck-label h3{font-size:19px}
+}

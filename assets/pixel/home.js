@@ -83,6 +83,69 @@
   }
 
   // ---------- panel ----------
+  let deckHandler = null;
+  function renderDeck(item) {
+    const box = $('#cards');
+    const list = item.concepts || [];
+    let idx = 0;
+    box.innerHTML = `<div class="deck">
+      <div class="deck-top"><span>CONTENT</span><b>${item.en}</b><span id="deckCount">01 / ${String(list.length).padStart(2, '0')}</span></div>
+      <div class="deck-stack" id="deckStack"></div>
+      <div class="deck-bottom">
+        <button class="deck-arrow" id="deckPrev" type="button" aria-label="上一张">←</button>
+        <div class="deck-dots" id="deckDots"></div>
+        <button class="deck-arrow" id="deckNext" type="button" aria-label="下一张">→</button>
+        <a class="deck-open" id="deckOpen" href="${list[0] && (list[0].href || item.href) || item.href}">打开页面 →</a>
+      </div>
+    </div>`;
+    const stack = $('#deckStack');
+    list.forEach((c, i) => {
+      const card = document.createElement('button');
+      card.type = 'button'; card.className = 'deck-card';
+      card.innerHTML = `<div class="cover" style="--c1:${['#2F6FD0', '#E8823C', '#E9A93B', '#3FA7A0', '#7B6FD0', '#5AA469'][i % 6]}"><i class="s1"></i><i class="s2"></i><span class="cover-num">${String(i + 1).padStart(2, '0')}</span></div>
+        <div class="deck-label"><b>${String(i + 1).padStart(2, '0')}</b><h3>${c.t}</h3><p>${c.d}</p></div>`;
+      card.addEventListener('click', () => { if (i === idx) openDeckItem(); else setDeck(i); });
+      stack.appendChild(card);
+    });
+    const dots = $('#deckDots');
+    list.forEach((_, i) => {
+      const d = document.createElement('button'); d.type = 'button'; d.className = 'dot'; d.setAttribute('aria-label', '第 ' + (i + 1) + ' 张');
+      d.addEventListener('click', () => setDeck(i)); dots.appendChild(d);
+    });
+    function setDeck(n) {
+      idx = (n + list.length) % list.length;
+      [...stack.children].forEach((el, i) => {
+        let off = i - idx; if (off < 0) off += list.length; if (off > list.length / 2) off -= list.length;
+        const abs = Math.abs(off);
+        el.style.transform = off === 0
+          ? 'translate(-50%,-50%) rotate(-2.4deg) scale(1)'
+          : `translate(calc(-50% + ${off * 16}px), calc(-50% - ${Math.min(abs, 3) * 14}px)) rotate(${off * 2.2}deg) scale(${1 - Math.min(abs, 3) * .035})`;
+        el.style.zIndex = String(20 - abs);
+        el.classList.toggle('front', off === 0);
+        el.style.pointerEvents = abs <= 2 ? 'auto' : 'none';
+      });
+      [...dots.children].forEach((d, i) => d.classList.toggle('on', i === idx));
+      $('#deckCount').textContent = `${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+      $('#deckOpen').href = list[idx].href || item.href;
+    }
+    function openDeckItem() {
+      const href = list[idx].href || item.href;
+      if (href && href !== '#') location.href = href;
+    }
+    $('#deckPrev').addEventListener('click', () => setDeck(idx - 1));
+    $('#deckNext').addEventListener('click', () => setDeck(idx + 1));
+    $('#deckOpen').addEventListener('click', (e) => e.stopPropagation());
+    if (deckHandler) document.removeEventListener('keydown', deckHandler);
+    deckHandler = (e) => {
+      if (detail.hidden) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setDeck(idx - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); setDeck(idx + 1); }
+      if (e.key === 'Enter' && document.activeElement.closest('.deck')) openDeckItem();
+    };
+    document.addEventListener('keydown', deckHandler);
+    setDeck(0);
+  }
+
   function renderCards(list, mode, fallback) {
     const box = $('#cards'); box.innerHTML = '';
     (list || []).forEach((c, i) => {
@@ -149,7 +212,11 @@
     $('#dLink').textContent = scene === 'home' ? '知识脉络' : '语义 / 预测';
     $('#dEnter').href = item.href || '#';
     $('#dEnter').textContent = scene === 'home' ? '进入该领域 →' : '进入完整 hub →';
-    renderCards(item.concepts, scene === 'home' ? 'place' : 'hub', item.href); renderRecent(item); renderStrip(i);
+    if (scene === 'home') {
+      renderDeck(item); renderRecent(item); $('#hubstrip').hidden = true;
+    } else {
+      renderCards(item.concepts, 'hub', item.href); renderRecent(item); renderStrip(i);
+    }
     detail.hidden = false; panelOpen = true; sheet.dataset.num = String(i + 1).padStart(2, '0');
     document.body.style.overflow = 'hidden';
     const vpw = innerWidth, vph = innerHeight;

@@ -399,7 +399,8 @@
     };
     const viewBar = $('#conceptView');
     if (viewBar) viewBar.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) setView(b.dataset.v); });
-    setView('list');
+    const qsView = new URLSearchParams(location.search).get('view');
+    setView(qsView === 'map' || location.hash === '#map' ? 'map' : 'list');
     const st = $('#conceptStats');
     if (st) st.innerHTML = [['概念', C.length], ['层级', layers.length], ['吸收卡', Object.keys(A).length]].map(([k, v]) => `<div class="hp-row"><span>${k}</span><b>${v}</b></div>`).join('');
     draw();

@@ -7,11 +7,11 @@
 <meta name="description" content="OA-WAM(arXiv 2605.06481)提出 object addressability(对象可寻址性):每帧分解为 N+1 个槽位(1 机器人槽 + N 对象槽),每槽 = 冻结身份地址向量 addr(32-d)+ 时变内容向量 cnt(256-d);在 7B Chameleon 风格主干的每一层把跨槽注意力的 key 只投影到 addr 子向量,从张量层面把「该操作哪个对象」与「该对象当前是什么」解耦。world head 以 MSE 回归下一帧槽位状态、flow-matching 动作头解码 16 步连续动作块,一次前向联合输出 —— 因「未来=回归、动作=流匹配」机制不同,本站归为「联合·混合」。LIBERO 97.8 / SimplerEnv 79.3 / LIBERO-Plus 几何轴 SOTA(均为作者自评 ⚠️)。" />
 <meta name="theme-color" content="#05060a" />
 <link rel="icon" href="../../assets/favicon.svg" />
-<link rel="stylesheet" href="../../assets/styles.css" />
+<link rel="stylesheet" href="../../assets/styles.css?v=2026.11.43" />
 </head>
 <body class="is-booting" data-page="paper">
 <script>window.EA_PAPER = {"track": "wam", "group": "细读 · 联合 · 混合（自回归+扩散）", "title": "OA-WAM 细读", "file": "wam/oa-wam.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/oa-wam"};</script>
-<script src="../../assets/shell.js"></script>
+<script src="../../assets/shell.js?v=2026.11.43"></script>
 <div class="layout">
   <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
   <main class="main" id="main">
@@ -28,8 +28,8 @@
     <footer class="footer" id="footer"></footer>
   </main>
 </div>
-<script src="../../assets/data.js"></script>
-<script src="../../assets/papers.js"></script>
-<script src="../../assets/app.js"></script>
+<script src="../../assets/data.js?v=2026.11.43"></script>
+<script src="../../assets/papers.js?v=2026.11.43"></script>
+<script src="../../assets/app.js?v=2026.11.43"></script>
 </body>
 </html>

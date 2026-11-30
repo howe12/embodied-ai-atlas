@@ -28,12 +28,15 @@
 | `archive.html` | 归档：372 条、按日期 + 渠道筛选 |
 | `data.html` | 数据与评测：9 种采法、选择顺序、数据集/基准入口 |
 | `learn.html` | 学习：4 步路径 + 22 条课程与开源资源 |
+| `capability.html` | 本体·任务·验收：9 形态、10 任务、L0–L4、四层验收 |
+| `models.html` | 技术底座：端/边/云、11 个模型家族、12 个开源权重、9 步训练 |
+| `playbook.html` | 落地路线：9 个场景动作、8 类工程问题、12 周计划 |
 
 旧版保留为 `*-classic.html`（首页、概念、解读、企业、基准、成绩、动态、归档），便于回退。
 
 ### 迁移中（旧版）
 
-`capability` `models` `playbook` `routes` `route-action` `route-architecture` `route-training` `route-realtime` `graph` `vla` `wam` `catalog` `about` `space`，以及 `library/` 下的 121 个镜像正文页。
+`routes` `route-action` `route-architecture` `route-training` `route-realtime` `graph` `vla` `wam` `catalog` `about` `space`，以及 `library/` 下的 121 个镜像正文页。
 
 ---
 

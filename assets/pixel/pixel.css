@@ -430,3 +430,48 @@ a.p-card{text-decoration:none;color:inherit}
 .course-card p{font-family:var(--serif);font-size:12px;line-height:1.55;color:#3c465e;margin:6px 0 0}
 @media(max-width:900px){.method-grid{grid-template-columns:1fr 1fr}.two-paper,.link-grid,.learn-path{grid-template-columns:1fr}.course-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.method-grid{grid-template-columns:1fr}}
+
+/* capability / models / playbook */
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.form-card{border:2px solid var(--ink);background:var(--cream);box-shadow:5px 5px 0 rgba(22,34,74,.9);padding:16px}
+.form-card h3{font-family:var(--serif);font-weight:400;font-size:21px;margin:6px 0 2px}
+.form-card .en{font-family:var(--pixel);font-size:7px;letter-spacing:.1em;color:var(--muted)}
+.form-card p{font-family:var(--serif);font-size:12.5px;line-height:1.6;color:#3c465e;margin:7px 0}
+.form-card .spec{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.form-card .spec span{font-family:var(--cjk);font-size:9.5px;border:1px solid var(--soft);padding:2px 5px;background:#eef3f9}
+.form-card .who{font-family:var(--cjk);font-size:10px;color:var(--muted);border-top:1px dashed rgba(22,34,74,.25);padding-top:6px;margin-top:7px}
+.task-list{margin-top:14px;border:2px solid var(--ink);background:var(--cream);box-shadow:5px 5px 0 rgba(22,34,74,.9)}
+.task-row{display:grid;grid-template-columns:180px 1fr 190px;gap:14px;align-items:center;padding:10px 14px;border-bottom:1px solid rgba(22,34,74,.14)}
+.task-row:last-child{border:0}
+.task-row h3{font-family:var(--serif);font-weight:400;font-size:17px;margin:0}
+.task-row .en{font-family:var(--pixel);font-size:7px;color:var(--muted)}
+.task-row p{font-family:var(--serif);font-size:12px;margin:0;color:#3c465e}
+.share{height:10px;border:1px solid var(--ink);background:#eef3f9;position:relative}
+.share i{display:block;height:100%;background:var(--cobalt)}
+.share b{position:absolute;right:3px;top:-2px;font-family:var(--pixel);font-size:7px;color:var(--ink)}
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
+.ladder-step{border:2px solid var(--ink);background:var(--cream);box-shadow:4px 4px 0 rgba(22,34,74,.9);padding:12px}
+.ladder-step b{font-family:var(--pixel);font-size:10px;color:var(--cobalt)}
+.ladder-step h3{font-family:var(--serif);font-weight:400;font-size:17px;margin:6px 0 4px}
+.ladder-step p{font-family:var(--serif);font-size:11.5px;line-height:1.55;color:#3c465e;margin:0}
+.ladder-step .signal{font-family:var(--cjk);font-size:9.5px;color:var(--muted);border-top:1px dashed rgba(22,34,74,.25);padding-top:5px;margin-top:6px}
+.accept-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.paper-steps{margin-top:14px}
+.step-item{display:grid;grid-template-columns:54px 1fr;gap:12px;border-bottom:1px dashed rgba(22,34,74,.25);padding:10px 0}
+.step-item b{font-family:var(--pixel);font-size:12px;color:var(--cobalt)}
+.step-item h3{font-family:var(--serif);font-weight:400;font-size:17px;margin:0 0 3px}
+.step-item p{font-family:var(--serif);font-size:12.5px;line-height:1.6;color:#3c465e;margin:0}
+.step-item .out{font-family:var(--cjk);font-size:10px;color:var(--muted);margin-top:3px}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.plan-card{border:2px solid var(--ink);background:var(--cream);box-shadow:4px 4px 0 rgba(22,34,74,.9);padding:12px}
+.plan-card b{font-family:var(--pixel);font-size:8px;color:var(--orange)}
+.plan-card h3{font-family:var(--serif);font-weight:400;font-size:17px;margin:5px 0}
+.plan-card p{font-family:var(--serif);font-size:11.5px;line-height:1.55;color:#3c465e;margin:0 0 5px}
+.plan-card .gate{font-family:var(--cjk);font-size:9.5px;color:var(--muted);border-top:1px dashed rgba(22,34,74,.25);padding-top:5px}
+.issue-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.issue-card{border:2px solid var(--ink);background:var(--cream);box-shadow:4px 4px 0 rgba(22,34,74,.9);padding:14px}
+.issue-card h3{font-family:var(--serif);font-weight:400;font-size:18px;margin:0 0 6px}
+.issue-card p{font-family:var(--serif);font-size:12px;line-height:1.6;color:#3c465e;margin:4px 0}
+.issue-card .kpi{font-family:var(--pixel);font-size:7px;color:var(--cobalt);margin-top:7px;letter-spacing:.05em}
+@media(max-width:900px){.form-grid,.ladder,.plan-grid{grid-template-columns:1fr 1fr}.accept-grid,.issue-grid{grid-template-columns:1fr}.task-row{grid-template-columns:1fr;gap:4px}}
+@media(max-width:600px){.form-grid,.ladder,.plan-grid{grid-template-columns:1fr}}

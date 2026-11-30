@@ -1,108 +1,32 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>技术底座 · 具身智能全景台</title>
-<meta name="description" content="答案不是“本地还是云端”二选一，而是按频率分层：高频动作必须在端侧，低频规划才适合上云。这里给出可落地的划分与延迟预算；这些模型的实际分数见评测与榜单。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="models">
-<script src="assets/shell.js?v=2026.11.43"></script>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术底座 · 具身智能全景台</title><meta name="description" content="端/边/云三层部署、11 个模型家族、12 个开源权重与九步训练流水线。">
+<link rel="stylesheet" href="assets/pixel/pixel.css"></head>
+<body class="content-body">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head">
+    <div><p class="eyebrow">ECOSYSTEM / MODEL STACK</p><h1>技术底座</h1>
+      <p>端/边/云怎么切、模型家族怎么选、开源权重怎么用，以及从任务定义到灰度上线的九步训练流水线。</p></div>
+    <div class="page-stats"><div><b>03</b>层部署</div><div><b>12</b>开源权重</div><div><b>09</b>步训练</div></div>
+  </section>
 
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-        <header class="page-hero">
-      <nav class="crumbs" aria-label="面包屑">
-        <a href="index.html">总览</a><span>/</span><b>04 模型与算力</b>
-      </nav>
-      <div class="page-hero-grid">
-        <div class="hero-copy">
-      <h1>技术底座</h1>
-      <p class="page-lead">模型跑在哪、怎么训：端 / 边 / 云的分层、本地与云端的九维对照、95ms 延迟预算，以及从数据到上线的九步训练流水线。</p>
-      <div class="page-meta"><span class="pm"><b data-c="tiers">3</b> 层部署</span><span class="pm"><b data-c="dims">9</b> 维对照</span><span class="pm"><b data-c="budget">95</b> ms 端到端</span><span class="pm"><b data-c="families">9</b> 个模型家族</span><span class="pm"><b data-c="openModels">12</b> 个开源权重</span><span class="pm"><b data-c="steps">9</b> 步训练</span></div>
-        </div>
-        <aside class="hero-panel" id="pagePanel" aria-label="本页概览"></aside>
-      </div>
-    </header>
-    <div class="page-body">
-      <h2 class="sr-only">部署分层与模型家族</h2>
-<!-- ======================= 05 模型 ======================= -->
-    <section class="section" id="models" data-nav="技术底座">
-      <div class="tier-grid" id="tierGrid"></div>
+  <div class="section-title"><span class="n">01 / TIERS</span><h2>端 · 边 · 云</h2></div>
+  <p class="section-lead">延迟预算决定分层：控制频率越高，越靠近本体；任务拆解与复盘可以放云端，但不能进控制回路。</p>
+  <section class="form-grid" id="tierGrid"></section>
 
-      <div class="two-col">
-        <div class="glass card reveal">
-          <div class="card-cap">本地 vs 云端：九维对照</div>
-          <div class="table-wrap">
-            <table class="table compact">
-              <thead><tr><th>维度</th><th>本地 / 端侧</th><th>云端</th></tr></thead>
-              <tbody id="lvcTable"></tbody>
-            </table>
-          </div>
-        </div>
+  <div class="section-title"><span class="n">02 / FAMILIES</span><h2>模型家族</h2></div>
+  <section class="form-grid" id="familyGrid"></section>
 
-        <div class="glass card reveal">
-          <div class="card-cap">一次推理的真实延迟预算（30fps 相机）</div>
-          <div class="budget" id="latencyBudget"></div>
-          <div class="budget-total">
-            <span>端到端合计</span>
-            <b id="budgetTotal">—</b>
-            <i>控制周期 10–20ms，因此必须“动作块 + 异步推理”</i>
-          </div>
-        </div>
-      </div>
+  <div class="section-title"><span class="n">03 / OPEN</span><h2>开源权重</h2></div>
+  <p class="section-lead">先看许可与显存，再看榜单。授权、商用限制与微调成本，往往比多一两个点更重要。</p>
+  <section class="form-grid" id="openGrid"></section>
 
-      <h3 class="sub-head reveal">主流模型家族</h3>
-      <div class="family-list" id="familyList"></div>
+  <div class="section-title"><span class="n">04 / TRAIN</span><h2>九步训练流水线</h2></div>
+  <section class="paper-steps" id="trainSteps"></section>
 
-      <h3 class="sub-head reveal">开源权重清单</h3>
-      <div class="callout reveal">
-        <b>为什么分成两张表</b>
-        <p>上面的「模型家族」按“旗舰 / 量产”口径筛选，下面这张按“能下载、能复现”筛选——两者不是同一维度。此前确实漏掉了 SmolVLA、Octo 这类小模型：它们在端侧、教学和最小闭环里比旗舰更重要，但不在“家族”叙事里。</p>
-      </div>
-      <p class="sub-note reveal">参数为公开口径的近似值；许可与可用性随版本调整，引用前请核对官方仓库。标「见仓库」的以发布页为准。</p>
-      <div class="open-grid" id="openModelGrid"></div>
-      <p class="table-foot">TinyVLA 与 WALL-OSS 未在本次网络环境完成仓库核验，因此只列名不外链；其余链接指向官方仓库或模型卡。更细的 27 模型 × 12 维规格见 <a class="inline-link" href="library/vla/models-spec.html">规格大表（镜像）</a>。</p>
-    </section>
-      <header class="block-head">
-        <span class="block-num">01</span>
-        <div><h2>训练流水线</h2><p>从一个没见过的任务到产线可用，标准路径九步；多数失败不是模型不行，而是第 01、02 步没做。</p></div>
-      </header>
-<!-- ======================= 06 训练 ======================= -->
-    <section class="section" id="training" data-nav="训练流水线">
-      <ol class="pipeline" id="trainPipeline"></ol>
-
-      <div class="tips-grid" id="trainTips"></div>
-
-      <div class="callout callout-warn reveal">
-        <b>一条经验曲线</b>
-        <p>30 条示教通常到“能跑但 fragile”；100 条到“可演示”；300 条 + 失败数据才到“可交付”。如果你的供应商只给你看 20 条数据的视频，那不叫产品，叫原型。</p>
-      </div>
-    </section>
-      <header class="block-head">
-        <span class="block-num">03</span>
-        <div><h2>关系索引</h2><p>模型不是孤立的：每个家族对应一篇代表论文与一条研究路线，点进去看它在整张图里的位置。</p></div>
-      </header>
-      <section class="section" id="model-relations" data-nav="关系索引">
-        <div class="table-wrap reveal">
-          <table class="data-table">
-            <thead><tr><th>模型家族</th><th>代表论文（站内）</th><th>所属路线</th><th>轨道</th></tr></thead>
-            <tbody id="modelRelBody"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-
-<script src="assets/data.js?v=2026.11.43"></script>
-<script src="assets/papers.js?v=2026.11.43"></script>
-<script src="assets/routes.js?v=2026.11.43"></script>
-<script src="assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="assets/data.js"></script><script src="assets/pixel/shell.js"></script><script src="assets/pixel/page-models.js"></script><script src="assets/pixel/nav.js"></script>
+</body></html>

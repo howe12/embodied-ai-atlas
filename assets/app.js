@@ -332,6 +332,60 @@
     return '其他';
   }
 
+  function conceptName(id) {
+    const c = (window.EA_CONCEPTS || []).find((x) => x.id === id);
+    return c ? c.name : id;
+  }
+  function absBlock(o) {
+    const A = window.EA_ABSORB || {};
+    const a = A[o.url] || Object.entries(A).find(([k]) => o.url && o.url.includes(k))?.[1];
+    if (!a) return '';
+    const anchors = (a.anchor || []).map((id) => `<a href="concepts.html#c-${esc(id)}">${esc(conceptName(id))}</a>`).join(' · ');
+    return `<div class="abs-block">
+      <div class="abs-row"><b>锚点</b><span>${anchors || '—'}</span></div>
+      <div class="abs-row"><b>相同</b><span>${esc(a.same || '')}</span></div>
+      <div class="abs-row"><b>差异</b><span>${esc(a.delta || '')}</span></div>
+      <div class="abs-row"><b>归因</b><span>${esc(a.cause || '')}</span></div>
+      <div class="abs-row"><b>可迁移</b><span>${esc(a.transferable || '')}</span></div>
+      <div class="abs-row"><b>证据</b><span>${esc(a.evidence || '')}</span></div>
+    </div>`;
+  }
+
+  function renderConcepts() {
+    const host = $('#conceptList');
+    const C = window.EA_CONCEPTS;
+    if (!host || !C) return;
+    const layers = [...new Set(C.map((x) => x.layer))];
+    const A = window.EA_ABSORB || {};
+    const anchored = {};
+    Object.values(A).forEach((x) => (x.anchor || []).forEach((id) => { anchored[id] = (anchored[id] || 0) + 1; }));
+    let cur = '全部';
+    const card = (c) => `
+      <article class="concept reveal" id="c-${esc(c.id)}">
+        <div class="concept-top"><span class="ph-tag">${esc(c.layer)}</span><span class="dg-date">${esc(c.en || '')}</span></div>
+        <h3>${esc(c.name)}</h3>
+        <p class="concept-def">${esc(c.def)}</p>
+        <p class="concept-problem"><b>根本问题</b>${esc(c.problem)}</p>
+        <div class="concept-links">
+          ${(c.contrast || []).length ? `<span>对照：${c.contrast.map((id) => { const t = C.find((x) => x.id === id); return t ? `<a href="#c-${esc(id)}">${esc(t.name)}</a>` : esc(id); }).join(' · ')}</span>` : ''}
+          ${(c.examples || []).length ? `<span>代表：${c.examples.map((e) => `<a href="${esc(e.u)}">${esc(e.t)}</a>`).join(' · ')}</span>` : ''}
+          ${anchored[c.id] ? `<span class="concept-count">${anchored[c.id]} 张吸收卡</span>` : ''}
+        </div>
+      </article>`;
+    const draw = () => {
+      const rows = C.filter((c) => cur === '全部' || c.layer === cur);
+      host.innerHTML = rows.map(card).join('');
+    };
+    const f = $('#conceptFilters');
+    if (f) {
+      f.innerHTML = ['全部', ...layers].map((l) => `<button class="chip ${l === cur ? 'is-active' : ''}" data-l="${esc(l)}" type="button">${esc(l)}</button>`).join('');
+      f.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; cur = b.dataset.l; f.querySelectorAll('.chip').forEach((x) => x.classList.toggle('is-active', x === b)); draw(); });
+    }
+    const st = $('#conceptStats');
+    if (st) st.innerHTML = [['概念', C.length], ['层级', layers.length], ['吸收卡', Object.keys(A).length]].map(([k, v]) => `<div class="hp-row"><span>${k}</span><b>${v}</b></div>`).join('');
+    draw();
+  }
+
   function renderObservations() {
     const host = $('#obsList');
     const O = window.EA_OBS;
@@ -351,6 +405,7 @@
           <dt>相对谁改了什么假设</dt><dd>${esc(o.innovation)}</dd>
         </dl>
         <div class="obs-k"><b>知识点</b>${(o.knowledge || []).map((k) => `<span>${esc(k)}</span>`).join('')}</div>
+        ${absBlock(o)}
         <div class="obs-foot"><span>依据：${esc(o.basis || '—')}</span><span>置信：${esc(o.confidence || '—')}</span></div>
       </article>`;
     const draw = () => {
@@ -508,7 +563,7 @@
       'route-realtime': '怎么跑到实时：蒸馏、量化、编译、调度。', graph: '公司-形态-模型-论文-基准的关系图。',
       vla: '55 篇 VLA 论文索引、路线与模型版图。', wam: '33 篇 WAM 论文与世界模型路线。',
       data: '数据从哪来、怎么采、怎么训。', benchmarks: '21 个基准与读表铁律。', leaderboard: '模型×基准成绩，带口径与来源。',
-      learn: '课程、教程、仿真与数据集资源。', feed: '多信源最新动态 + 框架解读。', archive: '抓取条目只增不删，可检索。',
+      learn: '课程、教程、仿真与数据集资源。', concepts: '32 个核心概念：定义、根本问题、对照与代表工作。', feed: '多信源最新动态 + 框架解读。', archive: '抓取条目只增不删，可检索。',
       about: '数据来源、更新记录与免责声明。'
     };
     const areas = [...EA.AREAS, { id: 'meta', title: '其他', desc: '关于与维护' }];
@@ -1459,6 +1514,7 @@
       scoresWarn: (DATA.scores||[]).filter((x)=>x.conf==='warn').length,
       digest: (window.EA_DIGEST||[]).length,
       obs: (window.EA_OBS||[]).length,
+      concepts: (window.EA_CONCEPTS||[]).length,
       archive: (window.EA_ARCHIVE||{}).count || 0,
       urls: DATA.companies.filter((c) => c.url).length,
       forms: DATA.forms.length,
@@ -1521,6 +1577,7 @@
     renderCatalog();
     renderFeed();
     renderFeedInsights();
+    renderConcepts();
     renderObservations();
     if (window.EA_REWRITE_PAPERS) window.EA_REWRITE_PAPERS(document);
     renderPagePanel();

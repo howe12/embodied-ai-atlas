@@ -27,6 +27,10 @@ PAGES = [
     ('about.html', '.tl-item', 12),
     ('graph.html', '.graph-shell', None),
     ('space.html', '.space-stage', None),
+    ('library/vla/rt1.html', '.library-article', None),
+    ('library/vla/timeline.html', '.library-article', None),
+    ('library/vla/glossary.html', '.library-article', None),
+    ('library/wam/lapa.html', '.library-article', None),
     ('companies.html', '.p-card', 59),
     ('benchmarks.html', '.p-table tbody tr', 21),
     ('leaderboard.html', '.p-table tbody tr', 27),
@@ -70,7 +74,8 @@ def link_check():
         for h in re.findall(r'href="([^"]+)"', s):
             if not h or h.startswith(('http', '#', 'mailto:', 'javascript')): continue
             path = h.split('?')[0].split('#')[0]
-            if path and not os.path.exists(path): bad.append((p, h))
+            target = os.path.normpath(os.path.join(os.path.dirname(p), path)) if not path.startswith('/') else path.lstrip('/')
+            if path and not os.path.exists(target): bad.append((p, h))
     print('LINKS', 'PASS' if not bad else f'{len(bad)} missing')
     for b in bad[:8]: print('  missing', b)
     return len(bad)

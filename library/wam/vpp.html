@@ -1,35 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>VPP 细读 · 具身智能全景台</title>
-<meta name="description" content="细读 Video Prediction Policy(arXiv:2412.14803,ICML 2025 Spotlight):以视频扩散模型内部" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="../../assets/favicon.svg" />
-<link rel="stylesheet" href="../../assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="paper">
-<script>window.EA_PAPER = {"track": "wam", "group": "细读 · 级联 · 隐式", "title": "VPP 细读", "file": "wam/vpp.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/vpp"};</script>
-<script src="../../assets/shell.js?v=2026.11.43"></script>
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero paper-hero">
-      <nav class="crumbs" aria-label="面包屑"></nav>
-      <h1>VPP 细读</h1>
-      <p class="page-lead"><span class="paper-group">细读 · 级联 · 隐式</span> · 正文来自「具身星图」，快照 2026-08-19</p>
-      <div class="page-meta"><span class="pm"><b>3208</b> 字</span><span class="pm"><b>1</b> 张表</span><span class="pm"><b>0</b> 张图</span></div>
-    </header>
-    <div class="source-note">原文：<a href="vpp.html">具身星图 · wam/papers/vpp</a>（研究参考，版权归原作者）</div>
-    <article class="paper-content">
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPP 细读 · 具身智能全景台</title><meta name="description" content="细读 · 级联 · 隐式 · 正文来自「具身星图」，快照 2026-08-19">
+<link rel="stylesheet" href="../../assets/pixel/pixel.css"></head>
+<body class="content-body paper-library">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">LIBRARY / WAM</p><h1>VPP 细读</h1><p>细读 · 级联 · 隐式 · 正文来自「具身星图」，快照 2026-08-19</p></div><div class="page-stats"><div><b>3208</b>字</div><div><b>1</b>张表</div><div><b>0</b>张图</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#tl-dr">TL;DR</a><a href="#一、定位与动机">一、定位与动机</a><a href="#二、方法与架构">二、方法与架构</a><a href="#三、实验与关键结果">三、实验与关键结果</a><a href="#四、与本站谱系的关系">四、与本站谱系的关系</a><a href="#五、局限与存疑">五、局限与存疑</a><a href="#参考文献">参考文献</a></nav>
+  <div class="source-note">原文：<a href="vpp.html">具身星图 · wam/papers/vpp</a>（研究参考，版权归原作者）</div>
+  <article class="paper-legacy library-article">
 <div class="vp-doc _embodied-ai-learning_wam_papers_vpp" data-v-39a288b8="" style="position:relative;"><div><blockquote><p><strong>WAM 论文细读</strong> · 级联·隐式:用视频扩散模型的"预测性视觉表征"驱动隐式逆动力学策略 · arXiv:2412.14803 <a href="../topic/wam.html">← WAM 总览</a> · <a href="../topic/vla.html">主报告</a></p></blockquote><h2 id="tl-dr" tabindex="-1">TL;DR </h2><p>VPP(Video Prediction Policy)的核心主张是:既有视觉编码器(单图重建、双图对比的预训练范式)多只捕捉 <strong>静态信息</strong>,而忽略了对具身任务至关重要的 <strong>动态</strong>;反观 <strong>视频扩散模型(VDM)</strong> 能预测未来帧、对物理世界有更强理解,作者据此假设——VDM 的 <strong>内部表征同时蕴含当前静态信息与预测出的未来动态</strong>,因而可用于指导动作学习。沿此假设,VPP 学习一个 <strong>以 VDM 内部"预测性视觉表征"为条件的隐式逆动力学模型</strong>:VDM 提取预测性表征,隐式逆动力学据此解出动作。为让预测更准,作者在 <strong>机器人数据 + 互联网人类操作数据</strong> 上微调预训练视频基础模型。作者自评(⚠️)在 <strong>CALVIN ABC-D 泛化基准上相对 SOTA 提升 18.6%</strong>,在 <strong>复杂真实世界灵巧操作任务上成功率提升 31.6%</strong>。在本站 WAM taxonomy 中,VPP 属 <strong>Cascaded · Implicit</strong>——在潜表征上"规划"、不解码回像素,且是该支 <strong>首个做到实时</strong> 的代表。</p><h2 id="一、定位与动机" tabindex="-1">一、定位与动机 </h2><p>VPP 试图解决的是 <strong>表征层面的缺口</strong>:具身策略需要的不只是"画面里有什么",更是"画面将如何演化"。</p><p>动机来自摘要给出的对照。一方面,主流视觉编码器以 <strong>单图重建</strong> 或 <strong>双图对比</strong> 为预训练目标,这类目标天然偏向 <strong>静态信息</strong>(物体、外观、空间布局),而 <strong>忽略动态</strong>——但动态恰恰是具身任务的关键。另一方面,<strong>视频扩散模型(VDM)</strong> 被训练去 <strong>预测未来帧</strong>,因而对物理世界的演化规律有更强的理解。作者由此提出关键假设:VDM 的 <strong>内部表征同时包含当前静态信息与预测的未来动态</strong>,可以直接拿来指导动作学习,而不必把未来真的解码成像素再去看。</p><p>在本站 WAM taxonomy 中,VPP 属 <strong>Cascaded · Implicit</strong>:它把"世界模型预测"与"动作生成"级联起来——先由 VDM 给出预测性表征,再由逆动力学出动作;但其"预测"停留在 <strong>潜表征</strong> 上、<strong>不解码回像素</strong>(隐式)。VPP 是该支中 <strong>首个做到实时</strong> 的代表。</p><h2 id="二、方法与架构" tabindex="-1">二、方法与架构 </h2><p>VPP 的方法可拆为三个逐字要点(均据摘要):</p><ul><li><strong>预测性视觉表征(predictive visual representations)</strong>:不另起炉灶训练编码器,而是 <strong>复用 VDM 的内部表征</strong>。作者假设该表征"同时含当前静态信息与预测的未来动态",故无需把未来帧真正解码出来,即可携带动作学习所需的动态线索。</li><li><strong>以预测表征为条件的隐式逆动力学模型(implicit inverse dynamics model)</strong>:动作并非从像素级未来帧反推,而是 <strong>以 VDM 内预测出的未来表征为条件</strong>,由一个隐式逆动力学模型解出。"隐式"对应本站 taxonomy 的 Implicit——在 <strong>潜表征上规划、不解码回像素</strong>;"逆动力学"则承担从(当前+预测)表征到动作的映射。</li><li><strong>在机器人 + 互联网人类操作数据上微调视频基础模型</strong>:为让未来预测更准,作者 <strong>微调一个预训练的视频基础模型</strong>,训练数据兼用 <strong>机器人数据</strong> 与 <strong>互联网人类操作数据</strong>——后者为预测提供更广的操作先验。</li></ul><blockquote><p>摘要层面未给出 VDM 主干的具体规模、取用哪一层/哪些时间步的表征、隐式逆动力学的网络形式与训练目标、实时性的量化指标(频率/时延)等实现细节;这些一律 <strong>待核</strong>,不以外部记忆补全。其中"首个做到实时"为本站谱系定位的表述,具体延迟数值 <strong>待核</strong>。</p></blockquote><h2 id="三、实验与关键结果" tabindex="-1">三、实验与关键结果 </h2><p>以下定量结论均为作者自评(⚠️);对比基线、绝对成功率、任务清单等一手细节摘要未逐一给出,相应口径标 <strong>待核</strong>,绝不编造数字。</p><div class="table-wrap"><table tabindex="0"><thead><tr><th>评测设置</th><th>指标</th><th>结果(作者自评 ⚠️)</th><th>可信度</th></tr></thead><tbody><tr><td>CALVIN ABC-D 泛化基准</td><td>相对 SOTA 提升</td><td><strong>+18.6%</strong></td><td class="cred-warn">⚠️ 作者自评</td></tr><tr><td>复杂真实世界灵巧操作任务</td><td>成功率提升</td><td><strong>+31.6%</strong></td><td class="cred-warn">⚠️ 作者自评</td></tr></tbody></table></div><ul><li><strong>CALVIN ABC-D 泛化提升</strong> ⚠️:在 CALVIN ABC-D 泛化基准上相对 SOTA <strong>提升 18.6%</strong>。对比的具体 SOTA 方法、绝对分数 <strong>待核</strong>。CALVIN 基准本身见本站 <a href="../vla/benchmarks.html">数据集与基准</a>。</li><li><strong>真机灵巧操作成功率提升</strong> ⚠:在复杂真实世界灵巧操作任务上成功率 <strong>提升 31.6%</strong>。任务集合、试验次数、对比基线 <strong>待核</strong>。</li><li><strong>实时性</strong>:VPP 被定位为 Cascaded · Implicit 支中 <strong>首个做到实时</strong> 的代表——这是其相对"需解码像素未来再行动"路线的关键工程优势;但 <strong>具体实时指标(运行频率、推理时延)在本语料中未给出,待核</strong>。</li></ul><h2 id="四、与本站谱系的关系" tabindex="-1">四、与本站谱系的关系 </h2><p>VPP 在本站谱系中处于 WAM 与 VLA 两侧的交汇点。</p><ul><li><strong>WAM 视角(本页)</strong>:在 WAM taxonomy 中归为 <strong>Cascaded · Implicit</strong>——级联式"先预测表征、后出动作",且预测停留在潜空间、不解码回像素。这与 <strong>Joint(联合扩散)</strong> 一类形成对照:VPP 不在单一扩散框架内同时生成视频与动作,而是把 VDM 的内部表征当作 <strong>条件</strong>,交给独立的隐式逆动力学出动作。</li><li><strong>VLA 视角</strong>:本站 <a href="../vla/predictive-vla.html">预测式 VLA 专题</a> 已把 VPP 列为代表之一,并记录其 <strong>CALVIN +18.6%</strong>。本页是同一工作的 <strong>WAM 视角完整细读</strong>——专题侧重"预测式 VLA"这一动作生成范式的归类,本页侧重其"VDM 内部预测性表征 → 隐式逆动力学"的世界模型机制。</li></ul><p>二者的连接点在于:VPP 把"视频扩散模型对未来的预测"当作 <strong>驱动策略的表征源</strong>,既是预测式 VLA 的一个实例,也是 WAM 中"以世界模型表征隐式驱动动作"的一个实例。</p><h2 id="五、局限与存疑" tabindex="-1">五、局限与存疑 </h2><ul><li><strong>核心假设待验证</strong>:"VDM 内部表征同时含当前静态与预测未来动态、且足以指导动作"是 VPP 的立论基石(⚠️ 作者假设)。该表征究竟在多大程度上编码了动态、对哪类任务有效,摘要未给出探针/消融证据,<strong>待核</strong>。</li><li><strong>定量缺乏第三方核对</strong>:+18.6%(CALVIN ABC-D)与 +31.6%(真机灵巧操作)均为作者自评(⚠️),对比基线、绝对数值、统计口径在本语料中未完整给出,亦未见基准维护方的统一第三方评测,<strong>待核</strong>。</li><li><strong>"首个实时"与实时指标</strong>:"首个做到实时"为谱系定位表述;具体频率/时延等量化实时性证据 <strong>待核</strong>。</li><li><strong>机构归属未定</strong>:作者 Yucheng Hu、Yanjiang Guo、Pengchao Wang、Xiaoyu Chen、Yen-Jen Wang、Jianke Zhang、Koushil Sreenath、Chaochao Lu、Jianyu Chen 的机构未在该页明列,<strong>待核确认</strong>,勿当定论。</li><li><strong>实现细节缺位</strong>:VDM 主干规模、表征取用方式、隐式逆动力学的网络与训练目标、人类操作数据的来源与配比等在摘要层面均 <strong>待核</strong>。</li></ul><h2 id="参考文献" tabindex="-1">参考文献 </h2><ul><li>VPP:《Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations》,arXiv <strong>2412.14803</strong>(提交 2024-12-19,v2 2025-05-04),<strong>ICML 2025 Spotlight</strong>。作者:Yucheng Hu, Yanjiang Guo, Pengchao Wang, Xiaoyu Chen, Yen-Jen Wang, Jianke Zhang, Koushil Sreenath, Chaochao Lu, Jianyu Chen(机构未在该页明列,待核)。VDM 内部"预测性视觉表征"、以其为条件的隐式逆动力学、机器人+互联网人类操作数据微调视频基础模型、CALVIN ABC-D +18.6%、真机灵巧操作 +31.6% 等要点的一手来源。</li><li>本站交叉链接:<a href="../vla/predictive-vla.html">预测式 VLA 专题</a>、<a href="../vla/benchmarks.html">数据集与基准</a>。</li></ul><blockquote><p>体例声明:⚠️ 标注的结论均为作者自评,尚未经基准维护方统一第三方评测;<strong>待核</strong> 表示一手源在本语料中未给出、不以外部记忆或常识补全。</p></blockquote></div></div>
     </article>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-<script src="../../assets/data.js?v=2026.11.43"></script>
-<script src="../../assets/papers.js?v=2026.11.43"></script>
-<script src="../../assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="../../assets/pixel/shell.js"></script>
+<script>PixelShell.mount(null, '../../');</script>
+<script src="../../assets/pixel/nav.js"></script>
+</body></html>

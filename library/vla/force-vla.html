@@ -1,35 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>FORCE:高效 VLA 强化微调的后训练框架 · 具身智能全景台</title>
-<meta name="description" content="FORCE(arXiv 2606.26006)面向 VLA reinforcement fine-tuning,把在线强化学习微调做得更高效,可与 SimpleVLA-RL、OmniVLA-RL 和 π 系 RECAP 经验学习路线对照。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="../../assets/favicon.svg" />
-<link rel="stylesheet" href="../../assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="paper">
-<script>window.EA_PAPER = {"track": "vla", "group": "细读 · 新范式探索", "title": "FORCE:高效 VLA 强化微调的后训练框架", "file": "vla/force-vla.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/force-vla"};</script>
-<script src="../../assets/shell.js?v=2026.11.43"></script>
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero paper-hero">
-      <nav class="crumbs" aria-label="面包屑"></nav>
-      <h1>FORCE:高效 VLA 强化微调的后训练框架</h1>
-      <p class="page-lead"><span class="paper-group">细读 · 新范式探索</span> · 正文来自「具身星图」，快照 2026-08-19</p>
-      <div class="page-meta"><span class="pm"><b>992</b> 字</span><span class="pm"><b>0</b> 张表</span><span class="pm"><b>0</b> 张图</span></div>
-    </header>
-    <div class="source-note">原文：<a href="force-vla.html">具身星图 · vla/papers/force-vla</a>（研究参考，版权归原作者）</div>
-    <article class="paper-content">
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORCE:高效 VLA 强化微调的后训练框架 · 具身智能全景台</title><meta name="description" content="细读 · 新范式探索 · 正文来自「具身星图」，快照 2026-08-19">
+<link rel="stylesheet" href="../../assets/pixel/pixel.css"></head>
+<body class="content-body paper-library">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">LIBRARY / VLA</p><h1>FORCE:高效 VLA 强化微调的后训练框架</h1><p>细读 · 新范式探索 · 正文来自「具身星图」，快照 2026-08-19</p></div><div class="page-stats"><div><b>992</b>字</div><div><b>0</b>张表</div><div><b>0</b>张图</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#tl-dr">TL;DR</a><a href="#问题">问题</a><a href="#方法位置">方法位置</a><a href="#谱系位置">谱系位置</a><a href="#局限与待核">局限与待核</a><a href="#来源">来源</a></nav>
+  <div class="source-note">原文：<a href="force-vla.html">具身星图 · vla/papers/force-vla</a>（研究参考，版权归原作者）</div>
+  <article class="paper-legacy library-article">
 <div class="vp-doc _embodied-ai-learning_vla_papers_force-vla" data-v-39a288b8="" style="position:relative;"><div><blockquote><p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2606.26006" rel="noopener noreferrer" target="_blank">2606.26006</a>(<em>FORCE: Efficient VLA Reinforcement Fine-Tuning</em>) | <strong>时间</strong>: 2026.06 | <strong>路线</strong>: VLA · 在线 RL / 后训练 <a href="../topic/vla.html">← 返回 VLA 总览</a> · <a href="rl-token.html">VLA 在线 RL</a></p></blockquote><h2 id="tl-dr" tabindex="-1">TL;DR </h2><p>FORCE 把 VLA 的问题从“先用离线演示学会大概怎么做”推进到“上线后怎样用强化信号继续变强”。它关注的是 <strong>reinforcement fine-tuning</strong> 的效率:如何在真实或仿真交互成本很高的前提下,让 VLA 从失败、成功和奖励中继续更新。</p><p>这条线和本站已收录的 <a href="simplevla-rl.html">SimpleVLA-RL</a>、<a href="omnivla-rl.html">OmniVLA-RL</a>、<a href="pi06.html">π0.6 / π*0.6</a> 属同一大主题:模仿学习不是终点,VLA 必须进入后训练和经验学习阶段。</p><h2 id="问题" tabindex="-1">问题 </h2><p>纯 BC / SFT 风格的 VLA 容易卡在演示分布里:看起来能复现,但一旦遇到偏移、接触误差或长程任务,错误会滚雪球。RL 可以补这件事,但机器人 RL 有三个硬约束:</p><ul><li>交互样本贵,不能像游戏环境一样无限 roll out。</li><li>大模型动作策略更新不稳定,微调过猛会破坏原有知识。</li><li>成功奖励稀疏,长程任务 credit assignment 难。</li></ul><p>FORCE 的价值就在于把“VLA 怎么做 RL 微调”从概念推进到更工程化的训练框架。</p><h2 id="方法位置" tabindex="-1">方法位置 </h2><div class="mermaid"></div><p>本站归类为 <strong>新范式探索 / 在线 RL 后训练</strong>。它不是一个新的动作编码器,而是把 VLA 的训练阶段往 deployment feedback 推进。</p><h2 id="谱系位置" tabindex="-1">谱系位置 </h2><ul><li>与 <a href="simplevla-rl.html">SimpleVLA-RL</a>:同属 RL 后训练,FORCE 更强调高效 fine-tuning 框架。</li><li>与 <a href="omnivla-rl.html">OmniVLA-RL</a>:OmniVLA-RL 把 MoT 专家结构与在线 RL 绑定;FORCE 更像可迁移的 RL 微调 recipe。</li><li>与 <a href="pi06.html">π0.6 / π*0.6</a>:π 系通过 RECAP 真机经验让策略变强;FORCE 可看作同一趋势下的开放研究版本。</li></ul><h2 id="局限与待核" tabindex="-1">局限与待核 </h2><ul><li>强化微调的优势高度依赖环境、奖励设计和初始策略质量;跨任务泛化不能只看单一 benchmark。</li><li>若没有充分安全约束,在线探索可能带来硬件风险。</li><li>预印本结果均按作者自评处理,需要关注是否开源训练代码、rollout 设置和奖励实现。</li></ul><h2 id="来源" tabindex="-1">来源 </h2><ul><li>arXiv:<a href="https://arxiv.org/abs/2606.26006" rel="noopener noreferrer" target="_blank">2606.26006</a> <em>FORCE: Efficient VLA Reinforcement Fine-Tuning</em>.</li></ul></div></div>
     </article>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-<script src="../../assets/data.js?v=2026.11.43"></script>
-<script src="../../assets/papers.js?v=2026.11.43"></script>
-<script src="../../assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="../../assets/pixel/shell.js"></script>
+<script>PixelShell.mount(null, '../../');</script>
+<script src="../../assets/pixel/nav.js"></script>
+</body></html>

@@ -5,7 +5,7 @@
 当前正在从深色 HUD 旧版迁移到 **Rover Folio 像素 + 纸张**风格：像素负责入口与导航，纸张负责长文与表格。
 
 - 线上：https://howe12.github.io/embodied-ai-atlas/
-- 版本：`v2027.01-pixel`（迁移中，混合状态）
+- 版本：`v2027.01-pixel`（全站已迁移）
 - 迁移计划：[docs/MIGRATION.md](docs/MIGRATION.md)
 - 产品需求：[docs/PRD.md](docs/PRD.md)
 
@@ -45,9 +45,9 @@
 
 旧版保留为 `*-classic.html`（首页、概念、解读、企业、基准、成绩、动态、归档），便于回退。
 
-### 迁移中（旧版）
+### 已迁移（全站）
 
-`library/` 下的 121 个镜像正文页。
+`library/` 下的 121 个镜像正文页也已套上同一套纸面阅读模板：保留原 URL、正文链接与锚点。
 
 ---
 
@@ -71,9 +71,10 @@ python3 -m http.server 8137
 
 ```bash
 BASE_URL=http://127.0.0.1:8137 python3 scripts/test-pixel.py
+python3 scripts/test-library.py
 ```
 
-覆盖数量、JS 错误、390/1440 溢出、移动菜单、44px 触控、表格卡片化、键盘 `/`、空态、详情抽屉、归档日期切换、链接完整性。
+覆盖数量、JS 错误、390/1440 溢出、移动菜单、44px 触控、表格卡片化、键盘 `/`、空态、详情抽屉、归档日期切换、链接完整性。`test-library.py` 额外检查 121 页模板、H1、正文与 2802 条相对链接。
 
 ---
 
@@ -158,7 +159,7 @@ library/                121 个站内论文/专题镜像页
 ## 6. 文档
 
 - [PRD v1.2](docs/PRD.md)：定位、IA、功能、技术、设计规范、验收
-- [迁移计划](docs/MIGRATION.md)：剩余 20 页 + library 的模板、批次、验收
+- [迁移计划](docs/MIGRATION.md)：全站迁移批次、模板与验收记录
 - [设计任务书](docs/design-brief.md)：给设计 Agent 的一页 brief
 
 ---

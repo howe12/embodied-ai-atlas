@@ -1,35 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Learning Action Priors:跨本体动作先验让 VLA 少从零学控制 · 具身智能全景台</title>
-<meta name="description" content="Learning Action Priors for Cross-Embodiment Robot Manipulation(arXiv 2606.26095)把动作模块从 VLA 主干中拆出来,先用多本体数据学习可迁移 action prior,再与视觉语言条件对齐,目标是缓解跨机器人本体时动作空间不一致与数据效率低的问题。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="../../assets/favicon.svg" />
-<link rel="stylesheet" href="../../assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="paper">
-<script>window.EA_PAPER = {"track": "vla", "group": "细读 · 连续 · 扩散/流匹配", "title": "Learning Action Priors:跨本体动作先验让 VLA 少从零学控制", "file": "vla/learning-action-priors.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/learning-action-priors"};</script>
-<script src="../../assets/shell.js?v=2026.11.43"></script>
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero paper-hero">
-      <nav class="crumbs" aria-label="面包屑"></nav>
-      <h1>Learning Action Priors:跨本体动作先验让 VLA 少从零学控制</h1>
-      <p class="page-lead"><span class="paper-group">细读 · 连续 · 扩散/流匹配</span> · 正文来自「具身星图」，快照 2026-08-19</p>
-      <div class="page-meta"><span class="pm"><b>1237</b> 字</span><span class="pm"><b>0</b> 张表</span><span class="pm"><b>0</b> 张图</span></div>
-    </header>
-    <div class="source-note">原文：<a href="learning-action-priors.html">具身星图 · vla/papers/learning-action-priors</a>（研究参考，版权归原作者）</div>
-    <article class="paper-content">
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Action Priors:跨本体动作先验让 VLA 少从零学控制 · 具身智能全景台</title><meta name="description" content="细读 · 连续 · 扩散/流匹配 · 正文来自「具身星图」，快照 2026-08-19">
+<link rel="stylesheet" href="../../assets/pixel/pixel.css"></head>
+<body class="content-body paper-library">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">LIBRARY / VLA</p><h1>Learning Action Priors:跨本体动作先验让 VLA 少从零学控制</h1><p>细读 · 连续 · 扩散/流匹配 · 正文来自「具身星图」，快照 2026-08-19</p></div><div class="page-stats"><div><b>1237</b>字</div><div><b>0</b>张表</div><div><b>0</b>张图</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#tl-dr">TL;DR</a><a href="#问题">问题</a><a href="#方法要点">方法要点</a><a href="#关键价值">关键价值</a><a href="#谱系位置">谱系位置</a><a href="#局限与待核">局限与待核</a><a href="#来源">来源</a></nav>
+  <div class="source-note">原文：<a href="learning-action-priors.html">具身星图 · vla/papers/learning-action-priors</a>（研究参考，版权归原作者）</div>
+  <article class="paper-legacy library-article">
 <div class="vp-doc _embodied-ai-learning_vla_papers_learning-action-priors" data-v-39a288b8="" style="position:relative;"><div><blockquote><p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2606.26095" rel="noopener noreferrer" target="_blank">2606.26095</a>(<em>Learning Action Priors for Cross-Embodiment Robot Manipulation</em>) | <strong>时间</strong>: 2026.06 | <strong>路线</strong>: VLA · 连续动作 / 跨本体 action prior <a href="../topic/vla.html">← 返回 VLA 总览</a> · <a href="data-processing.html">具身数据处理</a></p></blockquote><h2 id="tl-dr" tabindex="-1">TL;DR </h2><p>这篇的核心不是再做一个更大的 VLM,而是把 VLA 里最容易过拟合本体的部分抽出来:动作模块。作者主张先在多本体轨迹上学习一个 <strong>action prior</strong>,让模型掌握“哪些动作序列在机器人操作中像真的”,再把视觉、语言和任务条件接上去生成具体动作。</p><p>它适合放在本站的“跨本体动作表示”线:与 <a href="space.html">SPACE</a> 直接用笛卡尔状态增量统一动作不同,Learning Action Priors 更像是把动作分布本身先预训练成可迁移先验,再作为 VLA 的低层控制基础。</p><h2 id="问题" tabindex="-1">问题 </h2><p>跨本体训练的难点在于:同一句“把杯子拿起来”,不同机械臂、夹爪、控制频率和坐标接口下的 action label 完全不同。直接把这些动作混到一个 VLA 里,模型既要学视觉语义,又要学本体特定的控制分布,数据效率会很差。</p><p>这篇把问题拆成两层:</p><ul><li><strong>动作是否合理</strong>:动作序列本身要符合机器人运动的局部规律。</li><li><strong>动作是否服务当前任务</strong>:动作还要被当前图像、语言和目标条件约束。</li></ul><p>先学第一层,再接第二层,就是 action prior 的意义。</p><h2 id="方法要点" tabindex="-1">方法要点 </h2><div class="mermaid"></div><p>从谱系上看,它延续了连续动作 VLA 的思想:动作不是离散 token,而是连续控制块或连续轨迹分布。不同点在于,它把“动作先验”作为独立可复用资产,而不是让每个 VLA 任务都从随机初始化的动作头开始学。</p><h2 id="关键价值" tabindex="-1">关键价值 </h2><ul><li><strong>跨本体迁移</strong>:action prior 可吸收不同机器人之间共享的运动结构,降低本体切换成本。</li><li><strong>数据效率</strong>:在下游任务里,视觉语言条件主要负责“做什么/对哪个物体做”,动作先验负责“怎样动才像有效操作”。</li><li><strong>与 VLA 主干解耦</strong>:这一路线可以服务 <a class="wiki-ref" href="openvla-oft.html" title="跳转到 OpenVLA-OFT">OpenVLA-OFT</a>、π0/<a class="wiki-ref" href="pi05.html" title="跳转到 π0.5">π0.5</a> 风格的连续动作头,也可与后训练/RL 组合。</li></ul><h2 id="谱系位置" tabindex="-1">谱系位置 </h2><ul><li>与 <a href="space.html">SPACE</a> 对照:SPACE 统一的是动作表示接口;Learning Action Priors 统一的是动作分布先验。</li><li>与 <a href="pi0.html">π0</a>、<a href="pi05.html">π0.5</a> 对照:π 系更强调大模型 + flow matching 动作生成;本文强调动作模块可先验化、可迁移。</li><li>与 <a href="openvla-oft.html">OpenVLA-OFT</a> 对照:OFT 把离散动作头替换为并行动作回归;本文进一步问“这个动作头能不能先预训练成跨本体先验”。</li></ul><h2 id="局限与待核" tabindex="-1">局限与待核 </h2><ul><li>目前仍是预印本,定量结果按作者自评处理。</li><li>action prior 到底学到多少本体无关能力,多少仍是数据集分布记忆,需要更多跨硬件真机验证。</li><li>若下游本体动力学差异过大,单一先验可能仍需 adapter 或本体条件化。</li></ul><h2 id="来源" tabindex="-1">来源 </h2><ul><li>arXiv:<a href="https://arxiv.org/abs/2606.26095" rel="noopener noreferrer" target="_blank">2606.26095</a> <em>Learning Action Priors for Cross-Embodiment Robot Manipulation</em>.</li></ul></div></div>
     </article>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-<script src="../../assets/data.js?v=2026.11.43"></script>
-<script src="../../assets/papers.js?v=2026.11.43"></script>
-<script src="../../assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="../../assets/pixel/shell.js"></script>
+<script>PixelShell.mount(null, '../../');</script>
+<script src="../../assets/pixel/nav.js"></script>
+</body></html>

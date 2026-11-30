@@ -1,35 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>G³VLA:给多视角 VLA 注入相机几何归纳偏置 · 具身智能全景台</title>
-<meta name="description" content="G³VLA(arXiv 2606.24472)针对多相机 VLA 把各视角当普通 2D 图像处理的问题,引入 intrinsic-conditioned ray embedding、projective positional encoding 和 cross-view fusion,让 VLA 显式使用相机几何。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="../../assets/favicon.svg" />
-<link rel="stylesheet" href="../../assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="paper">
-<script>window.EA_PAPER = {"track": "vla", "group": "细读 · 新范式探索", "title": "G³VLA:给多视角 VLA 注入相机几何归纳偏置", "file": "vla/g3vla.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/g3vla"};</script>
-<script src="../../assets/shell.js?v=2026.11.43"></script>
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero paper-hero">
-      <nav class="crumbs" aria-label="面包屑"></nav>
-      <h1>G³VLA:给多视角 VLA 注入相机几何归纳偏置</h1>
-      <p class="page-lead"><span class="paper-group">细读 · 新范式探索</span> · 正文来自「具身星图」，快照 2026-08-19</p>
-      <div class="page-meta"><span class="pm"><b>716</b> 字</span><span class="pm"><b>0</b> 张表</span><span class="pm"><b>0</b> 张图</span></div>
-    </header>
-    <div class="source-note">原文：<a href="g3vla.html">具身星图 · vla/papers/g3vla</a>（研究参考，版权归原作者）</div>
-    <article class="paper-content">
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G³VLA:给多视角 VLA 注入相机几何归纳偏置 · 具身智能全景台</title><meta name="description" content="细读 · 新范式探索 · 正文来自「具身星图」，快照 2026-08-19">
+<link rel="stylesheet" href="../../assets/pixel/pixel.css"></head>
+<body class="content-body paper-library">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">LIBRARY / VLA</p><h1>G³VLA:给多视角 VLA 注入相机几何归纳偏置</h1><p>细读 · 新范式探索 · 正文来自「具身星图」，快照 2026-08-19</p></div><div class="page-stats"><div><b>716</b>字</div><div><b>0</b>张表</div><div><b>0</b>张图</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#tl-dr">TL;DR</a><a href="#方法要点">方法要点</a><a href="#谱系位置">谱系位置</a><a href="#局限与待核">局限与待核</a><a href="#来源">来源</a></nav>
+  <div class="source-note">原文：<a href="g3vla.html">具身星图 · vla/papers/g3vla</a>（研究参考，版权归原作者）</div>
+  <article class="paper-legacy library-article">
 <div class="vp-doc _embodied-ai-learning_vla_papers_g3vla" data-v-39a288b8="" style="position:relative;"><div><blockquote><p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2606.24472" rel="noopener noreferrer" target="_blank">2606.24472</a> | <strong>时间</strong>: 2026.06 | <strong>路线</strong>: VLA · 空间理解 / 多视角几何 <a href="../topic/vla.html">← 返回 VLA 总览</a> · <a href="spatialvla.html">SpatialVLA</a></p></blockquote><h2 id="tl-dr" tabindex="-1">TL;DR </h2><p>很多多相机 VLA 名义上有多视角,实际仍把每个视角当普通 2D 图片 token 处理。G³VLA 的出发点是:机器人相机不是互联网图片,每个像素背后都有相机内参、射线方向和跨视角投影关系。把这些几何信息显式喂给 VLA,模型才更容易理解 3D 空间和物体位置。</p><p>它是 <a href="spatialvla.html">SpatialVLA</a> 之后,VLA 空间归纳偏置线上的重要新样本。</p><h2 id="方法要点" tabindex="-1">方法要点 </h2><p>G³VLA 重点加入三类几何机制:</p><ul><li><strong>intrinsic-conditioned ray embedding</strong>:把相机内参与像素射线编码进视觉 token。</li><li><strong>projective positional encoding</strong>:让不同视角 token 的位置编码与几何投影关系相关。</li><li><strong>cross-view fusion</strong>:跨视角融合不只靠注意力自己猜,而是有几何先验引导。</li></ul><div class="mermaid"></div><h2 id="谱系位置" tabindex="-1">谱系位置 </h2><ul><li>与 <a href="spatialvla.html">SpatialVLA</a>:SpatialVLA 强调 3D/空间位置编码;G³VLA 专门打多相机几何。</li><li>与 <a href="pointact.html">PointACT</a>:PointACT 直接上 3D 点云专家;G³VLA 仍留在图像 token 路线,但给 token 加相机几何。</li><li>与 <a href="groot-n1.html">GR00T N1</a> / <a href="pi05.html">π0.5</a>:论文把几何模块接入多种 VLA 骨干,说明它更像可插拔 inductive bias。</li></ul><h2 id="局限与待核" tabindex="-1">局限与待核 </h2><ul><li>依赖准确相机标定;标定误差可能伤害效果。</li><li>几何 bias 对强视觉主干的边际收益需要看跨数据集、跨本体复现。</li><li>作者自评包含多个 benchmark,横向比较需核对各骨干训练预算。</li></ul><h2 id="来源" tabindex="-1">来源 </h2><ul><li>arXiv:<a href="https://arxiv.org/abs/2606.24472" rel="noopener noreferrer" target="_blank">2606.24472</a>.</li></ul></div></div>
     </article>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-<script src="../../assets/data.js?v=2026.11.43"></script>
-<script src="../../assets/papers.js?v=2026.11.43"></script>
-<script src="../../assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="../../assets/pixel/shell.js"></script>
+<script>PixelShell.mount(null, '../../');</script>
+<script src="../../assets/pixel/nav.js"></script>
+</body></html>

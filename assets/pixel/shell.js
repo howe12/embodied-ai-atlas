@@ -8,14 +8,14 @@ window.PixelShell = (() => {
     ['3D', 'space.html'],
     ['目录', 'catalog.html']
   ];
-  function mount(active) {
+  function mount(active, root = '') {
     const h = document.getElementById('pixelHeader');
     if (h) {
-      h.innerHTML = `<a class="brand" href="index.html"><span class="brand-cn">具身智能全景台</span><span class="brand-en">EMBODIED / ATLAS</span></a>
-        <nav class="content-nav" aria-label="导航">${NAV.map(([t, u]) => `<a href="${u}"${t === active ? ' class="on"' : ''}>${t}</a>`).join('')}</nav>`;
+      h.innerHTML = `<a class="brand" href="${root}index.html"><span class="brand-cn">具身智能全景台</span><span class="brand-en">EMBODIED / ATLAS</span></a>
+        <nav class="content-nav" aria-label="导航">${NAV.map(([t, u]) => `<a href="${root}${u}"${t === active ? ' class="on"' : ''}>${t}</a>`).join('')}</nav>`;
     }
     const f = document.getElementById('pixelFooter');
-    if (f) f.innerHTML = `<p class="pager-line"><span>具身智能全景台 · v2027.01-pixel</span><a href="catalog.html">全站目录 →</a></p>`;
+    if (f) f.innerHTML = `<p class="pager-line"><span>具身智能全景台 · v2027.01-pixel</span><a href="${root}catalog.html">全站目录 →</a></p>`;
   }
   return { mount };
 })();

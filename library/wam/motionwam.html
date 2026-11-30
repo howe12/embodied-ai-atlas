@@ -1,35 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>MotionWAM:面向人形实时全身移动操作的世界-动作模型 · 具身智能全景台</title>
-<meta name="description" content="MotionWAM(arXiv 2606.09215)面向 humanoid loco-manipulation,把视频世界模型中间去噪特征接入全身动作生成,用统一 motion token 覆盖移动、躯干、足部交互与手部操作。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="../../assets/favicon.svg" />
-<link rel="stylesheet" href="../../assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="paper">
-<script>window.EA_PAPER = {"track": "wam", "group": "细读 · 联合 · 扩散", "title": "MotionWAM:面向人形实时全身移动操作的世界-动作模型", "file": "wam/motionwam.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/motionwam"};</script>
-<script src="../../assets/shell.js?v=2026.11.43"></script>
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero paper-hero">
-      <nav class="crumbs" aria-label="面包屑"></nav>
-      <h1>MotionWAM:面向人形实时全身移动操作的世界-动作模型</h1>
-      <p class="page-lead"><span class="paper-group">细读 · 联合 · 扩散</span> · 正文来自「具身星图」，快照 2026-08-19</p>
-      <div class="page-meta"><span class="pm"><b>620</b> 字</span><span class="pm"><b>0</b> 张表</span><span class="pm"><b>0</b> 张图</span></div>
-    </header>
-    <div class="source-note">原文：<a href="motionwam.html">具身星图 · wam/papers/motionwam</a>（研究参考，版权归原作者）</div>
-    <article class="paper-content">
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotionWAM:面向人形实时全身移动操作的世界-动作模型 · 具身智能全景台</title><meta name="description" content="细读 · 联合 · 扩散 · 正文来自「具身星图」，快照 2026-08-19">
+<link rel="stylesheet" href="../../assets/pixel/pixel.css"></head>
+<body class="content-body paper-library">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">LIBRARY / WAM</p><h1>MotionWAM:面向人形实时全身移动操作的世界-动作模型</h1><p>细读 · 联合 · 扩散 · 正文来自「具身星图」，快照 2026-08-19</p></div><div class="page-stats"><div><b>620</b>字</div><div><b>0</b>张表</div><div><b>0</b>张图</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#tl-dr">TL;DR</a><a href="#方法位置">方法位置</a><a href="#谱系位置">谱系位置</a><a href="#结果与局限">结果与局限</a><a href="#来源">来源</a></nav>
+  <div class="source-note">原文：<a href="motionwam.html">具身星图 · wam/papers/motionwam</a>（研究参考，版权归原作者）</div>
+  <article class="paper-legacy library-article">
 <div class="vp-doc _embodied-ai-learning_wam_papers_motionwam" data-v-39a288b8="" style="position:relative;"><div><blockquote><p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2606.09215" rel="noopener noreferrer" target="_blank">2606.09215</a> | <strong>时间</strong>: 2026.06 | <strong>路线</strong>: WAM · 人形全身移动操作 / 联合扩散 <a href="../topic/wam.html">← WAM 总览</a> · <a href="../vla/wolf-vla.html">WOLF-VLA</a></p></blockquote><h2 id="tl-dr" tabindex="-1">TL;DR </h2><p>MotionWAM 是 WAM 往人形机器人全身控制推进的一篇代表。它面向实时 loco-manipulation,将策略条件化在视频世界模型的中间去噪特征上,并用统一 <strong>motion token</strong> 覆盖下肢移动、躯干、身高、足部交互与手部操作。</p><p>如果说桌面 WAM 主要处理“手怎样改变物体”,MotionWAM 处理的是“整个身体怎样在世界里移动并完成操作”。</p><h2 id="方法位置" tabindex="-1">方法位置 </h2><div class="mermaid"></div><p>它的关键在于把世界模型特征用作动作生成条件,而不是只做离线数据增强或未来视频展示。</p><h2 id="谱系位置" tabindex="-1">谱系位置 </h2><ul><li>与 <a href="../vla/wolf-vla.html">WOLF-VLA</a>:两者都走人形全身路线;WOLF-VLA 更偏 VLA,MotionWAM 更偏 WAM。</li><li>与 <a href="groot-n2.html">GR00T N2</a>:都在 NVIDIA/人形 WAM 叙事附近,强调世界模型与动作架构融合。</li><li>与 <a href="gigaworld-policy.html">GigaWorld-Policy</a>:都属于动作中心的世界模型策略路线,但 MotionWAM 明确面向实时全身运动。</li></ul><h2 id="结果与局限" tabindex="-1">结果与局限 </h2><p>新闻采收时论文自评称,在 9 个 Unitree G1 真机任务上整体成功率相对同等示范微调的 VLA 基线高出 30% 以上。此处全部按作者自评处理。</p><p>需要重点关注:</p><ul><li>是否开源训练和控制接口。</li><li>全身动作是否依赖强低层控制器。</li><li>第一人称视觉在遮挡、快速转身和接触场景下是否稳定。</li></ul><h2 id="来源" tabindex="-1">来源 </h2><ul><li>arXiv:<a href="https://arxiv.org/abs/2606.09215" rel="noopener noreferrer" target="_blank">2606.09215</a>.</li></ul></div></div>
     </article>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-<script src="../../assets/data.js?v=2026.11.43"></script>
-<script src="../../assets/papers.js?v=2026.11.43"></script>
-<script src="../../assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="../../assets/pixel/shell.js"></script>
+<script>PixelShell.mount(null, '../../');</script>
+<script src="../../assets/pixel/nav.js"></script>
+</body></html>

@@ -1,35 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>InSight:可 steer 的 VLA 自主发现缺失 primitive · 具身智能全景台</title>
-<meta name="description" content="InSight(arXiv 2606.24884)把演示分解为可命名 primitive action,让 VLA 能被低层原语 steer;再用 VLM 发现新任务缺失的 primitive,自主尝试并回流成功数据,形成技能闭环。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="../../assets/favicon.svg" />
-<link rel="stylesheet" href="../../assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="paper">
-<script>window.EA_PAPER = {"track": "vla", "group": "细读 · 分层 · 双系统/推理", "title": "InSight:可 steer 的 VLA 自主发现缺失 primitive", "file": "vla/insight.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/insight"};</script>
-<script src="../../assets/shell.js?v=2026.11.43"></script>
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero paper-hero">
-      <nav class="crumbs" aria-label="面包屑"></nav>
-      <h1>InSight:可 steer 的 VLA 自主发现缺失 primitive</h1>
-      <p class="page-lead"><span class="paper-group">细读 · 分层 · 双系统/推理</span> · 正文来自「具身星图」，快照 2026-08-19</p>
-      <div class="page-meta"><span class="pm"><b>725</b> 字</span><span class="pm"><b>0</b> 张表</span><span class="pm"><b>0</b> 张图</span></div>
-    </header>
-    <div class="source-note">原文：<a href="insight.html">具身星图 · vla/papers/insight</a>（研究参考，版权归原作者）</div>
-    <article class="paper-content">
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InSight:可 steer 的 VLA 自主发现缺失 primitive · 具身智能全景台</title><meta name="description" content="细读 · 分层 · 双系统/推理 · 正文来自「具身星图」，快照 2026-08-19">
+<link rel="stylesheet" href="../../assets/pixel/pixel.css"></head>
+<body class="content-body paper-library">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">LIBRARY / VLA</p><h1>InSight:可 steer 的 VLA 自主发现缺失 primitive</h1><p>细读 · 分层 · 双系统/推理 · 正文来自「具身星图」，快照 2026-08-19</p></div><div class="page-stats"><div><b>725</b>字</div><div><b>0</b>张表</div><div><b>0</b>张图</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#tl-dr">TL;DR</a><a href="#方法">方法</a><a href="#谱系位置">谱系位置</a><a href="#局限与待核">局限与待核</a><a href="#来源">来源</a></nav>
+  <div class="source-note">原文：<a href="insight.html">具身星图 · vla/papers/insight</a>（研究参考，版权归原作者）</div>
+  <article class="paper-legacy library-article">
 <div class="vp-doc _embodied-ai-learning_vla_papers_insight" data-v-39a288b8="" style="position:relative;"><div><blockquote><p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2606.24884" rel="noopener noreferrer" target="_blank">2606.24884</a> | <strong>时间</strong>: 2026.06 | <strong>路线</strong>: VLA · steerable policy / 自主技能获取 <a href="../topic/vla.html">← 返回 VLA 总览</a> · <a href="steerable-policies.html">Steerable Policies</a></p></blockquote><h2 id="tl-dr" tabindex="-1">TL;DR </h2><p>InSight 的问题意识很清楚:VLA 不是只缺更多演示,而是常常缺某些可组合的低层技能 primitive。它先把已有演示切成带标签的 primitive action,训练一个能被这些 primitive steering 的策略;遇到新任务时,再让 VLM 判断缺哪些 primitive,让机器人尝试、筛选成功轨迹并回流训练。</p><p>这使它和 <a href="steerable-policies.html">Steerable Policies</a> 站在同一方向:低层策略必须“可操控”,高层推理才能真正调度它。</p><h2 id="方法" tabindex="-1">方法 </h2><div class="mermaid"></div><p>InSight 把“技能发现”做成闭环:</p><ol><li>从演示中得到 primitive action 标签。</li><li>用 primitive 标签训练可 steer 的策略。</li><li>新任务中识别现有 primitive 覆盖不到的部分。</li><li>自主收集并标注成功数据,把缺口补回数据集。</li></ol><h2 id="谱系位置" tabindex="-1">谱系位置 </h2><ul><li>与 <a href="steerable-policies.html">Steerable Policies</a>:两者都把“丰富/细粒度接口”视为关键;InSight 进一步加入自主补技能数据闭环。</li><li>与 <a href="pi07.html">π0.7</a>:π0.7 强调可操控通才;InSight 更像研究如何让通才自己发现缺哪类可操控技能。</li><li>与 <a href="data-processing.html">具身数据处理</a>:它提供了一种“不是盲目扩数据,而是按 primitive 缺口补数据”的策略。</li></ul><h2 id="局限与待核" tabindex="-1">局限与待核 </h2><ul><li>primitive 的切分质量会决定上层 VLM 判断是否可靠。</li><li>自主尝试需要安全约束,尤其是真机接触任务。</li><li>如果新任务需要全新物理技能而非已有 primitive 组合,闭环收敛可能很慢。</li></ul><h2 id="来源" tabindex="-1">来源 </h2><ul><li>arXiv:<a href="https://arxiv.org/abs/2606.24884" rel="noopener noreferrer" target="_blank">2606.24884</a>.</li></ul></div></div>
     </article>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-<script src="../../assets/data.js?v=2026.11.43"></script>
-<script src="../../assets/papers.js?v=2026.11.43"></script>
-<script src="../../assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="../../assets/pixel/shell.js"></script>
+<script>PixelShell.mount(null, '../../');</script>
+<script src="../../assets/pixel/nav.js"></script>
+</body></html>

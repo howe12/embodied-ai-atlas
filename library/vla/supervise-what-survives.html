@@ -1,35 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Supervise What Survives:生成视频只拿来监督几何,不伪造动作标签 · 具身智能全景台</title>
-<meta name="description" content="Supervise What Survives(arXiv 2606.24448)认为生成机器人视频中最可靠保留下来的不是真实动作,而是视觉几何轨迹;因此用未来 2D 末端路标等几何信号监督视觉 backbone,动作头仍只用真实演示训练。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="../../assets/favicon.svg" />
-<link rel="stylesheet" href="../../assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="paper">
-<script>window.EA_PAPER = {"track": "vla", "group": "细读 · 新范式探索", "title": "Supervise What Survives:生成视频只拿来监督几何,不伪造动作标签", "file": "vla/supervise-what-survives.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/supervise-what-survives"};</script>
-<script src="../../assets/shell.js?v=2026.11.43"></script>
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero paper-hero">
-      <nav class="crumbs" aria-label="面包屑"></nav>
-      <h1>Supervise What Survives:生成视频只拿来监督几何,不伪造动作标签</h1>
-      <p class="page-lead"><span class="paper-group">细读 · 新范式探索</span> · 正文来自「具身星图」，快照 2026-08-19</p>
-      <div class="page-meta"><span class="pm"><b>587</b> 字</span><span class="pm"><b>0</b> 张表</span><span class="pm"><b>0</b> 张图</span></div>
-    </header>
-    <div class="source-note">原文：<a href="supervise-what-survives.html">具身星图 · vla/papers/supervise-what-survives</a>（研究参考，版权归原作者）</div>
-    <article class="paper-content">
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervise What Survives:生成视频只拿来监督几何,不伪造动作标签 · 具身智能全景台</title><meta name="description" content="细读 · 新范式探索 · 正文来自「具身星图」，快照 2026-08-19">
+<link rel="stylesheet" href="../../assets/pixel/pixel.css"></head>
+<body class="content-body paper-library">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">LIBRARY / VLA</p><h1>Supervise What Survives:生成视频只拿来监督几何,不伪造动作标签</h1><p>细读 · 新范式探索 · 正文来自「具身星图」，快照 2026-08-19</p></div><div class="page-stats"><div><b>587</b>字</div><div><b>0</b>张表</div><div><b>0</b>张图</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#tl-dr">TL;DR</a><a href="#方法">方法</a><a href="#谱系位置">谱系位置</a><a href="#局限与待核">局限与待核</a><a href="#来源">来源</a></nav>
+  <div class="source-note">原文：<a href="supervise-what-survives.html">具身星图 · vla/papers/supervise-what-survives</a>（研究参考，版权归原作者）</div>
+  <article class="paper-legacy library-article">
 <div class="vp-doc _embodied-ai-learning_vla_papers_supervise-what-survives" data-v-39a288b8="" style="position:relative;"><div><blockquote><p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2606.24448" rel="noopener noreferrer" target="_blank">2606.24448</a> | <strong>时间</strong>: 2026.06 | <strong>路线</strong>: VLA · 生成数据 / 几何监督 <a href="../topic/vla.html">← 返回 VLA 总览</a> · <a href="embodied-data.html">具身数据全景</a></p></blockquote><h2 id="tl-dr" tabindex="-1">TL;DR </h2><p>这篇的判断非常克制:生成机器人视频可以帮 VLA,但不能把生成视频硬当成真实遥操作数据。视频生成里较可靠保留下来的,是“哪里会动、末端大概到哪里”的视觉几何;真实机器人动作标签则很容易失真。</p><p>所以它提出的原则是 <strong>supervise what survives</strong>:只监督生成视频中仍可信的几何信号,不要伪造动作标签。</p><h2 id="方法" tabindex="-1">方法 </h2><p>论文的 GRA 思路可以概括为:</p><ol><li>从人类或生成视频中抽取姿态/运动线索。</li><li>经过 retarget、仿真和投影,得到未来 2D 末端路标等几何监督。</li><li>用这些信号辅助训练视觉 backbone。</li><li>动作头仍然只使用真实机器人演示训练。</li></ol><div class="mermaid"></div><h2 id="谱系位置" tabindex="-1">谱系位置 </h2><ul><li>与 <a href="embodied-data.html">具身数据全景</a>:补上“视频生成数据能用到什么程度”的边界。</li><li>与 <a href="../wam/robodream.html">RoboDream</a>:RoboDream 更偏数据合成引擎;本文更强调合成数据的可信监督切片。</li><li>与 <a href="../wam/qwen-robotworld.html">Qwen-RobotWorld</a>:后者生成未来视觉轨迹;本文提醒动作监督不能从视觉生成里粗暴反推。</li></ul><h2 id="局限与待核" tabindex="-1">局限与待核 </h2><ul><li>几何监督的质量依赖姿态估计、retarget 和投影链路。</li><li>只监督视觉 backbone 是否足以提升复杂接触任务,需要更多真实任务验证。</li><li>如果生成视频本身物理不可信,几何信号也可能带偏模型。</li></ul><h2 id="来源" tabindex="-1">来源 </h2><ul><li>arXiv:<a href="https://arxiv.org/abs/2606.24448" rel="noopener noreferrer" target="_blank">2606.24448</a>.</li></ul></div></div>
     </article>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-<script src="../../assets/data.js?v=2026.11.43"></script>
-<script src="../../assets/papers.js?v=2026.11.43"></script>
-<script src="../../assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="../../assets/pixel/shell.js"></script>
+<script>PixelShell.mount(null, '../../');</script>
+<script src="../../assets/pixel/nav.js"></script>
+</body></html>

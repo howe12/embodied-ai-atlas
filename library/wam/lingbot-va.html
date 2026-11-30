@@ -1,35 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>LingBot-VA 细读 · 具身智能全景台</title>
-<meta name="description" content="蚂蚁集团灵波(Robbyant)的 LingBot-VA(arXiv:2601.21998《Causal World Modeling for Robot Control》):自回归扩散框架,在交错序列里同时学帧预测与策略执行,MoT 共享潜空间 + 闭环 rollout + 异步推理。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="../../assets/favicon.svg" />
-<link rel="stylesheet" href="../../assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="paper">
-<script>window.EA_PAPER = {"track": "wam", "group": "细读 · 联合 · 扩散", "title": "LingBot-VA 细读", "file": "wam/lingbot-va.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/lingbot-va"};</script>
-<script src="../../assets/shell.js?v=2026.11.43"></script>
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero paper-hero">
-      <nav class="crumbs" aria-label="面包屑"></nav>
-      <h1>LingBot-VA 细读</h1>
-      <p class="page-lead"><span class="paper-group">细读 · 联合 · 扩散</span> · 正文来自「具身星图」，快照 2026-08-19</p>
-      <div class="page-meta"><span class="pm"><b>3365</b> 字</span><span class="pm"><b>0</b> 张表</span><span class="pm"><b>0</b> 张图</span></div>
-    </header>
-    <div class="source-note">原文：<a href="lingbot-va.html">具身星图 · wam/papers/lingbot-va</a>（研究参考，版权归原作者）</div>
-    <article class="paper-content">
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LingBot-VA 细读 · 具身智能全景台</title><meta name="description" content="细读 · 联合 · 扩散 · 正文来自「具身星图」，快照 2026-08-19">
+<link rel="stylesheet" href="../../assets/pixel/pixel.css"></head>
+<body class="content-body paper-library">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">LIBRARY / WAM</p><h1>LingBot-VA 细读</h1><p>细读 · 联合 · 扩散 · 正文来自「具身星图」，快照 2026-08-19</p></div><div class="page-stats"><div><b>3365</b>字</div><div><b>0</b>张表</div><div><b>0</b>张图</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#tl-dr">TL;DR</a><a href="#一、定位与动机">一、定位与动机</a><a href="#二、方法与架构">二、方法与架构</a><a href="#三、实验与关键结果">三、实验与关键结果</a><a href="#四、与本站谱系的关系">四、与本站谱系的关系</a><a href="#五、局限与存疑">五、局限与存疑</a><a href="#参考文献">参考文献</a></nav>
+  <div class="source-note">原文：<a href="lingbot-va.html">具身星图 · wam/papers/lingbot-va</a>（研究参考，版权归原作者）</div>
+  <article class="paper-legacy library-article">
 <div class="vp-doc _embodied-ai-learning_wam_papers_lingbot-va" data-v-39a288b8="" style="position:relative;"><div><blockquote><p><strong>WAM 论文细读</strong> · 联合·扩散:把视觉动态预测与动作推断统一进一条交错自回归扩散序列 · arXiv:2601.21998 <a href="../topic/wam.html">← WAM 总览</a> · <a href="../topic/vla.html">主报告</a></p></blockquote><h2 id="tl-dr" tabindex="-1">TL;DR </h2><p>LingBot-VA(蚂蚁集团灵波 / Robbyant,论文《Causal World Modeling for Robot Control》,arXiv:2601.21998)的核心主张是:<strong>视频世界建模与视觉-语言预训练并列,为机器人学习提供一个全新且独立的基础</strong>——视频世界模型通过理解「动作与视觉动态之间的因果」获得「想象近未来」的能力。据此 LingBot-VA 提出一个<strong>自回归扩散框架,同时学习帧预测与策略执行</strong>,三处关键设计:(1)用 <strong>Mixture-of-Transformers(MoT)</strong> 驱动的<strong>共享潜空间</strong>整合视觉与动作 token;(2)<strong>闭环 rollout 机制</strong>,以真值观测持续获取环境反馈;(3)<strong>异步推理流水线</strong>,把动作预测与电机执行并行化以支持高效控制。它在综述(arXiv:2605.12090)Fig 2 中归入 <strong>Joint·扩散</strong> 支。论文摘要未给定量;一篇第三方鲁棒性研究(arXiv:2603.22078)在 RoboTwin 2.0-Plus 上报其成功率 <strong>74.2%</strong> ⚠️。</p><h2 id="一、定位与动机" tabindex="-1">一、定位与动机 </h2><p>LingBot-VA 的立场鲜明:<strong>把"视频世界建模"摆成与"视觉-语言预训练"并列的、独立的机器人学习基础</strong>,而非附属于 VLA 的一个模块。其直觉是——视频世界模型能理解「动作如何引起视觉动态变化」的因果关系,从而具备<strong>想象近未来</strong>的能力;把这种"预演"能力接进策略,就能让控制不只反应当下、还能据预测的未来动态行动。</p><p>由此它落在 WAM 综述的 <strong>Joint·扩散</strong> 支:不像级联式"先生成整段未来视频、再抽动作",LingBot-VA 把<strong>帧预测与策略执行放进同一条交错(interleaved)的自回归扩散序列</strong>里同时学习,使"视觉动态预测"与"动作推断"在架构上统一、但概念上仍各自清晰。</p><p>论文 12 位作者(Lin Li, Qihang Zhang, Yiming Luo, Shuai Yang, Ruilin Wang, Fei Han, Mingrui Yu, Zelin Gao, Nan Xue, Xing Zhu, Yujun Shen, Yinghao Xu),蚂蚁集团灵波(Robbyant);提交 2026-01-29(修订 2026-03-22);项目页 technology.robbyant.com/lingbot-va,代码 GitHub robbyant/lingbot-va。综述列其为 RSS 2026(待核确认)。</p><h2 id="二、方法与架构" tabindex="-1">二、方法与架构 </h2><p>LingBot-VA 是一个<strong>自回归扩散框架</strong>,同时学习帧预测(frame prediction)与策略执行(policy execution)。摘要给出三处"精心设计":</p><ul><li><strong>共享潜空间 + MoT</strong>:用 <strong>Mixture-of-Transformers(MoT)</strong> 架构把<strong>视觉与动作 token 整合进一个共享潜空间</strong>。视觉动态预测与动作推断在同一交错序列内联合建模,但由 MoT 的不同专家承载,以在统一中保留二者的概念区分。</li><li><strong>闭环 rollout 机制</strong>:在推理/rollout 中<strong>以真值观测持续获取环境反馈</strong>(closed-loop rollout with ground-truth observations),避免纯生成式预演随步数累积漂移——与 <a href="dreamzero.html">DreamZero</a> 的 KV-cache 观测替换思路相通。</li><li><strong>异步推理流水线</strong>:把<strong>动作预测与电机执行并行化</strong>(asynchronous inference),以满足实时控制的时延要求——这是把生成式世界模型塞进闭环控制的常见工程手段(参见 <a href="x-wam.html">X-WAM</a> 的异步去噪、DreamZero 的异步执行)。</li></ul><blockquote><p>据相关报道与同名工作,灵波体系内另有一个 <strong>LingBot-VLA</strong>(VLA 基础模型,Qwen2.5-VL + MoT 动作专家、约 2 万小时遥操作数据、GM-100 基准),与本页的 <strong>LingBot-VA(世界-动作模型)</strong> 是不同工作,勿混淆;LingBot-VLA 的细节本页不展开(待核)。MoT 专家划分、潜空间构造、扩散调度与训练目标等实现细节,摘要未给(待核)。</p></blockquote><h2 id="三、实验与关键结果" tabindex="-1">三、实验与关键结果 </h2><ul><li><strong>原论文摘要未给出定量结果</strong>(成功率、对比基线等),故自评数值此处标 <strong>待核</strong>。</li><li><strong>第三方鲁棒性研究的成绩</strong> ⚠️:一篇对比研究《Do World Action Models Generalize Better than VLAs? A Robustness Study》(arXiv:2603.22078)在视觉/语言扰动下评测多个 WAM 与 VLA,报告 <strong>LingBot-VA 在 RoboTwin 2.0-Plus 成功率 74.2%</strong>(同表中 Cosmos-Policy 在 LIBERO-Plus 报 82.2%)。该研究结论是 WAM 整体鲁棒性强、较多数 VLA 泛化更好,但 <a class="wiki-ref" href="../vla/pi05.html" title="跳转到 π0.5">π0.5</a> 等经充分多样数据训练的 VLA 在部分任务可追平。注:此数字出自该对比研究、非基准维护方统一榜单,仍标 ⚠️;RoboTwin 见本站 <a href="../vla/benchmarks.html">数据集与基准</a>。</li></ul><h2 id="四、与本站谱系的关系" tabindex="-1">四、与本站谱系的关系 </h2><ul><li><strong>综述归类</strong>:LingBot-VA 在综述 Fig 2 中属 <strong>Joint·扩散</strong> 支(扩散基生成式联合世界-动作建模)。其 MoT 共享潜空间属"单流/多流"中偏多流(专家分担)的实现,确切单/多流归属 <strong>待核</strong>。</li><li><strong>机制对读</strong>:闭环 rollout(真值观测反馈)≈ <a href="dreamzero.html">DreamZero</a> 的 KV-cache 观测替换;注意力/因果一致性与动作误差控制可与 <a href="worldvla.html">WorldVLA</a> 的注意力掩码对读;异步实时化与 <a href="x-wam.html">X-WAM</a> 的 ANS 同属"压住生成开销"的工程路线。</li><li><strong>被后来者列为基线</strong>:<a href="wall-wm.html">WALL-WM</a>(真机 Task Progress 四套件)与 <a href="dexworldmodel.html">DexWorldModel</a>(RoboTwin)都把 LingBot-VA 列入对比(均为各自作者自评 ⚠️),可去两页看相对位置。</li><li><strong>机构</strong>:出自<strong>蚂蚁集团灵波(Robbyant)</strong>,是本站收录的首个蚂蚁系 WAM 工作。</li></ul><h2 id="五、局限与存疑" tabindex="-1">五、局限与存疑 </h2><ul><li><strong>原论文无自评定量</strong>:摘要未给成功率/数据规模,本页定量主要来自第三方鲁棒性研究(74.2% on RoboTwin 2.0-Plus ⚠️),且为对比研究而非统一榜单,跨工作横比需谨慎。</li><li><strong>单/多流归属待核</strong>:MoT 共享潜空间在综述"单流 vs 多流"中的确切归类未明(待核)。</li><li><strong>实现细节缺位</strong>:MoT 专家结构、潜空间与 token 化、扩散调度、训练数据规模与来源等摘要未给(待核)。</li><li><strong>与 LingBot-VLA 易混</strong>:灵波另有 VLA 基础模型 LingBot-VLA,二者不同工作,本页只覆盖世界-动作模型 LingBot-VA。</li></ul><h2 id="参考文献" tabindex="-1">参考文献 </h2><ul><li>Lin Li, Qihang Zhang, Yiming Luo, Shuai Yang, Ruilin Wang, Fei Han, Mingrui Yu, Zelin Gao, Nan Xue, Xing Zhu, Yujun Shen, Yinghao Xu. <em>Causal World Modeling for Robot Control</em>(LingBot-VA). arXiv:<strong>2601.21998</strong>,提交 2026-01-29(修订 2026-03-22);蚂蚁集团灵波 / Robbyant。项目页 technology.robbyant.com/lingbot-va;代码 GitHub robbyant/lingbot-va。</li><li>第三方对比:《Do World Action Models Generalize Better than VLAs? A Robustness Study》,arXiv:<strong>2603.22078</strong>(LingBot-VA RoboTwin 2.0-Plus 74.2%、Cosmos-Policy LIBERO-Plus 82.2% 等)。</li><li>归类据 WAM 综述 arXiv:2605.12090 Fig 2(Joint·扩散支)。</li></ul><blockquote><p>体例声明:⚠️ 为提出方/研究方自评数字,尚无基准维护方统一第三方评测;<strong>待核</strong> 表示一手源未给出、不以外部记忆或常识补全。本页不使用 ✅。</p></blockquote></div></div>
     </article>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-<script src="../../assets/data.js?v=2026.11.43"></script>
-<script src="../../assets/papers.js?v=2026.11.43"></script>
-<script src="../../assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="../../assets/pixel/shell.js"></script>
+<script>PixelShell.mount(null, '../../');</script>
+<script src="../../assets/pixel/nav.js"></script>
+</body></html>

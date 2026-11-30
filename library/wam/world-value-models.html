@@ -1,35 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>World Value Models:把世界模型接到机器人价值估计 · 具身智能全景台</title>
-<meta name="description" content="World Value Models(arXiv 2606.24742)把 world model 与 value estimation 结合,用于估计任务进展和数据质量,并提出 Suboptimal-Value-Bench,适合作为 WAM/世界模型在数据筛选与策略评估中的应用样本。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="../../assets/favicon.svg" />
-<link rel="stylesheet" href="../../assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="paper">
-<script>window.EA_PAPER = {"track": "wam", "group": "细读 · 跨范式 · 基座/平台/仿真", "title": "World Value Models:把世界模型接到机器人价值估计", "file": "wam/world-value-models.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/world-value-models"};</script>
-<script src="../../assets/shell.js?v=2026.11.43"></script>
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero paper-hero">
-      <nav class="crumbs" aria-label="面包屑"></nav>
-      <h1>World Value Models:把世界模型接到机器人价值估计</h1>
-      <p class="page-lead"><span class="paper-group">细读 · 跨范式 · 基座/平台/仿真</span> · 正文来自「具身星图」，快照 2026-08-19</p>
-      <div class="page-meta"><span class="pm"><b>770</b> 字</span><span class="pm"><b>0</b> 张表</span><span class="pm"><b>0</b> 张图</span></div>
-    </header>
-    <div class="source-note">原文：<a href="world-value-models.html">具身星图 · wam/papers/world-value-models</a>（研究参考，版权归原作者）</div>
-    <article class="paper-content">
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Value Models:把世界模型接到机器人价值估计 · 具身智能全景台</title><meta name="description" content="细读 · 跨范式 · 基座/平台/仿真 · 正文来自「具身星图」，快照 2026-08-19">
+<link rel="stylesheet" href="../../assets/pixel/pixel.css"></head>
+<body class="content-body paper-library">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">LIBRARY / WAM</p><h1>World Value Models:把世界模型接到机器人价值估计</h1><p>细读 · 跨范式 · 基座/平台/仿真 · 正文来自「具身星图」，快照 2026-08-19</p></div><div class="page-stats"><div><b>770</b>字</div><div><b>0</b>张表</div><div><b>0</b>张图</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#tl-dr">TL;DR</a><a href="#问题">问题</a><a href="#方法位置">方法位置</a><a href="#谱系位置">谱系位置</a><a href="#局限与待核">局限与待核</a><a href="#来源">来源</a></nav>
+  <div class="source-note">原文：<a href="world-value-models.html">具身星图 · wam/papers/world-value-models</a>（研究参考，版权归原作者）</div>
+  <article class="paper-legacy library-article">
 <div class="vp-doc _embodied-ai-learning_wam_papers_world-value-models" data-v-39a288b8="" style="position:relative;"><div><blockquote><p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2606.24742" rel="noopener noreferrer" target="_blank">2606.24742</a> | <strong>时间</strong>: 2026.06 | <strong>路线</strong>: WAM 相关 · 世界模型 / 价值评估 / 数据筛选 <a href="../topic/wam.html">← WAM 总览</a> · <a href="../vla/data-processing.html">具身数据处理</a></p></blockquote><h2 id="tl-dr" tabindex="-1">TL;DR </h2><p>World Value Models 的核心判断是:机器人 value model 不能只看静态图像或稀疏视觉特征,它需要理解“任务正在往成功还是失败发展”。世界模型擅长建模时间和未来变化,因此可以为 value estimation 提供更合适的表征。</p><p>它不是典型“直接输出动作”的 WAM,但它把世界模型能力接入机器人策略训练中的价值估计、数据筛选和混合质量演示处理,值得进入 WAM 相关谱系。</p><h2 id="问题" tabindex="-1">问题 </h2><p>机器人数据常常混合了成功、失败、次优、卡住和绕远轨迹。只用二值成功标签会浪费大量中间信息;而普通 VLM backbone 对“任务进展”并不天然敏感。</p><p>这篇把问题转成:能否用 world model 的时间理解能力判断一段轨迹的价值?</p><h2 id="方法位置" tabindex="-1">方法位置 </h2><div class="mermaid"></div><p>论文还提出 <strong>Suboptimal-Value-Bench</strong>,用于评价模型是否能识别次优轨迹和任务进展。</p><h2 id="谱系位置" tabindex="-1">谱系位置 </h2><ul><li>与 <a href="../vla/gigabrain-05m.html">GigaBrain-0.5M*</a>:二者都把世界模型接入策略训练闭环,GigaBrain 更偏 RL 引擎,World Value Models 更偏价值估计。</li><li>与 <a href="wav.html">WAV</a>:WAV 是 world-value-action 一体化策略;本文更像把 value model 单独拎出来做系统研究。</li><li>与 <a href="../vla/data-processing.html">具身数据处理</a>:可作为混合质量数据筛选/加权的工具。</li></ul><h2 id="局限与待核" tabindex="-1">局限与待核 </h2><ul><li>价值估计未必等同真实策略成功率,需要闭环训练验证。</li><li>benchmark 质量决定结论可信度;Suboptimal-Value-Bench 的标注一致性值得继续看。</li><li>作为 WAM 相关而非严格 WAM,本站归入“世界模型评估/数据处理”观察节点。</li></ul><h2 id="来源" tabindex="-1">来源 </h2><ul><li>arXiv:<a href="https://arxiv.org/abs/2606.24742" rel="noopener noreferrer" target="_blank">2606.24742</a>.</li></ul></div></div>
     </article>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-<script src="../../assets/data.js?v=2026.11.43"></script>
-<script src="../../assets/papers.js?v=2026.11.43"></script>
-<script src="../../assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="../../assets/pixel/shell.js"></script>
+<script>PixelShell.mount(null, '../../');</script>
+<script src="../../assets/pixel/nav.js"></script>
+</body></html>

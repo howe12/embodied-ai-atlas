@@ -1,35 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>SimpleVLA-RL:用在线强化学习训练 VLA · 具身智能全景台</title>
-<meta name="description" content="SimpleVLA-RL 用一套简洁的在线强化学习框架微调 VLA,仅靠仿真给出的 0/1 结果级奖励 + GRPO,把 OpenVLA-OFT 在 LIBERO-Long 推到 98.5、单条轨迹冷启动也能逼近满数据效果,并观察到" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="../../assets/favicon.svg" />
-<link rel="stylesheet" href="../../assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="paper">
-<script>window.EA_PAPER = {"track": "vla", "group": "细读 · 新范式探索", "title": "SimpleVLA-RL:用在线强化学习训练 VLA", "file": "vla/simplevla-rl.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/simplevla-rl"};</script>
-<script src="../../assets/shell.js?v=2026.11.43"></script>
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero paper-hero">
-      <nav class="crumbs" aria-label="面包屑"></nav>
-      <h1>SimpleVLA-RL:用在线强化学习训练 VLA</h1>
-      <p class="page-lead"><span class="paper-group">细读 · 新范式探索</span> · 正文来自「具身星图」，快照 2026-08-19</p>
-      <div class="page-meta"><span class="pm"><b>3446</b> 字</span><span class="pm"><b>3</b> 张表</span><span class="pm"><b>0</b> 张图</span></div>
-    </header>
-    <div class="source-note">原文：<a href="simplevla-rl.html">具身星图 · vla/papers/simplevla-rl</a>（研究参考，版权归原作者）</div>
-    <article class="paper-content">
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimpleVLA-RL:用在线强化学习训练 VLA · 具身智能全景台</title><meta name="description" content="细读 · 新范式探索 · 正文来自「具身星图」，快照 2026-08-19">
+<link rel="stylesheet" href="../../assets/pixel/pixel.css"></head>
+<body class="content-body paper-library">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">LIBRARY / VLA</p><h1>SimpleVLA-RL:用在线强化学习训练 VLA</h1><p>细读 · 新范式探索 · 正文来自「具身星图」，快照 2026-08-19</p></div><div class="page-stats"><div><b>3446</b>字</div><div><b>3</b>张表</div><div><b>0</b>张图</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#tl-dr">TL;DR</a><a href="#_1-问题-模仿学习的-vla-缺乏从经验自我提升">1. 问题:模仿学习的 VLA 缺乏从经验自我提升</a><a href="#_2-方法与架构">2. 方法与架构</a><a href="#_3-关键设计与创新点">3. 关键设计与创新点</a><a href="#_4-实验与关键结果">4. 实验与关键结果</a><a href="#_5-局限与争议">5. 局限与争议</a><a href="#_6-在-vla-谱系中的位置">6. 在 VLA 谱系中的位置</a><a href="#来源">来源</a></nav>
+  <div class="source-note">原文：<a href="simplevla-rl.html">具身星图 · vla/papers/simplevla-rl</a>（研究参考，版权归原作者）</div>
+  <article class="paper-legacy library-article">
 <div class="vp-doc _embodied-ai-learning_vla_papers_simplevla-rl" data-v-39a288b8="" style="position:relative;"><div><blockquote><p><strong>arXiv</strong>: <a href="https://arxiv.org/abs/2509.09674" rel="noopener noreferrer" target="_blank">2509.09674</a> | <strong>机构</strong>: 清华大学、上海人工智能实验室、北京大学等(PRIME-RL,作者自报） | <strong>时间</strong>: 2025.09(ICLR 2026 接收） <strong>路线</strong>: 新范式 · 在线强化学习(仿真/真机 RL 微调 VLA）</p></blockquote><blockquote><p><a href="https://zhuyun97.github.io/" rel="noopener noreferrer" target="_blank">← 返回主报告</a></p></blockquote><hr/><h2 id="tl-dr" tabindex="-1">TL;DR </h2><p>SimpleVLA-RL 提出一个"简单但有效"的在线 RL 框架,直接把大语言推理模型里那套 <strong>结果级 0/1 奖励 + GRPO</strong> 搬到 VLA 上:不需要额外的奖励模型、不需要价值网络蒸馏,只用仿真器天然给出的"任务成功/失败"信号在线 rollout 并更新策略。作者把它套在 <a href="openvla-oft.html">OpenVLA-OFT</a> 上,在 LIBERO、RoboTwin、真机上都拿到大幅提升,并把工程瓶颈(轨迹采样、并行渲染、loss 计算)做了 VLA 专门优化。两个最值得记住的发现:① <strong>数据效率极高</strong>——每个任务只给 1 条示范做冷启动 SFT,再 RL,就能逼近用满数据 SFT 的水平;② RL 过程中策略会"发明"示范里没有的解法(作者称 <strong>pushcut</strong>)。</p><blockquote><p>⚠️ 本页数值均来自论文 Table(作者自评/单一团队复现),非第三方独立验证;不同来源对个别数字略有出入,以 arXiv v1 正文表格为准。</p></blockquote><hr/><h2 id="_1-问题-模仿学习的-vla-缺乏从经验自我提升" tabindex="-1">1. 问题:模仿学习的 VLA 缺乏从经验自我提升 </h2><p>当前主流 VLA(如 <a href="openvla.html">OpenVLA</a>、<a href="pi0.html">π0</a>、<a href="groot-n1.html">GR00T N1</a>)靠"大规模预训练 + 监督微调(SFT)"驱动,但 SFT 范式有两个结构性短板:</p><ol><li><strong>数据昂贵且稀缺</strong>:SFT 要 scale,就得堆海量人工遥操作轨迹,采集成本极高;</li><li><strong>分布漂移下泛化差</strong>:SFT 本质是模仿示范分布,遇到示范没覆盖的状态就容易崩,且无法"从自己的失败里学习"。</li></ol><p>论文借鉴大推理模型(Large Reasoning Models)的经验提出核心追问:<strong>既然 RL 能显著增强 LLM 的逐步推理,它能不能同样增强 VLA 的"逐步动作规划"(long-horizon step-by-step action planning)?</strong> SimpleVLA-RL 就是对这个问题的正面回答——让 VLA 通过与(仿真/真实)环境交互、用稀疏的成功信号在线提升,而不是只会模仿。</p><hr/><h2 id="_2-方法与架构" tabindex="-1">2. 方法与架构 </h2><h3 id="_2-1-总体范式-结果级奖励的在线-rl" tabindex="-1">2.1 总体范式:结果级奖励的在线 RL </h3><p>整体是一个标准的"采样—评估—更新"在线 RL 闭环,但刻意做到极简:</p><ul><li><strong>奖励</strong>:只用 <strong>outcome-level 0/1 规则奖励</strong>(成功=1,失败=0),直接从仿真环境的成功判定里读出,不训练任何奖励模型;</li><li><strong>优化器</strong>:采用 <strong>GRPO</strong>(Group Relative Policy Optimization)——对同一任务采样一组轨迹,用组内相对优势(normalized advantage)做 PPO 式裁剪更新,从而省掉单独的 value/critic 网络;</li><li><strong>策略</strong>:基座为 <strong>OpenVLA-OFT</strong>(自回归式 VLA,语言主干为 LLaMA2-7B),动作以 token 形式自回归生成,天然契合 GRPO 这类为自回归序列设计的 RL 算法。</li></ul><h3 id="_2-2-vla-专属的工程优化与稳定化技巧" tabindex="-1">2.2 VLA 专属的工程优化与稳定化技巧 </h3><p>把 LLM 的 RL 直接搬到 VLA 会遇到轨迹长、需要环境渲染、动作 token loss 特殊等问题。论文在 veRL 基础上做了 VLA 定制:</p><ul><li><strong>VLA 专属轨迹采样 + 可扩展并行 + 多环境并行渲染</strong>,缓解机器人 rollout 的吞吐瓶颈;</li><li><strong>优化的 loss 计算</strong>,适配动作 token 序列;</li><li><strong>训练稳定化</strong>:<strong>去掉 KL 散度正则</strong>(不向 SFT 策略硬拉),并采用 <strong>非对称裁剪</strong>(clip-higher,ε_low=0.2、ε_high=0.28)以鼓励探索、防止熵过快坍缩。</li></ul><div class="mermaid"></div><p><em>示意图(自绘,据论文描述,非原图)</em></p><hr/><h2 id="_3-关键设计与创新点" tabindex="-1">3. 关键设计与创新点 </h2><ul><li><strong>极简奖励</strong>:抛弃复杂的过程奖励/奖励模型,只用环境自带的 0/1 结果信号,降低工程与调参负担,即"Simple"之名由来。</li><li><strong>GRPO 上 VLA</strong>:把为推理 LLM 验证过的 GRPO 范式系统迁移到自回归 VLA 的长程动作生成。</li><li><strong>探索增强</strong>:去 KL + clip-higher 显式鼓励策略跳出示范分布,是 RoboTwin 大幅提升与 pushcut 现象的关键。</li><li><strong>超高数据效率(冷启动假设)</strong>:RL 的作用是"把基座本就具备的微弱能力放大",因此只要有极少示范把基座"点亮",RL 就能补上其余,大幅减少人工轨迹需求。</li><li><strong>pushcut 现象</strong>:RL 后策略会发现示范中从未出现的解法。例如"移动罐子"任务,示范是"抓取—移动—放置",而 RL 学到直接"把罐子推到目标位"的捷径(push-driven shortcut)——证明 RL 带来的是探索式的能力扩展,而非单纯拟合。</li></ul><hr/><h2 id="_4-实验与关键结果" tabindex="-1">4. 实验与关键结果 </h2><blockquote><p>数值来自论文表格,⚠️ 自评 / 单团队复现 / 待第三方核验。"w/ ours"= 在该基座上施加 SimpleVLA-RL 后。</p></blockquote><p><strong>LIBERO(基座 OpenVLA-OFT,自回归)</strong></p><div class="table-wrap"><table tabindex="0"><thead><tr><th>设置</th><th>LIBERO-Long</th><th>说明</th></tr></thead><tbody><tr><td>OpenVLA-OFT(SFT 基线)</td><td>86.5</td><td>—</td></tr><tr><td><strong>+ SimpleVLA-RL</strong></td><td><strong>98.5</strong></td><td>Δ <strong>+12.0</strong>,LIBERO 总均值 91 → <strong>99.1</strong></td></tr><tr><td><a href="pi0.html">π0</a>(对照)</td><td>85.2</td><td>论文 Table 给出</td></tr></tbody></table></div><p><strong>单条轨迹冷启动(One-Trajectory SFT,每任务仅 1 条示范)</strong></p><div class="table-wrap"><table tabindex="0"><thead><tr><th>设置</th><th>LIBERO-Long</th><th>LIBERO 均值</th></tr></thead><tbody><tr><td>1-traj SFT 基线</td><td>17.3</td><td>48.9</td></tr><tr><td><strong>+ SimpleVLA-RL</strong></td><td><strong>91.7</strong>(Δ +74.4)</td><td><strong>96.9</strong></td></tr></tbody></table></div><p>→ 仅用 1 条示范冷启动 + RL,即可逼近满数据 SFT(均值约 99.1)的水平,是论文最有冲击力的数据效率证据。</p><p><strong>RoboTwin 1.0 / 2.0(双臂操作)</strong></p><div class="table-wrap"><table tabindex="0"><thead><tr><th>基准</th><th>OpenVLA-OFT</th><th>+ SimpleVLA-RL</th><th>对照</th></tr></thead><tbody><tr><td>RoboTwin 1.0</td><td>39.8</td><td><strong>70.4</strong>(Δ +30.6)</td><td>—</td></tr><tr><td>RoboTwin 2.0</td><td>38.3</td><td><strong>68.8</strong>(Δ +30.5)</td><td>π0 49.2 / <a href="rdt-1b.html">RDT</a> 33.3</td></tr></tbody></table></div><p><strong>真机(4 任务,各 50 次试验)</strong>:OpenVLA-OFT(SFT)<strong>17.5</strong> → <strong>+ SimpleVLA-RL 38.5</strong>(Δ +21,作者称约相对 +120%),对照 RDT 23.5。</p><p>要点:RL 在仿真长程任务与真机上都带来稳定增益;在 RoboTwin 2.0 与真机上超过 π0、RDT 等强基线;探索增强(去 KL + clip-higher)对 RoboTwin 这类需要跳出示范的任务尤为关键。</p><hr/><h2 id="_5-局限与争议" tabindex="-1">5. 局限与争议 </h2><ul><li><strong>RL 不能无中生有</strong>:论文明确指出,若基座对任务的初始成功率约为 0%,RL 几乎得不到任何正奖励信号,提升也≈0——<strong>基座先验是决定 RL 是否奏效的关键因素</strong>。这意味着 SimpleVLA-RL 是"放大器"而非"冷启动器",仍依赖一定质量的 SFT 基座。</li><li><strong>奖励信号来源受限</strong>:0/1 结果奖励高度依赖环境(尤其仿真)能可靠判定"成功"。真实世界里成功判定本身就难,稀疏奖励在更长程、更开放任务上的可扩展性待核。</li><li><strong>基座与算法耦合</strong>:主体实验绑定 OpenVLA-OFT 这类自回归 VLA,GRPO 也天然适配 token 序列;对 <a href="pi0.html">π0</a>/<a class="wiki-ref" href="pi05.html" title="跳转到 π0.5">π0.5</a> 等扩散式 VLA 的适配在代码 roadmap 中,论文正文证据较少(⚠️ 待核)。</li><li><strong>数值为自评</strong>:全部结果出自单一团队,尚缺第三方独立复现;不同二手来源对个别数字(如 LIBERO-Long 终值 97.6 vs 98.5)有小幅出入,以 arXiv v1 表格为准。</li></ul><hr/><h2 id="_6-在-vla-谱系中的位置" tabindex="-1">6. 在 VLA 谱系中的位置 </h2><p>SimpleVLA-RL 不是新的 VLA 基座,而是一条 <strong>训练范式支线</strong>:在"大规模预训练 → SFT"之后补上"<strong>在线 RL 自我提升</strong>"。它与 <a href="openvla-oft.html">OpenVLA-OFT</a> 是"算法↔基座"关系——后者提供高效自回归 VLA 与高吞吐推理,前者让其继续从经验变强;相对 <a href="openvla.html">OpenVLA</a> 的纯模仿,它把"从失败中学习、发现新策略(pushcut)"带进 VLA。</p><p>与同期偏重数据/架构的工作(扩散式 <a href="rdt-1b.html">RDT</a>、大基座 <a href="groot-n1.html">GR00T N1</a>、流匹配 <a href="pi0.html">π0</a>)相比,它走"<strong>用 RL 换数据</strong>"路线:把昂贵的人工轨迹需求换成廉价的环境交互与稀疏奖励,呼应 2025 年"把 LLM 的推理 RL 经验迁移到具身智能"的趋势,是 VLA 从"模仿"迈向"试错自提升"的代表性一步。</p><hr/><h2 id="来源" tabindex="-1">来源 </h2><ul><li><a href="https://arxiv.org/abs/2509.09674" rel="noopener noreferrer" target="_blank">https://arxiv.org/abs/2509.09674</a></li><li><a href="https://github.com/PRIME-RL/SimpleVLA-RL" rel="noopener noreferrer" target="_blank">https://github.com/PRIME-RL/SimpleVLA-RL</a></li></ul></div></div>
     </article>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-<script src="../../assets/data.js?v=2026.11.43"></script>
-<script src="../../assets/papers.js?v=2026.11.43"></script>
-<script src="../../assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="../../assets/pixel/shell.js"></script>
+<script>PixelShell.mount(null, '../../');</script>
+<script src="../../assets/pixel/nav.js"></script>
+</body></html>

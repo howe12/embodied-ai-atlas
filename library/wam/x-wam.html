@@ -1,35 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>X-WAM 细读 · 具身智能全景台</title>
-<meta name="description" content="X-WAM 用预训练视频扩散先验在单一框架内统一实时机器人动作执行与高保真 4D 世界合成,并以异步去噪调度对齐二者的推理需求。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="../../assets/favicon.svg" />
-<link rel="stylesheet" href="../../assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="paper">
-<script>window.EA_PAPER = {"track": "wam", "group": "细读 · 联合 · 扩散", "title": "X-WAM 细读", "file": "wam/x-wam.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/x-wam"};</script>
-<script src="../../assets/shell.js?v=2026.11.43"></script>
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero paper-hero">
-      <nav class="crumbs" aria-label="面包屑"></nav>
-      <h1>X-WAM 细读</h1>
-      <p class="page-lead"><span class="paper-group">细读 · 联合 · 扩散</span> · 正文来自「具身星图」，快照 2026-08-19</p>
-      <div class="page-meta"><span class="pm"><b>3032</b> 字</span><span class="pm"><b>1</b> 张表</span><span class="pm"><b>0</b> 张图</span></div>
-    </header>
-    <div class="source-note">原文：<a href="x-wam.html">具身星图 · wam/papers/x-wam</a>（研究参考，版权归原作者）</div>
-    <article class="paper-content">
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-WAM 细读 · 具身智能全景台</title><meta name="description" content="细读 · 联合 · 扩散 · 正文来自「具身星图」，快照 2026-08-19">
+<link rel="stylesheet" href="../../assets/pixel/pixel.css"></head>
+<body class="content-body paper-library">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">LIBRARY / WAM</p><h1>X-WAM 细读</h1><p>细读 · 联合 · 扩散 · 正文来自「具身星图」，快照 2026-08-19</p></div><div class="page-stats"><div><b>3032</b>字</div><div><b>1</b>张表</div><div><b>0</b>张图</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#tl-dr">TL;DR</a><a href="#一、定位与动机">一、定位与动机</a><a href="#二、方法与架构">二、方法与架构</a><a href="#三、实验与关键结果">三、实验与关键结果</a><a href="#四、与本站谱系的关系">四、与本站谱系的关系</a><a href="#五、局限与存疑">五、局限与存疑</a><a href="#参考文献">参考文献</a></nav>
+  <div class="source-note">原文：<a href="x-wam.html">具身星图 · wam/papers/x-wam</a>（研究参考，版权归原作者）</div>
+  <article class="paper-legacy library-article">
 <div class="vp-doc _embodied-ai-learning_wam_papers_x-wam" data-v-39a288b8="" style="position:relative;"><div><blockquote><p><strong>WAM 论文细读</strong> · 用视频扩散先验把「动作执行」和「4D 世界合成」装进同一个统一框架 · arXiv:2604.26694 <a href="../topic/wam.html">← WAM 总览</a> · <a href="../topic/vla.html">主报告</a></p></blockquote><h2 id="tl-dr" tabindex="-1">TL;DR </h2><p>X-WAM 提出一个统一的 4D 世界模型,试图在单一框架内同时承担「实时机器人动作执行」与「高保真 4D 世界合成(video + 3D 重建)」两件事。它的核心论点是:先前的统一世界模型(如 <a href="uwm.html">UWM</a>)只在 2D 像素空间建模,难以同时兼顾动作效率与世界建模质量。X-WAM 的两条关键设计是:(1)复用预训练视频扩散模型的视觉先验,通过预测 multi-view RGB-D videos 来「想象」未来世界;(2)提出 <strong>Asynchronous Noise Sampling(ANS)</strong>,让动作用更少去噪步数快速解码以实时执行、视频用完整步数生成高保真。作者自评在 RoboCasa 取得 79.2%、RoboTwin 2.0 取得 90.7% 的平均成功率 ⚠️。所有定量结论目前均为作者自评、尚无第三方统一评测。</p><h2 id="一、定位与动机" tabindex="-1">一、定位与动机 </h2><p>X-WAM 把自己定位为一个<strong>统一的 4D 世界模型</strong>:在同一个框架内统一两类此前常被分开处理的能力——一边是面向控制的「实时机器人动作执行」,另一边是面向生成的「高保真 4D 世界合成」,后者同时包含视频(video)与 3D 重建。</p><p>动机来自对既有统一世界模型的批评。作者指出,先前的 unified world model(以 <a href="uwm.html">UWM</a> 为代表)只在 <strong>2D pixel-space</strong> 建模,因而无法同时兼顾两件事:动作的效率,与世界建模的质量 ⚠️。换言之,把动作和世界塞进同一个像素空间的去噪过程,会让二者互相牵制——这正是 X-WAM 想要拆解的张力。</p><p>在本站 WAM taxonomy 中,X-WAM 属于 <strong>Joint · 扩散类</strong>:动作与世界在同一个扩散框架内被联合建模,而非串接两个独立模块。UWM 在本文中扮演直接对照基线的角色,值得对读。</p><h2 id="二、方法与架构" tabindex="-1">二、方法与架构 </h2><p>X-WAM 的方法由三块组成,逐层回应上面的动机。</p><p><strong>1. 用视频先验想象未来世界。</strong> 为了利用预训练视频扩散模型已经学到的强视觉先验,X-WAM 不在裸像素上从零学习,而是通过<strong>预测 multi-view RGB-D videos</strong> 来想象未来世界——既给出多视角 RGB,也给出深度(D),从而把「世界合成」延伸到几何层面,而不仅是 2D 画面。</p><p><strong>2. 轻量结构适配,复用 DiT。</strong> 在结构上,X-WAM 采取轻量适配而非重训:它<strong>复制预训练 Diffusion Transformer(DiT)末尾的少数几个 block</strong>,以这几个复制出来的 block 构成一条专用的<strong>深度预测分支</strong>,负责重建未来的空间信息。这样既保留了主干视频先验,又以最小代价补上 3D/几何能力。具体复制了几个 block、深度分支的接口细节(待核)。</p><p><strong>3. Asynchronous Noise Sampling(ANS):异步去噪调度。</strong> 这是 X-WAM 最核心的设计,直接回应「动作要快、视频要好」的矛盾:</p><ul><li><strong>推理时</strong>采用专门的<strong>异步去噪调度</strong>——动作用更少的去噪步数快速解码,以满足实时执行;视频则走完整步数,以生成高保真结果。同一框架内,两路模态沿不同的去噪时间表推进。</li><li><strong>训练时</strong>并不完全解耦时间步,而是从动作与视频时间步的<strong>联合分布</strong>采样,使训练分布与推理时的异步调度对齐,避免训练-推理失配。</li></ul><p>直观上,ANS 把「统一」落在了一个共享的扩散骨干上,但允许两类输出在去噪时间轴上异步地走各自的路径。</p><p><strong>数据规模。</strong> X-WAM 预训练于 <strong>over 5,800 hours of robotic data</strong> ⚠️(具体数据集构成、来源混合比例待核)。</p><h2 id="三、实验与关键结果" tabindex="-1">三、实验与关键结果 </h2><p>以下成绩均为论文<strong>作者自评 ⚠️</strong>,目前尚无第三方统一评测可供交叉验证;部分指标作者未给出一手数值,标「待核」。</p><h3 id="定量速览" tabindex="-1">定量速览 </h3><div class="table-wrap"><table tabindex="0"><thead><tr><th>维度</th><th>基准 / 指标</th><th>结果</th><th>可信度</th></tr></thead><tbody><tr><td>操作成功率</td><td>RoboCasa 平均成功率</td><td>79.2%</td><td class="cred-warn">⚠️ 作者自评</td></tr><tr><td>操作成功率</td><td>RoboTwin 2.0 平均成功率</td><td>90.7%</td><td class="cred-warn">⚠️ 作者自评</td></tr><tr><td>4D 重建/生成</td><td class="cred-todo">视觉指标(具体指标名待核)</td><td>称超越现有方法</td><td class="cred-todo">⚠️ 作者自评,数值待核</td></tr><tr><td>4D 重建/生成</td><td class="cred-todo">几何指标(具体指标名待核)</td><td>称超越现有方法</td><td class="cred-todo">⚠️ 作者自评,数值待核</td></tr></tbody></table></div><p>要点:</p><ul><li>在两个操作基准上,X-WAM 给出 RoboCasa 79.2% 与 RoboTwin 2.0 90.7% 的平均成功率 ⚠️。RoboCasa 基准的背景见 <a href="../vla/benchmarks.html">数据集与基准</a>。</li><li>在 4D 重建/生成侧,作者称在视觉与几何指标上均超越现有方法,但<strong>具体数值待核</strong>——摘要未逐一给出指标名与数字,本站不代为填补。</li><li>与基线的对照关系上,UWM 被作为「只建模 2D 像素空间」的对照(详见 <a href="uwm.html">UWM 细读</a>),X-WAM 借 RGB-D 与异步调度声称在效率与质量上同时改善 ⚠️。</li></ul><h2 id="四、与本站谱系的关系" tabindex="-1">四、与本站谱系的关系 </h2><ul><li><strong>对照基线:UWM。</strong> X-WAM 的整篇论证建立在对 UWM 一类「2D 像素空间统一模型」的批评之上,二者宜对读,见 <a href="uwm.html">UWM 细读</a>。</li><li><strong>taxonomy 归类。</strong> 在本站 WAM 谱系中,X-WAM 属 <strong>Joint · 扩散类</strong>:动作与世界在同一扩散框架内联合建模,与把世界模型和策略分离的路线相对。</li><li><strong>同谱系邻居。</strong> 同属扩散/生成式世界模型路线、可横向参照的还有 <a href="dreamzero.html">DreamZero</a> 与 <a href="genie-envisioner.html">Genie Envisioner</a>。</li><li><strong>基准衔接。</strong> 评测所用的 RoboCasa 等基准,可在 <a href="../vla/benchmarks.html">数据集与基准</a> 查到背景;若关心同期统一/通用机器人模型的对照,可参看 <a href="../vla/groot-n1.html">GR00T N1</a>。</li></ul><h2 id="五、局限与存疑" tabindex="-1">五、局限与存疑 </h2><ul><li><strong>机构与作者归属待核。</strong> 摘要未明列机构。作者列为 Jun Guo, Qiwei Li, Peiyan Li, Zilong Chen, Nan Sun, Yifei Su, Heyun Wang, Yuan Zhang, Xinghang Li, Huaping Liu,疑为刘华平组/清华系,但<strong>待核确认</strong>,不应据此断言。</li><li><strong>定量结论缺第三方评测。</strong> RoboCasa 79.2%、RoboTwin 2.0 90.7%,以及「4D 重建/生成超越现有方法」,均为作者自评 ⚠️,尚无独立复现或统一榜单佐证。</li><li><strong>4D 指标细节缺失。</strong> 视觉与几何指标的<strong>具体名称与数值待核</strong>,无法据摘要判断超越幅度与对比对象。</li><li><strong>结构细节缺失。</strong> 「复制 DiT 末尾少数几个 block」的具体数量、深度分支的连接方式与训练目标(待核)。</li><li><strong>ANS 的代价未量化。</strong> 异步去噪在动作侧用更少步数,其对动作精度的影响、以及联合分布采样的具体形式与开销,摘要未给出(待核)。</li><li><strong>数据构成不透明。</strong> 「over 5,800 hours of robotic data」的来源、域分布与许可情况未说明(待核)。</li></ul><h2 id="参考文献" tabindex="-1">参考文献 </h2><ul><li>Jun Guo, Qiwei Li, Peiyan Li, Zilong Chen, Nan Sun, Yifei Su, Heyun Wang, Yuan Zhang, Xinghang Li, Huaping Liu. <em>Unified 4D World Action Modeling from Video Priors with Asynchronous Denoising</em> (X-WAM). arXiv:2604.26694, v1 2026-04-29 / v2 2026-05-07.</li></ul><blockquote><p>体例声明:本页 ⚠️ 标注项为论文作者自评,截至发布尚无第三方统一评测交叉验证;标「待核」项为一手源(摘要)未给出、本站不予编造。</p></blockquote></div></div>
     </article>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-<script src="../../assets/data.js?v=2026.11.43"></script>
-<script src="../../assets/papers.js?v=2026.11.43"></script>
-<script src="../../assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="../../assets/pixel/shell.js"></script>
+<script>PixelShell.mount(null, '../../');</script>
+<script src="../../assets/pixel/nav.js"></script>
+</body></html>

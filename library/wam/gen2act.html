@@ -1,35 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Gen2Act 细读 · 具身智能全景台</title>
-<meta name="description" content="细读 Gen2Act(arXiv:2409.16283):把语言条件操作重述为「零样本人类视频生成 + 单一策略据生成视频执行」的级联·显式两段式,不微调视频模型、用少一个数量级的机器人数据实现对未见物体与新动作的泛化。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="../../assets/favicon.svg" />
-<link rel="stylesheet" href="../../assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="paper">
-<script>window.EA_PAPER = {"track": "wam", "group": "细读 · 级联 · 显式", "title": "Gen2Act 细读", "file": "wam/gen2act.html", "source": "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/gen2act"};</script>
-<script src="../../assets/shell.js?v=2026.11.43"></script>
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero paper-hero">
-      <nav class="crumbs" aria-label="面包屑"></nav>
-      <h1>Gen2Act 细读</h1>
-      <p class="page-lead"><span class="paper-group">细读 · 级联 · 显式</span> · 正文来自「具身星图」，快照 2026-08-19</p>
-      <div class="page-meta"><span class="pm"><b>3110</b> 字</span><span class="pm"><b>0</b> 张表</span><span class="pm"><b>0</b> 张图</span></div>
-    </header>
-    <div class="source-note">原文：<a href="gen2act.html">具身星图 · wam/papers/gen2act</a>（研究参考，版权归原作者）</div>
-    <article class="paper-content">
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gen2Act 细读 · 具身智能全景台</title><meta name="description" content="细读 · 级联 · 显式 · 正文来自「具身星图」，快照 2026-08-19">
+<link rel="stylesheet" href="../../assets/pixel/pixel.css"></head>
+<body class="content-body paper-library">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head"><div><p class="eyebrow">LIBRARY / WAM</p><h1>Gen2Act 细读</h1><p>细读 · 级联 · 显式 · 正文来自「具身星图」，快照 2026-08-19</p></div><div class="page-stats"><div><b>3110</b>字</div><div><b>0</b>张表</div><div><b>0</b>张图</div></div></section>
+  <nav class="paper-toc" aria-label="本页目录"><a href="#tl-dr">TL;DR</a><a href="#一、定位与动机">一、定位与动机</a><a href="#二、方法与架构">二、方法与架构</a><a href="#三、实验与关键结果">三、实验与关键结果</a><a href="#四、与本站谱系的关系">四、与本站谱系的关系</a><a href="#五、局限与存疑">五、局限与存疑</a><a href="#参考文献">参考文献</a></nav>
+  <div class="source-note">原文：<a href="gen2act.html">具身星图 · wam/papers/gen2act</a>（研究参考，版权归原作者）</div>
+  <article class="paper-legacy library-article">
 <div class="vp-doc _embodied-ai-learning_wam_papers_gen2act" data-v-39a288b8="" style="position:relative;"><div><blockquote><p><strong>WAM 论文细读</strong> · 级联·显式:零样本生成人类视频、再据此执行 · arXiv:2409.16283 <a href="../topic/wam.html">← WAM 总览</a> · <a href="../topic/vla.html">主报告</a></p></blockquote><h2 id="tl-dr" tabindex="-1">TL;DR </h2><p>Gen2Act 的核心主张是:为让操作策略泛化到 <strong>未见的物体类型与机器人数据中没有的新动作</strong>,不去扩昂贵的机器人交互数据,而是把 <strong>语言条件操作重述为两段式</strong>——先用一个在易得网络数据上训练的 <strong>视频生成模型零样本生成「人类视频」</strong>(从网络数据预测运动信息),再由 <strong>单一策略将机器人动作条件化在这段生成视频上</strong> 据其执行。关键之处有二:其一,<strong>完全不微调视频模型</strong>,直接调用预训练模型生成人类视频;其二,训练策略所用的机器人交互数据,比训练视频预测模型的数据 <strong>少一个数量级</strong>。作者(自评 ⚠️)称真实世界的多场景结果显示,该方法能操作未见物体类型、完成机器人数据中不存在的新动作。本篇摘要 <strong>未给出任何具体成功率或数据规模数值</strong>,故所有定量口径一律标「待核」,不以外部记忆补全。</p><h2 id="一、定位与动机" tabindex="-1">一、定位与动机 </h2><p>Gen2Act 直面操作策略的泛化瓶颈:目标是泛化到 <strong>未见物体类型与新动作</strong>,而通行做法是不断扩充机器人交互数据——但这类数据昂贵且难规模化。</p><p>摘要给出的回应是一个明确的取舍:<strong>不扩机器人数据,转而利用网络数据的红利</strong>。网络上易得的人类活动视频蕴含丰富的运动与交互先验;若能用在这些数据上训练的视频生成模型来 <strong>预测运动信息</strong>,就能把泛化的负担从「采集更多机器人数据」转移到「复用已有的视频生成能力」上。由此,语言条件操作被重述为 <strong>零样本人类视频生成 + 单一策略据生成视频执行</strong> 的组合。</p><p>在本站 WAM taxonomy 中,Gen2Act 属 <strong>Cascaded · Explicit(级联·显式)</strong>:未来以一段 <strong>显式、可视的人类视频</strong> 形式被先行生成,动作再据这段已生成的视频导出——「先预测、后动作」两阶段边界清晰,而非在单一模型内联合建模。</p><h2 id="二、方法与架构" tabindex="-1">二、方法与架构 </h2><p>Gen2Act 的方法可拆为以下逐字要点(均据摘要):</p><ul><li><strong>两段式机制(级联·显式)</strong>:<code>语言 →(预训练视频生成模型)零样本生成人类视频 → 策略据该视频执行</code>。第一段从网络数据预测运动信息、生成人类视频;第二段把机器人策略 <strong>条件化在生成视频上(conditioned on the generated video)</strong>,据其产生动作。</li><li><strong>复用网络数据、不扩机器人数据</strong>:核心思路是「不去扩昂贵的机器人数据,而是利用在易得网络数据上训练的视频生成模型来实现泛化」——把泛化能力的来源放在视频生成侧。</li><li><strong>完全不微调视频模型</strong>:<strong>直接用预训练模型生成人类视频</strong>,视频生成阶段无任何针对机器人任务的微调。这与本站谱系中需要在机器人/操作数据上微调视频主干的做法形成对照。</li><li><strong>单一策略据视频执行</strong>:第二段是 <strong>单一(single)策略</strong>,将动作条件化于第一段生成的人类视频之上——把「重述为零样本生成 + 据生成视频执行」中的执行端落到一个统一策略上。</li><li><strong>数据量级的不对称</strong>:训练该策略所用的机器人交互数据,比训练视频预测模型的数据 <strong>少一个数量级</strong>——这是摘要给出的唯一定量(且为定性量级,而非具体数字)。</li></ul><blockquote><p>摘要层面未给出视频生成模型的具体身份/规模、策略网络结构、条件化的具体接口与训练目标等实现细节,这些一律 <strong>待核</strong>,不以外部记忆补全。</p></blockquote><h2 id="三、实验与关键结果" tabindex="-1">三、实验与关键结果 </h2><p>以下结论均为作者自评(⚠️);本篇摘要 <strong>未给出具体数值</strong>(成功率、场景数、数据规模、提升幅度等),故所有定量口径一律标 <strong>待核</strong>,绝不编造基准数字。</p><ul><li><strong>多场景真实世界泛化</strong> ⚠️:真实世界的多场景结果显示,Gen2Act 能操作 <strong>未见物体类型</strong>、并完成 <strong>机器人数据中没有的新动作</strong>。(场景数、成功率、对比口径均 <strong>待核</strong>)</li><li><strong>数据效率的量级优势</strong> ⚠️:训练策略所用机器人交互数据比视频预测模型训练数据 <strong>少一个数量级</strong>——此为摘要给出的唯一定量,且仅为量级而非具体数字。(基线对照与绝对数据规模 <strong>待核</strong>)</li><li><strong>零微调视频模型仍可用</strong> ⚠️:在 <strong>完全不微调</strong> 预训练视频模型的前提下,生成的人类视频足以支撑下游策略执行。(生成质量、对执行成功率的影响幅度 <strong>待核</strong>)</li></ul><h2 id="四、与本站谱系的关系" tabindex="-1">四、与本站谱系的关系 </h2><p>Gen2Act 在本站 WAM taxonomy 中被归为 <strong>Cascaded · Explicit(级联·显式)</strong>。</p><p>其最直接的对位是与 <a href="unipi.html">UniPi</a> 的对照:两者 <strong>同属级联·显式</strong> 谱系——都先显式生成未来视频、再据视频导出动作。区别在于,<strong>Gen2Act 使用预训练的「人类视频」生成、且完全不微调视频模型</strong>,把泛化来源完全压在网络数据红利上;这一点构成了它在级联·显式家族中的独特取舍(UniPi 一侧的具体做法以其本篇为准 ⚠️)。</p><p>另一条联系指向 VLA 站:Gen2Act 以 <strong>「人类视频作先验」</strong> 为泛化引擎——用网络上的人类活动视频预测运动信息——这与本站 <a href="../vla/embodied-data.html">具身数据全景</a> 中讨论的 <strong>第一视角/人类数据生态</strong> 相呼应:人类视频既是规避机器人数据采集成本的廉价来源,也是把「看人怎么做」迁移到「机器人怎么做」的桥梁。</p><h2 id="五、局限与存疑" tabindex="-1">五、局限与存疑 </h2><ul><li><strong>缺乏可核对的定量证据</strong>:本篇摘要 <strong>未给出任何具体成功率、场景数、数据规模或与基线的量化对比</strong>,仅有「机器人数据少一个数量级」这一定性量级。「能操作未见物体、完成新动作」均为作者自评(⚠️),其量级与可比性 <strong>待核</strong>,亦未见基准维护方的统一第三方评测。</li><li><strong>零微调假设的边界</strong>:完全不微调视频模型是其卖点,但生成的人类视频在多大程度上、对哪些任务类别能可靠支撑执行,以及生成失败如何影响下游策略,摘要未述,<strong>待核</strong>。</li><li><strong>human-to-robot 的具身差距</strong>:方法以「人类视频」为条件、再由机器人策略执行,人手与机器人末端执行器之间的具身差距如何被弥合,属关键但摘要未展开的环节,<strong>待核</strong>。</li><li><strong>机构归属与发表状态未定</strong>:作者 Homanga Bharadhwaj, Debidatta Dwibedi, Abhinav Gupta, Shubham Tulsiani, Carl Doersch, Ted Xiao, Dhruv Shah, Fei Xia, Dorsa Sadigh, Sean Kirmani 的机构未在摘要明列(疑 Google DeepMind / CMU / Stanford 系——<strong>待核</strong>,勿当定论);是否被 CoRL 2025 收录 <strong>未确认(待核)</strong>。</li><li><strong>实现细节缺位</strong>:视频生成模型的身份与规模、策略的条件化接口与训练目标、所用数据集构成等在摘要层面均 <strong>待核</strong>。</li></ul><h2 id="参考文献" tabindex="-1">参考文献 </h2><ul><li>Gen2Act:《Gen2Act: Human Video Generation in Novel Scenarios enables Generalizable Robot Manipulation》,arXiv <strong>2409.16283</strong>(提交 2024-09-24)。作者:Homanga Bharadhwaj, Debidatta Dwibedi, Abhinav Gupta, Shubham Tulsiani, Carl Doersch, Ted Xiao, Dhruv Shah, Fei Xia, Dorsa Sadigh, Sean Kirmani(机构未在摘要明列,待核;是否 CoRL 2025 待核)。零样本人类视频生成 + 单一策略据生成视频执行、完全不微调视频模型、机器人交互数据少一个数量级、真实世界多场景泛化到未见物体与新动作等要点的一手来源。</li></ul><blockquote><p>同格后继:本站收录的 <a href="veo-act.html">Veo-Act</a>(2026-04,前沿视频模型 Veo-3 作高层规划器 + <a class="wiki-ref" href="../vla/pi05.html" title="跳转到 π0.5">π0.5</a> 执行)是 Gen2Act「视频生成 → 机器人执行」思路在 2026 的直接延长线,可对读。</p></blockquote><blockquote><p>体例声明:⚠️ 标注的结论均为作者自评,尚未经基准维护方统一第三方评测;<strong>待核</strong> 表示一手源在本语料中未给出、不以外部记忆或常识补全(本篇摘要未提供具体成功率等基准数值,故定量一律标待核)。</p></blockquote></div></div>
     </article>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-<script src="../../assets/data.js?v=2026.11.43"></script>
-<script src="../../assets/papers.js?v=2026.11.43"></script>
-<script src="../../assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="../../assets/pixel/shell.js"></script>
+<script>PixelShell.mount(null, '../../');</script>
+<script src="../../assets/pixel/nav.js"></script>
+</body></html>

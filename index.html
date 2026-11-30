@@ -1,181 +1,86 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>具身智能全景台 · Embodied AI Atlas</title>
-<meta name="description" content="具身智能研究地图：生态、VLA、WAM、数据与评测、学习五个领域；含 59 家企业、88 篇论文索引与 21 个评测基准。" />
-<meta name="theme-color" content="#05060a" />
-<meta property="og:title" content="具身智能全景台 · Embodied AI Atlas" />
-<meta property="og:description" content="五个领域：生态、VLA、WAM、数据与评测、学习。每个领域都能单独打开。" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/styles.css?v=2026.11.49" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>具身智能全景台 · 具身智能研究台</title>
+<meta name="description" content="具身智能全景台：6 个场所与 8 个上游 hub 的像素知识桌面，点开为卡片式纸张面板。">
+<link rel="stylesheet" href="assets/pixel/pixel.css">
 </head>
-<body class="is-booting" data-page="home">
-<script src="assets/shell.js?v=2026.11.49"></script>
+<body class="is-loading">
+<div class="grain" aria-hidden="true"></div>
+<div class="dotgrid" aria-hidden="true"></div>
 
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
+<section class="loading" id="loading" aria-label="加载中">
+  <div class="load-inner">
+    <div class="load-word">EMBODIED ATLAS</div>
+    <div class="load-row"><span>LOADING</span><b id="loadPct">0%</b></div>
+    <div class="load-bar" id="loadBar" aria-hidden="true"></div>
+    <div class="load-robot" aria-hidden="true"></div>
+    <p class="load-hint">WALK OVER A FOLDER OR CLICK</p>
+  </div>
+</section>
 
-  <main class="main" id="main">
+<header class="topbar">
+  <a class="brand" href="#" aria-label="具身智能全景台">
+    <span class="brand-cn">具身智能全景台</span>
+    <span class="brand-en">EMBODIED / ATLAS</span>
+  </a>
+  <p class="top-hint">WALK OVER A FOLDER OR CLICK</p>
+  <nav class="topnav" aria-label="领域导航">
+    <a href="vla.html">具身技术</a>
+    <a href="data.html">数据与评测</a>
+    <a href="models.html">工程与落地</a>
+    <a href="companies.html">产业与生态</a>
+    <a href="learn.html">学习</a>
+    <a href="space.html">3D 空间</a>
+    <a href="catalog.html">目录</a>
+  </nav>
+</header>
 
-    <section class="section hero home-hero" id="overview" data-nav="总览">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-grid">
-        <div class="hero-copy">
-        <p class="eyebrow reveal"><span class="tag-live">LIVE SNAPSHOT</span> 全球 + 中国五城 · 六个领域</p>
-        <h1 class="reveal">
-          具身智能<span class="grad">全景台</span><br />
-          <span class="h1-sub">从企业图谱，到能跑起来的工程路线</span>
-        </h1>
-        <p class="lead reveal">
-          这一站回答七个问题：<em>谁在做</em>、<em>什么形态</em>、<em>什么任务</em>、<em>用什么模型在哪跑</em>、
-          <em>数据与评测怎么做</em>、<em>怎么评</em>，以及<em>我们下一步怎么落地</em>。
-          六个领域各自成页：生态、路线、VLA、WAM、数据与评测、学习；每一条内容都给出可核验的口径与失效条件。
-        </p>
+<main class="desktop" id="desktop">
+  <div class="desk-kicker" id="deskKicker">EMBODIED ATLAS · 06 PLACES</div>
+  <button class="back" id="back" type="button" hidden>← 桌面</button>
+  <div class="desk-title" aria-hidden="true"><b>EMBODIED</b><span>ATLAS</span><em>6 个场所 · 点击文件夹进入</em></div>
+  <div class="world" id="world">
+    <div class="folders" id="folders" role="list" aria-label="上游知识区文件夹"></div>
+    <div class="robot" id="robot" aria-hidden="true"></div>
+  </div>
+  <p class="hint-left"><span class="k">WASD</span> / <span class="k">← →</span> 走动 · <span class="k">ENTER</span> 打开 · 点击文件夹</p>
+  <p class="hint-right">6 个场所 · 8 个上游 HUB · v2027.01-pixel</p>
+</main>
 
-        <div class="hero-actions reveal">
-          <a class="btn btn-primary" href="companies.html">从企业图谱开始 <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="playbook.html">看 90 天落地路线</a>
-          <span class="hero-note">按 <kbd>⌘K</kbd> 全站搜索 · 6 个领域一键直达</span>
+<section class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <div class="sheet" id="sheet">
+    <button class="close" id="close" type="button">CLOSE / 关闭</button>
+    <div class="sheet-grid">
+      <div class="sheet-left">
+        <p class="eyebrow" id="dEyebrow">UPSTREAM / 08</p>
+        <h1 id="dTitle">大模型与多模态</h1>
+        <p class="d-en" id="dEn">LLM / VLM</p>
+        <p class="d-desc" id="dDesc"></p>
+        <div class="d-meta">
+          <span><b id="dCount">04</b> 个关键概念</span>
+          <span>对具身：<b id="dLink">语义先验</b></span>
         </div>
+        <div class="trace" aria-label="在知识脉络中的位置">
+          <span>基础与上游</span><i>→</i><span class="on">具身技术</span><i>→</i><span>工程与落地</span>
         </div>
-        <aside class="hero-panel reveal" id="heroPanel" aria-label="数据快照"></aside>
+        <a class="d-enter" id="dEnter" href="#">进入完整 hub →</a>
       </div>
-
-      <div class="kpi-grid" id="kpiGrid" aria-label="关键指标"></div>
-
-      <div class="legend reveal" aria-label="图例">
-        <span class="legend-item"><i class="conf high"></i>一手公开信息</span>
-        <span class="legend-item"><i class="conf mid"></i>媒体/待核口径</span>
-        <span class="legend-item"><i class="conf warn"></i>厂商自评，需谨慎</span>
-        <span class="legend-item legend-sep">所有数字都应带口径阅读</span>
+      <div class="sheet-right">
+        <div class="cards" id="cards" aria-label="概念卡片"></div>
+        <section class="recent" aria-label="最近吸收">
+          <h4>最近吸收 <em>FEEDBACK</em></h4>
+          <ul id="recentList"></ul>
+        </section>
+        <nav class="hubstrip" id="hubstrip" aria-label="切换上游 hub"></nav>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section class="section" id="space-preview" data-nav="空间">
-      <header class="sec-head reveal">
-        <div class="sec-num">空间</div>
-        <div class="sec-title"><h2>全息知识空间</h2><p>六个领域、二十四个页面与三十二个概念的三维投影；拖动旋转，点击进入全屏。</p></div>
-        <div class="sec-meta"><a class="inline-link" href="space.html">全屏空间 →</a></div>
-      </header>
-      <div class="home-space reveal" id="homeSpace">
-        <div class="space-hud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <canvas id="homeSpaceCanvas"></canvas>
-        <div class="home-space-labels" id="homeSpaceLabels" aria-hidden="true"></div>
-        <div class="home-space-cta"><span>拖动旋转 · 滚轮缩放 · 点击进入</span><a href="space.html">进入空间 →</a></div>
-      </div>
-    </section>
-
-    <section class="section" id="dashboard" data-nav="仪表总览">
-      <header class="sec-head reveal">
-        <div class="sec-num">仪表</div>
-        <div class="sec-title"><h2>一屏总览</h2><p>成绩、动态、谱系、产业四个仪表，全部由数据实时推导。</p></div>
-        <div class="sec-meta"><span>4</span> 仪表 <i>/ 实时</i></div>
-      </header>
-      <div class="dash-grid">
-        <div class="dash-panel reveal"><div class="dp-head"><span>核查成绩</span><a href="leaderboard.html">全部 →</a></div><div id="dashScores"></div></div>
-        <div class="dash-panel reveal"><div class="dp-head"><span>更新动态</span><a href="about.html">记录 →</a></div><div id="dashFeed"></div></div>
-        <div class="dash-panel reveal"><div class="dp-head"><span>研究谱系</span><a href="routes.html">路线 →</a></div><div id="dashSpec"></div></div>
-        <div class="dash-panel reveal"><div class="dp-head"><span>产业分布</span><a href="companies.html">图谱 →</a></div><div id="dashRegion"></div></div>
-      </div>
-    </section>
-
-    <section class="section" id="live" data-nav="最新收录">
-      <header class="sec-head reveal">
-        <div class="sec-num">信源</div>
-        <div class="sec-title"><h2>最新收录</h2><p>公众号、小红书、知乎与热点池的最新条目，全部来自定时抓取。</p></div>
-        <div class="sec-meta"><a class="inline-link" href="feed.html">全部动态 →</a></div>
-      </header>
-      <div class="live-list" id="liveList"></div>
-    </section>
-
-    <section class="section" id="chapters" data-nav="章节地图">
-      <header class="sec-head reveal">
-        <div class="sec-num">目录</div>
-        <div class="sec-title">
-          <h2>六个领域</h2>
-          <p>按“产业 → 研究路线 → 技术主线 → 数据与评测 → 学习”的顺序排。每个领域独立成页，侧边栏可随时跳转，顶部搜索跨页检索。</p>
-        </div>
-        <div class="sec-meta"><span>6</span> 个领域 <i>/ 16 个页面</i></div>
-      </header>
-
-      <div class="entry-grid" id="entryGrid"></div>
-
-      <div class="callout reveal">
-        <b>为什么拆成子页面</b>
-        <p>按“研究对象”切，而不是按职能切：先选产业 / 路线 / VLA / WAM / 数据，再进到具体问题。88 篇论文索引、59 家企业、21 个基准各自有独立入口；全站搜索仍然跨页。</p>
-      </div>
-    </section>
-
-    <section class="section" id="snapshot" data-nav="判断与快照">
-      <header class="sec-head reveal">
-        <div class="sec-num">快照</div>
-        <div class="sec-title">
-          <h2>三个判断，一份快照</h2>
-          <p>如果只看一屏，看这两张卡片就够了；数据版本与变更记录在“更新与维护”页。</p>
-        </div>
-      </header>
-
-      <div class="two-col">
-        <article class="glass card reveal">
-          <div class="card-cap">三个判断</div>
-          <ol class="numlist">
-            <li><b>商业化不均衡。</b>工业抓取与巡检已有真实 ROI；人形家务仍停留在 Demo 与遥操作兜底。</li>
-            <li><b>模型在“分层”。</b>端侧高频执行 + 云端低频规划的双系统，是当前能同时满足实时与泛化的唯一务实解。</li>
-            <li><b>数据是瓶颈，不是算力。</b>谁能低成本采到“带力/触觉的动作真值”，谁就有下一年的迭代速度。</li>
-          </ol>
-        </article>
-
-        <article class="glass card reveal">
-          <div class="card-cap">
-            数据快照
-            <a class="mini-link" href="about.html">更新机制 →</a>
-          </div>
-          <dl class="status-list">
-            <div><dt>当前版本</dt><dd id="homeVersion">—</dd></div>
-            <div><dt>快照日期</dt><dd id="homeDate">—</dd></div>
-            <div><dt>下次复核</dt><dd id="homeReview">—</dd></div>
-            <div><dt>企业条目</dt><dd id="homeCompanies">—</dd></div>
-          </dl>
-          <div class="home-updates" id="homeUpdates"></div>
-        </article>
-      </div>
-
-      <div class="callout callout-key reveal">
-        <b>怎么读</b>
-        <p>企业卡片上的模型与数据方式，只写公开可查的部分；榜单分数一律保留原始口径，不同表之间禁止互比；「落地路线」里的场景检查表可以直接改成你们工位的验收线。</p>
-      </div>
-    </section>
-
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-
-<script src="assets/data.js?v=2026.11.49"></script>
-<script src="assets/papers.js?v=2026.11.49"></script>
-<script src="assets/routes.js?v=2026.11.49"></script>
-<script src="assets/feed.js?v=2026.11.49"></script>
-<script src="assets/app.js?v=2026.11.49"></script>
-<script>
-(function(){
-  var host=document.getElementById('homeSpace'); if(!host) return;
-  var loaded=false;
-  function load(){
-    if(loaded) return; loaded=true;
-    var a=document.createElement('script'); a.src='assets/vendor/three.min.js';
-    a.onload=function(){
-      var b=document.createElement('script'); b.src='assets/space-home.js?v=2026.11.49';
-      b.onload=function(){ if(window.EA_SPACE_HOME) window.EA_SPACE_HOME(); };
-      document.body.appendChild(b);
-    };
-    document.body.appendChild(a);
-  }
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect(); load(); } },{rootMargin:'300px'});
-    io.observe(host);
-  } else load();
-})();
-</script>
+<script src="assets/pixel/hubs.js"></script>
+<script src="assets/pixel/home.js"></script>
 </body>
 </html>

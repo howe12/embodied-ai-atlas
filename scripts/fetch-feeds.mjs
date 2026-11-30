@@ -33,7 +33,8 @@ function parseRss(xml, src) {
     const title = strip((it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '').replace(/<!\[CDATA\[(.*?)\]\]>/, '$1');
     const link = ((it.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || '').trim();
     const date = ((it.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || '').slice(0, 16);
-    if (title && link) out.push({ title, url: link, date, summary: '', source: src.name, channel: src.channel });
+    const body = strip(((it.match(/<content:encoded>([\s\S]*?)<\/content:encoded>/) || [])[1] || '')).slice(0, 600);
+    if (title && link) out.push({ title, url: link, date, summary: body, source: src.name, channel: src.channel });
     if (out.length >= 10) break;
   }
   return out;

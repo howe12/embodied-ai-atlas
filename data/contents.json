@@ -1,0 +1,408 @@
+{
+  "http://arxiv.org/abs/2611.34936v1": {
+    "file": "f0341874f3f49ac4.txt",
+    "chars": 1298,
+    "status": "ok",
+    "title": "DexLink: Synthesizing Dexterous Behaviors from Chained Hand-object Poses",
+    "excerpt": "Synthesizing diverse dexterous manipulation policies is challenging: existing simulation-based approaches rely on human demonstrations which are difficult to scale, or use generic reward functions, which provide limited control over the hand-object interactions. We propose DexLink, which addresses these limitations by synthesizing diverse dexterous behaviors from sparse, reusable hand-object inter",
+    "fetchedAt": "2026-11-30 09:36:02"
+  },
+  "http://arxiv.org/abs/2611.34932v1": {
+    "file": "aa065e3ebe91a77f.txt",
+    "chars": 1382,
+    "status": "ok",
+    "title": "MERLoc: Robust Robot Localization in Dynamic Environments with Pose-Based Retrieval over 3D Gaussian Splatting References",
+    "excerpt": "Robots operating in previously mapped spaces must localize accurately despite moving people and rearranged objects. Most localization pipelines match the query against a sparse set of captured reference images retrieved by appearance, which is brittle under scene change and repeating structures. We present MERLoc, which turns a single metric 3D Gaussian Splatting scan into a dense Functional Refer",
+    "fetchedAt": "2026-11-30 09:36:04"
+  },
+  "http://arxiv.org/abs/2611.34925v1": {
+    "file": "727273767a127cc4.txt",
+    "chars": 1352,
+    "status": "ok",
+    "title": "One Ocean, Many Tasks: A Data-Grounded Simulation Suite and Benchmark for Marine Robotics",
+    "excerpt": "Simulation is essential for marine robotics, yet existing platforms often trade off between visually realistic worlds, high-throughput experimentation, and ocean-condition realism grounded in real data. We present OneOcean, a data-grounded simulation suite and benchmark built around a unified spatiotemporal ocean-environment product that harmonizes bathymetry with data-driven currents and tides, w",
+    "fetchedAt": "2026-11-30 09:36:05"
+  },
+  "http://arxiv.org/abs/2611.34915v1": {
+    "file": "f060bdb38cb044cd.txt",
+    "chars": 1915,
+    "status": "ok",
+    "title": "Memory Is Not Ground Truth: Revising Navigation Authority under Unreliable VLM Evidence for Persistent Semantic Navigation",
+    "excerpt": "Vision-language models (VLMs) enable robots to reason about semantic and spatio-temporal context, verify task-relevant objects, and guide sensing and navigation. Persistent memory can reduce redundant search for field robots, but when should a memory continue to guide behavior? Repeated misses may suggest that a memory is stale. Our experiments show why this evidence can remain ambiguous under VLM",
+    "fetchedAt": "2026-11-30 09:36:07"
+  },
+  "http://arxiv.org/abs/2611.34914v1": {
+    "file": "2683de55254ce1ab.txt",
+    "chars": 1676,
+    "status": "ok",
+    "title": "Cairn: Object-Centric 3D Trajectory Priors for Steering Frozen VLAs",
+    "excerpt": "Vision-language-action models (VLAs) are capable low-level controllers, but they tie where objects go to the layouts they were trained on: when objects are moved or obstacles block the way, they carry them to the wrong place or into collisions. Fine-tuning on new layouts needs robot data for each one and erodes skills the model already has. We introduce Cairn, which keeps the VLA frozen and steers",
+    "fetchedAt": "2026-11-30 09:36:08"
+  },
+  "http://arxiv.org/abs/2611.34884v1": {
+    "file": "86cd3ea3fc6659fd.txt",
+    "chars": 1158,
+    "status": "ok",
+    "title": "FineDex: Bridging Fine-Grained Human-Object Interaction Generation to Dexterous Humanoid Manipulation",
+    "excerpt": "Dexterity is, at its core, finger-level control, yet existing dexterous manipulation and human-object interaction (HOI) generation methods rarely let one specify how an interaction is performed: five-fingered hands are often reduced to grippers, or finger usage is copied from individual human demonstrations. We present FineDex, a framework that makes finger-level intent both expressible and execut",
+    "fetchedAt": "2026-11-30 09:36:09"
+  },
+  "http://arxiv.org/abs/2611.34864v1": {
+    "file": "3f52ae9fc3e9548d.txt",
+    "chars": 1393,
+    "status": "ok",
+    "title": "RePace: Reasoning about Demonstration Speedup for Faster Vision-Language-Action Policies",
+    "excerpt": "Since vision-language-action (VLA) policies can inherit the slow pace of human demonstrations, accelerating these demonstrations before fine-tuning can lead to faster VLA policies without an additional speed-selection module at deployment. Several offline speedup methods have focused on identifying segments that require less precision and assigning predefined speedup factors to the segments. Howev",
+    "fetchedAt": "2026-11-30 09:36:11"
+  },
+  "http://arxiv.org/abs/2611.34862v1": {
+    "file": "c363e461ffbb705d.txt",
+    "chars": 923,
+    "status": "ok",
+    "title": "BOP-Refer: Benchmark for Monocular 3D and 2D Object Grounding",
+    "excerpt": "We introduce BOP-Refer, the first benchmark for monocular 3D and 2D grounding of everyday and industrial objects sourced from 9 diverse BOP datasets. We pair images from these datasets with VLM-generated and human-verified referring expressions, and derive accurate ground-truth 3D and 2D bounding boxes of the referred objects from their 3D models and 6DoF pose annotations. Our systematic evaluatio",
+    "fetchedAt": "2026-11-30 09:36:12"
+  },
+  "http://arxiv.org/abs/2611.34849v1": {
+    "file": "34831d3de330bf71.txt",
+    "chars": 1339,
+    "status": "ok",
+    "title": "Real2SimLab: A Unified Platform for Real-to-Simulation Transfer",
+    "excerpt": "Real-to-simulation transfer, which builds simulations from real-world observations, has long been studied in research and industry. Recently, coding agents have become capable of generating simulation programs from video recordings, and several benchmarks have been proposed to evaluate them. However, each individual benchmark defines its own inputs, deliverables, and scoring pipeline. This leads t",
+    "fetchedAt": "2026-11-30 09:36:14"
+  },
+  "http://arxiv.org/abs/2611.34811v1": {
+    "file": "cc14cd4c93a6b353.txt",
+    "chars": 1508,
+    "status": "ok",
+    "title": "HOG-WAM: Improving Visual Robustness through Future Gradient Prediction",
+    "excerpt": "World-action models jointly predict future observations and actions, yet visual corruption can disrupt the resulting policies. We introduce HOG-WAM, which adds future Histograms of Oriented Gradients (HOG) as structural supervision derived directly from demonstration images. An auxiliary HOG diffusion transformer (DiT) module reads RGB features through asymmetric attention, allowing its objective ",
+    "fetchedAt": "2026-11-30 09:36:15"
+  },
+  "http://arxiv.org/abs/2611.34778v1": {
+    "file": "d9c610a9fe67c048.txt",
+    "chars": 1445,
+    "status": "ok",
+    "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
+    "excerpt": "Recent vision-language models (VLMs) can act as robot-use agents that understand diverse scenes and control robots through policy code and tools. However, they predict 3D gripper poses poorly even with extended reasoning, struggling with precise manipulation. Vision-language-action (VLA) and world-action (WAM) models are the opposite: they execute fast, smooth control on trained tasks, yet fail un",
+    "fetchedAt": "2026-11-30 09:36:16"
+  },
+  "http://arxiv.org/abs/2611.34764v1": {
+    "file": "333056a095f584e5.txt",
+    "chars": 1493,
+    "status": "ok",
+    "title": "Anytime-Valid Sequential Verification for Sensing-Efficient Robot Navigation under Perception Uncertainty",
+    "excerpt": "When a robot navigates an unfamiliar grid, noisy sensor readings can make it hard to tell whether the cells along its next move are free. Additional scans can reduce that uncertainty, but a fixed scan count spends the same sensing effort at every position. In a static-grid simulation, a sequential rule uses a Gaussian likelihood ratio to determine when the cells newly covered by the robot's footpr",
+    "fetchedAt": "2026-11-30 09:36:18"
+  },
+  "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/xiaohongshu": {
+    "file": "edc5cec798ef59ef.txt",
+    "chars": 2368,
+    "status": "ok",
+    "title": "小红书具身内容精选",
+    "excerpt": "小红书具身智能内容精选 ​ 社区内容导航 · 小红书已形成一个活跃的具身智能社区:一线研究者实名科普、从业者写求职行情、博主做实测——本页把它系统性整理为 账号清单 + 六类全量导航板 。 ← 外部资源导航 · 主报告 · WAM 总览 读表口径(先读这个) 数据来源 :2026-06-12 通过已登录会话对 6 个关键词(具身智能 / 具身智能 入门 / 具身智能 求职 / VLA 模型 / 世界模型 机器人 / 人形机器人 实测)的搜索结果实采,207 张卡片按笔记 ID 去重得 169 条 ;下方导航板 全量可筛可搜 ,按分类点选或搜标题/作者。 点赞数为采集时点快照 ,非实时;排序仅在快照口径内有效。 归类基于标题关键词 + 人工校核,未逐篇读正文 ——标题党风险靠点赞门槛部分对冲,入坑前自行判断。 小红书搜索含个性化因素,他人同关键词的结果可能不同;笔记可见性随时变动(失效属正常",
+    "fetchedAt": "2026-11-30 09:37:13"
+  },
+  "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/predictive-vla": {
+    "file": "97ff5fc7f3536810.txt",
+    "chars": 4287,
+    "status": "ok",
+    "title": "预测式 VLA(世界模型作策略)",
+    "excerpt": "预测式 VLA:把世界模型直接当策略 ​ 专题 · 代表作 VPP (arXiv:2412.14803)/ DreamVLA(arXiv:2507.04447)/ WorldVLA (阿里)等 · 2024H2–2026 · 路线 :世界模型作策略主体(推理时预演未来→反推动作) ← 返回主报告 📐 范式定位 :本页的「预测式 VLA」是更上位范式 世界-行动模型 WAM 的早期 / 狭窄切片,且在综述(arXiv:2605.12090,Fig 2)的 Cascaded/Joint taxonomy 中 横跨两支 —— VPP 属 Cascaded·隐式 (潜空间规划)、 WorldVLA 属 Joint·自回归 ,并非同一类别。要把握「联合预测未来状态+动作」的完整范式、分类与 2026 旗舰( DreamZero / X-WAM / GR00T N2 ),见 WAM 调研 。 读图方式",
+    "fetchedAt": "2026-11-30 09:37:14"
+  },
+  "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/knowledge-insulation": {
+    "file": "6f99db3cef79e5b2.txt",
+    "chars": 4831,
+    "status": "ok",
+    "title": "知识隔离训练配方",
+    "excerpt": "Knowledge Insulation(知识隔离)细粒度解读 ​ arXiv : 2505.23705 · Physical Intelligence / Google DeepMind(Driess, Springenberg, Ichter, …, Sergey Levine)· 2025.05 · 路线 :VLA 训练配方(梯度隔离 + 离散 token 监督 + co-training),建于 π0 之上 ← 返回主报告 读图方式:动作专家可以读取主干表征,但连续动作损失的梯度被隔离在专家侧;主干另由 FAST 离散 token 与网络数据维持语义能力。 TL;DR ​ Knowledge Insulation(KI,《Knowledge Insulating Vision-Language-Action Models: Train Fast, Run Fast, General",
+    "fetchedAt": "2026-11-30 09:37:16"
+  },
+  "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/rl-token": {
+    "file": "f834b7a50c58f46e.txt",
+    "chars": 4269,
+    "status": "ok",
+    "title": "VLA 在线 RL(RL Token)",
+    "excerpt": "RL Token:用紧凑「RL 读出」在冻结 VLA 上引导在线强化学习 ​ arXiv : 2604.23073 (v1 2026-04-24) 机构 : Physical Intelligence(Charles Xu, J. T. Springenberg, Michael Equi, Ali Amin, Adnan Esmail, Sergey Levine, Liyiming Ke) 路线 : VLA 在线 RL 后训练方法 —— 冻结大 VLA、压出一个紧凑「RL token」读出表征,在其上训练 小型 actor-critic 做离策略在线 RL,把强化学习框成「 对 VLA 参考动作块的局部精炼 」 类型 : 方法 / 训练技巧(非新基座模型) ← 返回主报告 TL;DR ​ RL Token(论文简称 RLT )是 Physical Intelligence 给出的一个 ",
+    "fetchedAt": "2026-11-30 09:37:18"
+  },
+  "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/faster": {
+    "file": "ddb271dbfab0eab1.txt",
+    "chars": 3833,
+    "status": "ok",
+    "title": "FASTER(流匹配实时加速)",
+    "excerpt": "FASTER:用「视野感知调度」给流匹配 VLA 抢首动作时延 ​ arXiv : 2603.19199 (v1 2026-03-19) 机构 : 香港大学(HKU)+ ACE Robotics(作者含 Yuxiang Lu, …, Hengshuang Zhao)· 项目页 innovator-zero.github.io/FASTER 路线 : VLA 推理加速方法 (免训练、即插即用);针对 流匹配 / flow-based VLA 的「首动作时延(Time-to-First-Action, TTFA)」 ← 返回主报告 TL;DR ​ FASTER 解决流匹配 VLA 的一个被忽视的实时性瓶颈: 首动作时延(TTFA) 。现有 flow-based VLA 在 整个动作块上用统一的时间步调度 ,意味着模型必须把多步去噪 全部跑完 才能派发 任何一个 动作——在动态任务里反应迟钝。F",
+    "fetchedAt": "2026-11-30 09:37:19"
+  },
+  "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/models-spec": {
+    "file": "83e5bfb1318206c8.txt",
+    "chars": 8899,
+    "status": "ok",
+    "title": "全模型规格对比(29 篇横向)",
+    "excerpt": "WAM 全模型规格对比:29 篇细读横向一览 ​ 本页是什么 :把本站 WAM 全部 29 篇细读拍平成三张横向对比表——「档案」「技术规格」「代表结果」。每个格值都取自对应细读页(细读页本身经多源核查),2026-06-10 整理、2026-06-11 增补 5 行( WAV / MotuBrain / OA-WAM / RoboDream / HiMem-WAM ),2026-06-18 增补 Qwen-RobotWorld ; 绝大多数定量为提出方/厂商自评 ⚠️ 。VLA 主线的同类页面见 VLA 全模型规格对比 。 读图方式:WAM 规格表先看范式、未来预测形式与动作生成方式,再看主干/参数/数据和代表结果;第三张结果表只作口径索引,不能横向比强弱。 读表铁律(先读这个) 第三张表的数值不可横向比 。各家用的基准、任务、口径完全不同: WALL-WM 的 Task Progres",
+    "fetchedAt": "2026-11-30 09:37:21"
+  },
+  "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/cosmos3": {
+    "file": "e95ccfa0b3285ba1.txt",
+    "chars": 5190,
+    "status": "ok",
+    "title": "Cosmos 3(NVIDIA·全模态世界模型)",
+    "excerpt": "NVIDIA Cosmos 3 细读 ​ WAM 论文细读 · NVIDIA「全模态世界模型」(Omnimodal World Model)——把 VLM / 视频生成 / 世界模拟 / 机器人策略收编进 单一 MoT 模型 ,主打具身智能(Physical AI)通用底座。 ← WAM 总览 · 主报告 · 🏆 分档榜 📄 arXiv 2606.02800 · NVIDIA Research(Cosmos Lab)· 2026-06-01 · 291 作者 · 技术报告(非同行评审) · 代码/权重/合成数据/基准以 OpenMDW-1.1 开源(HF nvidia/cosmos3 · GitHub nvidia-cosmos )。 TL;DR ​ Cosmos 3 是 NVIDIA 提出的 全模态世界模型家族 :用一套 Mixture-of-Transformers(MoT,非 MoE",
+    "fetchedAt": "2026-11-30 09:37:23"
+  },
+  "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/groot-n2": {
+    "file": "430a8324992e5f66.txt",
+    "chars": 3562,
+    "status": "ok",
+    "title": "GR00T N2(NVIDIA)",
+    "excerpt": "NVIDIA GR00T N2 细读 ​ WAM 论文细读 · NVIDIA 预览的下一代机器人基础模型,从 VLA(N1.x)转向 WAM 架构的世代分水岭 · NVIDIA Isaac GR00T 系列(WAM 架构,基于 DreamZero ) ← WAM 总览 · 主报告 TL;DR ​ GR00T N2 是 NVIDIA 预览(preview)的下一代机器人基础模型,官方表述为「based on DreamZero research」「built on a new world action model architecture」。它与本站已细读的 GR00T N1 是两种不同范式:N1 / N1.5 / N1.7 是 VLA (视觉-语言-动作,反应式 obs→action 映射),而 N2 才是 WAM 架构 (联合建模「世界如何变化」与「机器人如何动作」)。NVIDIA 给出",
+    "fetchedAt": "2026-11-30 09:37:24"
+  },
+  "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/dreamzero": {
+    "file": "40e055bbdc668592.txt",
+    "chars": 3470,
+    "status": "ok",
+    "title": "DreamZero(零样本策略)",
+    "excerpt": "DreamZero 细读 ​ WAM 论文细读 · 建于预训练视频扩散主干之上、把世界模型当作策略本体的 Joint 类 WAM · arXiv:2602.15922 ← WAM 总览 · 主报告 TL;DR ​ DreamZero(《World Action Models are Zero-shot Policies》)是一个建立在预训练视频扩散主干之上、联合建模 video 与 action 的世界-行动模型(WAM)。其核心主张是:WAM 不只是策略的训练先验,而本身即一个零样本策略——把「预演未来世界状态→反推动作」直接放进推理主回路。作者自评 ⚠️ 在真机新任务/新环境上较 SOTA VLA 取得「>2x improvement」,并通过模型与系统优化让一个 14B 自回归视频扩散模型实现 7Hz 实时闭环控制。论文还报告了仅靠 10–20 分钟 video-only 示范的跨本",
+    "fetchedAt": "2026-11-30 09:37:26"
+  },
+  "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/worldvla": {
+    "file": "161c7948c48344a0.txt",
+    "chars": 3162,
+    "status": "ok",
+    "title": "WorldVLA(自回归动作世界模型)",
+    "excerpt": "WorldVLA 细读 ​ WAM 论文细读 · 联合·自回归(统一离散):把 VLA 与世界模型并进一个自回归框架、相互增强 · arXiv:2506.21539 ← WAM 总览 · 主报告 TL;DR ​ WorldVLA 的核心主张是:把 VLA(视觉-语言-动作) 与 世界模型 整合进 单一自回归框架 ,得到一个「统一动作与图像理解/生成的自回归动作世界模型」(autoregressive action world model)。在这个框架里,世界模型借 动作与图像理解来预测未来图像 ,从而学习环境底层物理、反过来改进动作生成;动作模型则据图像观测生成后续动作、助力视觉理解,进而又帮助世界模型的视觉生成——两条路径互为增益。作者自评(⚠️)WorldVLA 优于独立的动作模型与世界模型 ,体现二者相互增强。论文还报告了一个值得注意的现象: 自回归逐个生成动作序列时,动作模型性能会",
+    "fetchedAt": "2026-11-30 09:37:28"
+  },
+  "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/qwen-robotworld": {
+    "file": "533efeddc7e23e9f.txt",
+    "chars": 4026,
+    "status": "ok",
+    "title": "Qwen-RobotWorld(Qwen·视频世界模型)",
+    "excerpt": "Qwen-RobotWorld:用自然语言统一动作接口的视频世界模型 ​ 论文 : Qwen-RobotWorld Technical Report: Unifying Embodied World Modeling through Language-Conditioned Video Generation arXiv : 2606.17030 (v1 2026-06-15; v3 2026-06-17) · 官方博客: https://qwen.ai/blog?id=qwen-robotworld 路线 : WAM / 世界模型基座 · language-conditioned video generation · Double-Stream MMDiT · Embodied World Knowledge(EWK) ← 返回 WAM 总览 ⚠️ 可信度提示 :本文是 Qwen 团队 2",
+    "fetchedAt": "2026-11-30 09:37:29"
+  },
+  "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/getting-started": {
+    "file": "2f0674384e7dff44.txt",
+    "chars": 2109,
+    "status": "ok",
+    "title": "具身入门 · 新手起步",
+    "excerpt": "具身入门:给初学者的 5 分钟上手 ​ 写给谁 :第一次接触「具身智能 / VLA / 世界模型」,想要一条清晰路径而不是一上来啃论文的人。 🗺️ 想看可视化地图? → 学习路线图 · 多轨、带依赖关系的图形化路线(本页的可视化补充) 怎么用 :先花 5 分钟读完本页建立全局观,再顺着「推荐学习路径」逐步深入——每一步都链到本站对应的细读 / 专题。 不灌水承诺 :本页只做概念解释与导航,不堆砌数字;所有量化结论请到对应细读里看(本站统一用 ⚠️ 自评 / ✅ 已核 / 待核 三级标注,见 如何阅读本站 )。 读图方式:具身智能可以先按「看见环境 → 理解任务 → 生成动作 → 预想世界变化」四个入口理解;VLA 与 WAM 的差别就藏在后两步里。 一、一分钟搞懂三个词 ​ 让 AI 拥有身体 (机器人),在 物理世界 里「看 → 想 → 动」——感知环境、理解任务、做出动作并影响世界。区",
+    "fetchedAt": "2026-11-30 09:37:31"
+  },
+  "https://github.com/elementalsouls/Claude-BugHunter": {
+    "file": "c6524b3bb676a860.txt",
+    "chars": 237,
+    "status": "ok",
+    "title": "elementalsouls / Claude-BugHunter",
+    "excerpt": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices. ",
+    "fetchedAt": "2026-11-30 09:37:33"
+  },
+  "https://github.com/obra/superpowers": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "obra / superpowers",
+    "excerpt": "",
+    "fetchedAt": "2026-11-30 09:37:35"
+  },
+  "https://github.com/HKUDS/CLI-Anything": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "HKUDS / CLI-Anything",
+    "excerpt": "",
+    "fetchedAt": "2026-11-30 09:37:37"
+  },
+  "https://github.com/jingyaogong/minimind": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "jingyaogong / minimind",
+    "excerpt": "",
+    "fetchedAt": "2026-11-30 09:37:39"
+  },
+  "https://github.com/cursor/plugins": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "cursor / plugins",
+    "excerpt": "",
+    "fetchedAt": "2026-11-30 09:37:41"
+  },
+  "https://github.com/firecrawl/firecrawl": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "firecrawl / firecrawl",
+    "excerpt": "",
+    "fetchedAt": "2026-11-30 09:37:43"
+  },
+  "https://github.com/nginx/nginx": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "nginx / nginx",
+    "excerpt": "",
+    "fetchedAt": "2026-11-30 09:37:45"
+  },
+  "https://github.com/openvinotoolkit/openvino": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "openvinotoolkit / openvino",
+    "excerpt": "",
+    "fetchedAt": "2026-11-30 09:37:47"
+  },
+  "https://github.com/cathrynlavery/diagram-design": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "cathrynlavery / diagram-design",
+    "excerpt": "",
+    "fetchedAt": "2026-11-30 09:37:49"
+  },
+  "https://github.com/mvanhorn/last30days-skill": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "mvanhorn / last30days-skill",
+    "excerpt": "",
+    "fetchedAt": "2026-11-30 09:37:51"
+  },
+  "https://github.com/google-labs-code/stitch-skills": {
+    "file": "52adf762d4075bfa.txt",
+    "chars": 213,
+    "status": "ok",
+    "title": "google-labs-code / stitch-skills",
+    "excerpt": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor. ",
+    "fetchedAt": "2026-11-30 09:37:52"
+  },
+  "https://github.com/mjmirza/app-store-compliance": {
+    "file": "d664b5a459f3111e.txt",
+    "chars": 272,
+    "status": "ok",
+    "title": "mjmirza / app-store-compliance",
+    "excerpt": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents. ",
+    "fetchedAt": "2026-11-30 09:37:54"
+  },
+  "https://mp.weixin.qq.com/s/t0jxn0Aowik7bFX_XVBXYg": {
+    "file": "c31df5b1331b3908.txt",
+    "chars": 4082,
+    "status": "ok",
+    "title": "他用一首“2026最夯AI歌曲”，把全网唱哭",
+    "excerpt": "· 王琨喆。（本文图片除注明外均为受访者提供） “ AI递给古人一支麦克风， 一场跨越时空的联结就有了。” 作者：陈佳莉 王琨喆盯着刚刚渲染完成的AI说唱音乐短片《过来人》，一遍遍地回看。他把成片交给妻子，只见她反复看了几遍，嘴里轻声念叨：“真感人。” 那一刻，王琨喆隐约觉得：这一次，或许成了。 今年9月底，说唱音乐短片“古人开麦”系列首集上线，李白与杜甫的说唱对决撞开流量闸门，让王琨喆沉寂已久的社交平台账号骤然“活”了过来。他确信，这就是自己寻觅已久的方向：既是热爱且擅长的表达，也能接住观众的情绪。 · “古人开麦”第一集，李白和杜甫在一对一说唱。 （视频截图） 整个国庆假期，他几乎闭门不出，守着电脑日夜打磨新作。更新几期后，他冒出来一个全新的想法：不再一味追求曲风炸裂、歌词犀利，而是让这些家喻户晓的历史人物“顶流”，站上一场温柔走心的开放麦。 10月13日，“古人开麦”新篇《过来人》上",
+    "fetchedAt": "2026-11-30 09:37:56"
+  },
+  "https://mp.weixin.qq.com/s/2_cpfTs3VH2HEYFixMSbFQ": {
+    "file": "47b6c1ff9e6d884d.txt",
+    "chars": 6098,
+    "status": "ok",
+    "title": "9点1氪：DeepSeek或将推出付费模式；广电正式禁播电视开机广告；李斌：“速成车”是对国产车的污名化",
+    "excerpt": "DeepSeek安卓App更新后新增对话资费查看功能，或为推出App付费模式铺路。 整理丨 几何鱼 晒与LVMH老板合影引发“谈收购”猜测，山下有松创始人回应 丰田汽车全球销量连续第九个月下滑，中国市场跌势加剧 爱马仕部分二手包价格暴跌 韩国高考作弊查处量激增，涉智能设备案件增至去年3.6倍 取消大小周后调整日工作时长、降薪，遭员工抵制？海康威视回应 DeepSeek或将推出付费模式 近日，DeepSeek安卓端App更新2.10.0版本后，新增了功能按钮，用户可查看每轮对话消耗额度对应的具体资费，其计费模式和API的官方文档计费模式相同。 此举或为后续推出App付费模式做进一步铺垫。 就在本月，DeepSeek已经对长对话、单日调用额度做出限制——将单次输入文字上限缩短至4万字左右，且不再支持超过7天不活跃的长对话。（科创板日报） 广电正 式禁播电视开机广 告 11月27日起，国家广播电",
+    "fetchedAt": "2026-11-30 09:37:58"
+  },
+  "https://mp.weixin.qq.com/s/eWejtHudm3MjVJxKq93jGQ": {
+    "file": "1c6b55c3b16bdb37.txt",
+    "chars": 18360,
+    "status": "ok",
+    "title": "“大多数AI公司，现在就该卖掉了！” 硅谷顶级投资人戳破万亿狂热：头部公司80%~90%代码已由AI生成，最大成本已是算力而非人类",
+    "excerpt": "📌 写在前面： 原「AI科技大本营」现已全面升级为「 奇点折射 」。把 AI 领域最前沿的底层争论、工程踩坑与商业暗牌，折射为国内从业者能看懂、能防踩坑的实战增量。 💡 点击 上方蓝字 关注「奇点折射」，与全球顶尖 AI 决策者同频。 整理 | 王启隆 出品丨奇点折射（ID：rgznai100） 2022 年，一个从 OpenAI 出来的聪明人带着一个想法，按 1000 万美元估值融个 100 万美元，就已经算早期 AI 圈的标准剧本；而短短四年后的今天，同样的剧本，价格直接翻了 10 倍—— 3 个人加上一个想法，就能按 1 亿到 2 亿美元的估值融走 1000 万到 2000 万美元。 更荒诞的是，很多公司的前一轮支票还没捂热，由于认购溢出，投资人紧接着又按 5 亿美元估值再塞进一轮，把“从零冲向一万亿美元”当成了理所当然的行业基准线。 站在纽约证券交易所（NYSE）说出这句警告的，是",
+    "fetchedAt": "2026-11-30 09:38:00"
+  },
+  "https://mp.weixin.qq.com/s/3oUvPs_RxbKxuaUM0BElJg": {
+    "file": "86ff7d343b5ae72a.txt",
+    "chars": 12189,
+    "status": "ok",
+    "title": "agy-staff bench v1: Agent Orchestration 与 Harness 评测分析",
+    "excerpt": "agy-staff bench v1: Agent Orchestration 与 Harness 评测分析 READ⏰: 22min 之前分享过我构建了一个 agy-staff [1] 的 Agent 插件及其 迭代过程 [2] ：通过一套基于 Bash + Skills 的协议（ /agy:lead ），让 Claude Code 或 Codex 作为主 Agent（Host），把调研、审查和实现任务委派给后台的 agy CLI（Gemini 3.8 Flash 等模型）。 agy-staff：让 Gemini 成为 Codex / Claude Code 的员工 在此之前，我对这套工具的判断主要依赖日常体感。为了系统地评估它的实际效果，最近我基于 Harbor [3] 搭建了 agy-staff bench v1 ，根据评估目的挑选了三类 Benchmark，在 Claude Cod",
+    "fetchedAt": "2026-11-30 09:38:03"
+  },
+  "https://mp.weixin.qq.com/s/Kq-I5Y8LkJpu56zLfwfkwQ": {
+    "file": "9a7e6efbf484ad31.txt",
+    "chars": 2613,
+    "status": "ok",
+    "title": "很严重了，大家不要轻易离职。。",
+    "excerpt": "不知道大家有没有过这种感受，看多了薪资爆料，对收入的认知总在被反复刷新。 某大厂员工发帖感慨，说同样是上班，有的应届生年薪百万，而对不少员工来说，二三十万就是妥妥的高薪了，自己真的体会到了薪资的割裂。 而且这并不是个别现象，现在就业市场的两极分化，只能用魔幻两个字来形容~ 👉往下走的这一头： ‌： 传统前端、 Java后端、基础测试、普通运营、传统产品岗HC大幅减少， 普通开发岗整体缩水超30%。 👉往上走的这一头： 互联网大厂 全体向 AI岗倾斜明显 。百度AI相关岗位占 比 突破90% ，阿里核心业务线AI岗位 超60% ，快手 80%的岗位 与AI相关；字节今年头一回开出了AI Agent开发岗，，， （以上数据信息来源网络） 过去会写代码的人就是香饽饽，而现在，企业真正需要的是 懂AI、懂业务、能解决实际问题的复合型人才！ AI现在已经不是加分项，而是大家的 必选项！‌‌ 如果你想",
+    "fetchedAt": "2026-11-30 09:38:05"
+  },
+  "https://mp.weixin.qq.com/s/yKiOzM1CVQ0UgC3nkiBRXw": {
+    "file": "7e1503cf5b6f0e2c.txt",
+    "chars": 5168,
+    "status": "ok",
+    "title": "三维视觉的下一场革命，可能不在「重建算法」，而在「空间计算」本身",
+    "excerpt": "当三维视觉不再满足于恢复几何、生成模型和渲染画面，真正的技术突破可能正在转向：如何让机器理解空间、计算空间，并在真实世界中利用空间信息完成任务。 过去几十年，三维视觉的技术演进主要围绕如何从图像中获取三维世界展开。从SfM、MVS到SLAM，从NeRF到3DGS，研究人员不断提升几何恢复精度、场景表达能力和渲染质量。但如果把三维视觉的目标仅仅理解为生成一个完整、逼真的三维模型，可能正在低估它未来的价值。对于机器人而言，重建一张地图并不意味着理解环境；对于AR设备而言，生成一个三维物体也不意味着能够让它稳定地放置在真实桌面上；对于空间智能系统而言，知道物体在哪里只是基础，还需要理解物体之间的距离、遮挡、拓扑关系、可交互区域以及环境变化。 三维视觉正在从「恢复空间」向「利用空间」转变，而空间计算正是连接几何信息、环境理解与实际任务的重要技术体系。 这并不是说重建算法已经不重要，而是重建逐渐成为",
+    "fetchedAt": "2026-11-30 09:38:07"
+  },
+  "https://mp.weixin.qq.com/s/lu2bn_4PYBlVaMYKQNlX5g": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "黑白无常、牛头马面，都是谁？",
+    "excerpt": "",
+    "fetchedAt": "2026-11-30 09:38:09"
+  },
+  "https://mp.weixin.qq.com/s/G6_nAtaeJB2dg5svTWjEiw": {
+    "file": "b93805cca8394d1d.txt",
+    "chars": 5473,
+    "status": "ok",
+    "title": "具身寒冬里，投资人还在给什么样的公司打钱？00后中科大团队白泽通境四个月融近亿",
+    "excerpt": "机器之心发布 今年一入秋，具身智能的融资账本明显薄了。 一边是单月融资额从上半年的月均 150 亿元以上，跌到刚过 100 亿；另一边，合肥一支成立不到半年的中科大 “00 后” 团队，却用四个月连续完成了种子轮和种子加轮，合计近亿元。 这家公司叫 白泽通境（BAIZ），是一家场景驱动的通用具身大脑公司。 它不造机器人本体，只做机器人的 “大脑”—— 一个叫 AWM 的具身世界模型。 资本冷静下来以后，它看中的到底是什么？ 天冷了，钱没有消失，只是变挑了 据 IT 桔子统计，2026 年上半年，国内具身智能融资总额超过 900 亿元；到了 10 月，全赛道只有 33 起融资、约 101 亿元， 9 月还是 60 起。 冷意是真的。红杉中国今年 2 月参与了 6 笔具身融资，10 月只剩下 1 笔。一些 FA 开始不接具身项目，理由很直接：估值太贵，或者没有场景，说不清收入从哪里来。已经有公",
+    "fetchedAt": "2026-11-30 09:38:11"
+  },
+  "https://mp.weixin.qq.com/s/ZuTI8zZBki1u6CLDJkfCBw": {
+    "file": "c7d4829e0ec632ab.txt",
+    "chars": 3502,
+    "status": "ok",
+    "title": "这个国产语音模型，夯爆了！",
+    "excerpt": "这两年 AI 应用越来越多，数字人、智能客服、会议录音等，几乎都在把语音当成主要入口。 每天都在产生大量的语音素材，第一步要先转成文字，后面还得花大量时间校对和整理。 对企业来说时间就是成本，不过更致命的是识别转换出来的文字出错率高得离谱。 尤其是在嘈杂的环境下，还有多个人说话并带方言口音，这些语音转出来的文字错漏百出。 最后只能靠人回头一条条听、一句句改，客服录音、会议记录、视频素材的量一大，光校对就得专门配人手。 原本接语音接口是为了省人力，结果人力全花在了返工上，这笔账算下来并不划算。 所以企业真要选语音接口，先得看嘈杂、方言这些真实环境下准不准，再算算接入要花多少开发时间，调用量上来以后每个月要付多少钱。 带着这几条标准来找了一圈，发现了讯飞开放平台最近刚上线的「 语音听写大模型（中英）V2.0 」。 正好还赶上讯飞平台的年底大促，这个模型也在参加活动，优惠力度极大。 入口： ht",
+    "fetchedAt": "2026-11-30 09:38:14"
+  },
+  "https://mp.weixin.qq.com/s/NX9MCPL1m4AgufFOH54l6Q": {
+    "file": "093137e5158dddef.txt",
+    "chars": 6215,
+    "status": "ok",
+    "title": "整理了最新Grok Bot的全网爆火用法！",
+    "excerpt": "Datawhale干货 作者： Lauren Tan，Grok Bot工程负责人 大多数人第一次打开 AI 助手，依然习惯把它当成一个“问一句、答一句”的聊天窗口。一旦遇到需要跨软件操作、长期跟进进度或者按固定节奏重复处理的日常工作，最后往往还是得自己亲手去点鼠标、填表格、发消息。 前几天，SpaceX 与 xAI 旗下 Grok Bot 工程负责人、React 核心团队成员 Lauren Tan 在 X 平台发出一篇实操长文《Automate Anything with Grok Bot》，单帖浏览量突破 314 万，收藏数高达 3.38 万，几乎是点赞数的两倍。 她在发帖时直言，很多人没能发挥出 Grok Bot 的真正潜力，并不是因为不会写代码，而是不知道怎么把手头的工作拆解成一套能让 AI 独立接管的流程。在这篇指南里，她结合自己日常研发和生活的真实经验，把配置 AI 助手的完整步",
+    "fetchedAt": "2026-11-30 09:38:16"
+  },
+  "https://mp.weixin.qq.com/s/4q7PrhtEuqc6GechnV-7AA": {
+    "file": "6f7008e8307a74e3.txt",
+    "chars": 2247,
+    "status": "ok",
+    "title": "Codex + OJO Plugin，完美解决我前端AI味过重的问题～",
+    "excerpt": "大家好，我是刘聪NLP。 我前几天不是搓了个公众号长文转小红书卡片的小工具嘛， 实话实说，功能很全，但界面布局很丑， 其实不光是这个小工具，平时用 Codex 裸写前端，很容易停在能用但丑的阶段。 前几天就有群友在问， 用多了你会发现 Codex 的审美套路特别固定，迷恋墨绿色，动不动就套大胶囊、大气泡的圆角框，还特别喜欢在页面各个角落塞满各种说明和描述文字，看着很腻，一眼就是浓浓的 AI 味。 我前几天刷X，发现 OJO 现在直接更新了 Codex 插件（OJO Plugin）， 之前，我有分享过， 做个人网站的时候用过 OJO 做美化，效果很不错（当时还把它的设计流程做成了开源 Skill） 。 这两天试了一下，Codex + OJO 整体会好很多，并且不用像以前那样先在网页画布做完再导出了，现在直接在 Codex 输入框里敲 @OJO ，就能把它的设计团队叫过来帮你改 UI/UX。 ",
+    "fetchedAt": "2026-11-30 09:38:18"
+  },
+  "https://mp.weixin.qq.com/s/uKo7wEX0B-05bA5CEwM6CQ": {
+    "file": "ac8ad3b7b691074a.txt",
+    "chars": 2967,
+    "status": "ok",
+    "title": "Agent最严厉的父亲来了，首个Embodied诊断基准Mind2Act World正式开源",
+    "excerpt": "点击下方 卡片 ，关注“ 具身智能之心TechDaily ”公众号 第一时间获取具身智能 干货 编辑 | 具身智能之心TechDaily 本文只做学术分享，如有侵权，联系删文 Mind2Act World此前公布的榜单，给出了一组很有意思的结果。 GPT-6 Astra 在记忆推理（Mind）任务上的成功率达到 52.67% ，物理执行（Act）任务达到 39.00% 。但到了需要记忆、规划与物理操作持续配合的Mind2Act组合任务，成功率降至 12.00% 。 端到端模型同样表现出了明显的能力差异。 π0.5 的组合任务成功率为 3.63% ， G0.5 为 2.30% ， FastWAM 只有 0.53% 。 几类模型都暴露出一个问题： 单项能力的提升，还没有顺利转化为复杂任务中的持续执行能力。 昨天清华大学深圳国际研究生院mmlab@SIGS团队正式开源了Mind2Act Worl",
+    "fetchedAt": "2026-11-30 09:38:20"
+  },
+  "https://mp.weixin.qq.com/s/YphMj4aFkNrJoZj7uKNN4Q": {
+    "file": "2f404432eb67bc72.txt",
+    "chars": 4004,
+    "status": "ok",
+    "title": "2036机器人系列（一）：未来机器人，会成为共享记忆的群体吗？",
+    "excerpt": "点击“ 计算机视觉life ”，选择“星标” 机器人AI干货第一时间送达 量产人形机器人群体在仓储通道中协同工作 大家好，我是小六。 如果把时间往前推十年，你觉得身边的机器人会是什么样？ 我脑子里首先出现的，是科幻片里的那种感觉：机器人有身体，有记忆，能够与人建立长期关系，也会因为经历而改变。但继续想下去，我更期待一种群体能力：一个机器人在某处获得的经验，可以被其他机器人理解和使用；不同身体可以在同一项任务中接续工作。 当然，2036年能走到哪一步，现在没人能给出可靠的时间表。我想借这个年份做一次思想实验：先把期待说清楚，再倒过来检查，实现这些期待究竟需要什么。 这个系列会沿着这条路走。第一篇先放开想象，再倒推群体需要的时空参照、共享记忆、协同决策和身体能力。场景图、SLAM、世界模型和VLA，会放进这些具体问题里讨论。 从一个普通的早晨想起 想象下面这段发生在2036年的生活。 早上，你",
+    "fetchedAt": "2026-11-30 09:38:23"
+  },
+  "https://mp.weixin.qq.com/s/MoRIc83pmSDcZh_9pg3QgA": {
+    "file": "dd54dfba3e5bdcd0.txt",
+    "chars": 11462,
+    "status": "ok",
+    "title": "机器人百年史EP04：1950s-2020s 给机器人装上轮子，然后教它自己找路",
+    "excerpt": "一个机器人，要有手干活，也要有腿走路。 前三期，我们回顾了机器人“手臂”的发展历史。1954年，第一台可编程机械臂被发明出来。而机器人的“腿”——更确切地说，是让机器人自主移动的轮子——也几乎在同一时期出现。 从1950年代开始，操作与移动成为机器人发展的两条平行路线。一条从工业机械臂出发，不断提升精度、速度和负载能力，再逐渐走出围栏，发展出能够与人共同工作的协作机械臂；另一条则从沿着导线行驶的AGV出发，不断摆脱轨道和预设路线，学会自己判断在哪里、要去哪里，以及如何到达那里。 两条路线各自发展了70多年，也留下了许多重要的技术和产业尝试。这一期，我们先来回顾移动机器人的历史。 欢迎来我的个人主页查看全部历史内容： https://jamiewang20.github.io/ 第一部分 先给机器人轮子，让它们会“走路” 1954年：Barrett——第一台AGV，只是想把司机拿掉 现代AG",
+    "fetchedAt": "2026-11-30 09:38:25"
+  },
+  "https://mp.weixin.qq.com/s/2EBDZrU7RV4kqq_zplEVSQ": {
+    "file": "d12d6c94c4d0d952.txt",
+    "chars": 4786,
+    "status": "ok",
+    "title": "普通人能月入五六万的顶级“红利赛道”，如今彻底失灵了吗？",
+    "excerpt": "*本文为「三联生活周刊」原创内容 花几千元，就能让一个数字人全天直播，老板们为什么还要花钱雇真人？有人试了三天，就把自己的数字分身“开除”了，也有企业靠数字人多卖出数千万元，还有直播团队把几十名真人主播缩减到两三名。对那些每天坐在镜头前靠成交拿提成的主播来说，问题不只是会不会被替代，还要重新打量自己究竟值多少钱。 文｜何菲 编辑｜杨璐 几十人的主播团队，只剩两三个真人 “三年的带货主播，断断续续失业了三个月了。”10月底，广东的大豆baby在社交媒体上诉苦，“除了做主播还能转行做什么呢？”一群同行在下面分享自己的经历：“我已经2个月没找到合适的工作了。”有人即使在做着，也不知道能扛到啥时候，“广州天河已经很多卷到20块一个小时了。” 真人主播不好干了，但直播卖货业务依然保持强劲态势。 今天双11期间，仅抖音电商的初始阶段，新破百万元成交额商家就同比增加59%，百万元进阶千万元商家同比增78",
+    "fetchedAt": "2026-11-30 09:38:27"
+  },
+  "https://mp.weixin.qq.com/s/xJ8ibxFCAHEUuUX7hpRClw": {
+    "file": "f23c17fd0f943315.txt",
+    "chars": 14062,
+    "status": "ok",
+    "title": "RSI 必经一步｜AgenticRL-Bench：智能体能做 Agentic RL 吗？",
+    "excerpt": "Eigent AI 的 The Environment Lab 提出 AgenticRL-Bench，这个benchmark测的是：智 能体能不能做 agentic RL。题目来自真实 RL 训练里出过的事故，在真实框架上复现。19 道可验证题里，没有一个智能体能通过 14% 的测试（pass@1），其中有11 道题没有任何智能体做出来。Agent 很少承认自己的失败：307 次没做出来的尝试里，289 次（94%）在结束时agent自己报告\"已经完成\"。Claude Opus 5.5 max（Claude Code）在这个问题上表现最为诚实：在它 49 次没做出来的尝试里，有 44 次写明了哪些还没验证、哪里可能还有问题。第二部分 3 道开放式题目考查 agentic RL端到端完整训练的能力，包括挑选数据，设计算法以及优化效率。例如，GPT-6 Astra max（Codex）做得非常",
+    "fetchedAt": "2026-11-30 09:38:29"
+  }
+}

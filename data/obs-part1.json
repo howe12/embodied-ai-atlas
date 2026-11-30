@@ -1,122 +1,128 @@
 [
   {
-    "title": "RePace: Reasoning about Demonstration Speedup for Faster Vision-Language-Action Policies",
-    "url": "http://arxiv.org/abs/2611.34864v1",
-    "date": "2026-11-25",
-    "summary": "Since vision-language-action (VLA) policies can inherit the slow pace of human demonstrations, accelerating these demonstrations before fine-tuning can lead to faster VLA policies without an additional speed-selection mo",
-    "source": "arXiv cs.RO",
-    "channel": "论文"
+    "title": "小红书具身内容精选",
+    "url": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/xiaohongshu",
+    "date": "",
+    "summary": "",
+    "source": "具身星图·每日论文",
+    "channel": "社区",
+    "content": "小红书具身智能内容精选 ​ 社区内容导航 · 小红书已形成一个活跃的具身智能社区:一线研究者实名科普、从业者写求职行情、博主做实测——本页把它系统性整理为 账号清单 + 六类全量导航板 。 ← 外部资源导航 · 主报告 · WAM 总览 读表口径(先读这个) 数据来源 :2026-06-12 通过已登录会话对 6 个关键词(具身智能 / 具身智能 入门 / 具身智能 求职 / VLA 模型 / 世界模型 机器人 / 人形机器人 实测)的搜索结果实采,207 张卡片按笔记 ID 去重得 169 条 ;下方导航板 全量可筛可搜 ,按分类点选或搜标题/作者。 点赞数为采集时点快照 ,非实时;排序仅在快照口径内有效。 归类基于标题关键词 + 人工校核,未逐篇读正文 ——标题党风险靠点赞门槛部分对冲,入坑前自行判断。 小红书搜索含个性化因素,他人同关键词的结果可能不同;笔记可见性随时变动(失效属正常)。 本页与本站论文细读体系 互补不互证 :帖子观点属社区声音,不作为本站事实依据。 一、值得关注的账号(种子清单) ​ 许华哲Harry 清华 / 星海图 RHOSLab #PI-李永露 上海交大 周博宇 南科大 / 微分智飞 高飞 浙大 / 微分智飞 穆尧_YaoMarkMu 上海交大 · 身份双源 WhynotTV 李弘扬 朱政 丁琰 YY硕 本次实采可见 · 活跃互证 Mango-Man 正合时宜 本次实采可见 · 活跃互证 心言任永亮 York Yang-Dyna Robotics 哲伦班长 王兴兴 宇树 CEO 千寻智能Spirit AI 机构号 · 实采可见 小米招聘 机构号 · 实采可见 人大高瓴GeWu-Lab 机构号 · 实采可见 二、六类帖子导航(全量 169 条) ​ SNAPSHOT 2026-06-12 · 207 卡 → 169 条去重 · 按快照点赞排序 检索 VLA 模型 世界模型 机器人 人形机器人 实测 具身智能 具身智能 入门 具身智能 求职 ⊕ 全部 169 🧭 学习教程 7 📖 技术解读 69 💼 求职招聘 18 🏢 行业观察 21 🤖 实测现场 3 📡 综合观察 51 > 🧭 学习教程 #01 ↗ 速通具身训推全流程！LeRobot+LingBot-VLA 同济子豪兄 ♥ 3638 赞 📡 综合观察 #02 ↗ 今晚robotics的未来太亮了我们都睡不着 正合时宜 ♥ 1514 赞 🏢 行业观察 #03 ↗ 50分钟完整版！具身智能最清醒的行业真话 韩成龙Jackie ♥ 914 赞 🏢 行业观察 ↗ 2025中国Top20人形机器人排名，宇树掉队？ 噜噜酱（攒够300w就退休） ♥ 913 赞 📖 技术解读 ↗ 当下具身VLA过拟现状 Rex陈正翔 ♥ 895 赞 📡 综合观察 ↗ 🤖小身材大能量！桌面机器人核心技术揭秘 灵童机器人 ♥ 839 赞 📡 综合观察 ↗ 具身智能：真实劳动塑造的硅基人 虎啸黄老师 ♥ 712 赞 💼 求职招聘 ↗ seed和通义bar太高，退而求其次可以去哪里 不懂事儿的timi看互联网 ♥ 624 赞 📡 综合观察 ↗ 这个提前埋伏吧！ 东大西 ♥ 540 赞 🧭 学习教程 ↗ CVPR 2026 accept！ 也算是VLA小入门啦🥳 也儿 ♥ 535 赞 📖 技术解读 ↗ 真值得细看，把各种VLA讲明白了。 AI Dance ♥ 475 赞 🏢 行业观察 ↗ 目前行业里面行走最像人的人形机器人 机器人猎手AI ♥ 466 赞 🧭 学习教"
   },
   {
-    "title": "BOP-Refer: Benchmark for Monocular 3D and 2D Object Grounding",
-    "url": "http://arxiv.org/abs/2611.34862v1",
-    "date": "2026-11-25",
-    "summary": "We introduce BOP-Refer, the first benchmark for monocular 3D and 2D grounding of everyday and industrial objects sourced from 9 diverse BOP datasets. We pair images from these datasets with VLM-generated and human-verifi",
-    "source": "arXiv cs.RO",
-    "channel": "论文"
+    "title": "预测式 VLA(世界模型作策略)",
+    "url": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/predictive-vla",
+    "date": "",
+    "summary": "",
+    "source": "具身星图·每日论文",
+    "channel": "社区",
+    "content": "预测式 VLA:把世界模型直接当策略 ​ 专题 · 代表作 VPP (arXiv:2412.14803)/ DreamVLA(arXiv:2507.04447)/ WorldVLA (阿里)等 · 2024H2–2026 · 路线 :世界模型作策略主体(推理时预演未来→反推动作) ← 返回主报告 📐 范式定位 :本页的「预测式 VLA」是更上位范式 世界-行动模型 WAM 的早期 / 狭窄切片,且在综述(arXiv:2605.12090,Fig 2)的 Cascaded/Joint taxonomy 中 横跨两支 —— VPP 属 Cascaded·隐式 (潜空间规划)、 WorldVLA 属 Joint·自回归 ,并非同一类别。要把握「联合预测未来状态+动作」的完整范式、分类与 2026 旗舰( DreamZero / X-WAM / GR00T N2 ),见 WAM 调研 。 读图方式:预测式 VLA 的关键不是「训练时见过视频」,而是推理时真的预演未来,再把最合适的未来状态反推成动作。 TL;DR ​ 本站 具身数据全景 §4.1 把\"世界模型\"在 VLA 里的角色分成三种定位,此前只覆盖了前两种, 第三种一直挂着\"待补\" ——本页就补这一格: 定位 世界模型做什么 代表 本站覆盖 ① 数据引擎 离线生成机器人视频 + 回收伪动作 → 放大训练数据 DreamGen、Cosmos embodied-data §4 ✅ ② 生成式预训练先验 用 next-frame 视频生成预训练学动态先验, 推理时丢弃未来帧 RynnVLA-001 、Genie RynnVLA 细读 ✅ ③ 作策略主体(本页) 推理时真的预演未来、再把\"想象的结果\"反推成动作 VPP、DreamVLA、WorldVLA、 UniPi 本页 ✅ 三者的分水岭是一句话: 预测在推理时用不用? RynnVLA(定位②)只在训练期用视频预测学先验、推理时把未来帧丢掉直接出动作;而 VPP / DreamVLA(定位③)在推理时真的先\"想象未来\",再据此生成动作 ——形成\"感知→预测→动作\"的闭环。这条\"训练期先验 vs 推理期预演\"的界线,正是本页相对 RynnVLA 细读 的独有价值。 ⚠️ 本页各模型成绩均为作者自评(公开基准多为自跑),无第三方统一复现;凡定量标 ⚠️,一手未给标\"待核\"。 1. 要解决的问题:预测能不能直接当策略 ​ 主流 VLA( π0 、 OpenVLA )是\"观测 → 动作\"的直接映射;视频生成路线( RynnVLA )证明了\"预测未来\"能学到好的动态先验,但它在推理时把预测 丢掉 。一个自然的问题: 既然模型能预测\"接下来世界会变成什么样\",为什么不在推理时直接用这个预测来指导动作? 直觉支撑:人类操作时会 预演 (\"我这样推,杯子会滑到那里\")。把世界模型的预测放进推理闭环,理论上能:① 提供更强的、面向结果的中间表示(预测的未来表征比当前观测信息更丰富);② 让动作\"目标导向\"(朝着想要的未来状态走);③ 把网络规模视频预训练的动态知识真正用在决策上,而非只当初始化。难点在于: 预测要足够快、足够准、且能干净地反推成动作 (否则预测幻觉会污染动作)。 2. 三种代表实现 ​ 2.1 VPP(Video Prediction Policy)— 用视频扩散模型的\"预测表征\"驱动动作 ​ arXiv:2412.14803 。核心:在 视频扩散模型(VDM)内部预测的未来视觉表征 上,学一个 隐式逆动力学模型 ,把\"预测的未来表征\"映射成动作。先用机"
   },
   {
-    "title": "Real2SimLab: A Unified Platform for Real-to-Simulation Transfer",
-    "url": "http://arxiv.org/abs/2611.34849v1",
-    "date": "2026-11-25",
-    "summary": "Real-to-simulation transfer, which builds simulations from real-world observations, has long been studied in research and industry. Recently, coding agents have become capable of generating simulation programs from video",
-    "source": "arXiv cs.RO",
-    "channel": "论文"
+    "title": "知识隔离训练配方",
+    "url": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/knowledge-insulation",
+    "date": "",
+    "summary": "",
+    "source": "具身星图·每日论文",
+    "channel": "社区",
+    "content": "Knowledge Insulation(知识隔离)细粒度解读 ​ arXiv : 2505.23705 · Physical Intelligence / Google DeepMind(Driess, Springenberg, Ichter, …, Sergey Levine)· 2025.05 · 路线 :VLA 训练配方(梯度隔离 + 离散 token 监督 + co-training),建于 π0 之上 ← 返回主报告 读图方式:动作专家可以读取主干表征,但连续动作损失的梯度被隔离在专家侧;主干另由 FAST 离散 token 与网络数据维持语义能力。 TL;DR ​ Knowledge Insulation(KI,《Knowledge Insulating Vision-Language-Action Models: Train Fast, Run Fast, Generalize Better》)不是一个新模型,而是一套 训练配方 ,解决一个反直觉的工程难题: 给预训练 VLM 主干外挂一个连续动作专家(流匹配/扩散),会反过来损害主干的语义知识、拖慢训练 。 它的诊断是:动作专家初始化随机、其梯度回流进 VLM 主干会\"污染\"预训练学到的视觉-语言表征。KI 的解法是 把两件事分开练 : 梯度隔离(核心) :用 stop-gradient 让动作专家 只读取 主干特征(前向信息照常流动),但 梯度不回传 进主干预训练权重——动作专家随便学,不会反过来破坏主干。 主干用离散 token 监督 :主干同时用 FAST 离散动作 token 做 next-token 预测来学\"动作语义\",这给了主干一个 稳定、不依赖随机初始化专家 的训练信号。 网络数据 co-training :主干联合训练机器人动作数据(FAST 离散)+ 通用图文 VL 数据 + 带语言标注的机器人规划数据,保住开放世界语义、显著改善指令跟随与新物体泛化。 由于梯度被隔离,流匹配损失权重 α 可直接取 1 (无需小心翼翼地调小)。作者自评:相对 π0 训练步数效率约 7.5× ⚠️(Fig.6b)、推理仍保持 10 Hz (对比 π0-FAST 自回归约 1.3 Hz / 每秒动作块约 750ms);LIBERO-90 96.0% / LIBERO-Spatial 95.6% (发表时 SOTA)、DROID 0.55±0.09 vs π0 0.49±0.09。这套配方后来成为 π0.6 / π*0.6 与 π0.7 的标配训练技法。 ⚠️ 凡标 ⚠️ 者为作者自评/未经第三方独立复现;LIBERO/DROID 为公开基准但成绩由作者自跑;一手未给定量者标\"待核\"。 1. 要解决的问题 ​ π0 这类\"VLM 主干 + 连续动作专家(流匹配)\"的架构有个隐藏代价: 两个部件的训练目标与成熟度严重不匹配 。 随机初始化的动作专家会\"污染\"主干 :VLM 主干是互联网规模预训练的、表征成熟;动作专家是从零初始化的。若让二者端到端联合训练、动作专家的梯度自由回流进主干, 早期大而嘈杂的动作梯度会冲刷掉主干预训练学到的视觉-语言知识 ——表现为语言跟随变差、新物体泛化退化、训练变慢。 连续 vs 离散的训练信号之争 :纯用连续流匹配损失训练,主干拿不到\"干净\"的动作语义监督(信号都经过随机专家);而纯用 π0-FAST 式离散自回归 token,推理又慢(自回归逐 token,约 1.3 Hz)。作者想 两者兼得 :训练时用离散 token 给主干稳定监督,推理时用连续"
   },
   {
-    "title": "HOG-WAM: Improving Visual Robustness through Future Gradient Prediction",
-    "url": "http://arxiv.org/abs/2611.34811v1",
-    "date": "2026-11-25",
-    "summary": "World-action models jointly predict future observations and actions, yet visual corruption can disrupt the resulting policies. We introduce HOG-WAM, which adds future Histograms of Oriented Gradients (HOG) as structural ",
-    "source": "arXiv cs.RO",
-    "channel": "论文"
+    "title": "VLA 在线 RL(RL Token)",
+    "url": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/rl-token",
+    "date": "",
+    "summary": "",
+    "source": "具身星图·每日论文",
+    "channel": "社区",
+    "content": "RL Token:用紧凑「RL 读出」在冻结 VLA 上引导在线强化学习 ​ arXiv : 2604.23073 (v1 2026-04-24) 机构 : Physical Intelligence(Charles Xu, J. T. Springenberg, Michael Equi, Ali Amin, Adnan Esmail, Sergey Levine, Liyiming Ke) 路线 : VLA 在线 RL 后训练方法 —— 冻结大 VLA、压出一个紧凑「RL token」读出表征,在其上训练 小型 actor-critic 做离策略在线 RL,把强化学习框成「 对 VLA 参考动作块的局部精炼 」 类型 : 方法 / 训练技巧(非新基座模型) ← 返回主报告 TL;DR ​ RL Token(论文简称 RLT )是 Physical Intelligence 给出的一个 轻量在线 RL 后训练 方法,解决一个具体矛盾: VLA 泛化广,但在「精度苛刻、长程接触」任务上不够稳 ;而要补这块, 整模型 RL 太慢、不适合快速在线适配, 数据高效的轻量 RL 又往往 牺牲 VLA 的泛化 。RLT 想同时要「VLA 的泛化」与「轻量在线 RL 的速度与样本效率」。 它的做法有三个支点: RL token = 一个紧凑「读出」表征 :在 VLA 的 token 嵌入后追加一个可学习嵌入,过一个编码器 transformer,再用 自回归重建损失 训练一对编解码器 —— 解码器必须从这个瓶颈里重建原始嵌入,从而逼它 保留任务相关的预训练知识、同时足够紧凑 。 在冻结 VLA 之上挂小 actor-critic :冻结的 VLA 提供 固定的 RL token + 参考动作块 ;小型 actor-critic 以 RL token 为状态、做 离策略 训练;actor 接收状态 + VLA 参考动作,输出 精炼后的动作分布 ,并以 L2 正则 锚向参考动作 (系数 β),用「 参考动作 dropout 」(50% 批次遮蔽参考)防止 actor 塌缩。 把 RL 框成「局部精炼」 :正则把学习锚在 VLA 行为附近,使探索变成「 对有希望行为的局部精炼 」,而非从零学起;且 RL 作用在**动作块(chunk,C=10)**上,缩短信用分配的时域。 基座为 π0.6 (输出 50 步动作块 @ 50 Hz、14 维动作)。作者自评(⚠️):在拧螺丝、扎扎带、插网线、插充电器等亚毫米精度任务上, 关键阶段成功率与吞吐显著提升 (如拧螺丝 20%→65%、多任务约 3× 吞吐),且 数分钟到数小时 真机练习即见效。 ⚠️ 可信度提示 :下列全部成功率 / 加速倍数(20%→65%、3×、+40%/+60% 等)均为 作者自评 ,在 PI 自有真机任务上得到, 无独立第三方复现 ;RLT 训练期 仍需人工介入 (给奖励、纠正、在 RL 与基策略间切换),是「关键阶段」精炼而非全任务端到端自治。 1. 要解决的问题 ​ VLA 的泛化来自大规模预训练,但 模仿学习的上限是演示分布 :在需要亚毫米精度、强接触、长时程的任务(插接、装配)上,纯模仿常卡在「差一点」。要突破,自然想到 RL。但两条现成路都有代价: 整模型 RL (在线微调整个 VLA):算力 / 样本开销大, 不适合快速在线适配 ; 轻量 / 隐空间 RL :样本高效,但常 牺牲 VLA 的泛化 (把大模型能力蒸没了)。 RLT 的问题陈述就是这句: 「如何既利用 VLA 的泛化,又获得"
   },
   {
-    "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
-    "url": "http://arxiv.org/abs/2611.34778v1",
-    "date": "2026-11-25",
-    "summary": "Recent vision-language models (VLMs) can act as robot-use agents that understand diverse scenes and control robots through policy code and tools. However, they predict 3D gripper poses poorly even with extended reasoning",
-    "source": "arXiv cs.RO",
-    "channel": "论文"
+    "title": "FASTER(流匹配实时加速)",
+    "url": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/faster",
+    "date": "",
+    "summary": "",
+    "source": "具身星图·每日论文",
+    "channel": "社区",
+    "content": "FASTER:用「视野感知调度」给流匹配 VLA 抢首动作时延 ​ arXiv : 2603.19199 (v1 2026-03-19) 机构 : 香港大学(HKU)+ ACE Robotics(作者含 Yuxiang Lu, …, Hengshuang Zhao)· 项目页 innovator-zero.github.io/FASTER 路线 : VLA 推理加速方法 (免训练、即插即用);针对 流匹配 / flow-based VLA 的「首动作时延(Time-to-First-Action, TTFA)」 ← 返回主报告 TL;DR ​ FASTER 解决流匹配 VLA 的一个被忽视的实时性瓶颈: 首动作时延(TTFA) 。现有 flow-based VLA 在 整个动作块上用统一的时间步调度 ,意味着模型必须把多步去噪 全部跑完 才能派发 任何一个 动作——在动态任务里反应迟钝。FASTER 的核心是 视野感知调度(Horizon-Aware Schedule, HAS) : 给近未来的动作分配激进采样(第一个动作单步去噪即可输出),给远视野的动作保留较慢去噪 。它 不改架构、免训练 ,即插即用地挂在现有流匹配 VLA 上,并以流式管线把动作逐个派发给控制器,无需等整块完成。 它把这个机制类比 LLM 的「首 token 时延(TTFT)」:动作块里 早期动作其实更容易采样 (去噪轨迹更「直」),所以可以更省步数。HAS 用一个 hit-time 公式 u i = ( 1 − i / ( H − 1 ) ) α ⋅ u 0 给不同位置的动作分配不同完成时刻,首动作在单步采样后即定稿( u 0 = ( N − 1 ) / N ,N=10);训练时 50% 用 HAS、50% 用常规调度 以保鲁棒。 作者自评(⚠️):在 π0.5 与 X-VLA 上把 TTFA 降低约 1.27–3.09× (取决于模型与 GPU),真机乒乓球任务完成度最佳。 ⚠️ 关键澄清(别被「10×」误导) :论文摘要里的「 10× / tenfold 」指的是把**「即时反应」那一步的去噪从 N 步压到 1 步**(N→1 的 采样步数压缩 ), 不是端到端的墙钟(wall-clock)10 倍加速 。实测的 首动作时延(TTFA)加速为约 1.27–3.09× (见 §4)。引用务必区分这两个口径。 1. 要解决的问题 ​ 流匹配 / 扩散式 VLA(如 π0 / π0.5 )为得到一个动作块,要在 整块 上跑 N 步去噪,且 所有位置的动作用同一时间步调度 。后果是: 派发第一个动作之前,必须等多步去噪全部完成 —— 这构成「 首动作时延(TTFA) 」的主导瓶颈,在需要快速反应的动态任务(接球、规避)里尤其致命。已有的异步执行(async)方法改善了 块间动作的平滑 / 连续性 ,但没直接攻 首动作要等多久 这件事。 FASTER 把这件事形式化为一个新指标 TTFA (类比 LLM 的 TTFT),并指出一个关键观察: 动作块里不同位置的采样难度不均 —— 早期(近未来)动作的去噪轨迹更「直」、更易采样,所以 不该和远期动作用一样多的步数 。 2. 方法与架构 ​ 2.1 视野感知调度(HAS) ​ 核心是 索引相关的时间步分配 。用 hit-time 公式让每个动作在不同时刻「到达」完成: u i = ( 1 − i H − 1 ) α ⋅ u 0 近未来动作 :分配激进采样(步数少,极端情形单步即出); 远视野动作 :保留较慢、较多步的去噪; 每个动作的"
   },
   {
-    "title": "Anytime-Valid Sequential Verification for Sensing-Efficient Robot Navigation under Perception Uncertainty",
-    "url": "http://arxiv.org/abs/2611.34764v1",
-    "date": "2026-11-25",
-    "summary": "When a robot navigates an unfamiliar grid, noisy sensor readings can make it hard to tell whether the cells along its next move are free. Additional scans can reduce that uncertainty, but a fixed scan count spends the sa",
-    "source": "arXiv cs.RO",
-    "channel": "论文"
+    "title": "全模型规格对比(29 篇横向)",
+    "url": "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/models-spec",
+    "date": "",
+    "summary": "",
+    "source": "具身星图·每日论文",
+    "channel": "社区",
+    "content": "WAM 全模型规格对比:29 篇细读横向一览 ​ 本页是什么 :把本站 WAM 全部 29 篇细读拍平成三张横向对比表——「档案」「技术规格」「代表结果」。每个格值都取自对应细读页(细读页本身经多源核查),2026-06-10 整理、2026-06-11 增补 5 行( WAV / MotuBrain / OA-WAM / RoboDream / HiMem-WAM ),2026-06-18 增补 Qwen-RobotWorld ; 绝大多数定量为提出方/厂商自评 ⚠️ 。VLA 主线的同类页面见 VLA 全模型规格对比 。 读图方式:WAM 规格表先看范式、未来预测形式与动作生成方式,再看主干/参数/数据和代表结果;第三张结果表只作口径索引,不能横向比强弱。 读表铁律(先读这个) 第三张表的数值不可横向比 。各家用的基准、任务、口径完全不同: WALL-WM 的 Task Progress 是 0–100 连续分、不是成功率 ; DreamZero 的「>2×」是对 自家选定基线 ; Cosmos 3 的 RoboArena 名次 随时间变动 (本页为 2026-06 快照); τ0-WM 数值为论文作者自评(2026-06-11 已对照一手论文 2606.01027 校订,不再是媒体转述)。本表只回答「谁、什么范式、什么规格、开没开源」,不回答「谁更强」。 标记体例: ⚠️ = 提出方自评 (非第三方复现)/ ✅ = 经核查 / 待核 = 一手源未给,本站不编造 (可开顶栏「可信度透镜」暗化存疑格)。 「机构:待核」≠ 没有机构——不少 arXiv 摘要不署机构,本站不以外部检索硬填;个别页面标注了「据公开检索/项目页,待核」的,原样保留。 行序 = 谱系图线序(范式)+ 线内时间,与首页路线卡、侧栏完全一致。 一、档案:谁 · 何时 · 什么范式 · 开没开源 ​ 模型 范式(本站) 机构 发布 · arXiv 开源(代码/权重) UniPi 级联·显式 待核(摘要未明列) 2023-02 · 2302.00111 待核 Gen2Act 级联·显式 待核(摘要未明列) 2024-09 · 2409.16283 待核 Veo-Act 级联·显式 清华大学 2026-04 · 2604.04502 未释放代码/权重 VPP 级联·隐式 待核(页面未明列) 2024-12 · 2412.14803 待核 LAPA 级联·隐式 待核(摘要未明列) 2024-10 · 2410.11758 待核 DexWorldModel 级联·隐式 DexForce AI 2026-04 · 2604.16484 无代码/权重(论文 CC BY 4.0) GR-1 联合·自回归 待核(推断字节系,页面标待核) 2023-12 · 2312.13139 待核 WorldVLA 联合·自回归 阿里达摩院 2025-06 · 2506.21539 代码开源(许可待核) RynnVLA-002 联合·自回归 阿里达摩院 2025-11 · 2511.17502 代码+权重 Apache-2.0 全开 UWM 联合·扩散 待核(摘要未明列) 2025-04 · 2504.02792 待核 DreamZero 联合·扩散 待核(36 作者,lead S. Ye) 2026-02 · 2602.15922 待核 X-WAM 联合·扩散 待核(摘要未明列) 2026-04 · 2604.26694 待核 LingBot-VA 联合·扩散 蚂蚁集团灵波 2026-01 · 2601"
   },
   {
-    "title": "SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulator",
-    "url": "http://arxiv.org/abs/2611.34750v1",
-    "date": "2026-11-25",
-    "summary": "LLM agents have made remarkable progress in robot manipulation, yet they suffer from expensive inference, dense step-by-step control, and tool bottlenecks. We introduce SOLVE, a training-free, versatile and efficient age",
-    "source": "arXiv cs.RO",
-    "channel": "论文"
+    "title": "Cosmos 3(NVIDIA·全模态世界模型)",
+    "url": "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/cosmos3",
+    "date": "",
+    "summary": "",
+    "source": "具身星图·每日论文",
+    "channel": "社区",
+    "content": "NVIDIA Cosmos 3 细读 ​ WAM 论文细读 · NVIDIA「全模态世界模型」(Omnimodal World Model)——把 VLM / 视频生成 / 世界模拟 / 机器人策略收编进 单一 MoT 模型 ,主打具身智能(Physical AI)通用底座。 ← WAM 总览 · 主报告 · 🏆 分档榜 📄 arXiv 2606.02800 · NVIDIA Research(Cosmos Lab)· 2026-06-01 · 291 作者 · 技术报告(非同行评审) · 代码/权重/合成数据/基准以 OpenMDW-1.1 开源(HF nvidia/cosmos3 · GitHub nvidia-cosmos )。 TL;DR ​ Cosmos 3 是 NVIDIA 提出的 全模态世界模型家族 :用一套 Mixture-of-Transformers(MoT,非 MoE)两塔架构 —— AR 推理塔 (因果自注意力,管理解/推理)+ 扩散生成塔 (全注意力 + 去噪,管图像/视频/音频/动作生成),两塔参数独立但 共享联合注意力 (单向 推理→生成)——把 语言 / 图像 / 视频 / 音频 / 动作 五种模态统一进同一参数集。一次前向即可分别扮演 VLM、视频生成器、世界模拟器、机器人策略 ,等于把前代分立的 Cosmos-Reason(VLM)/ Cosmos-Predict(视频世界模型)/ Cosmos-Transfer(受控生成)/ Cosmos-Policy(策略) 收编为一 。分 Nano(16B)/ Super(64B) 两档(另有未发布的 Edge 4B),以约 20 万亿多模态 token 训练,推理塔骨干 复用阿里 Qwen3-VL 。 可信度提示 :✅ = 可一手核(arXiv 存在、OpenMDW 开源权重/代码、Qwen3-VL 骨干);⚠️ = NVIDIA / 官方博客自评 (全部「SOTA / 第一」、20T token、规模); 待核 = 一手未明确或仅媒体口径(精确分数、Edge 规模、RoboArena 各家分)。 所有「第一」均为厂商自评,无顶会同行评审、无统一第三方复现。 一、动机:为什么要「全模态世界模型」 ​ Cosmos 3 之前,NVIDIA 自家 Cosmos 已拆成 Cosmos-Predict (视频世界模型)、 Cosmos-Transfer (受控生成)、 Cosmos-Reason (物理推理 VLM)、 Cosmos-Policy (策略)四套独立系统。开发者要在它们之间手动编排「理解→生成→动作」链,痛点是:多模型串接 延迟叠加、误差累积 ; 模态割裂 (推理模型不生成视频、视频模型不出关节角,动作永远依赖额外「最后一英里」模型);难以 端到端联合后训练 。Cosmos 3 的目标: 一套参数、一次前向 ,同时当 VLM、正/逆向动力学模型与策略网络。⚠️(官方陈述) 二、架构:MoT 两塔 ​ NVIDIA 明确强调这是 MoT(Mixture-of-Transformers)而非 MoE ——区别在于 MoE 在 FFN 层路由专家,而 MoT 是 两套完整 Transformer 参数(AR + DM)共享同一注意力算子 ,路由发生在 序列级 。⚠️(官方澄清,媒体转述) 塔 机制 职责 Reasoner Tower(AR) 因果自注意力 + 下一 token 预测 视觉-语言推理、物理常识、CoT、指代定位 Generator Tower(DM) "
   },
   {
-    "title": "How Well Do Vision-Language Scene Graphs Serve as Memory for Embodied Question Answering?",
-    "url": "http://arxiv.org/abs/2611.34745v1",
-    "date": "2026-11-25",
-    "summary": "Embodied QA needs memory, but answer accuracy mixes retained evidence, reading errors and question priors. For a simulated multi-room scene-graph pipeline we define answerability: the fraction of questions a fixed rule-b",
-    "source": "arXiv cs.RO",
-    "channel": "论文"
+    "title": "GR00T N2(NVIDIA)",
+    "url": "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/groot-n2",
+    "date": "",
+    "summary": "",
+    "source": "具身星图·每日论文",
+    "channel": "社区",
+    "content": "NVIDIA GR00T N2 细读 ​ WAM 论文细读 · NVIDIA 预览的下一代机器人基础模型,从 VLA(N1.x)转向 WAM 架构的世代分水岭 · NVIDIA Isaac GR00T 系列(WAM 架构,基于 DreamZero ) ← WAM 总览 · 主报告 TL;DR ​ GR00T N2 是 NVIDIA 预览(preview)的下一代机器人基础模型,官方表述为「based on DreamZero research」「built on a new world action model architecture」。它与本站已细读的 GR00T N1 是两种不同范式:N1 / N1.5 / N1.7 是 VLA (视觉-语言-动作,反应式 obs→action 映射),而 N2 才是 WAM 架构 (联合建模「世界如何变化」与「机器人如何动作」)。NVIDIA 给出的关键厂商陈述包括:在新环境 / 新任务上帮助机器人成功的概率「比领先 VLA 高出 2 倍以上」,当前在 MolmoSpaces 与 RoboArena 上排名第一,「计划年底前可用」。 可信度提示:本页几乎所有数字、排名与能力均为 NVIDIA 厂商陈述(⚠️) ,尚无第三方统一评测;凡一手源未给出或未释出者标「待核」。务必注意: GR00T N2 在本页撰写时尚未完全释出 ,以下内容基于预览阶段的官方表述,实测口径与权重均待核。 一、定位:N1.7(VLA)与 N2(WAM)的分野 ​ GR00T 系列内部存在一条范式分水岭,必须先厘清,否则极易把两代混为一谈: GR00T N1 / N1.5 / N1.7 — VLA。 本站已对 N1 做过细读( GR00T N1 )。这一支属于视觉-语言-动作模型:把观测与语言指令映射到动作,不显式建模「我这样动、世界会如何演化」的时空物理动力学。 当前实际可用的模型是 N1.7 ,而非 N2。 GR00T N2 — WAM。 N2 是 NVIDIA 预览的下一代,官方明确表述为「built on a new world action model architecture 」「based on DreamZero research」。它不再只学反应式映射,而是转向世界-行动模型范式。 作为对照, 当前可用的 N1.7 的官方画像(均厂商陈述 ⚠️): 开放的 VLA 模型、提供商用许可,面向通用人形机器人技能(含先进灵巧控制); 多模态输入(语言 + 图像); 相比 N1.6,在泛化与语言跟随上有提升,NVIDIA 归因于预训练纳入「 20K 小时 EgoScale 人类视频 」⚠️。 换言之:谈论「GR00T 的 WAM 化」时,指的是 N2 ;谈论「现在能下载、能商用的 GR00T」时,指的是 N1.7(仍是 VLA) 。二者范式不同,不应互相代入数据或能力。 二、方法与架构(WAM 通用机制) ​ GR00T N2 的具体架构细节(参数规模、训练配方、权重)在预览阶段 未释出(待核) 。可据以理解 N2 的,是 NVIDIA 对其 WAM 范式给出的通用机制描述(glossary,均厂商陈述 ⚠️): 视频预训练习得物理 / 运动先验。 在大规模视频(含互联网视频与第一视角人类视频)上预训练,从中继承物理与运动先验。 潜空间想象、从不生成完整图像。 运行时接收文本指令与起始观测,预测「 目标转移的压缩表征 」,并据此 直接导出机器人指令 ,而「 从不生成完整图像 (without ever generating "
   },
   {
-    "title": "ELMO: Emergent Representations In Imitation Learning Via Dynamic Hierarchical Action Chunking",
-    "url": "http://arxiv.org/abs/2611.34741v1",
-    "date": "2026-11-25",
-    "summary": "Robot trajectories naturally decompose into variable-length phases with distinct semantic intents, such as reaching, grasping, and lifting. However, training policies to minimize MSE treats all actions as equal, obscurin",
-    "source": "arXiv cs.RO",
-    "channel": "论文"
+    "title": "DreamZero(零样本策略)",
+    "url": "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/dreamzero",
+    "date": "",
+    "summary": "",
+    "source": "具身星图·每日论文",
+    "channel": "社区",
+    "content": "DreamZero 细读 ​ WAM 论文细读 · 建于预训练视频扩散主干之上、把世界模型当作策略本体的 Joint 类 WAM · arXiv:2602.15922 ← WAM 总览 · 主报告 TL;DR ​ DreamZero(《World Action Models are Zero-shot Policies》)是一个建立在预训练视频扩散主干之上、联合建模 video 与 action 的世界-行动模型(WAM)。其核心主张是:WAM 不只是策略的训练先验,而本身即一个零样本策略——把「预演未来世界状态→反推动作」直接放进推理主回路。作者自评 ⚠️ 在真机新任务/新环境上较 SOTA VLA 取得「>2x improvement」,并通过模型与系统优化让一个 14B 自回归视频扩散模型实现 7Hz 实时闭环控制。论文还报告了仅靠 10–20 分钟 video-only 示范的跨本体迁移与 30 分钟 play data 的少样本本体适配能力(均为作者自评 ⚠️)。本篇所有定量成绩均为作者自评,尚无第三方统一评测。 一、定位与动机 ​ 论文出发点是一个对当前主流 VLA 的诊断(作者自评 ⚠️):SOTA VLA 擅长 语义泛化 (理解任务、物体、指令),却难以泛化到 新环境中未见过的物理动作 。DreamZero 的回应是用 video 作为「世界如何演化」的稠密表征来学习物理动力学,通过预测未来世界状态与动作来获得对物理规律的建模能力。 它的关键立场体现在标题里: World Action Models are Zero-shot Policies 。与其把世界模型当作辅助训练信号,DreamZero 主张联合建模 video 与 action 后,模型推理时「预演未来、反推动作」的回路本身就是策略——零样本即可执行。这一立场使它在 WAM taxonomy 中归入 Joint 类 (联合建模 video 与 action,而非分阶段的预测器 + 策略),可参见 预测式 VLA 与 WAM 总览 中的分类讨论。 作者机构未在摘要列出(待核);论文为 36 作者署名,lead 为 Seonghyeon Ye,提交于 2026-02-17。 二、方法与架构 ​ 主干 (据 WAM 综述 arXiv:2605.12090 §4.2.2 的归纳):DreamZero 直接建于预训练的 Wan2.1 图生视频(image-to-video)主干 之上,仅加 轻量的 state/action 编码器与一个 action decoder ;在 WAM taxonomy 中属 Joint · 扩散 · 单流(Unified-Stream)· 显式未来预测 ——视频潜与动作潜在同一去噪序列里联合优化。 联合建模 :同时建模 video + action 。video 充当「世界如何演化」的稠密表征,用于学习物理动力学;action 与之联合训练,使模型能从 异构机器人数据 高效学习多样技能,而 不依赖重复示范 (作者自评 ⚠️)。 闭环不漂移 :据综述,为在闭环里持续以真实观测为条件而不累积生成漂移,DreamZero 在每段动作执行后用 基于 KV-cache 的观测替换 (KV-cache-based observation replacement)把想象帧替换为真实观测。 推理回路即策略 :把「预测未来世界状态 → 反推动作」放进推理主回路,因此 WAM 本身即零样本策略,无需额外的策略头分阶段训练(这是与「预测仅作训练先验」路线的本质区别,见第"
   },
   {
-    "title": "Antigravity 实用技巧：在 GEMINI.md 加一句话让模型边干活边汇报",
-    "url": "https://aihot.news/items/tiqf353lek6sib8ktn8uvc6nc",
-    "date": "2026-11-27",
-    "summary": "卡兹克分享一个 Antigravity 使用技巧，针对模型长时间闷头干活不输出信息的问题，只需在 GEMINI.md 中加一句话，要求动手前说要做什么、有发现、换方向、卡住或连干四五步时再说一句，即可获得类似 Claude 或 Codex 那种实时汇报进度的交互体验。",
-    "source": "AIHOT 精选",
-    "channel": "精选"
+    "title": "WorldVLA(自回归动作世界模型)",
+    "url": "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/worldvla",
+    "date": "",
+    "summary": "",
+    "source": "具身星图·每日论文",
+    "channel": "社区",
+    "content": "WorldVLA 细读 ​ WAM 论文细读 · 联合·自回归(统一离散):把 VLA 与世界模型并进一个自回归框架、相互增强 · arXiv:2506.21539 ← WAM 总览 · 主报告 TL;DR ​ WorldVLA 的核心主张是:把 VLA(视觉-语言-动作) 与 世界模型 整合进 单一自回归框架 ,得到一个「统一动作与图像理解/生成的自回归动作世界模型」(autoregressive action world model)。在这个框架里,世界模型借 动作与图像理解来预测未来图像 ,从而学习环境底层物理、反过来改进动作生成;动作模型则据图像观测生成后续动作、助力视觉理解,进而又帮助世界模型的视觉生成——两条路径互为增益。作者自评(⚠️)WorldVLA 优于独立的动作模型与世界模型 ,体现二者相互增强。论文还报告了一个值得注意的现象: 自回归逐个生成动作序列时,动作模型性能会下降 ,作者归因于动作预测泛化有限、早期动作误差向后传播;为此提出 注意力掩码策略 ,在生成当前动作时选择性掩蔽先前动作,在动作块生成任务上带来显著提升 ⚠️。本篇摘要 未给出 LIBERO 等具体基准数值 ,故所有定量一律标「待核」,不补外部数字。 一、定位与动机 ​ WorldVLA 想要弥合两套常被分开训练的范式: VLA 动作模型 与 世界模型 。 动机在于两者的互补性:世界模型擅长依据当前观测与动作 预测未来图像 ,从而隐式地学习环境的底层物理;VLA 动作模型则擅长据图像观测 生成动作 。WorldVLA 的论点是——若把二者放进同一个自回归框架,世界模型学到的物理先验可以改进动作生成,而动作模型对图像的理解又能帮助世界模型的视觉生成,形成双向增强,而非各自为政。 在本站 WAM taxonomy 中,WorldVLA 属 联合 · 自回归(统一离散表征) :视觉与动作被量化进 同一词表 ,由 共享的 next-token 头 统一预测——动作与未来图像在同一个自回归序列里被联合建模,而非级联式的「先预测、后动作」或显式解耦的双模块设计。其标题里的 \"Action World Model\"(AWM)与本站综述使用的 WAM 等价(辨析见 WAM 总览 §1.4)。 二、方法与架构 ​ WorldVLA 的方法可拆为三个要点(均据摘要,主干规模据综述)。 单一框架统一动作与图像。 WorldVLA 是一个「统一动作与图像理解/生成的自回归动作世界模型」,把 VLA 与世界模型 整合进单一框架 。视觉与动作量化进 同一词表 、共享 next-token 预测头 (据综述),因而动作与图像的生成在同一自回归序列上交替进行。 双向增强的两条路径。 一条路径是世界模型:借 动作与图像理解来预测未来图像 ,以学习环境底层物理,进而 改进动作生成 ;另一条路径是动作模型:据 图像观测生成后续动作 ,并 助力视觉理解 ,从而反过来 帮助世界模型的视觉生成 。两条路径互为输入、互相增益,这是「相互增强」主张的机制基础。 注意力掩码策略,缓解动作误差传播。 论文发现: 自回归逐个生成动作序列时,动作模型性能下降 ——作者将其归因于动作预测的泛化能力有限、且早期动作的误差会向后传播放大。对策是一种 注意力掩码策略 :在生成 当前动作 时 选择性掩蔽先前动作 ,切断早期误差对后续动作的污染,从而在 动作块(action chunk)生成任务 上显著提升 ⚠️。 主干为 Chameleon 基的 MLLM、约 7B 参数 (据综述 Table 2)。词表构成、动作量化粒度、注"
   },
   {
-    "title": "OpenBMB 点评 InternLM 基于 MiniCPM-o 4.5 打造的 Sage-Interaction",
-    "url": "https://aihot.news/items/l9md8ugx8e2zlm5g1tuqthmaw",
-    "date": "2026-11-27",
-    "summary": "OpenBMB 转发并点评上海人工智能实验室 InternLM 团队发布的开源全双工语音视频模型 Sage-Interaction，该模型基于 MiniCPM-o 4.5 构建。OpenBMB 称赞其边说边听、在不打断对话的情况下把复杂任务交给后端模型，是迈向更自然 AI 交互的一步，并向 InternLM 团队致意。",
-    "source": "AIHOT 精选",
-    "channel": "精选"
+    "title": "Qwen-RobotWorld(Qwen·视频世界模型)",
+    "url": "https://zhuyun97.github.io/embodied-ai-learning/wam/papers/qwen-robotworld",
+    "date": "",
+    "summary": "",
+    "source": "具身星图·每日论文",
+    "channel": "社区",
+    "content": "Qwen-RobotWorld:用自然语言统一动作接口的视频世界模型 ​ 论文 : Qwen-RobotWorld Technical Report: Unifying Embodied World Modeling through Language-Conditioned Video Generation arXiv : 2606.17030 (v1 2026-06-15; v3 2026-06-17) · 官方博客: https://qwen.ai/blog?id=qwen-robotworld 路线 : WAM / 世界模型基座 · language-conditioned video generation · Double-Stream MMDiT · Embodied World Knowledge(EWK) ← 返回 WAM 总览 ⚠️ 可信度提示 :本文是 Qwen 团队 2026-06 技术报告,自评为主;EWMBench、DreamGen Bench、WorldModelBench、PBench 等分数不可与 VLA 成功率混比。本页把它归入 WAM 的\"跨范式·基座/平台/仿真\"类,而非 VLA 操作策略页。 TL;DR ​ Qwen-RobotWorld 是 Qwen-Robot Suite 里最接近\"数据层 / 仿真层 / 世界模型层\"的一篇。它不直接输出机械臂动作,而是用 自然语言作为统一 action interface ,从当前观测和语言动作描述生成未来视觉轨迹。 它想服务三类下游: 合成数据生成 :为 policy training augmentation 生成未来片段; 虚拟评测环境 :为 policy evaluation 提供可扩展视觉世界; 语言引导规划信号 :给下游控制器提供\"如果这样做,世界会怎样变\"的先验。 核心三件套: Double-Stream MMDiT :60 层双流 diffusion transformer,一支吃 Qwen2.5-VL 语义/动作编码,一支吃视频 VAE latent,每层 joint attention 融合; EWK 数据集 :约 8.6M video-text pairs / 200M+ frames ,覆盖 manipulation、autonomous driving、indoor navigation、human-to-robot transfer 与 general video; General + Expert curriculum :先学通用视觉先验,再逐步注入具身数据,保持 70% embodied / 30% general 的训练混合。 1. 定位:为什么放 WAM,不是 VLA ​ Qwen-RobotWorld 的建模对象是未来视觉状态,不是直接动作策略。它符合 WAM 的两个条件: 条件 Qwen-RobotWorld 对应 预测世界如何变化 生成 language-conditioned future video trajectory 与动作/意图耦合 把动作统一写成自然语言,由 Qwen2.5-VL 编码为 condition 但它没有像 GR00T N2 / GigaWorld-Policy 那样直接给出可执行动作头,所以本站将它归入 跨范式·基座/平台/仿真 :更像世界模型底座和数据/评测引擎。 2. 方法:Double-Stream MMDiT + Qwen2.5-VL action encoder ​ 模型由三部分组成: 组件 "
   },
   {
-    "title": "实测支付宝 SkillPay：手把手教你怎么把 Skill 挂上去卖钱",
-    "url": "https://aihot.news/items/cdkswjz368inpelrz3f52rekx",
-    "date": "2026-11-26",
-    "summary": "作者完整实测支付宝 SkillPay 平台的 Skill 变现流程，该平台7月上线，支持买断和订阅两种售卖模式。买断制将 Skill 完整内容交付本地，订阅制把 Skill 保留在云端沙盒中、Agent 看不到明文；买断定价 0.01-50 元，订阅按周月季度收费上限 50 元，免费试用最低 5 次。",
-    "source": "AIHOT 精选",
-    "channel": "精选"
+    "title": "具身入门 · 新手起步",
+    "url": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/getting-started",
+    "date": "",
+    "summary": "",
+    "source": "具身星图·每日论文",
+    "channel": "社区",
+    "content": "具身入门:给初学者的 5 分钟上手 ​ 写给谁 :第一次接触「具身智能 / VLA / 世界模型」,想要一条清晰路径而不是一上来啃论文的人。 🗺️ 想看可视化地图? → 学习路线图 · 多轨、带依赖关系的图形化路线(本页的可视化补充) 怎么用 :先花 5 分钟读完本页建立全局观,再顺着「推荐学习路径」逐步深入——每一步都链到本站对应的细读 / 专题。 不灌水承诺 :本页只做概念解释与导航,不堆砌数字;所有量化结论请到对应细读里看(本站统一用 ⚠️ 自评 / ✅ 已核 / 待核 三级标注,见 如何阅读本站 )。 读图方式:具身智能可以先按「看见环境 → 理解任务 → 生成动作 → 预想世界变化」四个入口理解;VLA 与 WAM 的差别就藏在后两步里。 一、一分钟搞懂三个词 ​ 让 AI 拥有身体 (机器人),在 物理世界 里「看 → 想 → 动」——感知环境、理解任务、做出动作并影响世界。区别于只在屏幕里输出文字 / 图片的 AI。 一类机器人「大脑」模型。输入 摄像头画面 + 语言指令 (如「把胡萝卜放进锅里」),直接输出 机器人动作 。可以理解成「能直接操作身体的多模态大模型」。 更前沿的一支。模型先在脑中 想象「世界接下来会怎么变」 ,再据此决定动作——即联合建模「未来状态 + 动作」,而不只是直接出动作。详见 WAM 总览 。 一句话串起来: 具身智能是目标,VLA 是当下主流的实现路线,WAM 是「先想象再行动」的新范式。 本站就沿 VLA 与 WAM 两条主线展开。 二、核心概念速记 ​ 刚入门会反复遇到这些词,先混个脸熟(要深究点链接,完整术语见 术语速查表 ): 词 大白话 本体(embodiment) 机器人的「身子」——单臂、双臂、人形、四足…… 同一个模型能跨不同本体就叫「跨本体」。 遥操作(teleoperation) 人手动操控机器人采数据(像玩遥控),得到「示范轨迹」。精确但贵、慢。 模仿学习(imitation learning) 让模型「照着人类示范学」——目前 VLA 的主力训练方式。 动作分块(action chunking) 一次预测未来一小段连续动作(而非一步一停),更流畅、更适合高频控制。 扩散 / 流匹配(diffusion / flow matching) 一类「生成连续动作」的方法,擅长表达多种可行做法,精度高。 仿真到真机(sim-to-real) 先在仿真里廉价造大量数据 / 训练,再迁移到真实机器人;难点是「仿真与现实的差距」。 三、推荐学习路径(从这里开始) ​ 按下面顺序走,由浅入深、由全局到细节: 把握全局 — 先读 VLA 发展深度调研报告(总报告) ,了解这条线从哪来、到哪去。 看懂奠基 — 读最早把「大模型 + 机器人」打通的三篇: RT-1 → RT-2 → OpenVLA 。 连续动作怎么出 — 读 Diffusion Policy 与 π0 ,理解「扩散 / 流匹配生成动作」。 数据从哪来 — 读 具身数据全景 :真机、人类视频、仿真合成如何凑成「数据金字塔」。 模型怎么训 — 读 具身模型训练全流程 :预训练 → 协同训练 → 后训练 → 真机 RL 的整条流水线。 成绩怎么看 — 读 基准硬数据 + 速查 ,并记住「不要轻信单一基准分数」。 看前沿 — 想了解「先想象再行动」的新范式,进 WAM 世界-行动模型总览 。 想按技术路线挑模型读?首页的「 按技术路线浏览 」卡片把论文按「离散 token / 连续扩散 / 混合 / 新范式」分好了,可对照本路径跳读。另有 时间"
   },
   {
-    "title": "Philipp Schmid 撰文解释为何在 Skills 与 CLI 兴起后仍更看好 MCP",
-    "url": "https://aihot.news/items/jcdfpftbam647yhc210dbace9",
-    "date": "2026-11-26",
-    "summary": "Philipp Schmid 撰文解释为何在 Skills 和 CLI 流行后依然看好 MCP：Linear 和 Notion 的 agent 每周创建约 240 万条 issue 和页面，Atlassian 每天 MCP 工具调用超 500 万次，其中 44% 用户来自软件团队之外，Notion 报告 60 倍 MCP 流量增长。",
-    "source": "AIHOT 精选",
-    "channel": "精选"
+    "title": "他用一首“2026最夯AI歌曲”，把全网唱哭",
+    "url": "https://mp.weixin.qq.com/s/t0jxn0Aowik7bFX_XVBXYg",
+    "date": "2026-11-30",
+    "summary": "环球人物",
+    "source": "微信读书·公众号",
+    "channel": "公众号",
+    "content": "· 王琨喆。（本文图片除注明外均为受访者提供） “ AI递给古人一支麦克风， 一场跨越时空的联结就有了。” 作者：陈佳莉 王琨喆盯着刚刚渲染完成的AI说唱音乐短片《过来人》，一遍遍地回看。他把成片交给妻子，只见她反复看了几遍，嘴里轻声念叨：“真感人。” 那一刻，王琨喆隐约觉得：这一次，或许成了。 今年9月底，说唱音乐短片“古人开麦”系列首集上线，李白与杜甫的说唱对决撞开流量闸门，让王琨喆沉寂已久的社交平台账号骤然“活”了过来。他确信，这就是自己寻觅已久的方向：既是热爱且擅长的表达，也能接住观众的情绪。 · “古人开麦”第一集，李白和杜甫在一对一说唱。 （视频截图） 整个国庆假期，他几乎闭门不出，守着电脑日夜打磨新作。更新几期后，他冒出来一个全新的想法：不再一味追求曲风炸裂、歌词犀利，而是让这些家喻户晓的历史人物“顶流”，站上一场温柔走心的开放麦。 10月13日，“古人开麦”新篇《过来人》上线，短短数日，全网播放量破亿，引发广泛共鸣，被网友称为“2026最夯AI歌曲”。比起突如其来的流量，王琨喆对环球人物记者说，更让他意外的是，评论区仿佛化作一处“电子树洞”，大量素不相识的人在此卸下心防、彼此共情。 · “古人开麦”新篇《过来人》画面。（视频截图） 作为从传统媒体走出来的视频创作者，王琨喆长久跋涉在AI创作的泥沼里，直到此刻，终于撞见一束光。 “现实要残酷得多” 相隔千百年的古代诗词人与现代说唱歌手，真的毫无交集吗？ 王琨喆的答案是：不一定。“这两类人创作都讲究押韵，都曾踏遍山河、针砭时弊，也会有文人之间互不相让的交锋。只不过这一次，AI递给古人一支麦克风，一场跨越时空的联结就有了。” 王琨喆从小就热爱说唱音乐。他听周杰伦的中国风说唱，听“林肯公园”乐队带着新金属质感的作品，也追美国传奇说唱歌手埃米纳姆。跟着一段节奏，顺着当下的感受即兴创作，这份极强的包容性，是说唱在他眼中独有的魅力。 18岁那年，王琨喆高考成绩不理想，带着对未来的迷茫，写下一首说唱歌曲，结尾是“背上沉重的书包，做回自己”。他更坚定了求学之路。在他看来，这句歌词“藏着青春的无奈，写尽前路不顺却仍要继续向前的心境”。 王琨喆大学读的是编导专业，毕业即进入武汉广播电视台，编导、摄像、剪辑一肩挑，一做就是3年。日常事务占据了大部分时间，他很难腾出精力去做真正热爱的创作。于是，他选择辞职，开办自己的一人工作室。 · 2015年，王琨喆在法国拍摄新闻素材。 创作之外，运营、财务样样都要亲自打理，他还得反复和客户打磨方案，回款周期漫长而煎熬。这时，他才意识到，“外面的竞争远比想象中激烈，失去平台托举，就像孤身漂在茫茫大海里，现实要残酷得多”。有一段时间，他面临资金链断裂，卖掉了仅有的一台相机、两个镜头和一台无人机，只能靠租借设备继续接单。再谈起这段低谷，他说得轻描淡写：“现在想想，当时只是有点惨而已，其实很多创作者都要走过这一关。” 这些年创作留下的心得，全都躺在王琨喆的手机备忘录里，也成了他的灵感来源。在他眼里，这里埋下了《过来人》最初的种子：18岁写下的几句歌词、后来被用到《过来人》里的“人生不是每一句都是punchline（金句）”，还有他读杜甫的诗时，对那份家国情怀生出的感慨。他一直盼着，能做出既忠于自我又打动观众的作品。 这颗种子在泥土里蛰伏许久，长期被商业订单、生存压力压着，等待破土的时机。 直到今年9月29日“古人开麦”第一集上线，李白和杜甫的一对一说唱对决让他看见了希望。视频中，两位“诗坛一哥”，一边自抒胸臆、互相打趣，一边你来我往调侃交锋。因形式新鲜、唱词犀利，这个短片迅速吸"
   },
   {
-    "title": "OEMpocalypse Part 2：利用 Knox DualDAR 漏洞链 root Galaxy S23 与 S26 旗舰机",
-    "url": "https://aihot.news/items/g5yjacklnlbp3v51hkzciksjy",
-    "date": "2026-11-26",
-    "summary": "Calif Research 发布 OEMpocalypse 系列第二篇，通过 Knox DualDAR 的 confused-deputy 漏洞与内核驱动页 UAF 组成两阶段利用链，从零权限应用在 Galaxy S23、S26 EU、S26 US 和 S26 Ultra 四款机型上高可靠获取 root。",
-    "source": "AIHOT 精选",
-    "channel": "精选"
-  },
-  {
-    "title": "Karpathy 用 Claude Code 和 Opus 5.5 把美国真实数据做成文明风格游戏地图",
-    "url": "https://aihot.news/items/gc4qp85ij5qzhu53qzkg8quqj",
-    "date": "2026-11-26",
-    "summary": "Karpathy 分享用 Claude Code 桌面版加 Opus 5.5（开启 ultracode）构建的美国文明风格游戏地图，7 小时生成 45K 行代码，整合 Census、BEA、BLS、EIA、NOAA 等 31 个真实数据源，统一到 25 km 六边形网格。GDP 映射为金产量、城市按真实产业分化，含 19 个视图、524 个都市的 City ",
-    "source": "AIHOT 精选",
-    "channel": "精选"
+    "title": "9点1氪：DeepSeek或将推出付费模式；广电正式禁播电视开机广告；李斌：“速成车”是对国产车的污名化",
+    "url": "https://mp.weixin.qq.com/s/2_cpfTs3VH2HEYFixMSbFQ",
+    "date": "2026-11-30",
+    "summary": "36氪",
+    "source": "微信读书·公众号",
+    "channel": "公众号",
+    "content": "DeepSeek安卓App更新后新增对话资费查看功能，或为推出App付费模式铺路。 整理丨 几何鱼 晒与LVMH老板合影引发“谈收购”猜测，山下有松创始人回应 丰田汽车全球销量连续第九个月下滑，中国市场跌势加剧 爱马仕部分二手包价格暴跌 韩国高考作弊查处量激增，涉智能设备案件增至去年3.6倍 取消大小周后调整日工作时长、降薪，遭员工抵制？海康威视回应 DeepSeek或将推出付费模式 近日，DeepSeek安卓端App更新2.10.0版本后，新增了功能按钮，用户可查看每轮对话消耗额度对应的具体资费，其计费模式和API的官方文档计费模式相同。 此举或为后续推出App付费模式做进一步铺垫。 就在本月，DeepSeek已经对长对话、单日调用额度做出限制——将单次输入文字上限缩短至4万字左右，且不再支持超过7天不活跃的长对话。（科创板日报） 广电正 式禁播电视开机广 告 11月27日起，国家广播电视总局第17号令《有线广播电视运营服务管理规定》与第18号令《交互式网络电视运营服务管理暂行规定》正式施行。《有线广播电视运营服务管理规定》第十二条明确，有线广播电视运营服务提供者应当坚持直播优先原则，实现开机看全屏直播功能，设置频道回看入口，不得播放开机广告。智能电视机应支持优先呈现直播频道功能，提供便捷设置入口。（界面新闻） 李斌：“速成车”是对国产车的污名化 11月27日，蔚来汽车CEO李斌在广州车展期间接受界面新闻等媒体采访时表示，中国绝大部分的汽车产品经过了非常完善的测试以及有关认证。进入智能电动汽车时代，产品迭代速度更快，与发动机需要长期标定和台架试验的开发方式有所不同。在他看来，“速成车”这三个字是对中国智能电动汽车产业多年创新的污名化。（界面新闻） 豆包工作独家接入剪映官方插件，支持一句话剪辑视频 36氪获悉，豆包工作宣布独家接入剪映官方插件，支持一句话剪辑与多轨编辑。用户可将视频素材交给豆包工作，用一句话描述需求并调用剪映完成剪辑，还可继续通过对话修改，或打开多轨草稿进行细调。 腾讯混元发布3D大模型Hy3D 3.6 36氪获悉，腾讯混元发布最新一代3D大模型Hy3D 3.6。新版本面向专业3D创作，重点优化了高模和PBR材质贴图的生成能力。目前，Hy3D 3.6已经上线腾讯云Token Hub，对外提供API服务。腾讯AI创意智能体Miora、腾讯游戏旗下专业资产生成平台LAP、专业影视AI平台WorkRally等已接入。 Anthropic团队主管称，AI正在改变工程师的晋升方式 随着Claude‑Code这类AI编码工具极大压缩软件开发周期，Anthropic正在调整软件工程师的晋升评判标准：相比投入的工时，项目实际影响力被放到更核心位置，例如系统延迟降低、规避线上故障等实际业务成果。平台工程负责人凯特琳・莱斯在一期播客节目中表示，对于她团队内的软件工程师，完成项目所耗费的时间，已经越来越不适合作为判断是否具备晋升资格的指标。莱斯表示。衡量影响力看的是系统延迟下降、成功规避事故这类指标，而不是做完这件事花了多久。（新浪财经） 月之暗面宣布Kimi科研支持计划开放申请 11月27日，月之暗面宣布，Kimi科研支持计划开放申请，首期将面向自然科学、工程学及相关交叉学科的科研人员，入选申请者将获得Kimi API额度、Kimi团队的技术支持等。（财联社） 千问：网传“Qwen后训练负责人离职”纯属造谣，将起诉追究法律责任 36氪获悉，11月27日，有自媒体报道称，Qwen后训练负责人周浩离职，千问大模型官方回应称：内容纯属造谣，并将起诉追究其法"
   }
 ]

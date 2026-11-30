@@ -26,12 +26,14 @@
 | `leaderboard.html` | 成绩榜：27 条、基准筛选、来源链接 |
 | `feed.html` | 动态：248 条，默认「具身相关」55 条，可切全部 |
 | `archive.html` | 归档：372 条、按日期 + 渠道筛选 |
+| `data.html` | 数据与评测：9 种采法、选择顺序、数据集/基准入口 |
+| `learn.html` | 学习：4 步路径 + 22 条课程与开源资源 |
 
 旧版保留为 `*-classic.html`（首页、概念、解读、企业、基准、成绩、动态、归档），便于回退。
 
 ### 迁移中（旧版）
 
-`capability` `models` `playbook` `routes` `route-action` `route-architecture` `route-training` `route-realtime` `graph` `vla` `wam` `data` `learn` `catalog` `about` `space`，以及 `library/` 下的 121 个镜像正文页。
+`capability` `models` `playbook` `routes` `route-action` `route-architecture` `route-training` `route-realtime` `graph` `vla` `wam` `catalog` `about` `space`，以及 `library/` 下的 121 个镜像正文页。
 
 ---
 

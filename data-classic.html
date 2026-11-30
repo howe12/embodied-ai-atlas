@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>数据与评测 · 具身智能全景台</title>
+<meta name="description" content="数据采集的九种方式与取舍、数据集图鉴、21 个评测基准与榜单口径。" />
+<meta name="theme-color" content="#05060a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css?v=2026.11.43" />
+</head>
+<body class="is-booting" data-page="data">
+<script src="assets/shell.js?v=2026.11.43"></script>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
+  <main class="main" id="main">
+    <header class="page-hero">
+      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><b>数据与评测</b></nav>
+      <div class="page-hero-grid">
+        <div class="hero-copy">
+      <h1>数据与评测</h1>
+      <p class="page-lead">数据是瓶颈，不是算力。这一章给出九种采集方式的取舍、数据集图鉴的入口，以及 21 个基准的口径——评测分数离开数据与设定就没有意义。</p>
+      <div class="page-meta">
+        <span class="pm"><b data-c="methods">9</b> 种采法</span>
+        <span class="pm"><b data-c="benchmarks">21</b> 个基准</span>
+        <span class="pm"><b>20</b> 个数据集</span>
+        <span class="pm"><b data-c="steps">9</b> 步训练</span>
+      </div>
+        </div>
+        <aside class="hero-panel" id="pagePanel" aria-label="本页概览"></aside>
+      </div>
+    </header>
+    <div class="page-body">
+      <h2 class="sr-only">数据采集与评测</h2>
+      <header class="block-head">
+        <span class="block-num">01</span>
+        <div><h2>数据从哪来，差在哪</h2><p>九种采集方式，本质是在<strong>成本、规模、动作真值、sim2real gap</strong> 四个维度上做取舍。没有全都要的方案。</p></div>
+      </header>
+<!-- ======================= 07 数据 ======================= -->
+    <section class="section" id="data" data-nav="数据采集">
+      <div class="method-head reveal">
+        <div class="card-cap">九种方式横向对比</div>
+        <p>评分为相对值（1–5）。成本越低越好，规模、动作质量越高越好；sim2real gap 越大，迁移到真机越难。</p>
+      </div>
+      <div class="method-grid" id="methodGrid"></div>
+
+      <div class="two-col">
+        <div class="glass card reveal">
+          <div class="card-cap">怎么选：一个简单的决策顺序</div>
+          <ol class="numlist">
+            <li><b>先问有没有本体。</b>没本体就用手持夹爪/视频；有本体优先遥操作。</li>
+            <li><b>再问要多少量。</b>单工位 200 条足够；跨场景泛化必须上仿真与合成。</li>
+            <li><b>最后问接触。</b>有接触力要求的任务，遥操作 + 触觉不可替代。</li>
+          </ol>
+        </div>
+        <div class="glass card reveal">
+          <div class="card-cap">常见坑</div>
+          <ul class="dotlist">
+            <li>用同一姿态采 200 条，模型记住的是背景不是任务。</li>
+            <li>只采成功样本，模型不会恢复，一失败就卡死。</li>
+            <li>动作与图像时间对齐差 30ms，学出来就是“慢半拍”。</li>
+            <li>合成数据不做真实性校验，放大的是误差。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+      <header class="block-head">
+        <span class="block-num">02</span>
+        <div><h2>数据集与评测</h2><p>数据集决定模型能学到什么，基准决定你怎么判断它学会了；两者必须一起看。</p></div>
+      </header>
+      <section class="section" id="datasets" data-nav="数据集与评测">
+        <div class="two-col">
+          <a class="glass card reveal link-card" href="library/vla/datasets-catalog.html">
+            <div class="card-cap">数据集图鉴 <span>20 个 · 本站镜像 →</span></div>
+            <p class="lc-desc">开源 / 真机 / 仿真三类数据集的规模、模态、采集方式与使用方。</p>
+          </a>
+          <a class="glass card reveal link-card" href="benchmarks.html">
+            <div class="card-cap">评测与榜单 <span>21 个基准 →</span></div>
+            <p class="lc-desc">五类基准测五种能力；每张卡直达官网或仓库，另附深度版。</p>
+          </a>
+        </div>
+        <p class="sub-note reveal">深度版：<a class="inline-link" href="library/vla/benchmarks.html">基准全景</a> · <a class="inline-link" href="library/vla/leaderboard.html">统一成绩榜</a> · <a class="inline-link" href="library/vla/robots.html">实验机器人本体</a> · <a class="inline-link" href="library/vla/publication-venues.html">投稿 venue</a> · <a class="inline-link" href="library/vla/glossary.html">术语表</a></p>
+        <div class="callout reveal">
+          <b>读数据集的三个问题</b>
+          <p>① 动作真值从哪来（遥操作 / 仿真 / 视频）？② 有没有力或触觉？③ 许可允不允许商用？这三问比“多少小时”更能决定它对你有没有用。</p>
+        </div>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+
+<script src="assets/data.js?v=2026.11.43"></script>
+<script src="assets/papers.js?v=2026.11.43"></script>
+<script src="assets/routes.js?v=2026.11.43"></script>
+<script src="assets/app.js?v=2026.11.43"></script>
+</body>
+</html>

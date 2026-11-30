@@ -11,6 +11,8 @@ PAGES = [
     ('embodied.html', '#sections .p-card', 6),
     ('concepts.html', '.p-card', 32),
     ('interpretations.html', '.obs-card', 83),
+    ('data.html', '.method-card', 9),
+    ('learn.html', '.course-card', 22),
     ('companies.html', '.p-card', 59),
     ('benchmarks.html', '.p-table tbody tr', 21),
     ('leaderboard.html', '.p-table tbody tr', 27),

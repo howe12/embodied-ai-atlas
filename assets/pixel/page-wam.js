@@ -1,0 +1,1 @@
+PaperIndex.init({ track: 'wam' });

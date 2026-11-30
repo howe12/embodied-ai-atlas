@@ -1,79 +1,36 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>路线总览 · 具身智能全景台</title>
-<meta name="description" content="按研究问题组织的路线图：动作表示、模型组织、训练、数据、实时、泛化、评测、落地。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="routes">
-<script src="assets/shell.js?v=2026.11.43"></script>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>路线 · 具身智能全景台</title><meta name="description" content="8 个研究问题、41 条路线：动作表示、模型组织、训练、数据、实时、泛化、评测、落地。">
+<link rel="stylesheet" href="assets/pixel/pixel.css"></head>
+<body class="content-body">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head">
+    <div><p class="eyebrow">ROUTES / MAP</p><h1>路线</h1>
+      <p>不要按模型名记，按问题记。8 个研究问题，每个问题下面有几条互斥或互补的路线；选型就是选约束。</p></div>
+    <div class="page-stats"><div><b>08</b>问题</div><div><b>41</b>路线</div><div><b>04</b>层</div></div>
+  </section>
 
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero">
-      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><b>路线</b></nav>
-      <h1>研究地图</h1>
-      <p class="page-lead">论文回答“这篇做了什么”，路线回答“这条路为什么存在、和别的路差在哪、什么时候该选它”。这里按 <strong>问题</strong> 组织，而不是按论文。</p>
-      <div class="page-meta">
-        <span class="pm"><b>8</b> 个问题</span>
-        <span class="pm"><b>41</b> 条路线</span>
-        <span class="pm"><b>4</b> 条已展开</span>
-        <span class="pm"><b>88</b> 篇证据</span>
-      </div>
-    </header>
-    <div class="page-body">
-      <h2 class="sr-only">路线总览</h2>
+  <div class="section-title"><span class="n">01 / QUESTIONS</span><h2>八个问题</h2></div>
+  <section class="route-grid" id="routeGrid"></section>
 
-      <header class="block-head">
-        <span class="block-num">01</span>
-        <div><h2>四层模型</h2><p>领域只是入口；真正决定你理解深度的，是问题和路线这两层。</p></div>
-      </header>
-      <section class="section" id="layers" data-nav="四层模型">
-        <div class="layer-flow">
-          <div class="layer"><span>L1</span><b>领域</b><p>VLA / WAM / 数据 / 评测 / 落地</p></div>
-          <div class="layer"><span>L2</span><b>问题</b><p>动作怎么表示、模型怎么组织…</p></div>
-          <div class="layer gold"><span>L3</span><b>路线</b><p>同一问题下的不同解法家族</p></div>
-          <div class="layer"><span>L4</span><b>工作</b><p>论文、模型、基准，作为证据</p></div>
-        </div>
-        <div class="callout reveal">
-          <b>为什么要有路线层</b>
-          <p>只按论文读，55 篇读完还是不知道“离散和连续到底差在哪”；只按模型读，会误以为 π0 和 OpenVLA-OFT 是同一种东西。路线层把“同一个问题的不同解法”放在一张桌上，差异才看得出来。</p>
-        </div>
-      </section>
+  <div class="section-title"><span class="n">02 / LAYERS</span><h2>四层模型</h2></div>
+  <div class="paper-callout"><ol>
+    <li><b>接口层</b>：动作怎么表示——离散 token、连续回归、扩散、流匹配、潜动作。</li>
+    <li><b>系统层</b>：模型怎么组织——单体、双系统、分层、MoE、记忆。</li>
+    <li><b>训练层</b>：怎么训练与实时——行为克隆、协同、仿真、RL、蒸馏、动作块、并行解码。</li>
+    <li><b>落地层</b>：怎么泛化、评测与部署——数据配比、基准口径、端边云切分、安全降级。</li>
+  </ol></div>
 
-      <header class="block-head">
-        <span class="block-num">02</span>
-        <div><h2>八个问题</h2><p>覆盖大部分具身模型研究；每个问题下面挂 3–6 条路线。</p></div>
-      </header>
-      <section class="section" id="questions" data-nav="八个问题">
-        <div class="rq-grid" id="routeGrid"></div>
-      </section>
+  <div class="section-title"><span class="n">03 / READ</span><h2>按问题进入</h2></div>
+  <p class="section-lead">路线页保留“机制—代表—代价—差异矩阵”；论文页按细读路线分组，可搜索。</p>
+  <div class="link-grid">
+    <a class="link-card-p" href="vla.html"><h3>VLA · 55 篇 →</h3><p>视觉-语言-动作：离散 token、扩散/流匹配、混合回归、分层双系统、新范式。</p></a>
+    <a class="link-card-p" href="wam.html"><h3>WAM · 33 篇 →</h3><p>世界-动作模型：级联/联合、显式/隐式、自回归/扩散/混合、跨范式基座。</p></a>
+  </div>
 
-      <header class="block-head">
-        <span class="block-num">03</span>
-        <div><h2>怎么用这张图</h2><p>先定位问题，再看路线，最后才看论文。</p></div>
-      </header>
-      <section class="section" id="howto" data-nav="怎么用">
-        <div class="driver-grid">
-          <div class="driver"><b>① 带着问题来</b><span>“为什么我的策略高频抖动？”→ 动作表示 → 生成方式与推理步数。</span></div>
-          <div class="driver"><b>② 看路线差异</b><span>同一维度横向比：输出、频率、多峰、数据、成本。</span></div>
-          <div class="driver"><b>③ 再读论文</b><span>每条路线挂代表工作，读完知道它在整条线上的位置。</span></div>
-        </div>
-        <p class="sub-note reveal">已展开：<a class="inline-link" href="route-action.html">动作怎么表示</a> · <a class="inline-link" href="route-architecture.html">模型怎么组织</a> · <a class="inline-link" href="route-training.html">怎么训练</a> · <a class="inline-link" href="route-realtime.html">怎么做到实时</a>。其余四题按同样模板补充。</p>
-      </section>
-    </div>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-
-<script src="assets/data.js?v=2026.11.43"></script>
-<script src="assets/routes.js?v=2026.11.43"></script>
-<script src="assets/papers.js?v=2026.11.43"></script>
-<script src="assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="assets/routes.js"></script><script src="assets/pixel/shell.js"></script><script src="assets/pixel/page-routes.js"></script><script src="assets/pixel/nav.js"></script>
+</body></html>

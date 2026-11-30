@@ -1,6 +1,6 @@
 # 像素化迁移计划（v1.0）
 
-> 进度：P0、P1、P2 已完成；下一批 P3（routes / route-* / vla / wam）。
+> 进度：P0–P2 已完成；P3 进行中（routes / vla / wam 已完成，4 个 route-* 待做）。
 >
 > 目标：把 main 上剩余的 20 个栏目页 + 121 个 library 镜像页，从旧深色 HUD 迁移到 Rover 像素 + 纸张体系，**URL 不变、内容不减、可分批次上线**。
 
@@ -115,8 +115,9 @@
 - 每页一个领域 hero（点阵图可复用组件，换图/文案）+ 纸面索引。
 - 验收：与 embodied 一致的 hero/索引节奏；移动端静态图。
 
-### P3：长文与路线（第三批）
-- 页面：`routes`、`route-action`、`route-architecture`、`route-training`、`route-realtime`、`vla`、`wam`。
+### P3：长文与路线（进行中）
+- 已完成：`routes`、`vla`、`wam`。
+- 待做：`route-action`、`route-architecture`、`route-training`、`route-realtime`。
 - 先做 `longform.js` + 对照矩阵；路线页共用一套模板。
 - 验收：锚点、TOC、表格横向滚动、论文筛选/排序、旧 URL 兼容。
 

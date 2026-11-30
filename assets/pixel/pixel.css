@@ -475,3 +475,21 @@ a.p-card{text-decoration:none;color:inherit}
 .issue-card .kpi{font-family:var(--pixel);font-size:7px;color:var(--cobalt);margin-top:7px;letter-spacing:.05em}
 @media(max-width:900px){.form-grid,.ladder,.plan-grid{grid-template-columns:1fr 1fr}.accept-grid,.issue-grid{grid-template-columns:1fr}.task-row{grid-template-columns:1fr;gap:4px}}
 @media(max-width:600px){.form-grid,.ladder,.plan-grid{grid-template-columns:1fr}}
+
+/* routes + paper index */
+.route-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.route-card{display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);background:var(--cream);box-shadow:5px 5px 0 rgba(22,34,74,.9);padding:16px}
+.route-card:hover{transform:translate(-2px,-2px)}
+.route-card .num{font-family:var(--pixel);font-size:9px;color:var(--cobalt)}
+.route-card h3{font-family:var(--serif);font-weight:400;font-size:23px;margin:6px 0 3px}
+.route-card .q{font-family:var(--serif);font-size:13px;line-height:1.6;color:#3c465e;margin:0}
+.route-card .branches{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0}
+.route-card .branches span{font-family:var(--cjk);font-size:9.5px;border:1px solid var(--soft);padding:2px 5px;background:#eef3f9}
+.route-card .take{font-family:var(--pixel);font-size:7px;color:var(--muted);border-top:1px dashed rgba(22,34,74,.25);padding-top:7px}
+.paper-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.paper-card{display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);background:var(--cream);box-shadow:4px 4px 0 rgba(22,34,74,.9);padding:14px}
+.paper-card:hover{transform:translate(-2px,-2px)}
+.paper-card h3{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.3;margin:6px 0 4px}
+.paper-card .src{font-family:var(--pixel);font-size:7px;color:var(--muted)}
+.paper-card .meta{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-family:var(--pixel);font-size:7px;color:var(--muted);border-top:1px dashed rgba(22,34,74,.22);padding-top:6px}
+@media(max-width:760px){.route-grid,.paper-grid{grid-template-columns:1fr}}

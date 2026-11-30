@@ -31,12 +31,15 @@
 | `capability.html` | 本体·任务·验收：9 形态、10 任务、L0–L4、四层验收 |
 | `models.html` | 技术底座：端/边/云、11 个模型家族、12 个开源权重、9 步训练 |
 | `playbook.html` | 落地路线：9 个场景动作、8 类工程问题、12 周计划 |
+| `routes.html` | 路线总览：8 个问题、四层模型、41 条路线 |
+| `vla.html` | VLA：55 篇论文、5 条细读路线、筛选/搜索 |
+| `wam.html` | WAM：33 篇论文、6 条细读路线、筛选/搜索 |
 
 旧版保留为 `*-classic.html`（首页、概念、解读、企业、基准、成绩、动态、归档），便于回退。
 
 ### 迁移中（旧版）
 
-`routes` `route-action` `route-architecture` `route-training` `route-realtime` `graph` `vla` `wam` `catalog` `about` `space`，以及 `library/` 下的 121 个镜像正文页。
+`route-action` `route-architecture` `route-training` `route-realtime` `graph` `catalog` `about` `space`，以及 `library/` 下的 121 个镜像正文页。
 
 ---
 

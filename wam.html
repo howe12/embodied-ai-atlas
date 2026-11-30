@@ -1,141 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>WAM · 具身智能全景台</title>
-<meta name="description" content="世界-动作模型：33 篇论文索引、六条路线与模型版图。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/styles.css?v=2026.11.43" />
-</head>
-<body class="is-booting" data-page="wam">
-<script src="assets/shell.js?v=2026.11.43"></script>
-
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero">
-      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><b>WAM</b></nav>
-      <div class="page-hero-grid">
-        <div class="hero-copy">
-      <h1>WAM</h1>
-      <p class="page-lead">世界-动作模型（World-Action Model）：先想象世界会怎么变，再决定怎么动。33 篇论文、六条路线，从 UniPi 到 Cosmos 3 与 GR00T N2。</p>
-      <div class="page-meta"><span class="pm"><b data-c="papersWam">33</b> 篇论文</span><span class="pm"><b data-c="groupsWam">6</b> 条路线</span><span class="pm"><b data-c="wamModels">4</b> 个模型</span><span class="pm"><b data-c="benchmarks">21</b> 个基准</span></div>
-        </div>
-        <aside class="hero-panel" id="pagePanel" aria-label="本页概览"></aside>
-      </div>
-    </header>
-    <div class="page-body">
-      <h2 class="sr-only">WAM 路线、论文与模型</h2>
-      <header class="block-head">
-        <span class="block-num">01</span>
-        <div><h2>框架演进</h2><p>WAM 的分歧不在“要不要预测未来”，而在三个选择：预测什么、在哪一层预测、预测完怎么用。</p></div>
-      </header>
-      <section class="section" id="wam-framework" data-nav="框架演进">
-        <div class="callout reveal">
-          <b>和 VLA 的区别</b>
-          <p>VLA 直接映射“看到什么 → 做什么”；WAM 先预测“世界会变成什么样”，再据此行动。代价是延迟与数据，收益是长程与泛化。</p>
-        </div>
-        <div class="axis-grid">
-          <div class="axis"><span>轴 1</span><b>预测什么</b><p>像素视频 / 潜空间表征 / 价值与后果</p></div>
-          <div class="axis"><span>轴 2</span><b>怎么耦合</b><p>级联（先规划后执行）/ 联合（同一个模型）</p></div>
-          <div class="axis"><span>轴 3</span><b>预测完怎么用</b><p>规划器 / 策略 / 仿真器与数据引擎</p></div>
-        </div>
-
-        <div class="phase-list">
-          <article class="phase">
-            <div class="ph-top"><span class="ph-num">01</span><span class="ph-era">2023–</span><span class="ph-tag">级联 · 显式</span></div>
-            <h3>先生成一段视频计划，再交给执行器</h3>
-            <p>UniPi 用文生视频做任务规划，Gen2Act 从人类视频零样本迁移，Veo-Act 用 Veo-3 当规划器、π0.5 当执行器。</p>
-            <div class="ph-model">代表：UniPi · Gen2Act · Veo-Act</div>
-            <div class="ph-why"><b>代价</b><span>规划与执行是两个模型，误差会累积；视频生成慢，闭环频率低。</span></div>
-          </article>
-          <article class="phase">
-            <div class="ph-top"><span class="ph-num">02</span><span class="ph-era">2024</span><span class="ph-tag">级联 · 隐式</span></div>
-            <h3>不生成视频，只预测“接下来会发生什么”</h3>
-            <p>VPP 预测未来视觉表征，LAPA 在潜动作空间做预训练，DexWorldModel 用 DINOv3 潜世界模型 + O(1) 记忆。</p>
-            <div class="ph-model">代表：VPP · LAPA · DexWorldModel</div>
-            <div class="ph-why"><b>代价</b><span>没有可视化的中间结果，出错时很难判断是预测错还是执行错。</span></div>
-          </article>
-          <article class="phase">
-            <div class="ph-top"><span class="ph-num">03</span><span class="ph-era">2024</span><span class="ph-tag">联合 · 自回归</span></div>
-            <h3>视频帧和动作放进同一条序列</h3>
-            <p>GR-1 用视频生成做预训练，WorldVLA 把动作和世界模型放进一个自回归模型，RynnVLA-002 统一 VLA 与世界模型。</p>
-            <div class="ph-model">代表：GR-1 · WorldVLA · RynnVLA-002</div>
-            <div class="ph-why"><b>代价</b><span>序列变长，推理慢；视频 token 和动作 token 的粒度很难对齐。</span></div>
-          </article>
-          <article class="phase">
-            <div class="ph-top"><span class="ph-num">04</span><span class="ph-era">2024–2025</span><span class="ph-tag">联合 · 扩散</span></div>
-            <h3>视频与动作一起去噪</h3>
-            <p>UWM 耦合视频与动作扩散，DreamZero 做零样本策略，GR00T N2 与 GigaWorld-Policy 走动作中心路线，MotionWAM 面向人形实时全身控制。</p>
-            <div class="ph-model">代表：UWM · DreamZero · GR00T N2 · MotionWAM</div>
-            <div class="ph-why"><b>代价</b><span>联合去噪算力大、实时难；训练数据要同时有视频与动作。</span></div>
-          </article>
-          <article class="phase">
-            <div class="ph-top"><span class="ph-num">05</span><span class="ph-era">2025</span><span class="ph-tag">联合 · 混合</span></div>
-            <h3>双头解耦，各管各的</h3>
-            <p>UVA 用解耦双头统一视频与动作，FLARE 做未来潜表征对齐，OA-WAM 引入对象槽位，HiMem-WAM 加分层记忆门控。</p>
-            <div class="ph-model">代表：UVA · FLARE · OA-WAM · HiMem-WAM</div>
-            <div class="ph-why"><b>代价</b><span>结构复杂、超参多；两路表征一旦不对齐，收益会被抵消。</span></div>
-          </article>
-          <article class="phase">
-            <div class="ph-top"><span class="ph-num">06</span><span class="ph-era">2025–2026</span><span class="ph-tag">跨范式 · 基座</span></div>
-            <h3>世界模型不再只是策略，而是底座</h3>
-            <p>Cosmos 3 做全模态世界基座，Qwen-RobotWorld 做视频世界模型，Genie Envisioner 与 GE-Sim 2.0 变成闭环仿真器，RoboDream 做数据合成。</p>
-            <div class="ph-model">代表：Cosmos 3 · Qwen-RobotWorld · GE-Sim 2.0 · RoboDream</div>
-            <div class="ph-why"><b>代价</b><span>离真实策略部署还有距离；仿真保真度决定它到底能替代多少真机数据。</span></div>
-          </article>
-        </div>
-
-        <div class="callout reveal">
-          <b>为什么会从 VLA 走到 WAM</b>
-          <p>VLA 学的是“看到什么 → 做什么”，长程任务里缺少对后果的预判；WAM 把“世界会变成什么样”显式建模，代价是延迟与数据，收益是长程与泛化。两条线不是替代关系，2026 年的趋势是合流：VLA 里嵌世界模型，世界模型里出动作。</p>
-        </div>
-
-        <div class="table-wrap reveal">
-          <table class="data-table">
-            <thead><tr><th>路线</th><th>预测对象</th><th>使用方式</th><th>代表</th><th>优点</th><th>代价</th></tr></thead>
-            <tbody>
-              <tr><td>级联 · 显式</td><td>视频帧</td><td>规划器 + 执行器</td><td>UniPi / Veo-Act</td><td>可解释、可检查</td><td>误差累积、延迟</td></tr>
-              <tr><td>级联 · 隐式</td><td>潜表征 / 潜动作</td><td>预训练 + 策略</td><td>VPP / LAPA</td><td>高效、易扩展</td><td>难调试</td></tr>
-              <tr><td>联合 · 自回归</td><td>视频 token + 动作</td><td>统一序列</td><td>GR-1 / WorldVLA</td><td>结构简单</td><td>慢、粒度难对齐</td></tr>
-              <tr><td>联合 · 扩散</td><td>视频 + 动作</td><td>联合去噪</td><td>UWM / GR00T N2</td><td>质量高</td><td>算力贵、实时难</td></tr>
-              <tr><td>联合 · 混合</td><td>解耦双表征</td><td>双头 / 对齐</td><td>UVA / FLARE</td><td>平衡</td><td>结构复杂</td></tr>
-              <tr><td>跨范式 · 基座</td><td>全模态世界</td><td>基座 / 仿真 / 数据</td><td>Cosmos 3 / GE-Sim</td><td>可复用于数据与仿真</td><td>离部署远</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="sub-note reveal">延伸：<a class="inline-link" href="library/wam/models-spec.html">29 篇横向规格表</a> · <a class="inline-link" href="library/topic/wam.html">WAM 主报告</a></p>
-      </section>
-      <header class="block-head">
-        <span class="block-num">02</span>
-        <div><h2>论文库</h2><p>33 篇细读的索引，按联合方式分六组；正文已镜像到本站。</p></div>
-      </header>
-      <section class="section" id="wam-papers" data-nav="论文库 33 篇">
-        <div class="paper-toolbar">
-          <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
-            <input id="wamPaperFilter" type="search" placeholder="筛选论文 / 关键词…" autocomplete="off" /></label>
-          <span class="paper-count" id="wamPaperCount"></span>
-        </div>
-        <div class="paper-groups" id="wam-paperList"></div>
-        <p class="table-foot">索引来自 <a class="inline-link" href="https://zhuyun97.github.io/embodied-ai-learning/" target="_blank" rel="noopener noreferrer">具身星图</a>（2026-08-19 快照）。</p>
-      </section>
-      <header class="block-head">
-        <span class="block-num">03</span>
-        <div><h2>模型版图</h2><p>世界模型 / 世界-动作模型的代表工作。</p></div>
-      </header>
-      <section class="section" id="wam-models" data-nav="模型版图">
-        <div class="family-list" id="wam-modelList"></div>
-      </section>
-    </div>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-
-<script src="assets/data.js?v=2026.11.43"></script>
-<script src="assets/papers.js?v=2026.11.43"></script>
-<script src="assets/routes.js?v=2026.11.43"></script>
-<script src="assets/app.js?v=2026.11.43"></script>
-</body>
-</html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WAM · 具身智能全景台</title><meta name="description" content="33 篇 WAM 论文索引：级联/联合、显式/隐式、自回归/扩散/混合、跨范式基座。">
+<link rel="stylesheet" href="assets/pixel/pixel.css"></head>
+<body class="content-body">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head">
+    <div><p class="eyebrow">WAM / WORLD-ACTION MODEL</p><h1>WAM</h1>
+      <p>33 篇世界-动作模型论文：级联与联合、显式与隐式、自回归与扩散，以及跨范式基座/平台/仿真。</p></div>
+    <div class="page-stats"><div><b>33</b>论文</div><div><b>06</b>路线</div><div><b>33</b>精读</div></div>
+  </section>
+  <div class="toolbar-pixel" id="paperFilters"></div>
+  <div class="result-line"><span id="paperCount"></span><span>点击进入站内精读</span></div>
+  <section class="paper-grid" id="paperGrid"></section>
+  <div class="paper-callout" style="margin-top:18px"><h3>怎么读 WAM</h3><p>先分清“预测未来”是训练辅助还是推理必需：级联把世界模型当规划器，联合把预测与动作放进同一个生成过程。</p></div>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<script src="assets/papers.js"></script><script src="assets/pixel/shell.js"></script><script src="assets/pixel/page-papers.js"></script><script src="assets/pixel/page-wam.js"></script><script src="assets/pixel/nav.js"></script>
+</body></html>

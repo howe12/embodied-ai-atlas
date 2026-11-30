@@ -5,7 +5,7 @@ window.ROVER_DATA = {
     { id:'upstream', name:'基础与上游', en:'FOUNDATIONS / 08 HUBS', color:0, kind:'scene',
       desc:'8 个上游知识 hub：模型、生成、Agent、RL、世界模型、算力、安全与 AGI。它们决定具身智能的“语言与想象”。',
       concepts:[], href:'#' },
-    { id:'embodied', name:'具身技术', en:'EMBODIED TECH', color:1, href:'vla.html',
+    { id:'embodied', name:'具身技术', en:'EMBODIED TECH', color:1, href:'embodied.html',
       desc:'从身体开始：本体与硬件 → 感知 → 动作 → VLA/WAM → 仿真 → 路线。先问“有什么身体”，再问“用什么模型”。',
       concepts:[
         {t:'本体与硬件',d:'形态、执行器、传感器、灵巧手与算力。',e:'身体决定动作空间与成本上限。'},

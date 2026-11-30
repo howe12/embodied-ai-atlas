@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>具身技术 · 具身智能全景台</title>
+<meta name="description" content="从本体与硬件开始，经过感知、动作、VLA/WAM，最后走到系统与落地。">
+<link rel="stylesheet" href="assets/pixel/pixel.css">
+</head>
+<body class="content-body dot-body">
+<section class="dot-hero">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <nav class="dot-nav">
+    <a class="dot-brand" href="index.html"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path fill="currentColor" d="M2 0h4v18H2zM7 9c3-1 5-4 6-9h3c-1 5-3 8-6 9 3 1 5 4 6 9h-3c-1-5-3-8-6-9z"/></svg>具身智能全景台</a>
+    <a href="index.html">桌面</a><a class="on" href="embodied.html">具身技术</a><a href="concepts.html">概念库</a><a href="interpretations.html">解读</a><a href="space.html">3D</a>
+    <a class="dot-signin" href="catalog.html">目录</a>
+  </nav>
+  <div class="dot-copy">
+    <p class="dot-eyebrow">EMBODIED TECH / 02</p>
+    <h1><span>让智能</span><b>进入身体。</b></h1>
+    <p class="dot-sub">从本体与硬件开始，经过感知、动作、VLA/WAM，最后走到系统与落地。</p>
+    <div class="dot-cta"><a href="#sections">进入领域 ↓</a></div>
+  </div>
+  <div class="dot-foot">
+    <a href="#sections">本体与硬件</a><a href="#sections">感知与定位</a><a href="#sections">动作与控制</a><a href="#sections">VLA</a><a href="#sections">WAM</a><a href="#sections">路线图</a>
+  </div>
+</section>
+
+<main class="content-page" id="sections">
+  <section class="page-head">
+    <div>
+      <p class="eyebrow">EMBODIED TECH / INDEX</p>
+      <h1>从身体开始</h1>
+      <p>先问“有什么身体、能做什么动作”，再问“用什么模型”。六个入口对应一条从硬件到系统的路径。</p>
+    </div>
+    <div class="page-stats"><div><b>06</b>入口</div><div><b>55</b>VLA 论文</div><div><b>33</b>WAM 论文</div></div>
+  </section>
+  <section class="ledger">
+    <a class="p-card" href="capability.html"><span class="tag">01 / BODY</span><h3>本体与硬件</h3><span class="en">FORMS / HARDWARE</span><p class="def">形态、执行器、传感器、灵巧手与算力。身体决定动作空间与成本上限。</p></a>
+    <a class="p-card" href="vla.html"><span class="tag">02 / PERCEPTION</span><h3>感知与定位</h3><span class="en">PERCEPTION / SLAM</span><p class="def">视觉、深度、SLAM、触觉与状态估计。把物理世界变成可查询的状态。</p></a>
+    <a class="p-card" href="route-action.html"><span class="tag">03 / ACTION</span><h3>动作与控制</h3><span class="en">ACTION / CONTROL</span><p class="def">离散/连续/流匹配、WBC、MPC。把意图变成可执行轨迹。</p></a>
+    <a class="p-card" href="vla.html"><span class="tag">04 / VLA</span><h3>VLA</h3><span class="en">VISION-LANGUAGE-ACTION</span><p class="def">视觉-语言-动作模型：语言泛化与动作生成的主线。</p></a>
+    <a class="p-card" href="wam.html"><span class="tag">05 / WAM</span><h3>WAM</h3><span class="en">WORLD-ACTION MODEL</span><p class="def">世界-动作模型：用未来预测约束动作，强调物理一致性。</p></a>
+    <a class="p-card" href="routes.html"><span class="tag">06 / ROUTES</span><h3>路线图</h3><span class="en">ROUTE MAP</span><p class="def">8 个问题、41 条路线：动作表示、模型组织、训练与实时。</p></a>
+  </section>
+  <p class="pager-line"><span>具身技术 · v2027.01-pixel</span><a href="catalog.html">全站目录 →</a></p>
+</main>
+<script src="assets/pixel/dotmatrix.js"></script>
+<script>new DotMatrix(document.getElementById('dots'), { src: 'assets/pixel/hands.webp' });</script>
+</body>
+</html>

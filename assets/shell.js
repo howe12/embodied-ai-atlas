@@ -314,26 +314,28 @@
     let html = '<div class="side-cap">目录 · INDEX</div><nav class="sidenav" id="sidenav">';
     html += `<a class="page-link${page.id === 'home' ? ' is-active' : ''}" href="${home.file}"><span class="t">总览</span><span class="dots"></span></a>`;
     html += `<a class="page-link${page.id === 'catalog' ? ' is-active' : ''}" href="${ROOT}catalog.html"><span class="t">目录</span><span class="dots"></span></a>`;
-    AREAS.forEach((a) => {
-      const kids = PAGES.filter((p) => p.area === a.id);
-      const active = page.area === a.id;
-      html += `<div class="area-label${active ? ' is-current' : ''}">${esc(a.title)}</div>`;
+    // 只显示当前大类：顶部导航已承担“跨大类”职责
+    const curArea = AREAS.find((a) => a.id === page.area) || null;
+    if (curArea) {
+      const kids = PAGES.filter((p) => p.area === curArea.id);
+      html += `<div class="area-label is-current">${esc(curArea.title)}</div>`;
       kids.forEach((p) => {
         html += `<a class="page-link sub${p.id === page.id ? ' is-active' : ''}" href="${p.file}"><span class="t">${esc(p.title)}</span></a>`;
       });
-      if (active) {
-        page.sections.forEach((sct) => {
-          html += `<a class="sub-link" href="#${sct.id}" data-target="${sct.id}"><span class="t">${esc(sct.t)}</span></a>`;
+      page.sections.forEach((sct) => {
+        html += `<a class="sub-link" href="#${sct.id}" data-target="${sct.id}"><span class="t">${esc(sct.t)}</span></a>`;
+      });
+      if ((curArea.id === 'vla' || curArea.id === 'wam') && window.EA_PAPERS) {
+        const groups = [...new Set(window.EA_PAPERS[curArea.id].map((x) => x.group))];
+        html += `<div class="side-cap" style="margin:12px 0 4px">论文分组</div>`;
+        groups.forEach((g) => {
+          html += `<a class="sub-link deep" href="#${gid(g)}"><span class="t">${esc(g.replace(/^细读 · /, ''))}</span></a>`;
         });
-        if ((a.id === 'vla' || a.id === 'wam') && window.EA_PAPERS) {
-          const groups = [...new Set(window.EA_PAPERS[a.id].map((x) => x.group))];
-          html += `<div class="side-cap" style="margin:12px 0 4px">论文分组</div>`;
-          groups.forEach((g) => {
-            html += `<a class="sub-link deep" href="#${gid(g)}"><span class="t">${esc(g.replace(/^细读 · /, ''))}</span></a>`;
-          });
-        }
       }
-    });
+    } else {
+      html += `<div class="area-label is-current">总览</div>`;
+      html += `<a class="page-link sub${page.id === 'catalog' ? ' is-active' : ''}" href="${ROOT}catalog.html"><span class="t">全站目录</span></a>`;
+    }
     html += `<div class="sidenav-sep"></div><a class="page-link${page.id === 'about' ? ' is-active' : ''}" href="${about.file}"><span class="t">更新与维护</span><span class="dots"></span></a>`;
     html += '</nav>';
     html += `

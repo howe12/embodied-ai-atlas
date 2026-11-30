@@ -11,6 +11,7 @@ LOG="${ATLAS_LOG:-$HOME/.dsh/logs/atlas-daily.log}"
   node scripts/archive.mjs
   python3 scripts/fetch-content.py 60 >>"$LOG" 2>&1 || true
   node scripts/observe-queue.mjs
+  node scripts/absorb-queue.mjs
   python3 scripts/archive-db.py sync
   node scripts/build-data-json.mjs
   node scripts/pack-site.mjs

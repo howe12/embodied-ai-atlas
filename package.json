@@ -15,6 +15,8 @@
     "weread:login": "python3 scripts/weread-login.py",
     "weread": "python3 scripts/fetch-weread.py",
     "obs:queue": "node scripts/observe-queue.mjs",
-    "obs:merge": "node scripts/observe-merge.mjs"
+    "obs:merge": "node scripts/observe-merge.mjs",
+    "absorb:queue": "node scripts/absorb-queue.mjs",
+    "absorb:merge": "node scripts/absorb-merge.mjs"
   }
 }

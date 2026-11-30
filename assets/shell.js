@@ -349,32 +349,7 @@
     }
   }
 
-  function buildRelated() {
-    const main = $('#main');
-    if (PAPER || !main || !page.related || !page.related.length) return;
-    const idx0 = PAGES.findIndex((p) => p.id === page.id);
-    const adjacent = new Set([PAGES[idx0 - 1] && PAGES[idx0 - 1].id, PAGES[idx0 + 1] && PAGES[idx0 + 1].id]);
-    const rel = page.related.filter((r) => !adjacent.has(r.p) && r.p !== page.id);
-    if (!rel.length) return;
-    const cards = rel
-      .map((r) => {
-        const p = PAGES.find((x) => x.id === r.p);
-        if (!p) return '';
-        return `<a class="related-card" href="${p.file}">
-          <span class="rc-num">·</span>
-          <b>${esc(p.title)}</b>
-          <span class="rc-why">${esc(r.why)}</span>
-        </a>`;
-      })
-      .join('');
-    const nav = document.createElement('nav');
-    nav.className = 'related';
-    nav.setAttribute('aria-label', '相关章节');
-    nav.innerHTML = `<div class="related-cap">相关章节 · RELATED</div><div class="related-grid">${cards}</div>`;
-    const foot = $('#footer');
-    if (foot) main.insertBefore(nav, foot);
-    else main.appendChild(nav);
-  }
+
 
   function loadDisplayFont() {
     if (document.querySelector('link[data-display-font]')) return;
@@ -840,7 +815,6 @@
     buildCrumbs();
     buildSidebar();
     buildFooter();
-    buildRelated();
     buildPager();
     hydrateMeta();
     buildSearchIndex();

@@ -9,10 +9,10 @@
 <meta property="og:title" content="具身智能全景台 · Embodied AI Atlas" />
 <meta property="og:description" content="五个领域：生态、VLA、WAM、数据与评测、学习。每个领域都能单独打开。" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/styles.css?v=2026.11.44" />
+<link rel="stylesheet" href="assets/styles.css?v=2026.11.47" />
 </head>
 <body class="is-booting" data-page="home">
-<script src="assets/shell.js?v=2026.11.44"></script>
+<script src="assets/shell.js?v=2026.11.47"></script>
 
 <div class="layout">
   <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
@@ -50,6 +50,19 @@
         <span class="legend-item"><i class="conf mid"></i>媒体/待核口径</span>
         <span class="legend-item"><i class="conf warn"></i>厂商自评，需谨慎</span>
         <span class="legend-item legend-sep">所有数字都应带口径阅读</span>
+      </div>
+    </section>
+
+    <section class="section" id="space-preview" data-nav="空间">
+      <header class="sec-head reveal">
+        <div class="sec-num">空间</div>
+        <div class="sec-title"><h2>全息知识空间</h2><p>六个领域、二十四个页面与三十二个概念的三维投影；拖动旋转，点击进入全屏。</p></div>
+        <div class="sec-meta"><a class="inline-link" href="space.html">全屏空间 →</a></div>
+      </header>
+      <div class="home-space reveal" id="homeSpace">
+        <canvas id="homeSpaceCanvas"></canvas>
+        <div class="home-space-labels" id="homeSpaceLabels" aria-hidden="true"></div>
+        <div class="home-space-cta"><span>拖动旋转 · 滚轮缩放 · 点击进入</span><a href="space.html">进入空间 →</a></div>
       </div>
     </section>
 
@@ -138,10 +151,30 @@
   </main>
 </div>
 
-<script src="assets/data.js?v=2026.11.44"></script>
-<script src="assets/papers.js?v=2026.11.44"></script>
-<script src="assets/routes.js?v=2026.11.44"></script>
-<script src="assets/feed.js?v=2026.11.44"></script>
-<script src="assets/app.js?v=2026.11.44"></script>
+<script src="assets/data.js?v=2026.11.47"></script>
+<script src="assets/papers.js?v=2026.11.47"></script>
+<script src="assets/routes.js?v=2026.11.47"></script>
+<script src="assets/feed.js?v=2026.11.47"></script>
+<script src="assets/app.js?v=2026.11.47"></script>
+<script>
+(function(){
+  var host=document.getElementById('homeSpace'); if(!host) return;
+  var loaded=false;
+  function load(){
+    if(loaded) return; loaded=true;
+    var a=document.createElement('script'); a.src='assets/vendor/three.min.js';
+    a.onload=function(){
+      var b=document.createElement('script'); b.src='assets/space-home.js?v=2026.11.47';
+      b.onload=function(){ if(window.EA_SPACE_HOME) window.EA_SPACE_HOME(); };
+      document.body.appendChild(b);
+    };
+    document.body.appendChild(a);
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect(); load(); } },{rootMargin:'300px'});
+    io.observe(host);
+  } else load();
+})();
+</script>
 </body>
 </html>

@@ -16,8 +16,8 @@
   const AREAS = EA.AREAS || [];
   const CONCEPTS = window.EA_CONCEPTS || [];
   const ABS = window.EA_ABSORB || {};
-  const AREA_COLORS = [0x22d3ee, 0x60a5fa, 0xf472b6, 0xa78bfa, 0xfbbf24, 0x34d399];
-  const LAYER_COLORS = { '感知与定位': 0x22d3ee, '动作与控制': 0x60a5fa, '模型组织': 0xf472b6, '数据': 0xfbbf24, '评测': 0x34d399, '系统与部署': 0xa78bfa };
+  const AREA_COLORS = [0x5be9ff, 0x7fe3ff, 0x4fd6ff, 0x9ff1ff, 0x6fe0ff, 0x8aeaff];
+  const LAYER_COLORS = { '感知与定位': 0x5be9ff, '动作与控制': 0x7fe3ff, '模型组织': 0x9ff1ff, '数据': 0xffc46b, '评测': 0x6fe0ff, '系统与部署': 0x8aeaff };
   const LAYER_AREA = { '感知与定位': 'vla', '动作与控制': 'vla', '模型组织': 'wam', '数据': 'data', '评测': 'data', '系统与部署': 'eco' };
   const BLURB = {
     companies: '按区域与形态筛选的企业卡片。', capability: '9 类本体、10 类任务、4 层验收。', models: '部署分层、延迟预算、模型家族。',
@@ -30,23 +30,39 @@
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   } catch (e) { fallback.hidden = false; return; }
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   const scene = new THREE.Scene();
   scene.add(new THREE.AmbientLight(0x9fb3d1, 0.75));
   const key = new THREE.DirectionalLight(0xffffff, 0.95); key.position.set(220, 320, 180); scene.add(key);
   const rim = new THREE.DirectionalLight(0xf472b6, 0.45); rim.position.set(-260, -120, -200); scene.add(rim);
-  scene.background = new THREE.Color(0x05060a);
-  scene.fog = new THREE.FogExp2(0x05060a, 0.0018);
+  scene.fog = new THREE.FogExp2(0x03040a, 0.0014);
   const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 3000);
   const root = new THREE.Group();
   scene.add(root);
+  const pGeo = new THREE.BufferGeometry();
+  const pn = 420, pp = new Float32Array(pn * 3);
+  for (let i = 0; i < pn; i++) {
+    const r = 230 + Math.random() * 180, a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1);
+    pp[i * 3] = Math.sin(b) * Math.cos(a) * r; pp[i * 3 + 1] = Math.cos(b) * r * 0.6; pp[i * 3 + 2] = Math.sin(b) * Math.sin(a) * r;
+  }
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+  const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x36e6ff, size: 1.4, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false }));
+  scene.add(particles);
   const grid = new THREE.PolarGridHelper(260, 16, 8, 64, 0x22d3ee, 0x123a44);
   grid.position.y = -95; grid.material.transparent = true; grid.material.opacity = 0.26; scene.add(grid);
   const g2 = new THREE.GridHelper(620, 34, 0x0e3440, 0x0a2630);
   g2.position.y = -96; g2.material.transparent = true; g2.material.opacity = 0.22; scene.add(g2);
 
+  const glowTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const g = c.getContext('2d').createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(0.25, 'rgba(180,240,255,.45)'); g.addColorStop(1, 'rgba(80,200,255,0)');
+    const ctx = c.getContext('2d'); ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  })();
+  const rings = [];
   const nodes = [], meshes = [];
   const addNode = (o) => {
     let geo;
@@ -60,6 +76,18 @@
     mesh.position.set(o.pos[0], o.pos[1], o.pos[2]);
     mesh.userData.node = o;
     mesh.add(new THREE.Mesh(geo, wire));
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: o.color, transparent: true, opacity: o.type === 'concept' ? 0.35 : 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
+    glow.scale.setScalar(o.size * (o.type === 'concept' ? 5 : 6));
+    mesh.add(glow);
+    if (o.type === 'area' || o.type === 'root') {
+      for (let k = 0; k < (o.type === 'root' ? 3 : 2); k++) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(o.size * (1.5 + k * 0.28), 0.05, 4, 96),
+          new THREE.MeshBasicMaterial({ color: o.color, transparent: true, opacity: 0.45 - k * 0.1, blending: THREE.AdditiveBlending, depthWrite: false }));
+        ring.rotation.set(Math.PI / 2 + k * 0.5, k * 0.7, 0);
+        mesh.add(ring);
+        rings.push({ mesh: ring, speed: 0.15 + k * 0.1, axis: k });
+      }
+    }
     root.add(mesh);
     const el = document.createElement('div');
     el.className = 'space-label ' + o.type;
@@ -70,7 +98,7 @@
     return node;
   };
 
-  const rootNode = addNode({ id: 'root', type: 'root', label: '具身智能全景台', color: 0x5eead4, size: 13, pos: [0, 0, 0], meta: { kind: 'root' } });
+  const rootNode = addNode({ id: 'root', type: 'root', label: '具身智能全景台', color: 0xffb454, size: 13, pos: [0, 0, 0], meta: { kind: 'root' } });
   const areaNodes = {}, pageNodes = {}, conceptNodes = {};
   const areaAngle = {};
   AREAS.forEach((a, i) => {
@@ -118,7 +146,7 @@
   });
   const edgeGeo = new THREE.BufferGeometry();
   edgeGeo.setAttribute('position', new THREE.BufferAttribute(edgePos, 3));
-  const edgeMat = new THREE.LineBasicMaterial({ color: 0x3a7a88, transparent: true, opacity: 0.38 });
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x36e6ff, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false });
   root.add(new THREE.LineSegments(edgeGeo, edgeMat));
 
   // camera state
@@ -202,6 +230,8 @@
 
   const halo = new THREE.Mesh(new THREE.RingGeometry(1.7, 2.15, 48), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.85, side: THREE.DoubleSide }));
   halo.visible = false; root.add(halo);
+  const pulse = new THREE.Mesh(new THREE.RingGeometry(0.96, 1.0, 64), new THREE.MeshBasicMaterial({ color: 0x5be9ff, transparent: true, opacity: 0.5, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+  pulse.rotation.x = -Math.PI / 2; pulse.position.y = -10; root.add(pulse);
   const flyTo = (n) => { want.tx = n.pos[0]; want.ty = n.pos[1]; want.tz = n.pos[2]; want.r = n.type === 'concept' ? 130 : n.type === 'area' ? 200 : 120; };
   const neighborsOf = (n) => {
     const set = new Set();
@@ -303,6 +333,9 @@
     const sv = new THREE.Vector3();
     nodes.forEach((n) => { const s = n === hovered ? 1.35 : n === selected ? 1.25 : 1; n.mesh.scale.lerp(sv.set(s, s, s), 0.2); });
     updateLabels();
+    rings.forEach((r) => { r.mesh.rotation.z += 0.003 * r.speed * (r.axis % 2 ? -1 : 1); });
+    particles.rotation.y += 0.0006;
+    const t = (performance.now() % 3000) / 3000; pulse.scale.setScalar(30 + t * 190); pulse.material.opacity = 0.45 * (1 - t);
     if (halo.visible) halo.lookAt(camera.position);
     renderer.render(scene, camera);
   };

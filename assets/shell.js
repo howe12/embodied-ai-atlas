@@ -19,7 +19,7 @@
   const PAGES = [
     { id: 'space', file: 'space.html', area: null, title: '空间', sections: [{ id: 'space', t: '3D 空间' }], related: [{ p: 'concepts', why: '概念库' }, { p: 'catalog', why: '全站目录' }] },
     { id: 'catalog', file: 'catalog.html', area: null, title: '目录', sections: [], related: [{ p: 'home', why: '回到总览' }] },
-    { id: 'home', file: 'index.html', area: null, title: '总览', sections: [{ id: 'dashboard', t: '仪表总览' }, { id: 'live', t: '最新收录' }, { id: 'chapters', t: '六个领域' }],
+    { id: 'home', file: 'index.html', area: null, title: '总览', sections: [{ id: 'dashboard', t: '仪表总览' }, { id: 'space-preview', t: '全息空间' }, { id: 'live', t: '最新收录' }, { id: 'chapters', t: '六个领域' }],
       related: [{ p: 'companies', why: '先看产业图谱' }, { p: 'vla', why: '再看技术主线' }] },
     { id: 'companies', file: 'companies.html', area: 'eco', title: '企业图谱',
       sections: [{ id: 'companies', t: '企业列表' }],

@@ -122,6 +122,8 @@
           : `translate(calc(-50% + ${off * 16}px), calc(-50% - ${Math.min(abs, 3) * 14}px)) rotate(${off * 2.2}deg) scale(${1 - Math.min(abs, 3) * .035})`;
         el.style.zIndex = String(20 - abs);
         el.classList.toggle('front', off === 0);
+        el.tabIndex = off === 0 ? 0 : -1;
+        el.setAttribute('aria-hidden', off === 0 ? 'false' : 'true');
         el.style.pointerEvents = abs <= 2 ? 'auto' : 'none';
       });
       [...dots.children].forEach((d, i) => d.classList.toggle('on', i === idx));

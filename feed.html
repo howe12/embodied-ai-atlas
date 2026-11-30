@@ -1,52 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>动态与解读 · 具身智能全景台</title>
-<meta name="description" content="多信源定时聚合的最新动态 + 框架设计与差异解读。" />
-<meta name="theme-color" content="#05060a" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/styles.css?v=2026.11.44" />
-</head>
-<body class="is-booting" data-page="feed">
-<script src="assets/shell.js?v=2026.11.44"></script>
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
-  <main class="main" id="main">
-    <header class="page-hero">
-      <nav class="crumbs" aria-label="面包屑"><a href="index.html">总览</a><span>/</span><a href="learn.html">学习</a><span>/</span><b>动态与解读</b></nav>
-      <div class="page-hero-grid">
-        <div class="hero-copy">
-          <h1>动态与解读</h1>
-          <p class="page-lead">多渠道信源定时聚合（arXiv / 调研站 / 媒体），加上“框架怎么设计、和之前有什么区别”的解读。信源可在 feeds.js 增补。</p>
-          <div class="page-meta"><span class="pm" id="feedStat">—</span><span class="pm"><b data-c="digest">2</b> 篇解读</span></div>
-        </div>
-        <aside class="hero-panel" aria-label="信源"><div class="hp-head"><span class="hp-live">SOURCES</span><b>渠道</b></div><div class="hp-rows" id="feedSources"></div></aside>
-      </div>
-    </header>
-    <div class="page-body">
-      <header class="block-head"><span class="block-num">01</span><div><h2>第一性原理观察</h2><p>每条回答四问：属于哪一层、根本问题、提出了什么、相对谁改了什么假设；附知识点。</p></div></header>
-      <section class="section" id="observations" data-nav="第一性原理观察"><div class="obs-list" id="obsList"></div></section>
-      <header class="block-head"><span class="block-num">02</span><div><h2>主题观察</h2><p>按关键词自动聚类，给出每类条目数与代表内容；不是人工判断，深读见「框架解读」。</p></div></header>
-      <section class="section" id="insights" data-nav="主题观察"><div class="insight-grid" id="insightList"></div></section>
-      <header class="block-head"><span class="block-num">03</span><div><h2>框架解读</h2><p>设计思路 + 与先前框架的差异，带来源。</p></div></header>
-      <section class="section" id="digest" data-nav="框架解读"><div id="digestList"></div></section>
-      <header class="block-head"><span class="block-num">04</span><div><h2>最新动向</h2><p>按渠道分组，点标题进原文；抓取于 <span id="feedDate">—</span>。</p></div></header>
-      <section class="section" id="feed" data-nav="最新动向"><div id="feedList"></div></section>
-    </div>
-    <footer class="footer" id="footer"></footer>
-  </main>
-</div>
-<script src="assets/data.js?v=2026.11.44"></script>
-<script src="assets/papers.js?v=2026.11.44"></script>
-<script src="assets/routes.js?v=2026.11.44"></script>
-<script src="assets/feeds.js?v=2026.11.44"></script>
-<script src="assets/feed.js?v=2026.11.44"></script>
-<script src="assets/digest.js?v=2026.11.44"></script>
-<script src="assets/observations.js?v=2026.11.44"></script>
-<script src="assets/absorption.js?v=2026.11.44"></script>
-<script src="assets/concepts.js?v=2026.11.44"></script>
-<script src="assets/app.js?v=2026.11.44"></script>
-</body>
-</html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动态 · 具身智能全景台</title><meta name="description" content="248 条多源具身智能动态。">
+<link rel="stylesheet" href="assets/pixel/pixel.css"></head>
+<body class="content-body">
+<header class="content-top" id="pixelHeader"></header>
+<main class="content-page">
+  <section class="page-head" id="ledgerHead"></section>
+  <div class="toolbar-pixel" id="ledgerFilters"></div>
+  <div class="result-line"><span id="ledgerCount"></span><span id="ledgerHint">点击卡片看摘要与原文</span></div>
+  <section id="ledgerBody"></section>
+  <footer class="content-foot" id="pixelFooter"></footer>
+</main>
+<aside class="p-drawer" id="ledgerDrawer" hidden></aside>
+<script src="assets/feed.js"></script><script src="assets/pixel/shell.js"></script><script src="assets/pixel/ledger.js"></script><script src="assets/pixel/page-feed.js"></script>
+</body></html>

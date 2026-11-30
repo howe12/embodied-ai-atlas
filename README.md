@@ -21,12 +21,17 @@
 | `embodied.html` | 具身技术领域页：点阵双手 hero + 6 个入口 |
 | `concepts.html` | 概念库：32 个概念、6 层筛选、概念详情/对照/吸收卡 |
 | `interpretations.html` | 解读与吸收：83 条四问、渠道/有吸收筛选、吸收卡内联 |
+| `companies.html` | 企业图谱：59 家、区域/形态筛选、详情抽屉 |
+| `benchmarks.html` | 基准：21 个、分组筛选、口径详情 |
+| `leaderboard.html` | 成绩榜：27 条、基准筛选、来源链接 |
+| `feed.html` | 动态：248 条，默认「具身相关」55 条，可切全部 |
+| `archive.html` | 归档：372 条、按日期 + 渠道筛选 |
 
-旧版保留为 `index-classic.html`、`concepts-classic.html`、`interpretations-classic.html`，便于回退。
+旧版保留为 `*-classic.html`（首页、概念、解读、企业、基准、成绩、动态、归档），便于回退。
 
 ### 迁移中（旧版）
 
-`companies` `capability` `models` `playbook` `routes` `route-action` `route-architecture` `route-training` `route-realtime` `graph` `vla` `wam` `data` `benchmarks` `leaderboard` `learn` `feed` `archive` `catalog` `about` `space`，以及 `library/` 下的 121 个镜像正文页。
+`capability` `models` `playbook` `routes` `route-action` `route-architecture` `route-training` `route-realtime` `graph` `vla` `wam` `data` `learn` `catalog` `about` `space`，以及 `library/` 下的 121 个镜像正文页。
 
 ---
 
@@ -45,6 +50,14 @@ python3 -m http.server 8137
 ```
 
 零依赖、无构建；`file://` 也能打开核心页面。
+
+自检：
+
+```bash
+BASE_URL=http://127.0.0.1:8137 python3 scripts/test-pixel.py
+```
+
+覆盖数量、JS 错误、390/1440 溢出、键盘 `/`、空态、详情抽屉、归档日期切换、链接完整性。
 
 ---
 

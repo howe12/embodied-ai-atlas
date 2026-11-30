@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>企业图谱 · 具身智能全景台</title>
+<meta name="description" content="按区域与形态筛选。每张卡片回答三件事：它是什么形态、在做什么任务、用什么模型与数据方式；点击整卡可直达官网。形态与任务的定义见本体 · 任务 · 验收。" />
+<meta name="theme-color" content="#05060a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css?v=2026.11.49" />
+</head>
+<body class="is-booting" data-page="companies">
+<script src="assets/shell.js?v=2026.11.49"></script>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="页面目录"><div class="sidebar-inner" id="sidebarInner"></div></aside>
+  <main class="main" id="main">
+        <header class="page-hero">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="index.html">总览</a><span>/</span><b>02 企业图谱</b>
+      </nav>
+      <div class="page-hero-grid">
+        <div class="hero-copy">
+      <h1>企业图谱</h1>
+      <p class="page-lead">按区域与形态筛选。每张卡片回答三件事：它是什么形态、在做什么任务、用什么模型与数据方式；点击整卡可直达官网。形态与任务的定义见 <a class="inline-link" href="capability.html">本体 · 任务 · 验收</a>。</p>
+      <div class="page-meta"><span class="pm"><b data-c="companies">59</b> 家企业</span><span class="pm"><b data-c="regions">6</b> 个区域</span><span class="pm"><b data-c="urls">57</b> 条官网直链</span></div>
+        </div>
+        <aside class="hero-panel" id="pagePanel" aria-label="本页概览"></aside>
+      </div>
+    </header>
+    <div class="page-body">
+      <h2 class="sr-only">企业列表</h2>
+<!-- ======================= 02 企业 ======================= -->
+    <section class="section" id="companies" data-nav="企业图谱">
+      <div class="filterbar reveal" role="group" aria-label="企业筛选">
+        <div class="chips" id="regionChips"></div>
+        <label class="field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <input id="companySearch" type="search" placeholder="筛选企业 / 任务 / 模型…" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="active-filter" id="activeFilter" hidden>
+        <span class="af-label">形态筛选</span>
+        <b id="activeForm">—</b>
+        <span class="af-count" id="activeFormCount"></span>
+        <button type="button" id="clearForm">清除 ×</button>
+      </div>
+
+      <div class="company-grid" id="companyGrid" aria-live="polite"></div>
+      <div class="company-more">
+        <button class="btn btn-ghost btn-sm" id="companyMore" type="button"><span>显示全部</span></button>
+      </div>
+      <p class="empty" id="companyEmpty" hidden>没有匹配的企业，换个关键词试试。</p>
+
+      <div class="callout reveal">
+        <b>口径说明</b>
+        <p>“形态”按本体归类，与融资叙事无关；“模型”为该厂商<em>公开披露</em>的具身模型，部分公司同时使用第三方基座。<strong>点击卡片可新窗口打开企业官网</strong>；标“搜索官网”的是暂未收录公开官网的公司，会跳转到搜索结果。未标注来源的数字请勿直接引用到对外材料。</p>
+      </div>
+    </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+
+<script src="assets/data.js?v=2026.11.49"></script>
+<script src="assets/papers.js?v=2026.11.49"></script>
+<script src="assets/routes.js?v=2026.11.49"></script>
+<script src="assets/app.js?v=2026.11.49"></script>
+</body>
+</html>

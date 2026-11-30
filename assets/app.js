@@ -351,6 +351,13 @@
     </div>`;
   }
 
+  function scrollToHash() {
+    const h = location.hash.slice(1);
+    if (!h) return;
+    const el = document.getElementById(h) || document.getElementById(decodeURIComponent(h));
+    if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 60);
+  }
+
   function renderConcepts() {
     const host = $('#conceptList');
     const C = window.EA_CONCEPTS;
@@ -369,21 +376,79 @@
         <div class="concept-links">
           ${(c.contrast || []).length ? `<span>对照：${c.contrast.map((id) => { const t = C.find((x) => x.id === id); return t ? `<a href="#c-${esc(id)}">${esc(t.name)}</a>` : esc(id); }).join(' · ')}</span>` : ''}
           ${(c.examples || []).length ? `<span>代表：${c.examples.map((e) => `<a href="${esc(e.u)}">${esc(e.t)}</a>`).join(' · ')}</span>` : ''}
-          ${anchored[c.id] ? `<span class="concept-count">${anchored[c.id]} 张吸收卡</span>` : ''}
+          ${anchored[c.id] ? `<a class="concept-count" href="interpretations.html?concept=${esc(c.id)}">${anchored[c.id]} 张吸收卡 →</a>` : ''}
         </div>
       </article>`;
+    const countEl = $('#conceptCount');
     const draw = () => {
       const rows = C.filter((c) => cur === '全部' || c.layer === cur);
       host.innerHTML = rows.map(card).join('');
+      if (countEl) countEl.textContent = `显示 ${rows.length} / ${C.length}`;
+      renderConceptMap(rows);
     };
     const f = $('#conceptFilters');
     if (f) {
       f.innerHTML = ['全部', ...layers].map((l) => `<button class="chip ${l === cur ? 'is-active' : ''}" data-l="${esc(l)}" type="button">${esc(l)}</button>`).join('');
-      f.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; cur = b.dataset.l; f.querySelectorAll('.chip').forEach((x) => x.classList.toggle('is-active', x === b)); draw(); });
+      f.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; cur = b.dataset.l; f.querySelectorAll('.chip').forEach((x) => x.classList.toggle('is-active', x === b)); draw(); host.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
     }
+    const listWrap = $('#conceptList'), mapWrap = $('#conceptMap');
+    const setView = (v) => {
+      if (listWrap) listWrap.style.display = v === 'map' ? 'none' : '';
+      if (mapWrap) { mapWrap.hidden = v !== 'map'; mapWrap.style.display = v === 'map' ? 'block' : 'none'; }
+      document.querySelectorAll('#conceptView .chip').forEach((b) => b.classList.toggle('is-active', b.dataset.v === v));
+    };
+    const viewBar = $('#conceptView');
+    if (viewBar) viewBar.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) setView(b.dataset.v); });
+    setView('list');
     const st = $('#conceptStats');
     if (st) st.innerHTML = [['概念', C.length], ['层级', layers.length], ['吸收卡', Object.keys(A).length]].map(([k, v]) => `<div class="hp-row"><span>${k}</span><b>${v}</b></div>`).join('');
     draw();
+  }
+
+  function renderConceptMap(rows) {
+    const host = $('#conceptMap');
+    if (!host) return;
+    const W = 1040, H = 820, cx = W / 2, cy = H / 2;
+    const colors = ['#22d3ee', '#f472b6', '#a78bfa', '#fbbf24', '#34d399', '#60a5fa'];
+    const layers = [...new Set(rows.map((c) => c.layer))];
+    const pos = {};
+    layers.forEach((layer, i) => {
+      const a = (-90 + i * (360 / layers.length)) * Math.PI / 180;
+      const lx = cx + Math.cos(a) * 165, ly = cy + Math.sin(a) * 165;
+      const list = rows.filter((c) => c.layer === layer);
+      list.forEach((c, j) => {
+        const spread = list.length > 6 ? 1.0 : Math.min(0.66, 0.18 * list.length);
+        const aa = a + (list.length === 1 ? 0 : (j / (list.length - 1) - 0.5) * spread);
+        const r = list.length > 6 ? 300 + (j % 2) * 85 : 330;
+        pos[c.id] = { x: cx + Math.cos(aa) * r, y: cy + Math.sin(aa) * r, layer };
+      });
+      pos['layer:' + layer] = { x: lx, y: ly, layer };
+    });
+    const edges = [];
+    rows.forEach((c) => (c.contrast || []).forEach((id) => {
+      if (pos[c.id] && pos[id] && c.id < id) edges.push([pos[c.id], pos[id]]);
+    }));
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="概念思维导图">`;
+    svg += `<circle cx="${cx}" cy="${cy}" r="52" fill="rgba(34,211,238,.10)" stroke="rgba(34,211,238,.5)"/>`;
+    svg += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#e9edf7" font-size="13">具身智能</text>`;
+    layers.forEach((layer, i) => {
+      const lp = pos['layer:' + layer];
+      svg += `<line x1="${cx}" y1="${cy}" x2="${lp.x}" y2="${lp.y}" stroke="${colors[i % colors.length]}" stroke-opacity=".5"/>`;
+      svg += `<circle cx="${lp.x}" cy="${lp.y}" r="26" fill="rgba(8,12,24,.9)" stroke="${colors[i % colors.length]}"/>`;
+      svg += `<text x="${lp.x}" y="${lp.y + 4}" text-anchor="middle" fill="${colors[i % colors.length]}" font-size="9">${esc(layer.slice(0, 4))}</text>`;
+    });
+    edges.forEach(([a, b]) => {
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      svg += `<path d="M${a.x},${a.y} Q${mx},${my - 40} ${b.x},${b.y}" fill="none" stroke="rgba(167,139,250,.22)" stroke-dasharray="3 4"/>`;
+    });
+    rows.forEach((c) => {
+      const p = pos[c.id]; if (!p) return;
+      const col = colors[layers.indexOf(p.layer) % colors.length];
+      svg += `<g class="map-node"><line x1="${pos['layer:' + p.layer].x}" y1="${pos['layer:' + p.layer].y}" x2="${p.x}" y2="${p.y}" stroke="${col}" stroke-opacity=".25"/>`;
+      svg += `<a href="#c-${esc(c.id)}"><circle cx="${p.x}" cy="${p.y}" r="6" fill="${col}"/><text x="${p.x + 9}" y="${p.y + 3}" fill="#b9c2d4" font-size="10">${esc(c.name)}</text></a></g>`;
+    });
+    svg += `</svg>`;
+    host.innerHTML = svg;
   }
 
   function renderObservations() {
@@ -391,6 +456,9 @@
     const O = window.EA_OBS;
     if (!host || !O) return;
     const isPage = document.body.dataset.page === 'interpretations';
+    const conceptParam = new URLSearchParams(location.search).get('concept');
+    const A = window.EA_ABSORB || {};
+    const absOf = (o) => A[o.url] || Object.entries(A).find(([k]) => o.url && o.url.includes(k))?.[1];
     const filters = $('#obsFilters');
     const layers = [...new Set(O.map(obsGroup))];
     let cur = '全部';
@@ -409,7 +477,8 @@
         <div class="obs-foot"><span>依据：${esc(o.basis || '—')}</span><span>置信：${esc(o.confidence || '—')}</span></div>
       </article>`;
     const draw = () => {
-      const rows = O.filter((o) => cur === '全部' || obsGroup(o) === cur);
+      const rows = O.filter((o) => (cur === '全部' || obsGroup(o) === cur)
+        && (!conceptParam || (absOf(o) && (absOf(o).anchor || []).includes(conceptParam))));
       host.innerHTML = (isPage ? rows : rows.slice(0, 4)).map(card).join('');
     };
     if (isPage && filters) {
@@ -1579,6 +1648,7 @@
     renderFeedInsights();
     renderConcepts();
     renderObservations();
+    scrollToHash();
     if (window.EA_REWRITE_PAPERS) window.EA_REWRITE_PAPERS(document);
     renderPagePanel();
     renderPaperLoc();

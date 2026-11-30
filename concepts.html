@@ -27,8 +27,16 @@
     </header>
     <div class="page-body">
       <section class="section" id="concepts" data-nav="概念库">
-        <div class="chips" id="conceptFilters" role="group" aria-label="按层筛选"></div>
+        <div class="map-toolbar">
+          <div class="chips" id="conceptFilters" role="group" aria-label="按层筛选"></div>
+          <div class="chips" id="conceptView" role="group" aria-label="视图切换">
+            <button class="chip is-active" data-v="list" type="button">列表</button>
+            <button class="chip" data-v="map" type="button">思维导图</button>
+          </div>
+          <span class="concept-count" id="conceptCount"></span>
+        </div>
         <div class="concept-grid" id="conceptList"></div>
+        <div class="concept-map" id="conceptMap" hidden></div>
       </section>
     </div>
     <footer class="footer" id="footer"></footer>

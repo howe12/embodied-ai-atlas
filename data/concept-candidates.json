@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-12-01",
+  "source": "absorb-queue.json（31 条，absorb-result-1/2/3.json 全量处理）",
+  "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
+  "candidates": [
+    {
+      "id": "community-source",
+      "name": "社区内容源",
+      "def": "把小红书、公众号等社区帖子当作行业信号与实操经验来源；与论文体系“互补不互证”，可信度需单独标注。",
+      "from": ["https://zhuyun97.github.io/embodied-ai-learning/vla/papers/xiaohongshu"],
+      "reason": "该条是社区内容导航（账号清单 + 六类帖子），概念表只有技术概念，没有“信息来源分层/信号层”这类锚点。"
+    },
+    {
+      "id": "spatial-reasoning",
+      "name": "空间推理",
+      "def": "让模型不只知道“物体在哪”，还能判断距离、遮挡、拓扑、可达性与可交互区域，并据此决定下一步动作。",
+      "from": ["https://mp.weixin.qq.com/s/yKiOzM1CVQ0UgC3nkiBRXw"],
+      "reason": "该条主张三维视觉从“恢复空间”转向“利用空间”，引 CVPR 2026 的 SandboxVLM / HiSpatial / SpatialStack 等；概念表的 object-centric 讲物体锚点、semantic-navigation 讲语言导航，都不覆盖“几何+语言的空间关系推理”。"
+    },
+    {
+      "id": "agv-navigation",
+      "name": "移动底盘自主导航",
+      "def": "AGV/AMR 从导线、磁条、激光导引到自主定位建图与路径规划的产业演化主线；核心取舍是“够用且稳定”优先于“聪明但脆弱”。",
+      "from": ["https://mp.weixin.qq.com/s/MoRIc83pmSDcZh_9pg3QgA"],
+      "reason": "该条是移动机器人 70 年产业史；概念表只有 semantic-navigation（语言指令导航），缺“底盘导航/AGV 工程史”这一层。"
+    }
+  ],
+  "unmapped": [
+    { "url": "https://mp.weixin.qq.com/s/t0jxn0Aowik7bFX_XVBXYg", "reason": "AI 生成音乐短片的公众报道，与具身主线无关。" },
+    { "url": "https://mp.weixin.qq.com/s/2_cpfTs3VH2HEYFixMSbFQ", "reason": "科技商业快讯合集，仅偶发提及 3D 生成模型，无技术内容。" },
+    { "url": "https://mp.weixin.qq.com/s/eWejtHudm3MjVJxKq93jGQ", "reason": "一级市场投资观点，与具身主线无关。" },
+    { "url": "https://mp.weixin.qq.com/s/3oUvPs_RxbKxuaUM0BElJg", "reason": "通用 Agent 编排/harness 评测，不属具身技术概念域。" },
+    { "url": "https://mp.weixin.qq.com/s/Kq-I5Y8LkJpu56zLfwfkwQ", "reason": "AI 就业市场与培训广告。" },
+    { "url": "https://mp.weixin.qq.com/s/ZuTI8zZBki1u6CLDJkfCBw", "reason": "语音识别产品推广，非具身系统研究。" },
+    { "url": "https://mp.weixin.qq.com/s/NX9MCPL1m4AgufFOH54l6Q", "reason": "云端 Agent 用法指南，不属具身技术概念域。" },
+    { "url": "https://mp.weixin.qq.com/s/4q7PrhtEuqc6GechnV-7AA", "reason": "前端设计工具链，与具身主线无关。" },
+    { "url": "https://mp.weixin.qq.com/s/2EBDZrU7RV4kqq_zplEVSQ", "reason": "数字人直播产业报道，与具身主线无关。" },
+    { "url": "https://dev.to/necoz/why-your-ai-release-notes-hallucinate-the-why-vs-what-problem-in-git-history-5ch0", "reason": "LLM 生成发布说明的可信度问题，与具身主线无关。" },
+    { "url": "https://dev.to/aws-builders/stop-ai-agents-acting-on-bluffs-a-strands-decider-2b-tool-gate-test-5004", "reason": "Agent 工具门控评测，与具身主线无关。" },
+    { "url": "https://dev.to/gde/zero-repeat-regressions-the-golden-metric-the-future-of-agentic-trust-4857", "reason": "软件回归与验证指标，与具身主线无关。" },
+    { "url": "https://progrium.github.io/9ux/", "reason": "9front 桌面环境复刻，与具身主线无关。" }
+  ]
+}

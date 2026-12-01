@@ -206,6 +206,7 @@
     if (scene === 'home' && item.kind === 'scene') { switchScene('upstream'); return; }
     lastRect = el.getBoundingClientRect();
     $('#dTitle').textContent = item.name;
+    if (window.FlowTitle) window.FlowTitle.set(item.name);
     $('#dDesc').textContent = item.desc;
     if (scene === 'home') {
       renderDeck(item); renderRecent(item); $('#hubstrip').hidden = true;
@@ -227,6 +228,7 @@
 
   function closePanel() {
     if (!panelOpen) return;
+    if (window.FlowTitle) window.FlowTitle.stop();
     const vpw = innerWidth, vph = innerHeight;
     const to = lastRect ? `inset(${lastRect.top}px ${Math.max(0, vpw - lastRect.right)}px ${Math.max(0, vph - lastRect.bottom)}px ${lastRect.left}px round 4px)` : 'inset(0 0 100% 0 round 0)';
     const anim = sheet.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)', transform: 'rotate(0deg)' }, { clipPath: to, transform: 'rotate(-2.5deg)' }],

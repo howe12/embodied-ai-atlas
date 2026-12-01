@@ -88,7 +88,7 @@
     const list = item.concepts || [];
     let idx = 0;
     box.innerHTML = `<div class="deck">
-      <div class="deck-top"><span>CONTENT</span><b>${item.en}</b><span id="deckCount">01 / ${String(list.length).padStart(2, '0')}</span></div>
+      <div class="deck-top"><span>CONTENT</span><b>${item.en}</b><a class="deck-overview" href="${item.href}">总览 →</a><span id="deckCount">01 / ${String(list.length).padStart(2, '0')}</span></div>
       <div class="deck-stack" id="deckStack"></div>
       <div class="deck-bottom">
         <button class="deck-arrow" id="deckPrev" type="button" aria-label="上一张">←</button>

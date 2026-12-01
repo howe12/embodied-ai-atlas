@@ -635,3 +635,5 @@ a.p-card{text-decoration:none;color:inherit}
 .library-article .route-links,.library-article .bm-card__chips{flex-wrap:wrap!important;max-width:100%}
 .page-head p{overflow-wrap:anywhere}
 .page-head h1{overflow-wrap:anywhere}
+.deck-overview{font-family:var(--pixel);font-size:7px;letter-spacing:.06em;color:var(--cobalt);text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap}
+.deck-overview:hover{color:var(--ink)}

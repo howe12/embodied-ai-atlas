@@ -55,11 +55,10 @@
   function switchScene(next) {
     scene = next; items = next === 'home' ? DATA.places : DATA.hubs;
     active = -1; robotX = next === 'home' ? 700 : 760; camera = 0;
-    $('#deskKicker').textContent = next === 'home' ? 'EMBODIED ATLAS · 06 PLACES' : 'UPSTREAM KNOWLEDGE · 08 HUBS';
     const tb = document.querySelector('.desk-title');
     tb.innerHTML = next === 'home'
-      ? '<b>EMBODIED</b><span>ATLAS</span><em>6 个场所 · 点击文件夹进入</em>'
-      : '<b>UPSTREAM</b><span>KNOWLEDGE</span><em>8 个上游 hub · 点击卡片展开</em>';
+      ? '<b>EMBODIED</b><span>ATLAS</span>'
+      : '<b>UPSTREAM</b><span>KNOWLEDGE</span>';
     backBtn.hidden = next === 'home';
     renderScene();
     foldersEl.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' });

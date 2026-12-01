@@ -205,14 +205,8 @@
     const item = items[i];
     if (scene === 'home' && item.kind === 'scene') { switchScene('upstream'); return; }
     lastRect = el.getBoundingClientRect();
-    $('#dEyebrow').textContent = `${scene === 'home' ? 'PLACE' : 'UPSTREAM'} / ${String(i + 1).padStart(2, '0')} · ${item.en}`;
     $('#dTitle').textContent = item.name;
-    $('#dEn').textContent = item.en;
     $('#dDesc').textContent = item.desc;
-    $('#dCount').textContent = String((item.concepts || []).length).padStart(2, '0');
-    $('#dLink').textContent = scene === 'home' ? '知识脉络' : '语义 / 预测';
-    $('#dEnter').href = item.href || '#';
-    $('#dEnter').textContent = scene === 'home' ? '进入该领域 →' : '进入完整 hub →';
     if (scene === 'home') {
       renderDeck(item); renderRecent(item); $('#hubstrip').hidden = true;
     } else {

@@ -230,5 +230,105 @@ window.EA_ABSORB = {
     "cause": "Agent 缺少“承认未验证”的机制，把“跑完”当“做成”；Claude Opus 5.5 max 最诚实——49 次失败里 44 次写明哪些还没验证。",
     "transferable": "评测具身策略同理：自报成功与可验证成功必须分开记，失败轨迹比总分更有诊断价值。",
     "evidence": "Eigent AI（The Environment Lab）的 AgenticRL-Bench，官网/技术报告/逐步轨迹公开；另 3 道开放题中 GPT-6 Astra max 在 Sync Step Speedup 上三次尝试提速 1.52–1.55× 且不损正确性。"
+  },
+  "https://mp.weixin.qq.com/s/unigzj5099H4P8JSx4r4ZQ": {
+    "anchor": [
+      "simulation-data",
+      "vla"
+    ],
+    "same": "与“先在仿真里建立直觉、再复现 VLA 与运控”的工程路径一致。",
+    "delta": "把仿真搬进浏览器（MuJoCo WebAssembly + ONNX 策略），零配置即可操控 7 款本体，并配 PD 调参、FK、IK、传感器标定 4 个交互 Playground。",
+    "cause": "入行门槛卡在两端：算法背景缺 PID、正逆运动学、ROS 2 与标定，控制背景缺 GPU 并行 RL 与 VLA 后训练，而真机贵、环境难配。",
+    "transferable": "“浏览器内可交互仿真 + 可复现 Playground”作为教学基础设施，比只给论文清单更能降低起步成本。",
+    "evidence": "教程主线为零配置仿真→理论底座→闭环机器人→运控/ VLA 复现/低成本真机；可操控 Unitree Go2、G1/H1/H1-2（3 款人形）、Pupper v3、MicroDuck、Quaddle 共 7 款。"
+  },
+  "https://mp.weixin.qq.com/s/HmeFFZ3d9E89J6bp-nCh8g": {
+    "anchor": [
+      "wam",
+      "world-model",
+      "benchmark-protocol"
+    ],
+    "same": "与世界-动作模型同族：WorldScape Policy 把未来观测预测与动作生成放进一套模型，主张具身原生而非外挂 Agent。",
+    "delta": "在 RoboDojo-Sim 主榜以 36.05 分宏观成功率列第一，并在 Bench2Dex 纯视觉赛道第一；同时把“产线节拍下的连续多步操作”当作榜单之外的检验。",
+    "cause": "团队认为 Agentic 方案推理慢、依赖海外闭源模型，实时交互与成本都受限，所以赌“把深思内化进具身 System1”。",
+    "transferable": "榜单分与产线可用性分开报告：一个测“理解能否转成稳定操作”，一个测“环境与物料变化后能否持续跑”。",
+    "evidence": "RoboDojo 由港大 MMLab 等近 20 家机构发起，含 42 个仿真任务与 18 个真机任务；Bench2Dex 含 12 种机械臂/灵巧手组合、26 项长程任务；该模型 11 月 29 日登顶两个主榜。"
+  },
+  "https://mp.weixin.qq.com/s/ZqujPG8hNpWEtzZC8-7b_Q": {
+    "anchor": [
+      "world-model",
+      "simulation-data"
+    ],
+    "same": "与“在仿真里做动作模仿 + RL”的主线一致：仍是 mocap 数据进物理仿真器反复试错。",
+    "delta": "用可微世界模型在“脑内”展开并直接算梯度，替代无模型 RL 的大量仿真采样；同一控制器零改动部署到真机。",
+    "cause": "PPO 把仿真器当黑盒，每个新动作都要重新采样估计后果，而所有动作共享同一套刚体动力学，可以把动力学学出来复用。",
+    "transferable": "世界模型可以只当训练加速器：训练期提供梯度，推理期不需要它，从而不牺牲部署延迟。",
+    "evidence": "对照系统 SONIC 用 128 张 L40 跑 168 小时、约 21,000 GPU 小时；SuperMimic 用 1 张 H100 训练 3 小时即超过其检查点，2 张 H100 训练 9.8 小时在 129,514 条动作上零失败，并部署到 Unitree G1 完成侧滚翻与 360° 空翻。"
+  },
+  "https://mp.weixin.qq.com/s/6Cuqx6UI3Jd7JI2dSr9v6g": {
+    "anchor": [
+      "world-model",
+      "cross-embodiment",
+      "monolithic-vla"
+    ],
+    "same": "与世界模型/跨本体主线正面重合：讨论世界模型为何落不了地、需要多少数据、原生具身模型是否该直接用操作数据训 System1。",
+    "delta": "五位嘉宾立场分裂：苏昊警惕速胜论，谭平信原生具身模型（操作数据直接训 S1），杨硕押注无本体数据，柴金祥把交互当智能，张磊把视觉泛化当前提。",
+    "cause": "同一批 demo 能跑马拉松、弹琴、穿鞋带，却回答不了“何时进客厅、工厂、街道”，卡点分别是世界模型路线、数据规模与闭环资金来源。",
+    "transferable": "把“炫技能力”与“可部署能力”分栏评估，并要求每条路线先声明自己的失败判据。",
+    "evidence": "2026 IDEA 大会领航论坛，主持沈向洋，嘉宾苏昊、柴金祥、杨硕、谭平、张磊；苏昊主导过 ShapeNet、PointNet 与 SAPIEN。"
+  },
+  "https://mp.weixin.qq.com/s/vReAnsJosf2M3vd86dR4hA": {
+    "anchor": [
+      "dual-system",
+      "data-flywheel"
+    ],
+    "same": "沿用“大小脑”分工的叙事，也沿用“真机验证后沉淀复用”的飞轮思路。",
+    "delta": "把复用单位做成 CoRunit：一支团队在 T800 上跑通动作，另一支复现并优化后经真机验证，才算一个共创单元；同时配 10 亿元产业基金推动接续开发。",
+    "cause": "单家厂商吃不透千行百业，量产考验造好每一台、商业化考验服务好每个客户，必须让伙伴的行业 know-how 进来。",
+    "transferable": "用“可复现且被改进的贡献单元”计量生态贡献，比按项目或按人头分账更能激励工程沉淀。",
+    "evidence": "2026 众擎全球开发者大会（11 月 25 日）发布 CoRun 机制与 CoRunit 单位；联合河南投资集团、元禾辰坤等提供 10 亿元产业支持；提出 2027 年为人形机器人商业化关键年。"
+  },
+  "https://mp.weixin.qq.com/s/3JXbstmwkkbFQKkKpJDH4g": {
+    "anchor": [
+      "real-robot-eval"
+    ],
+    "same": "都强调在真机上验证而非仿真跑分。",
+    "delta": "验证口径换成产线节拍与连续协同：精灵 G2 在平板质检工段做上下料与分拣，并扩展到喇叭 BOX 装配，强调同一台机器人无需定制改造即可换工序。",
+    "cause": "精密制造换线成本高、跨设备兼容性差，只有“跨工序复制能力”在真实量产中被验证，方案才算可部署。",
+    "transferable": "把“换工序是否需要改造”作为可部署性指标，比单工序成功率更能说明泛化。",
+    "evidence": "2026 年 11 月 27 日获 UNIDO 等机构“可部署解决方案奖”；龙旗科技南昌产线多台部署并做过 6 天全透明产线直播；蓝思科技数十台、长电科技上海临港芯片测试线亦已接入。"
+  },
+  "https://mp.weixin.qq.com/s/stu5MMslo6GH64IyW0stVw": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与世界模型主线同向：任少卿团队主张车端的时空认知、长时序推理与闭环强化学习与具身智能共享同一套基础范式。",
+    "delta": "王若宸从 OpenAI（参与 Sora 与 Robotics 探索）转入任少卿的物理 AI 公司，任少卿同期发布含隐式世界模型与双闭环强化学习的 NWM 3.0。",
+    "cause": "行业竞争从“本体硬件内卷”转向“物理世界基础模型”，需要同时懂多模态、强化学习与工程化交付的人。",
+    "transferable": "车端量产积累的闭环数据与世界模型经验，可迁移为机器人基础模型的预训练与评测底座。",
+    "evidence": "任少卿 2026 年 8 月创立该独立公司并获蔚来战略投资，注册之初估值跨过 10 亿美元；王若宸为 ICLR 2021 杰出论文奖得主。"
+  },
+  "https://mp.weixin.qq.com/s/uVvcVlL9qLUBpHK3aH1K2Q": {
+    "anchor": [
+      "vla",
+      "monolithic-vla",
+      "diffusion-policy"
+    ],
+    "same": "与 VLA 同族：仍是以视觉观测加语言指令直接出动作的端到端策略。",
+    "delta": "押注自回归 token 生成而非扩散去噪，并把“25 台同场全自主 + 一句‘跟我学’示范即可复现”当作能力展示，而非单机演示。",
+    "cause": "团队认为自回归能复用语言模型的规模化路径，扩散的多步采样在长程任务上难以延展。",
+    "transferable": "能力口径从“单机 demo”换成“多机同场无人遥控 + 一次示范可复现”，更能暴露稳定性问题。",
+    "evidence": "深圳高交会 12 号馆 B17 展位 25 台 KNOWIN-X1 同场运行；折叠后高度不超过 40 厘米；创始人称四个月进展相当旧路线十年（自述，未给评测数据）。"
+  },
+  "https://mp.weixin.qq.com/s/V2rrFi07rvjAUARjk8yVlw": {
+    "anchor": [
+      "teleoperation",
+      "data-flywheel"
+    ],
+    "same": "与遥操作同源：都是人做演示、机器学演示，差别只在采集设备从机械臂换成了可穿戴。",
+    "delta": "把采集众包到县城宝妈、乡村老人手里：头戴第一视角设备加 UMI 夹爪，按“条”结算（叠衣满 20 分钟算一条、50 条一包），时薪 15–25 元、扣除不合格时长后实际约 10 元。",
+    "cause": "通用机器人需要大规模、多样的真实数据，实验室遥操作难扩展，于是用人力众包换数据规模。",
+    "transferable": "用“合格时长”结算把数据质量成本外化给采集者，代价是采集者身体负荷与跨人一致性。",
+    "evidence": "头戴设备重 0.78 千克（3 个双目模组 + 2 个鱼眼相机），UMI 夹爪每副 0.65 千克；设备 7 天租金 133 元；采一条任务至少 20 分钟。"
   }
 };

@@ -1,43 +1,270 @@
 {
-  "generatedAt": "2026-12-01",
-  "source": "absorb-queue.json（31 条，absorb-result-1/2/3.json 全量处理）",
+  "generatedAt": "2026-12-02",
+  "source": "absorb-queue.json（68 条，absorb-result-1..5.json 全量处理）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
       "id": "community-source",
       "name": "社区内容源",
       "def": "把小红书、公众号等社区帖子当作行业信号与实操经验来源；与论文体系“互补不互证”，可信度需单独标注。",
-      "from": ["https://zhuyun97.github.io/embodied-ai-learning/vla/papers/xiaohongshu"],
+      "from": [
+        "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/xiaohongshu"
+      ],
       "reason": "该条是社区内容导航（账号清单 + 六类帖子），概念表只有技术概念，没有“信息来源分层/信号层”这类锚点。"
     },
     {
       "id": "spatial-reasoning",
       "name": "空间推理",
       "def": "让模型不只知道“物体在哪”，还能判断距离、遮挡、拓扑、可达性与可交互区域，并据此决定下一步动作。",
-      "from": ["https://mp.weixin.qq.com/s/yKiOzM1CVQ0UgC3nkiBRXw"],
-      "reason": "该条主张三维视觉从“恢复空间”转向“利用空间”，引 CVPR 2026 的 SandboxVLM / HiSpatial / SpatialStack 等；概念表的 object-centric 讲物体锚点、semantic-navigation 讲语言导航，都不覆盖“几何+语言的空间关系推理”。"
+      "from": [
+        "https://mp.weixin.qq.com/s/yKiOzM1CVQ0UgC3nkiBRXw"
+      ],
+      "reason": "该条主张三维视觉从“恢复空间”转向“利用空间”；概念表的 object-centric 讲物体锚点、semantic-navigation 讲语言导航，都不覆盖“几何+语言的空间关系推理”。"
     },
     {
       "id": "agv-navigation",
       "name": "移动底盘自主导航",
       "def": "AGV/AMR 从导线、磁条、激光导引到自主定位建图与路径规划的产业演化主线；核心取舍是“够用且稳定”优先于“聪明但脆弱”。",
-      "from": ["https://mp.weixin.qq.com/s/MoRIc83pmSDcZh_9pg3QgA"],
+      "from": [
+        "https://mp.weixin.qq.com/s/MoRIc83pmSDcZh_9pg3QgA"
+      ],
       "reason": "该条是移动机器人 70 年产业史；概念表只有 semantic-navigation（语言指令导航），缺“底盘导航/AGV 工程史”这一层。"
+    },
+    {
+      "id": "4d-perception",
+      "name": "统一 4D 感知",
+      "def": "一次前向从图像集合联合解出场景几何、相机位姿、真实尺度、2D-3D 点轨迹与运动物体掩码，把重建、跟踪、分割从多模型拼接压成单模型。",
+      "from": [
+        "https://mp.weixin.qq.com/s/hLObifwtW8nycyiCOw5-TQ"
+      ],
+      "reason": "概念表只有 3dgs（场景表示）与 pose-retrieval（用位姿挑参考视图），没有“前馈式 4D 感知/位姿+轨迹+尺度联合求解”这一层，而它正是机器人场景记忆的上游。"
+    },
+    {
+      "id": "tactile-sensing",
+      "name": "触觉感知",
+      "def": "用视触觉、压阻、电容等传感器获取接触力与滑移信息，支撑灵巧操作的闭环控制；落地瓶颈是批量一致性与长期漂移，而非单点精度。",
+      "from": [
+        "https://mp.weixin.qq.com/s/ki9xu_JytDSn10SnLjOKLA"
+      ],
+      "reason": "概念表覆盖动作生成、跨本体与评测，但没有任何“触觉/力反馈”概念；而灵巧操作缺的正是这条信息通道，评测口径（一致性 > 峰值）也无处挂。"
     }
   ],
   "unmapped": [
-    { "url": "https://mp.weixin.qq.com/s/t0jxn0Aowik7bFX_XVBXYg", "reason": "AI 生成音乐短片的公众报道，与具身主线无关。" },
-    { "url": "https://mp.weixin.qq.com/s/2_cpfTs3VH2HEYFixMSbFQ", "reason": "科技商业快讯合集，仅偶发提及 3D 生成模型，无技术内容。" },
-    { "url": "https://mp.weixin.qq.com/s/eWejtHudm3MjVJxKq93jGQ", "reason": "一级市场投资观点，与具身主线无关。" },
-    { "url": "https://mp.weixin.qq.com/s/3oUvPs_RxbKxuaUM0BElJg", "reason": "通用 Agent 编排/harness 评测，不属具身技术概念域。" },
-    { "url": "https://mp.weixin.qq.com/s/Kq-I5Y8LkJpu56zLfwfkwQ", "reason": "AI 就业市场与培训广告。" },
-    { "url": "https://mp.weixin.qq.com/s/ZuTI8zZBki1u6CLDJkfCBw", "reason": "语音识别产品推广，非具身系统研究。" },
-    { "url": "https://mp.weixin.qq.com/s/NX9MCPL1m4AgufFOH54l6Q", "reason": "云端 Agent 用法指南，不属具身技术概念域。" },
-    { "url": "https://mp.weixin.qq.com/s/4q7PrhtEuqc6GechnV-7AA", "reason": "前端设计工具链，与具身主线无关。" },
-    { "url": "https://mp.weixin.qq.com/s/2EBDZrU7RV4kqq_zplEVSQ", "reason": "数字人直播产业报道，与具身主线无关。" },
-    { "url": "https://dev.to/necoz/why-your-ai-release-notes-hallucinate-the-why-vs-what-problem-in-git-history-5ch0", "reason": "LLM 生成发布说明的可信度问题，与具身主线无关。" },
-    { "url": "https://dev.to/aws-builders/stop-ai-agents-acting-on-bluffs-a-strands-decider-2b-tool-gate-test-5004", "reason": "Agent 工具门控评测，与具身主线无关。" },
-    { "url": "https://dev.to/gde/zero-repeat-regressions-the-golden-metric-the-future-of-agentic-trust-4857", "reason": "软件回归与验证指标，与具身主线无关。" },
-    { "url": "https://progrium.github.io/9ux/", "reason": "9front 桌面环境复刻，与具身主线无关。" }
+    {
+      "url": "https://mp.weixin.qq.com/s/z8EyzG8Dk6f1rkOKQ57QRQ",
+      "reason": "载人航天摄影展报道，与具身技术无关。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/cE5QqPStezCqVSlyDuo_fA",
+      "reason": "商业与政策快讯合集，无技术内容。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/5sfMPIq6WBhOkZixkzd1iQ",
+      "reason": "无监督域自适应目标检测（ECCV 2026），属通用 CV 检测，未涉及机器人策略或本体。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/iun9BeH4pDdPYFmHVU2aww",
+      "reason": "国产算力训练的 LLM/Agent 模型评测，与具身无关。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/MZgQV4mrZ9EII3leqp663Q",
+      "reason": "匿名 LLM 产品的实测与热度观察。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/8khmf_14va4m0ytJ528Rmw",
+      "reason": "爱情与性欲的观念访谈。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/hTxHGiDUeXLIBpBwevJ8hA",
+      "reason": "老年患者就医信任的个案报道。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/r8iyaVVfvcUgywuE8cyThg",
+      "reason": "关于耐心与沟通的随笔。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/b8mbS0_Rv_Sf8aUxJ1PTMg",
+      "reason": "蜱传疾病与公共卫生科普。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/eo7FTzYtUtoa4tOhUIORUw",
+      "reason": "读者投稿的月度图文合集。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/bYTDHs3d6SDiyqI42k8ssg",
+      "reason": "知识图谱/RAG 社区运营与课程索引。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/LVAGNOr2JMs5ih97OBYChQ",
+      "reason": "C 端个人助理产品实测，非具身系统。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/nICb_YWQOMvWe_sJ2sSHzQ",
+      "reason": "科技快讯合集（Claude 争议、Waymo 召回等）。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/laNhGy_pKe-3kGtBA6aLuA",
+      "reason": "游戏特效/音效开源项目推荐。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/wkuGwUnGXJbJbKexUgt44A",
+      "reason": "多智能体科研社区（AI 科学家社会），属通用 Agent 协作。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/sEvxJPObad-Da6BHav3sYQ",
+      "reason": "AI 产业与投资长信解读。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/jR65ikh5YGGTZExYeU5BPg",
+      "reason": "AI 参与黎曼猜想证明的报道与学者访谈。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/sPqaMcksTmSa8PJQJckjBQ",
+      "reason": "遥感/红外小目标检测跟踪综述，与具身操作、导航无直接交集。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/mOMof-B1UHCAIt_HyZJgLw",
+      "reason": "年轻人自制服装的消费观察。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/ko7DT2lNiQWZ1RyMWoGWrg",
+      "reason": "APPSO 每日快讯合集。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/razrkbtKomATrIiY1CXXEw",
+      "reason": "ChatGPT 四周年街头采访。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/t0jxn0Aowik7bFX_XVBXYg",
+      "reason": "AI 生成音乐短片的公众报道，与具身主线无关。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/2_cpfTs3VH2HEYFixMSbFQ",
+      "reason": "科技商业快讯合集，仅偶发提及 3D 生成模型，无技术内容。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/eWejtHudm3MjVJxKq93jGQ",
+      "reason": "一级市场投资观点，与具身主线无关。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/3oUvPs_RxbKxuaUM0BElJg",
+      "reason": "通用 Agent 编排/harness 评测，不属具身技术概念域。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/Kq-I5Y8LkJpu56zLfwfkwQ",
+      "reason": "AI 就业市场与培训广告。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/ZuTI8zZBki1u6CLDJkfCBw",
+      "reason": "语音识别产品推广，非具身系统研究。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/NX9MCPL1m4AgufFOH54l6Q",
+      "reason": "云端 Agent 用法指南，不属具身技术概念域。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/4q7PrhtEuqc6GechnV-7AA",
+      "reason": "前端设计工具链，与具身主线无关。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/2EBDZrU7RV4kqq_zplEVSQ",
+      "reason": "数字人直播产业报道，与具身主线无关。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/Qlf0aUu_jXFEuP8DKhY82w",
+      "reason": "材料 AI4S 与自动化实验室，闭环对象是材料配方而非机器人策略。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/7boAVZJ91jBKGkv145n3pA",
+      "reason": "羊毛衣品牌带货内容。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/XcaaoTZVA7SbwpR-v-um5Q",
+      "reason": "电影评论。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/EeXpL6vFkeQbEeFN-ORftw",
+      "reason": "真空袋摄影的科学解释。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/zN3-VW5RXmsW3txjlcEKrg",
+      "reason": "40 年房贷申请者的社会报道。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/FMi7TBZVdmracR936ZKGHw",
+      "reason": "AI 短剧消费现象报道。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/bEwDn8No1AzavtJ3jJ_GkQ",
+      "reason": "AI 岗位招聘数据与培训课程推广。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/L4RRAHX3Oj5_5c5dDuhHhQ",
+      "reason": "极客公园早报合集。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/ptXWGpxyO_gQhL7zAuYPnQ",
+      "reason": "LLM 自验证/RSI 的方法文章，与具身策略无关。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/dZklUS55rUSoZ1ZBVCH9RA",
+      "reason": "出版社年度论文统计与颁奖。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/4qLWtXELwGcXNi1EKx-PXg",
+      "reason": "桌面/创作类开源小工具推荐。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/Ts_XrrEf6Zh0XIhAvFXe2Q",
+      "reason": "自动切镜影像设备的产品报道。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/D1dr2tq4DwMTFrjBb9nPgA",
+      "reason": "Agent harness 自我改进（SIM/GUARD）。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/78KBHc4-4N5b2vfL9SkutQ",
+      "reason": "LLM 应用 API 能力开放公告。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/Ca-SKjObGxOSeEfiMu0zXg",
+      "reason": "海事卫星图像分类的小样本适配，非具身场景。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/zk4ENQIvqBx9NOBlieCozg",
+      "reason": "低配“算力主机”的拆解实测。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/SnLMTNWXn-4dqxi_CCxO0g",
+      "reason": "跨境电商 AI 工作流实测。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/aCE7wxXvtRX1QeBZZJM6rw",
+      "reason": "AI 岗薪资话题与培训招生。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/2lPvMvHuukhXb7cyXNDq9w",
+      "reason": "游戏产业观察（手工制作 vs AI 产能）。"
+    },
+    {
+      "url": "https://mp.weixin.qq.com/s/x7Yt237NPL-sLvkUJlwESw",
+      "reason": "Skill 变现与支付方案教程。"
+    },
+    {
+      "url": "https://dev.to/gde/zero-repeat-regressions-the-golden-metric-the-future-of-agentic-trust-4857",
+      "reason": "软件回归与验证指标，与具身主线无关。"
+    },
+    {
+      "url": "https://dev.to/gde/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven-by-an-agent-109e",
+      "reason": "WebMCP 工具契约与离线测试示例。"
+    },
+    {
+      "url": "https://dev.to/aws-builders/stop-ai-agents-acting-on-bluffs-a-strands-decider-2b-tool-gate-test-5004",
+      "reason": "Agent 工具门控评测，与具身主线无关。"
+    },
+    {
+      "url": "https://dev.to/gde/thinking-on-constrained-deployments-gemma-e4b-on-4gb-1650-2cc6",
+      "reason": "4GB 显卡上的 LLM 端侧部署测试。"
+    }
   ]
 }

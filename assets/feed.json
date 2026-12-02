@@ -1,128 +1,13 @@
 {
-  "updatedAt": "2026-12-01",
-  "count": 266,
-  "errors": [],
+  "updatedAt": "2026-12-02",
+  "count": 251,
+  "errors": [
+    {
+      "id": "arxiv-ro",
+      "err": "HTTP 403"
+    }
+  ],
   "items": [
-    {
-      "title": "Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments",
-      "url": "http://arxiv.org/abs/2611.37955v1",
-      "date": "2026-11-27",
-      "summary": "A robot in a household faces heterogeneous uncertainty: unknown object locations, unstated arrangement preferences, and a housemate who might move things by unclear habits. Such settings require planning that is grounded",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
-    {
-      "title": "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
-      "url": "http://arxiv.org/abs/2611.37948v1",
-      "date": "2026-11-27",
-      "summary": "Since the emergence of vision-language-action (VLA) models, research in generalist robot manipulation has increasingly focused on more complex models, incorporating diverse priors and broader modeling frameworks. While t",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
-    {
-      "title": "COMPASS: Bridging Agentic Reasoning and Dexterous Policies via Compiled Task Fields",
-      "url": "http://arxiv.org/abs/2611.37941v1",
-      "date": "2026-11-27",
-      "summary": "Everyday manipulation requires both reasoning and dexterity. A robot must interpret vague instructions, distinguish targets from similar distractors, keep track of progress, and plan spatial arrangements, while also perf",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
-    {
-      "title": "Sharing the Spotlight: Evaluating Robot Shadow Art in a Shared Human-Robot Environment",
-      "url": "http://arxiv.org/abs/2611.37915v1",
-      "date": "2026-11-27",
-      "summary": "Robot performance is often evaluated by task success in a fixed environment, even when robots must adapt their behavior around people. We present UMBRA, a multi-robot shadow-art system that uses staged, image-space-decom",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
-    {
-      "title": "Pisco Sour: Blending Distillation and Demonstrations for End-to-End Driving",
-      "url": "http://arxiv.org/abs/2611.37909v1",
-      "date": "2026-11-27",
-      "summary": "End-to-end driving policies that imitate human driving logs are limited by the state coverage of the recordings, which makes these models prone to compounding errors in closed-loop deployment. Addressing this via closed-",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
-    {
-      "title": "Localization Is Sufficient for GPS-Denied Aerial Navigation",
-      "url": "http://arxiv.org/abs/2611.37888v1",
-      "date": "2026-11-27",
-      "summary": "Zero-shot visual place recognition against georeferenced aerial imagery supports accurate GPS-denied UAV position estimation without task-specific training, but existing results rely on prescribed flight paths, inertial ",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
-    {
-      "title": "Argus: From Rasterized-Camera Self-Play to Real-Camera Driving",
-      "url": "http://arxiv.org/abs/2611.37876v1",
-      "date": "2026-11-27",
-      "summary": "Self-play reinforcement learning (RL) in simulation lets driving scale with compute rather than with logged human data, but learning from scratch takes billions of steps, so observations must be cheap to render. Rasteriz",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
-    {
-      "title": "Parvulus: A 10M-Scale World Action Model for Robot Manipulation",
-      "url": "http://arxiv.org/abs/2611.37870v1",
-      "date": "2026-11-27",
-      "summary": "Vision-based robot manipulation increasingly relies on multi-billion parameter models. However, standard imitation learning uses capacity inefficiently. In this work, we show that latent physical grounding improves polic",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
-    {
-      "title": "ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision",
-      "url": "http://arxiv.org/abs/2611.37854v1",
-      "date": "2026-11-27",
-      "summary": "Vision-language-action and world-action models have advanced robotic manipulation by learning from large-scale demonstrations. Yet extending this recipe to humanoids is challenging: whole-body demonstrations are scarce, ",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
-    {
-      "title": "DPMPC: Learning Diffusion Priors for Model Predictive Control",
-      "url": "http://arxiv.org/abs/2611.37845v1",
-      "date": "2026-11-27",
-      "summary": "Model predictive control (MPC) has achieved notable success in continuous control. MPC often uses a policy prior to propose candidate trajectories and to learn the value function. When the prior differs from the executed",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
-    {
-      "title": "Safe Physical Human-Robot Rolling Technique on Realistic Human Models using Reinforcement Learning",
-      "url": "http://arxiv.org/abs/2611.37831v1",
-      "date": "2026-11-27",
-      "summary": "Rolling and maneuvering patients is a critical task required in healthcare and in field medicine. While robots have demonstrated an ability to roll human-shaped objects, there has not yet been a work to define safe polic",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
-    {
-      "title": "Metric-VLA: Closing the Loop Between 3D Object Pose and Action",
-      "url": "http://arxiv.org/abs/2611.37830v1",
-      "date": "2026-11-27",
-      "summary": "Vision-language-action (VLA) policies learn diverse manipulation skills from large-scale, task-oriented datasets, yet often struggle with metric instructions such as \"move the bottle 10 cm to the right\". Following these ",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
-    {
-      "title": "Beyond Decoupled Control: Rethinking Whole-Body Navigation for Humanoid Robots",
-      "url": "http://arxiv.org/abs/2611.37799v1",
-      "date": "2026-11-27",
-      "summary": "Humanoid robots hold promise for general-purpose embodied intelligence, yet their navigation systems largely inherit decoupled paradigms from wheeled and quadrupedal platforms. While such modular designs enable scalable ",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
-    {
-      "title": "Propeller Damage Detection: Adapting Models to Diverse UAV Sizes",
-      "url": "http://arxiv.org/abs/2611.37770v1",
-      "date": "2026-11-27",
-      "summary": "This study introduces a methodology to train a model for detecting propeller damage in unmanned aerial vehicles (UAVs), and demonstrates how this model can be modified for use in various UAV sizes through a novel domain ",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
-    {
-      "title": "Exploration of Infinite Triangular and Hexagonal Grids by Synchronous Robots without Chirality",
-      "url": "http://arxiv.org/abs/2611.37760v1",
-      "date": "2026-11-27",
-      "summary": "We study exploration of infinite triangular and hexagonal grids by a swarm of anonymous robots equipped with a light that can take one of finitely many colors. The robots operate synchronously and execute a shared moveme",
-      "source": "arXiv cs.RO",
-      "channel": "论文"
-    },
     {
       "title": "小红书具身内容精选",
       "url": "https://zhuyun97.github.io/embodied-ai-learning/vla/papers/xiaohongshu",
@@ -220,162 +105,162 @@
       "channel": "社区"
     },
     {
-      "title": "Verifying Visual Claims Step by Step for On-Policy Distillation",
-      "url": "https://huggingface.co/papers/2611.35321",
+      "title": "Scaling Mixture-of-Experts Image Generators with Better Representations",
+      "url": "https://huggingface.co/papers/2611.41781",
+      "date": "2026-11-29",
+      "summary": "Grounding sparse mixture-of-experts visual generators in pretrained visual representations overcomes a sparsity ceiling, improving image generation quality and efficiency.",
+      "source": "HuggingFace Daily",
+      "channel": "模型"
+    },
+    {
+      "title": "PersonaFactory: Stylistic User Prompt Augmentation with Synthetic Persona Bank",
+      "url": "https://huggingface.co/papers/2611.34785",
       "date": "2026-11-24",
-      "summary": "Visual Verification for On-Policy Distillation verifies each visual claim in a teacher’s reasoning and uses contrastive pairs to train a student policy, reducing propagated visual ",
+      "summary": "Large language models increasingly replace real people in the AI development pipeline, as they are used to generate training dialogues at scale and to drive alignment and evaluatio",
       "source": "HuggingFace Daily",
       "channel": "模型"
     },
     {
-      "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
-      "url": "https://huggingface.co/papers/2611.37957",
-      "date": "2026-11-26",
-      "summary": "As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services. These requests are often incomplete or constrained, requiri",
-      "source": "HuggingFace Daily",
-      "channel": "模型"
-    },
-    {
-      "title": "Non-Expanding Gated Continued Fraction Architecture for Feedforward Layers in Language Models",
-      "url": "https://huggingface.co/papers/2611.26835",
-      "date": "2026-11-22",
-      "summary": "A gated continued fraction channel-mixing component and a logarithmic/exponential implementation of division improve language model performance, throughput, and training stability ",
-      "source": "HuggingFace Daily",
-      "channel": "模型"
-    },
-    {
-      "title": "FlowSurf4D: Dynamic Surface Reconstruction with Dense Correspondences from Multi-View Video",
-      "url": "https://huggingface.co/papers/2611.37461",
-      "date": "2026-11-26",
-      "summary": "FlowSurf4D reconstructs deforming surfaces from multi-view video by jointly optimizing a canonical signed distance field, deformation fields, and bidirectional 3D flow fields in a ",
-      "source": "HuggingFace Daily",
-      "channel": "模型"
-    },
-    {
-      "title": "Streaming Tax: Can Streaming VLMs Replace Their Offline Parents?",
-      "url": "https://huggingface.co/papers/2611.33474",
+      "title": "Beyond Random Starts: Amortized Initialization for Adversarial Attacks on Vision-Language Models",
+      "url": "https://huggingface.co/papers/2611.33414",
       "date": "2026-11-23",
-      "summary": "Streaming vision-language models are systematically evaluated on offline tasks, revealing gaps in trustworthiness and generalization that motivate a training-free plugin, Stream++,",
+      "summary": "SPARK, a lightweight looped perturbation generator conditioned on source and target images, produces adversarial perturbations that serve as effective warm starts for gradient-base",
       "source": "HuggingFace Daily",
       "channel": "模型"
     },
     {
-      "title": "TOUMAII: A 4.5M-Pair Tool-Calling Preference Dataset and Its Source-Agnostic Generator",
-      "url": "https://huggingface.co/papers/2611.26722",
-      "date": "2026-11-18",
-      "summary": "To autonomously execute multi-step tasks, enterprise agents must reliably interact with tools, call APIs, or query databases, making tool-calling a fundamental capability of AI mod",
+      "title": "RevGuard: Transactional, Version-Bound Contracts for LLM Document Editing",
+      "url": "https://huggingface.co/papers/2611.40161",
+      "date": "2026-11-28",
+      "summary": "RevGuard, a transactional layer for large language model agents, prevents injected faults in localized LaTeX edits but leaves semantic correctness and task-utility benefits unprove",
       "source": "HuggingFace Daily",
       "channel": "模型"
     },
     {
-      "title": "ArtReveal: Articulated Object Generation with Progressive Updates to Newly Revealed Structure",
-      "url": "https://huggingface.co/papers/2611.36394",
-      "date": "2026-11-25",
-      "summary": "ArtReveal is a feed-forward model that generates and progressively refines articulated 3D assets from limited visual evidence, with new benchmarks for evaluation.",
-      "source": "HuggingFace Daily",
-      "channel": "模型"
-    },
-    {
-      "title": "CoSMo: A Compact Spectral Space of Body Motion in Video",
-      "url": "https://huggingface.co/papers/2611.33296",
+      "title": "Searching Ultra-Long Videos with Decision Models",
+      "url": "https://huggingface.co/papers/2611.33368",
       "date": "2026-11-23",
-      "summary": "We introduce CoSMo, a compact spectral space of body motion in video, in which each motion is a single code that can be compared and edited without training, transferred to a new s",
+      "summary": "DeLoVi leverages pretrained decision models to score query-relevant video captions for ultra-long video understanding, and its evolved variant reduces retrieval cost while preservi",
       "source": "HuggingFace Daily",
       "channel": "模型"
     },
     {
-      "title": "Platonic Representations under Lossy Observations: Reliability-Corrected Estimation of Cross-Modal Alignment",
-      "url": "https://huggingface.co/papers/2611.37526",
-      "date": "2026-11-26",
-      "summary": "Measuring cross-modal representational alignment from a single caption underestimates true alignment because observation noise varies across models, and a reliability-corrected rep",
+      "title": "SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation",
+      "url": "https://huggingface.co/papers/2611.41420",
+      "date": "2026-11-29",
+      "summary": "Suffix-Compatibility Estimation provides local rewards for summaries in compaction-integrated agentic reinforcement learning by comparing action likelihoods under original and comp",
       "source": "HuggingFace Daily",
       "channel": "模型"
     },
     {
-      "title": "A Mutual Information Perspective on Combining Sample-Wise and Feature-Wise Contrastive Learning",
-      "url": "https://huggingface.co/papers/2611.37018",
-      "date": "2026-11-26",
-      "summary": "A combined sample-wise and feature-wise contrastive learning objective, guided by mutual information analysis and feature standardization, improves image representation learning an",
-      "source": "HuggingFace Daily",
-      "channel": "模型"
-    },
-    {
-      "title": "Learning to Persist in Visual Search",
-      "url": "https://huggingface.co/papers/2611.36436",
+      "title": "Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs",
+      "url": "https://huggingface.co/papers/2611.35456",
       "date": "2026-11-25",
-      "summary": "A reinforcement learning method that encourages vision-language models to continue exploring after failed attempts improves accuracy on challenging visual search tasks by learning ",
+      "summary": "A training-free adaptive-fidelity memory stores visual tokens as nested bitstreams and jointly allocates storage across frames, tokens, and precision, allowing streaming vision-lan",
       "source": "HuggingFace Daily",
       "channel": "模型"
     },
     {
-      "title": "FantasyEvo: Self-Evolving Harnesses for Physically Faithful Video Generation",
-      "url": "https://huggingface.co/papers/2611.37090",
-      "date": "2026-11-26",
-      "summary": "FantasyEvo learns a model-specific prompt communication policy through iterative self-improvement to improve the physical plausibility of video diffusion model outputs without test",
+      "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
+      "url": "https://huggingface.co/papers/2611.41862",
+      "date": "2026-11-29",
+      "summary": "Train-inference mismatch is a well-known problem that degrades reinforcement learning with verifiable rewards (RLVR) performance. This problem is currently framed as training the t",
       "source": "HuggingFace Daily",
       "channel": "模型"
     },
     {
-      "title": "Iris Content Guard: Conversation Review at Scale",
-      "url": "https://huggingface.co/papers/2611.36611",
-      "date": "2026-11-25",
-      "summary": "An open-weight safety classifier scores user requests and assistant responses across 14 harm categories in a single forward pass, using a pruned mixture-of-experts model fine-tuned",
+      "title": "Tracing the Scientific Discovery Capacity of LLMs to Their Training Data",
+      "url": "https://huggingface.co/papers/2611.03617",
+      "date": "2026-11-19",
+      "summary": "Monofact rate in training data is identified as a key factor governing scientific discovery capacity in large language models.",
       "source": "HuggingFace Daily",
       "channel": "模型"
     },
     {
-      "title": "Monitoring Activations for Real-Time Detection of Cyber Misuse",
-      "url": "https://huggingface.co/papers/2611.37857",
-      "date": "2026-11-26",
-      "summary": "A large language model (LLM) that helps a defender secure a system can also assist a user attempting to compromise it. To prevent harmful misuse of LLMs, monitors can be used to re",
+      "title": "Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model",
+      "url": "https://huggingface.co/papers/2611.41771",
+      "date": "2026-11-29",
+      "summary": "Terrain-grounded imagination enables faster reinforcement learning for legged locomotion by learning only robot responses to pre-generated terrain and computing rewards, terminatio",
       "source": "HuggingFace Daily",
       "channel": "模型"
     },
     {
-      "title": "VideoNPC: Agentic Navigation with Multimodal Memory and Predictive Control for Long-Video Understanding",
-      "url": "https://huggingface.co/papers/2611.35465",
-      "date": "2026-11-25",
-      "summary": "VideoNPC combines a multimodal navigational memory with model predictive retrieval control to improve long-video question answering through uncertainty-aware receding-horizon plann",
-      "source": "HuggingFace Daily",
-      "channel": "模型"
-    },
-    {
-      "title": "Effects of Structural Reward Shaping on Biophysical Properties in RL-Trained Plasmid Generators",
-      "url": "https://huggingface.co/papers/2611.36185",
-      "date": "2026-11-25",
-      "summary": "Reinforcement learning post-training with GRPO and a biologically motivated reward yields much higher quality-control pass rates and closer distributional realism for PlasmidGPT-ge",
-      "source": "HuggingFace Daily",
-      "channel": "模型"
-    },
-    {
-      "title": "AliceAI-Foundation-80B-A3B-Base",
-      "url": "https://huggingface.co/papers/2611.34529",
+      "title": "NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature",
+      "url": "https://huggingface.co/papers/2611.38050",
       "date": "2026-11-24",
-      "summary": "An 80B-parameter mixture-of-experts language model with about 3B active parameters per token, trained on 17.5T tokens and specialized stages, achieves strong zero-shot reasoning an",
+      "summary": "Coding agents have progressed from writing single functions to resolving issues in real repositories and, most recently, to building entire repositories from natural-language requi",
       "source": "HuggingFace Daily",
       "channel": "模型"
     },
     {
-      "title": "HABI-12K: A Synthetic Indoor World Dataset",
-      "url": "https://huggingface.co/papers/2611.37118",
+      "title": "Will It Render? Learned Attention Steering for Object Presence in Text-to-Video",
+      "url": "https://huggingface.co/papers/2611.40949",
+      "date": "2026-11-29",
+      "summary": "AttnSteer learns to predict object rendering from intermediate cross-attention and uses differentiable objectives to steer text-to-video diffusion latents, improving object presenc",
+      "source": "HuggingFace Daily",
+      "channel": "模型"
+    },
+    {
+      "title": "SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches",
+      "url": "https://huggingface.co/papers/2611.35534",
+      "date": "2026-11-25",
+      "summary": "Recent speculative-decoding drafters such as EAGLE-3 and DFlash learn from the hidden states of the target model. Offline training computes and caches these hidden states once, and",
+      "source": "HuggingFace Daily",
+      "channel": "模型"
+    },
+    {
+      "title": "Universal Procedural Boundary Decision Map: Constant-Storage Real-Time Edge Triage Across Heterogeneous Domains",
+      "url": "https://huggingface.co/papers/2609.25498",
+      "date": "2026-11-28",
+      "summary": "The framework uses Mandelbrot-based coordinate synthesis and reflex-inspired filtering to deliver rapid, low-memory decision outputs without neural weights.",
+      "source": "HuggingFace Daily",
+      "channel": "模型"
+    },
+    {
+      "title": "Orbital Error Dynamics: Self-Organized Boundary Surfing, Heavy-Tailed Stochastic Escape, and Adaptive Gradient Gating in Zero-Storage Procedural Neural Synthesis",
+      "url": "https://huggingface.co/papers/2609.30115",
+      "date": "2026-11-28",
+      "summary": "Procedural parameter generation via complex dynamical maps and biomimetic jump operators achieves competitive classification accuracy with minimal memory footprint and no test-time",
+      "source": "HuggingFace Daily",
+      "channel": "模型"
+    },
+    {
+      "title": "MoTA: Moment-Tilted Attention for Looped Transformers",
+      "url": "https://huggingface.co/papers/2611.39477",
+      "date": "2026-11-28",
+      "summary": "Looped Transformers increase the computational depth of language models by repeatedly applying shared layers. However, standard looped Transformers rely on hidden-state updates to ",
+      "source": "HuggingFace Daily",
+      "channel": "模型"
+    },
+    {
+      "title": "Eureka: Lean Proofs as a Public Research Service",
+      "url": "https://huggingface.co/papers/2611.41292",
+      "date": "2026-11-29",
+      "summary": "Eureka is a public service that completes proofs in Lean. It runs an open-weight model, DeepSeek-V4.1-Flash, with no task-specific training, on research computing at the Texas Adva",
+      "source": "HuggingFace Daily",
+      "channel": "模型"
+    },
+    {
+      "title": "RELAY: Readout-Driven Early Stopping and Visual Relay for Multimodal Multi-Agent Reasoning",
+      "url": "https://huggingface.co/papers/2611.37149",
       "date": "2026-11-26",
-      "summary": "A large-scale synthetic dataset of 12,081 indoor scenes and 2.16 million path-traced panoramas supports scene-level 3D learning and benchmarking of geometry, camera estimation, dep",
+      "summary": "RELAY, a training-free early-stopping framework for multimodal multi-agent reasoning, uses confidence-based readout to stop easy questions early and resets context with cropped vis",
       "source": "HuggingFace Daily",
       "channel": "模型"
     },
     {
-      "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
-      "url": "https://huggingface.co/papers/2611.37942",
+      "title": "PRFT: Prefix Rejection Fine-Tuning for Multimodal Reasoning Distillation",
+      "url": "https://huggingface.co/papers/2611.37223",
       "date": "2026-11-26",
-      "summary": "PocketRL reduces the memory and cost of reinforcement learning with verifiable rewards for large language models by projecting gradients and optimizer states onto activation-fitted",
+      "summary": "A prefix-supervised fine-tuning method improves vision-language model reasoning on complex figures by rewarding correct early deductions and removing repetitive reasoning tails, yi",
       "source": "HuggingFace Daily",
       "channel": "模型"
     },
     {
-      "title": "One Representation to Rule Them All -- Open-Vocabulary Change Detection from Text or Visual Examples",
-      "url": "https://huggingface.co/papers/2611.34430",
-      "date": "2026-11-24",
-      "summary": "OVTSID3 is a training-free framework that unifies region grouping, concept identification, and temporal comparison in DINOv3’s representation space to enable open-vocabulary change",
+      "title": "Mixture of Looped Modalities",
+      "url": "https://huggingface.co/papers/2611.41582",
+      "date": "2026-11-29",
+      "summary": "MoLo is a generative transformer that decouples modality depths by allowing each modality to reuse its own weights at independently chosen loop counts, enabling flexible text-to-im",
       "source": "HuggingFace Daily",
       "channel": "模型"
     },
@@ -478,7 +363,7 @@
     {
       "title": "“飞天寰宇梦 携手亚太情”新时代载人航天主题摄影展在广州开幕",
       "url": "https://mp.weixin.qq.com/s/z8EyzG8Dk6f1rkOKQ57QRQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "环球人物",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -486,7 +371,7 @@
     {
       "title": "8点1氪：央行新规取消贷款罚息利率上下限；SK海力士人均全年奖金或近400万元；iPhone Duo内屏开裂不再直接换新",
       "url": "https://mp.weixin.qq.com/s/cE5QqPStezCqVSlyDuo_fA",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "36氪",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -494,7 +379,7 @@
     {
       "title": "ECCV 2026 | DSBCO：分类‑回归双路双层循环，无监督域自适应检测性能大幅跃升",
       "url": "https://mp.weixin.qq.com/s/5sfMPIq6WBhOkZixkzd1iQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "小白学视觉",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -502,7 +387,7 @@
     {
       "title": "上海AI Lab重磅开源π⁴：5亿参数统一4D感知，无需标定，单张/无序/视频一次前向出几何与运动+位姿和真实尺度，16项几何评测综合第一！",
       "url": "https://mp.weixin.qq.com/s/hLObifwtW8nycyiCOw5-TQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "3D视觉工坊",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -510,7 +395,7 @@
     {
       "title": "纯国产算力训出的285B智能体，真能干活吗？实测来了",
       "url": "https://mp.weixin.qq.com/s/iun9BeH4pDdPYFmHVU2aww",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "机器之心",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -518,7 +403,7 @@
     {
       "title": "刚刚！首个成体系的具身智能中文教程开源了！",
       "url": "https://mp.weixin.qq.com/s/unigzj5099H4P8JSx4r4ZQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "Datawhale",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -526,7 +411,7 @@
     {
       "title": "匿名模型HungerG很强吗？为啥好多人都在用。。。",
       "url": "https://mp.weixin.qq.com/s/MZgQV4mrZ9EII3leqp663Q",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "刘聪NLP",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -534,7 +419,7 @@
     {
       "title": "恋爱自由的时代，年轻人却离爱情与性更远了？",
       "url": "https://mp.weixin.qq.com/s/8khmf_14va4m0ytJ528Rmw",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "三联生活周刊",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -542,7 +427,7 @@
     {
       "title": "医生说了她不信，AI说了她才听：一位72岁老人的康复故事",
       "url": "https://mp.weixin.qq.com/s/hTxHGiDUeXLIBpBwevJ8hA",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "果壳",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -550,7 +435,7 @@
     {
       "title": "耐心值下降后：电话里的失态，让我意识到对陌生人不该如此",
       "url": "https://mp.weixin.qq.com/s/r8iyaVVfvcUgywuE8cyThg",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "南方人物周刊",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -558,7 +443,7 @@
     {
       "title": "钻进头发里被吸血数天却毫无察觉：今年，我国又发现一种新的蜱传病毒",
       "url": "https://mp.weixin.qq.com/s/b8mbS0_Rv_Sf8aUxJ1PTMg",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "环球科学",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -566,7 +451,7 @@
     {
       "title": "11月过去了，我们该如何度过2026的最后一个月？",
       "url": "https://mp.weixin.qq.com/s/eo7FTzYtUtoa4tOhUIORUw",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "人物",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -574,7 +459,7 @@
     {
       "title": "无需Agent！Manifold AI流形空间登顶RoboDojo主榜，物理AI开始创造生产力",
       "url": "https://mp.weixin.qq.com/s/HmeFFZ3d9E89J6bp-nCh8g",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "AI科技评论",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -582,7 +467,7 @@
     {
       "title": "知识图谱本体论+RAG知识库+Agent智能体落地聚焦：老刘说NLP技术社区持续纳新",
       "url": "https://mp.weixin.qq.com/s/bYTDHs3d6SDiyqI42k8ssg",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "老刘说NLP",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -590,7 +475,7 @@
     {
       "title": "MEET2027第三批嘉宾亮相！",
       "url": "https://mp.weixin.qq.com/s/MoBpij5OR7_md6q7J5QqRQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "量子位",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -598,7 +483,7 @@
     {
       "title": "ZPedia｜实测「小豆」：不再抢占屏幕时长，字节要用 Personal Agent 重构注意力入口",
       "url": "https://mp.weixin.qq.com/s/LVAGNOr2JMs5ih97OBYChQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "Z Finance",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -606,7 +491,7 @@
     {
       "title": "单卡 3 小时生成 12.9 万动作，人形训练砍掉千倍算力开销",
       "url": "https://mp.weixin.qq.com/s/ZqujPG8hNpWEtzZC8-7b_Q",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "机器人大讲堂",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -614,7 +499,7 @@
     {
       "title": "A 社否认 Claude 破坏用户项目：只是谨慎；全球最大计算机博物馆开幕；「愤怒的小鸟」年底归来",
       "url": "https://mp.weixin.qq.com/s/nICb_YWQOMvWe_sJ2sSHzQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "极客公园",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -622,7 +507,7 @@
     {
       "title": "挖到了 3 个有意思的 GitHub 项目，游戏特效和音效素材。",
       "url": "https://mp.weixin.qq.com/s/laNhGy_pKe-3kGtBA6aLuA",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "逛逛GitHub",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -630,7 +515,7 @@
     {
       "title": "MIT&斯坦福：挖出了AI科研的正确打开方式",
       "url": "https://mp.weixin.qq.com/s/wkuGwUnGXJbJbKexUgt44A",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "PaperAgent",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -638,7 +523,7 @@
     {
       "title": "Anthropic将成全球最赚钱公司！25岁AI股神167页绝密信刷屏",
       "url": "https://mp.weixin.qq.com/s/sEvxJPObad-Da6BHav3sYQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "新智元",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -646,7 +531,7 @@
     {
       "title": "167年悬案告破，“简直像恐怖片”",
       "url": "https://mp.weixin.qq.com/s/jR65ikh5YGGTZExYeU5BPg",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "南风窗",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -654,7 +539,7 @@
     {
       "title": "只有 32×32 像素！小目标检测与跟踪的痛点、数据集与未来方向",
       "url": "https://mp.weixin.qq.com/s/sPqaMcksTmSa8PJQJckjBQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "计算机视觉研究院",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -662,7 +547,7 @@
     {
       "title": "因为网购踩雷实在太多，年轻人们开始买缝纫机了",
       "url": "https://mp.weixin.qq.com/s/mOMof-B1UHCAIt_HyZJgLw",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "差评X.PIN",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -670,7 +555,7 @@
     {
       "title": "Claude否认刻意破坏工作/「纸质短剧」被多平台下架/曝SK海力人均全年奖金近400万元",
       "url": "https://mp.weixin.qq.com/s/ko7DT2lNiQWZ1RyMWoGWrg",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "APPSO",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -678,7 +563,7 @@
     {
       "title": "我去了中国AI公司最密集的街头，看到了一个被折叠的真实世界丨ChatGPT四周年特辑。",
       "url": "https://mp.weixin.qq.com/s/razrkbtKomATrIiY1CXXEw",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "数字生命卡兹克",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -686,7 +571,7 @@
     {
       "title": "他用一首“2026最夯AI歌曲”，把全网唱哭",
       "url": "https://mp.weixin.qq.com/s/t0jxn0Aowik7bFX_XVBXYg",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "环球人物",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -694,7 +579,7 @@
     {
       "title": "9点1氪：DeepSeek或将推出付费模式；广电正式禁播电视开机广告；李斌：“速成车”是对国产车的污名化",
       "url": "https://mp.weixin.qq.com/s/2_cpfTs3VH2HEYFixMSbFQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "36氪",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -702,7 +587,7 @@
     {
       "title": "“大多数AI公司，现在就该卖掉了！” 硅谷顶级投资人戳破万亿狂热：头部公司80%~90%代码已由AI生成，最大成本已是算力而非人类",
       "url": "https://mp.weixin.qq.com/s/eWejtHudm3MjVJxKq93jGQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "奇点折射",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -710,7 +595,7 @@
     {
       "title": "agy-staff bench v1: Agent Orchestration 与 Harness 评测分析",
       "url": "https://mp.weixin.qq.com/s/3oUvPs_RxbKxuaUM0BElJg",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "DevAI",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -718,7 +603,7 @@
     {
       "title": "很严重了，大家不要轻易离职。。",
       "url": "https://mp.weixin.qq.com/s/Kq-I5Y8LkJpu56zLfwfkwQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "小白学视觉",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -726,7 +611,7 @@
     {
       "title": "三维视觉的下一场革命，可能不在「重建算法」，而在「空间计算」本身",
       "url": "https://mp.weixin.qq.com/s/yKiOzM1CVQ0UgC3nkiBRXw",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "3D视觉工坊",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -734,7 +619,7 @@
     {
       "title": "黑白无常、牛头马面，都是谁？",
       "url": "https://mp.weixin.qq.com/s/lu2bn_4PYBlVaMYKQNlX5g",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "混知",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -742,7 +627,7 @@
     {
       "title": "具身寒冬里，投资人还在给什么样的公司打钱？00后中科大团队白泽通境四个月融近亿",
       "url": "https://mp.weixin.qq.com/s/G6_nAtaeJB2dg5svTWjEiw",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "机器之心",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -750,7 +635,7 @@
     {
       "title": "这个国产语音模型，夯爆了！",
       "url": "https://mp.weixin.qq.com/s/ZuTI8zZBki1u6CLDJkfCBw",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "GitHubDaily",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -758,7 +643,7 @@
     {
       "title": "整理了最新Grok Bot的全网爆火用法！",
       "url": "https://mp.weixin.qq.com/s/NX9MCPL1m4AgufFOH54l6Q",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "Datawhale",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -766,7 +651,7 @@
     {
       "title": "Codex + OJO Plugin，完美解决我前端AI味过重的问题～",
       "url": "https://mp.weixin.qq.com/s/4q7PrhtEuqc6GechnV-7AA",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "刘聪NLP",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -774,7 +659,7 @@
     {
       "title": "Agent最严厉的父亲来了，首个Embodied诊断基准Mind2Act World正式开源",
       "url": "https://mp.weixin.qq.com/s/uKo7wEX0B-05bA5CEwM6CQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "具身智能之心TechDaily",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -782,7 +667,7 @@
     {
       "title": "2036机器人系列（一）：未来机器人，会成为共享记忆的群体吗？",
       "url": "https://mp.weixin.qq.com/s/YphMj4aFkNrJoZj7uKNN4Q",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "计算机视觉life",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -790,7 +675,7 @@
     {
       "title": "机器人百年史EP04：1950s-2020s 给机器人装上轮子，然后教它自己找路",
       "url": "https://mp.weixin.qq.com/s/MoRIc83pmSDcZh_9pg3QgA",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "石麻笔记",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -798,7 +683,7 @@
     {
       "title": "普通人能月入五六万的顶级“红利赛道”，如今彻底失灵了吗？",
       "url": "https://mp.weixin.qq.com/s/2EBDZrU7RV4kqq_zplEVSQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "三联生活周刊",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -806,7 +691,7 @@
     {
       "title": "RSI 必经一步｜AgenticRL-Bench：智能体能做 Agentic RL 吗？",
       "url": "https://mp.weixin.qq.com/s/xJ8ibxFCAHEUuUX7hpRClw",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "CAMEL AI",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -814,7 +699,7 @@
     {
       "title": "融资数千万元，律动造物想让材料AI从实验室走进工厂",
       "url": "https://mp.weixin.qq.com/s/Qlf0aUu_jXFEuP8DKhY82w",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "智能涌现",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -822,7 +707,7 @@
     {
       "title": "吊牌写着“100%纯羊毛”，一查羊毛含量竟为0？",
       "url": "https://mp.weixin.qq.com/s/7boAVZJ91jBKGkv145n3pA",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "果壳",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -830,7 +715,7 @@
     {
       "title": "我把豆包工作变成了我的AI实习生",
       "url": "https://mp.weixin.qq.com/s/k6ofvVi4kwGtor1fnKpuEg",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "01Founder",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -838,7 +723,7 @@
     {
       "title": "电影圈的当红宠儿，没打好女性友谊这张牌",
       "url": "https://mp.weixin.qq.com/s/XcaaoTZVA7SbwpR-v-um5Q",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "南方人物周刊",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -846,7 +731,7 @@
     {
       "title": "日本摄影师把一家人压缩进真空袋里拍照，这真的安全吗？",
       "url": "https://mp.weixin.qq.com/s/EeXpL6vFkeQbEeFN-ORftw",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "环球科学",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -854,7 +739,7 @@
     {
       "title": "那些申请40年房贷的中年人",
       "url": "https://mp.weixin.qq.com/s/zN3-VW5RXmsW3txjlcEKrg",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "人物",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -862,7 +747,7 @@
     {
       "title": "「大红果时代」的年轻人：短剧里找爽感，现实里被抽干",
       "url": "https://mp.weixin.qq.com/s/FMi7TBZVdmracR936ZKGHw",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "后浪OhYouth",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -870,7 +755,7 @@
     {
       "title": "沈向洋、苏昊、谭平、张磊等人具身论剑，模型、数据、产业卡点问题一次聊透",
       "url": "https://mp.weixin.qq.com/s/6Cuqx6UI3Jd7JI2dSr9v6g",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "AI科技评论",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -878,7 +763,7 @@
     {
       "title": "Codex退场，Agent岗却成了香饽饽",
       "url": "https://mp.weixin.qq.com/s/bEwDn8No1AzavtJ3jJ_GkQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "老刘说NLP",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -886,7 +771,7 @@
     {
       "title": "人形机器人开发者集合！众擎开放大小脑，10亿产业级生态支持计划也来了",
       "url": "https://mp.weixin.qq.com/s/vReAnsJosf2M3vd86dR4hA",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "量子位",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -894,7 +779,7 @@
     {
       "title": "智元精灵G2产线方案获联合国工发组织「可部署解决方案奖」",
       "url": "https://mp.weixin.qq.com/s/3JXbstmwkkbFQKkKpJDH4g",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "智元AGIBOT",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -902,7 +787,7 @@
     {
       "title": "独家｜前 OpenAI 研究员王若宸去向落定，将加盟任少卿具身智能独角兽",
       "url": "https://mp.weixin.qq.com/s/stu5MMslo6GH64IyW0stVw",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "Z Finance",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -910,7 +795,7 @@
     {
       "title": "一家公司的战略升级，瞄准具身智能的下一轮价值分配",
       "url": "https://mp.weixin.qq.com/s/ki9xu_JytDSn10SnLjOKLA",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "机器人大讲堂",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -918,7 +803,7 @@
     {
       "title": "AI 硬件竞争白热化，OpenAI 反诉苹果窃密；iPhone 18 量产再度推迟；王兴回应美团与小微试点合作 | 极客早知道",
       "url": "https://mp.weixin.qq.com/s/L4RRAHX3Oj5_5c5dDuhHhQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "极客公园",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -926,7 +811,7 @@
     {
       "title": "RSI，先会verify的模型先享受",
       "url": "https://mp.weixin.qq.com/s/ptXWGpxyO_gQhL7zAuYPnQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "李rumor",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -934,7 +819,7 @@
     {
       "title": "细胞出版社2024中国年度论文奖重磅公布：十年见证中国科研前进之路！",
       "url": "https://mp.weixin.qq.com/s/dZklUS55rUSoZ1ZBVCH9RA",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "领研网",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -942,7 +827,7 @@
     {
       "title": "逛了最近刚开源 GitHub 榜单，这 3 个还挺有意思的。",
       "url": "https://mp.weixin.qq.com/s/4qLWtXELwGcXNi1EKx-PXg",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "逛逛GitHub",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -950,7 +835,7 @@
     {
       "title": "从“扛机时代”到“智能拍摄”，寻影正在让相机自动驾驶",
       "url": "https://mp.weixin.qq.com/s/Ts_XrrEf6Zh0XIhAvFXe2Q",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "知危",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -958,7 +843,7 @@
     {
       "title": "谷歌又连发2篇RSI，自进化AI大爆发",
       "url": "https://mp.weixin.qq.com/s/D1dr2tq4DwMTFrjBb9nPgA",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "PaperAgent",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -966,7 +851,7 @@
     {
       "title": "DeepSeek 发布全家桶应用 API",
       "url": "https://mp.weixin.qq.com/s/78KBHc4-4N5b2vfL9SkutQ",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "DeepSeek",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -974,7 +859,7 @@
     {
       "title": "这群中国「天才少年」在深圳杀疯了！单杀GPT-6 Astra拿下三榜第一",
       "url": "https://mp.weixin.qq.com/s/uVvcVlL9qLUBpHK3aH1K2Q",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "新智元",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -982,7 +867,7 @@
     {
       "title": "一小时10块，他们蒸馏自己，喂给机器人",
       "url": "https://mp.weixin.qq.com/s/V2rrFi07rvjAUARjk8yVlw",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "南风窗",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -990,7 +875,7 @@
     {
       "title": "大模型不用训练也能搞定海事遥感！小样本下实现海事场景高精度分类",
       "url": "https://mp.weixin.qq.com/s/Ca-SKjObGxOSeEfiMu0zXg",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "计算机视觉研究院",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -998,7 +883,7 @@
     {
       "title": "买了宝妈同款的创业主机后，我被人当傻子了。。。",
       "url": "https://mp.weixin.qq.com/s/zk4ENQIvqBx9NOBlieCozg",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "差评X.PIN",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -1006,7 +891,7 @@
     {
       "title": "没请老外模特、没寄一件样品，我用豆包工作给 9.9 元艾草锤拍出了出海带货短剧",
       "url": "https://mp.weixin.qq.com/s/SnLMTNWXn-4dqxi_CCxO0g",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "AI深度科技",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -1014,7 +899,7 @@
     {
       "title": "收到工资1002415.13元！爱你华为！",
       "url": "https://mp.weixin.qq.com/s/aCE7wxXvtRX1QeBZZJM6rw",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "计算机视觉工坊",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -1022,7 +907,7 @@
     {
       "title": "Sifinine猫咪行为训练课——早鸟价还有最后两天哦~",
       "url": "https://mp.weixin.qq.com/s/8qC8Abs2DtqFWKaLFV4dIA",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "看猫在说话",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -1030,7 +915,7 @@
     {
       "title": "ECCV 2026｜滴滴新作：DriveTeach-VLA 如何让自动驾驶 VLA 学会规划",
       "url": "https://mp.weixin.qq.com/s/jnppZ0TC8Eps1Dd4n8Cneg",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "账号已迁移",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -1038,7 +923,7 @@
     {
       "title": "《GTA 6》的对手，居然是一个国产土味小游戏？",
       "url": "https://mp.weixin.qq.com/s/2lPvMvHuukhXb7cyXNDq9w",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "APPSO",
       "source": "微信读书·公众号",
       "channel": "公众号"
@@ -1046,16 +931,32 @@
     {
       "title": "手把手教你把Skill挂上支付宝挣钱，好手艺不该只有免费开源。",
       "url": "https://mp.weixin.qq.com/s/x7Yt237NPL-sLvkUJlwESw",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "summary": "数字生命卡兹克",
       "source": "微信读书·公众号",
       "channel": "公众号"
     },
     {
-      "title": "如何看待豆包灰度测试「豆包购物」，设置一级功能入口？会不会弱化 AI 助手的工具属性？",
-      "url": "https://www.zhihu.com/question/2108526601197581600",
+      "title": "如何看待DeepSeek 开源生产级昇腾推理代码，称国产算力已能按最高标准提供 AI 推理服务？",
+      "url": "https://www.zhihu.com/question/2111195290569131800",
       "date": "",
-      "summary": "75 万热度",
+      "summary": "1011 万热度",
+      "source": "知乎热榜",
+      "channel": "知乎"
+    },
+    {
+      "title": "如何看待 Anthropic 宣布推迟下一代 AI 模型训练至少六周，并呼吁立法限制 RSI 的速度？",
+      "url": "https://www.zhihu.com/question/2111025423232586200",
+      "date": "",
+      "summary": "117 万热度",
+      "source": "知乎热榜",
+      "channel": "知乎"
+    },
+    {
+      "title": "中国AI为什么让美国人失去「自信力」了？",
+      "url": "https://www.zhihu.com/question/2109820438507541000",
+      "date": "",
+      "summary": "82 万热度",
       "source": "知乎热榜",
       "channel": "知乎"
     },
@@ -1068,545 +969,529 @@
       "channel": "知乎"
     },
     {
-      "title": "菲尔兹奖得主邓煜称「AI 就像无人驾驶，人不在车上就毫无意义」，如何理解人与 AI 的主次关系？",
-      "url": "https://www.zhihu.com/question/2110783223290488300",
-      "date": "",
-      "summary": "58 万热度",
-      "source": "知乎热榜",
-      "channel": "知乎"
-    },
-    {
-      "title": "网传 RSA 已被 OpenAI 与 Anthropic 攻破，该传闻可信度如何？",
-      "url": "https://www.zhihu.com/question/2109395585832858400",
-      "date": "",
-      "summary": "58 万热度",
-      "source": "知乎热榜",
-      "channel": "知乎"
-    },
-    {
       "title": "智驾三大路线：端到端、世界模型、VLA",
-      "url": "https://www.xiaohongshu.com/explore/6916fbd8000000000d03b935?xsec_token=ABRKZ5V_-rVaeecBgaBlrKtmNE53MAofrdoWGgqT6kzdk=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "置顶 · 赞 1332",
+      "url": "https://www.xiaohongshu.com/explore/6916fbd8000000000d03b935?xsec_token=ABRKZ5V_-rVaeecBgaBlrKtqgzFa1dV8RZiard1pshhGA=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "置顶 · 赞 1333",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "根据10余位具身大佬的AMA总结而来",
-      "url": "https://www.xiaohongshu.com/explore/6b0d568d000000002c00fb33?xsec_token=ABTiOMWBSf_jVKQVSTDcN0-luTR5EOcantfsmBmW-o8xs=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "深蓝具身智能 · 赞 21",
+      "url": "https://www.xiaohongshu.com/explore/6b0d568d000000002c00fb33?xsec_token=ABTiOMWBSf_jVKQVSTDcN0-tjCBlCF3wpwdykt3s4Hvbs=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "深蓝具身智能 · 赞 29",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "VLA / WAM 最多成为 LLM 的一个工具",
-      "url": "https://www.xiaohongshu.com/explore/6b0cf4130000000023013e4d?xsec_token=AB6eANFADOMe_FfV9XRBYMrEH1b09TBbf-9fUfgBq3T-s=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "深蓝具身智能 · 赞 13",
+      "url": "https://www.xiaohongshu.com/explore/6b0cf4130000000023013e4d?xsec_token=AB6eANFADOMe_FfV9XRBYMrCIlHtbmTR8uN1i0gmfkJvk=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "深蓝具身智能 · 赞 15",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "人形机器人运控，一个夕阳学科？",
-      "url": "https://www.xiaohongshu.com/explore/6b092351000000001b01c4e4?xsec_token=AB2D1rsuoNQW1F4ZsxVHVeNs5NJ2Tc3w-5N5S7e_fEilI=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "深蓝具身智能 · 赞 49",
+      "url": "https://www.xiaohongshu.com/explore/6b092351000000001b01c4e4?xsec_token=AB2D1rsuoNQW1F4ZsxVHVeNiZbPbk8tCprbZLdRic5HnM=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "深蓝具身智能 · 赞 50",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "深度解析：从CNN到世界模型的技术发展路线",
-      "url": "https://www.xiaohongshu.com/explore/6b08f5d7000000002b001a3d?xsec_token=ABD9Y3i-PogJCI2YdwnQAbppsEctnbFXNVn08nCJNJVDI=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6b08f5d7000000002b001a3d?xsec_token=ABD9Y3i-PogJCI2YdwnQAbpvrBwDrj_Whn_4GbDJ3nyxw=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "深蓝具身智能 · 赞 10",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "具身未来能做的是不会做大模型吃掉的方向",
-      "url": "https://www.xiaohongshu.com/explore/6b06b184000000002b01b937?xsec_token=ABV3OmtuwvTTHXHqGiqQv7lasIsyHzrU9juNmLc2aCh3c=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "深蓝具身智能 · 赞 23",
+      "url": "https://www.xiaohongshu.com/explore/6b06b184000000002b01b937?xsec_token=ABV3OmtuwvTTHXHqGiqQv7ld340ITUYb9QbC_PEHTo9Bs=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "深蓝具身智能 · 赞 26",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "人形机器人全身控制成标配，瓶颈在任务层",
-      "url": "https://www.xiaohongshu.com/explore/6b06b0230000000026013afb?xsec_token=ABV3OmtuwvTTHXHqGiqQv7lbvfSqFpTIS-VyGxJFsHGss=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6b06b0230000000026013afb?xsec_token=ABV3OmtuwvTTHXHqGiqQv7lS8chGE7YdQXl3IEbHljL4s=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "深蓝具身智能 · 赞 18",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "WAM最大难点：把智能从数字空间到物理世界",
-      "url": "https://www.xiaohongshu.com/explore/6b055f2a0000000023012ddc?xsec_token=AB4OVxYhBp0eB86xgZ7Z637ixoa8qF_XYqLGCmHgaRNzk=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "深蓝具身智能 · 赞 14",
+      "url": "https://www.xiaohongshu.com/explore/6b055f2a0000000023012ddc?xsec_token=AB4OVxYhBp0eB86xgZ7Z637uaESYmF9BtpPrUvgDUWq3I=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "深蓝具身智能 · 赞 15",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "入门具身智能的学习路线分享",
-      "url": "https://www.xiaohongshu.com/explore/6afd417d000000002500910b?xsec_token=ABOFoCOew1dvsYMBJdyxLFra7osPtPK6acaZcDHDTv9d4=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "置顶 · 赞 222",
+      "url": "https://www.xiaohongshu.com/explore/6afd417d000000002500910b?xsec_token=ABOFoCOew1dvsYMBJdyxLFrfEFpzNpXXIXerDPn39sZwE=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "置顶 · 赞 227",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "一口气看懂VLA",
-      "url": "https://www.xiaohongshu.com/explore/6ac092a1000000001500ac55?xsec_token=AB7OMBH1yql4BlDanL-_RX8pEYiSkJ0fF1BA06iUa0sbQ=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "置顶 · 赞 2232",
+      "url": "https://www.xiaohongshu.com/explore/6ac092a1000000001500ac55?xsec_token=AB7OMBH1yql4BlDanL-_RX8hxIKl1UyscdOyZAce2NOuA=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "置顶 · 赞 2235",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "工业机器人那么牛，为什么还要具身智能？",
-      "url": "https://www.xiaohongshu.com/explore/6b042152000000001603c8d7?xsec_token=ABn5PJkyKpePc5QztSDrFp92cifiGJcOZNpBb_zcnQFss=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6b042152000000001603c8d7?xsec_token=ABn5PJkyKpePc5QztSDrFp99MRZmhUKYAlGZ6NToI6p9Y=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "可lip · 赞 88",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "Claude Fable 5.2 具身能力简介",
-      "url": "https://www.xiaohongshu.com/explore/6b01177c0000000025012e5c?xsec_token=ABgmlxbMPwVHhOLfve1g6LYQCRfsLgQGDco7-KDMymrK0=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "可lip · 赞 31",
+      "url": "https://www.xiaohongshu.com/explore/6b01177c0000000025012e5c?xsec_token=ABgmlxbMPwVHhOLfve1g6LYdgmRGpAL_ZGEkeKw6J6Ddo=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "可lip · 赞 32",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "TI50榜单亚洲第二，在训灵巧手的模型",
-      "url": "https://www.xiaohongshu.com/explore/6afe676f000000001b01f847?xsec_token=ABiv2l472RqofL6qJk5iXX2-yp2sgR1-6_wmllbapoWwM=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "可lip · 赞 125",
+      "url": "https://www.xiaohongshu.com/explore/6afe676f000000001b01f847?xsec_token=ABiv2l472RqofL6qJk5iXX23arXb8VSk0dNtQRu79XpdY=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "可lip · 赞 126",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "具身中的强化学习2: VLA 中的强化学习",
-      "url": "https://www.xiaohongshu.com/explore/6af000c30000000010011936?xsec_token=ABQrKsGZduc3STlM8ydpLTpW6clumqnfFU7NuziITLCRo=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6af000c30000000010011936?xsec_token=ABQrKsGZduc3STlM8ydpLTpTVEavWBcYlWO4ch9RFzJ04=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "可lip · 赞 44",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "什么是交互式世界模型？Genie 4来了！",
-      "url": "https://www.xiaohongshu.com/explore/6aed5d74000000002b0368f0?xsec_token=ABGHGQLRSI16MNklx9VW10_CigWq_kcP49xitngwOhYho=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "可lip · 赞 44",
+      "url": "https://www.xiaohongshu.com/explore/6aed5d74000000002b0368f0?xsec_token=ABGHGQLRSI16MNklx9VW10_ADDVZW8KRVC5-PCABguU6o=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "可lip · 赞 45",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "具身智能里的强化学习2: SuperMimic详解",
-      "url": "https://www.xiaohongshu.com/explore/6ae97b08000000000e00f760?xsec_token=ABTA_JlCXb8VLfbaApNBghY6cTm4pbVKPSijUVvm1hbg8=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6ae97b08000000000e00f760?xsec_token=ABTA_JlCXb8VLfbaApNBghYyhrqnxmwDfwUne2O28BaAA=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "可lip · 赞 116",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "具身每日一绷",
-      "url": "https://www.xiaohongshu.com/explore/6ab3f3d60000000015013e75?xsec_token=AB4KWnQeHlwfTGW3HbPPZ6s_1bV40SYva-ymc1r7QonHg=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6ab3f3d60000000015013e75?xsec_token=AB4KWnQeHlwfTGW3HbPPZ6s6mifjgJGBwlhR_GHKy4ttY=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "具身小将 · 赞 9",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "怎么感觉具身突然凉了",
-      "url": "https://www.xiaohongshu.com/explore/6ae3f9880000000019002e28?xsec_token=ABLERfwZVDKSPftnAWfiPbMWNAuBOELinVjTMEQ6YHJR4=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "模型挠挠头 · 赞 2880",
+      "url": "https://www.xiaohongshu.com/explore/6ae3f9880000000019002e28?xsec_token=ABLERfwZVDKSPftnAWfiPbMdr09lf8MDLTj4Q3f3ciGy0=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "模型挠挠头 · 赞 2883",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "三维灵动机械臂显示器助手！🛠️",
-      "url": "https://www.xiaohongshu.com/explore/667fdab9000000001e0137f4?xsec_token=AB4VlUTdFEUHS_K5SuHxFBzE7cO6uxCkDHIg7XVco0m8o=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/667fdab9000000001e0137f4?xsec_token=AB4VlUTdFEUHS_K5SuHxFBzJ_Z9Z0qkZq12Dterb9-P0o=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "模型挠挠头 · 赞 12",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "去 tmd 的具身智能",
-      "url": "https://www.xiaohongshu.com/explore/6af48ca7000000002a02533f?xsec_token=ABw1wEXSpdQXe81a--kTTNPOZOiGps0S4peGJTsayYtzo=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "高常杰Will · 赞 1474",
+      "url": "https://www.xiaohongshu.com/explore/6af48ca7000000002a02533f?xsec_token=ABw1wEXSpdQXe81a--kTTNPNHsZHv5Af0sSaEDfFVaqBg=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "高常杰Will · 赞 1481",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "春晚机器人深度剖析！人形机器人vs具身智能",
-      "url": "https://www.xiaohongshu.com/explore/6993649b000000000a032276?xsec_token=ABMH9BL7_9d9RCBv59EsBbvxiSbCNrHyCyh9fUPSdOxDQ=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6993649b000000000a032276?xsec_token=ABMH9BL7_9d9RCBv59EsBbv9OqSTGV1CO57u1Eyp2TUjg=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "置顶 · 赞 974",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "行业最大规模！具身智能黑客松比赛技术解析",
-      "url": "https://www.xiaohongshu.com/explore/6afc9676000000002a00ca24?xsec_token=ABC8QsDeTiWw5VK4Xyf-rxV10zUkR0407vktvvAb6q6cM=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "陈老师具身智能xbotics · 赞 457",
+      "url": "https://www.xiaohongshu.com/explore/6afc9676000000002a00ca24?xsec_token=ABC8QsDeTiWw5VK4Xyf-rxVzsKV6u8lcOnPFDDEmFp18U=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "陈老师具身智能xbotics · 赞 461",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "【教程】lingbotVLA2.0真机部署教程",
-      "url": "https://www.xiaohongshu.com/explore/6aeddeb0000000002b02bff1?xsec_token=ABGHGQLRSI16MNklx9VW10_H9aSlmRD324JSLJn9XWGCA=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "陈老师具身智能xbotics · 赞 110",
+      "url": "https://www.xiaohongshu.com/explore/6aeddeb0000000002b02bff1?xsec_token=ABGHGQLRSI16MNklx9VW10_IpB3CyznBj0D8jLcuAbAao=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "陈老师具身智能xbotics · 赞 111",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "具身智能如何入门？课程如何学习？如何入行",
-      "url": "https://www.xiaohongshu.com/explore/6ad0cca0000000001303d7ce?xsec_token=AB1N4TFyKD4pWapIaak9O8zmM-6GlGp4qPZQYr7ljWIwA=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6ad0cca0000000001303d7ce?xsec_token=AB1N4TFyKD4pWapIaak9O8zhbsD4A0H7Ll0Jd6Usc092s=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "陈老师具身智能xbotics · 赞 40",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "具身智能入门上手实操最佳套件",
-      "url": "https://www.xiaohongshu.com/explore/6aa10ede000000000b035bb2?xsec_token=ABb92GpSFWHVdSQrP81nUEtACWeIRQP0ltLC_PgSPvEY0=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6aa10ede000000000b035bb2?xsec_token=ABb92GpSFWHVdSQrP81nUEtB3nTp0ISyl6fSNYeP7RIAA=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "陈老师具身智能xbotics · 赞 16",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "具身智能资料，开源社区分享",
-      "url": "https://www.xiaohongshu.com/explore/6a9f8f0b0000000026033e3d?xsec_token=ABNMX_UP2aJ9W3VufohQxO6voAb7m56gPK8FUBrYpq5q4=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6a9f8f0b0000000026033e3d?xsec_token=ABNMX_UP2aJ9W3VufohQxO6jTxKV-gjHwpvUg2HK8S-u0=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "陈老师具身智能xbotics · 赞 12",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "太好玩了！具身智能青少年研学活动",
-      "url": "https://www.xiaohongshu.com/explore/6a99325d0000000011035059?xsec_token=AB-rOd5jWSTxOG-KrPwpbOHxNxzSoXNZk7P0L8Rygr3YU=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6a99325d0000000011035059?xsec_token=AB-rOd5jWSTxOG-KrPwpbOH468TcZL_08-jIYOSD2jUzU=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "陈老师具身智能xbotics · 赞 16",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "这只具身小鸭子爆火？microduck深度分析",
-      "url": "https://www.xiaohongshu.com/explore/6a95aa3f0000000029010344?xsec_token=ABJKis6jMMm85P6zRvVd0a18BZ6HcLkz2ojtZP9L0LS_0=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "陈老师具身智能xbotics · 赞 199",
+      "url": "https://www.xiaohongshu.com/explore/6a95aa3f0000000029010344?xsec_token=ABJKis6jMMm85P6zRvVd0a180kD1yti0almwMFjp8PdKg=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "陈老师具身智能xbotics · 赞 200",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "具身MaaS这么方便了嘛？",
-      "url": "https://www.xiaohongshu.com/explore/6aeb173d000000001a029641?xsec_token=AB2AwQ0GYu2kWrui07m7rKWiBii-Zy3UKJdXEjO5r_4fk=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6aeb173d000000001a029641?xsec_token=AB2AwQ0GYu2kWrui07m7rKWtvJd6BjWApb_MpL7G-3dzA=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "Dexmal 原力灵机 · 赞 20",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "🤖 LoopWAM登顶RoboChallenge榜单！",
-      "url": "https://www.xiaohongshu.com/explore/6ad1f5aa000000000200c8c9?xsec_token=ABMetvIDJfjbmq-4YuaC-EfFudgPhUlGGz9J2WUISR8RE=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "Dexmal 原力灵机 · 赞 42",
+      "url": "https://www.xiaohongshu.com/explore/6ad1f5aa000000000200c8c9?xsec_token=ABMetvIDJfjbmq-4YuaC-EfPhVgcZ5pvPbhn_KmJVYA0I=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "Dexmal 原力灵机 · 赞 43",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "小学生玩转具身智能？DM0.5+SO101抓取挑战",
-      "url": "https://www.xiaohongshu.com/explore/6a76925400000000050201d6?xsec_token=ABOcTWUZwfZnDnXlAlmbPO6eSY1RKjMMYmLUx-5sVWix8=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6a76925400000000050201d6?xsec_token=ABOcTWUZwfZnDnXlAlmbPO6dvw3wBtDDt30YKuEbpTMMk=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "Dexmal 原力灵机 · 赞 577",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "多智能体分层作业 打造具身智能harness🚀",
-      "url": "https://www.xiaohongshu.com/explore/6a31028c0000000007021bce?xsec_token=ABHKIJ4fsJDYHKH5DhLiNK2e-7b9OcRJyp9857Lb3ol5Y=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6a31028c0000000007021bce?xsec_token=ABHKIJ4fsJDYHKH5DhLiNK2Ugjv6bmFX4aVPfxmseb4No=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "Dexmal 原力灵机 · 赞 33",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "深度解析具身智能低成本高效后训练",
-      "url": "https://www.xiaohongshu.com/explore/6a193b08000000003601d480?xsec_token=ABKyk9STz2WRAVLdwYpepApDye8zw3YsTa4yMPsT-9C7I=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6a193b08000000003601d480?xsec_token=ABKyk9STz2WRAVLdwYpepApH__Fe6-J_LlFidlGrex2W4=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "Dexmal 原力灵机 · 赞 81",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "PriorVLA：10条数据低成本完成高效后训练",
-      "url": "https://www.xiaohongshu.com/explore/6a17e86e000000003603024e?xsec_token=ABkp_5dRYw3hyPuHVFdJCT0DIw-cc4obPImja-3PKdm4I=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6a17e86e000000003603024e?xsec_token=ABkp_5dRYw3hyPuHVFdJCT0FAXZAt7AtLIvBft7O-T75w=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "Dexmal 原力灵机 · 赞 43",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "Realtime‑VLA FLASH 破解具身实时困局",
-      "url": "https://www.xiaohongshu.com/explore/6a106666000000003700f382?xsec_token=ABaP0aVCWm2h61H4OjxnYJFubZwskTZWAq_dcen-gMkss=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6a106666000000003700f382?xsec_token=ABaP0aVCWm2h61H4OjxnYJFo4jrxkqR8t4LrBdBlK4_2w=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "Dexmal 原力灵机 · 赞 38",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "宇树获得首届人形机器人运动会第二金🥰",
-      "url": "https://www.xiaohongshu.com/explore/689f478c000000001c03f19e?xsec_token=ABv40f4kO0sUtmi16Yqn2rxavSS5X9YjmOlNQ2lUHbqJQ=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/689f478c000000001c03f19e?xsec_token=ABv40f4kO0sUtmi16Yqn2rxbB2Ir239YcjYULOGH2RUhg=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "王兴兴 宇树 · 赞 1176",
       "source": "小红书",
       "channel": "小红书"
     },
     {
+      "title": "宇树单款人形机器人累计生产下线约11000台",
+      "url": "https://www.xiaohongshu.com/explore/6a1e889c00000000380352f8?xsec_token=ABqgjmrSs5NNRtO00kmwD6duoOpIeoAC3w4wNJH6yw2oA=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "Unitree宇树科技 · 赞 6102",
+      "source": "小红书",
+      "channel": "小红书"
+    },
+    {
+      "title": "宇树发布 | 双臂人形机器人 ¥2.69万元起",
+      "url": "https://www.xiaohongshu.com/explore/69f2cd43000000003802050b?xsec_token=ABEsA3rEaiwTb8wezkje1Xb5S21JhPflYMTvLY_BUsjuk=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "Unitree宇树科技 · 赞 6050",
+      "source": "小红书",
+      "channel": "小红书"
+    },
+    {
+      "title": "一天吃透一条产业链：具身智能",
+      "url": "https://www.xiaohongshu.com/explore/69ae6602000000001d012e82?xsec_token=AB60F2A7KjIz5ax3AP2uWc-0VE76KKemMHi1TQx_XDzts=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "青柠檬丸子 · 赞 4283",
+      "source": "小红书",
+      "channel": "小红书"
+    },
+    {
+      "title": "一篇吃透：具身智能四大龙头城市及企业",
+      "url": "https://www.xiaohongshu.com/explore/69ea1f9b000000001f030c00?xsec_token=ABuTIhOXUxbOo21-jHdFZaG4YEsKvK30gsJmFPUBSqX3g=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "行业科普（商业科技） · 赞 2359",
+      "source": "小红书",
+      "channel": "小红书"
+    },
+    {
       "title": "2026：VLA退场，WAM 强势来袭？",
-      "url": "https://www.xiaohongshu.com/explore/69b13be0000000001b017fc4?xsec_token=ABAMeBhysX8guuwRRar3MbxM5k1WoPqrb88wSkWbFUWPE=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/69b13be0000000001b017fc4?xsec_token=ABAMeBhysX8guuwRRar3MbxLfON8S-noEWfcoted-rM8s=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "深蓝具身智能 · 赞 1682",
       "source": "小红书",
       "channel": "小红书"
     },
     {
+      "title": "加入具身半年，没看到任何新技术",
+      "url": "https://www.xiaohongshu.com/explore/6afce77d000000002b0103e6?xsec_token=ABvz2xKiHTJF74XY0kZubMRwvW-DBGBzMvkJnOs-BACAs=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "Zzz · 赞 1528",
+      "source": "小红书",
+      "channel": "小红书"
+    },
+    {
+      "title": "谁说人形机器人没大的进展？我真不服气。",
+      "url": "https://www.xiaohongshu.com/explore/6af5842e000000001601884b?xsec_token=ABxRAlWfvkPcrzJ0ZayE5h3RxOFu3GHOkxPUmmAnd6FsM=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "小盖 · 赞 1503",
+      "source": "小红书",
+      "channel": "小红书"
+    },
+    {
+      "title": "不要去做人形的具身公司",
+      "url": "https://www.xiaohongshu.com/explore/6a01c40c0000000037036b17?xsec_token=ABKPpY8Kk7B1cdEBQCk8dv--j0EVnGiMt284VuRzniKfw=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "原始汤 · 赞 1133",
+      "source": "小红书",
+      "channel": "小红书"
+    },
+    {
       "title": "具身智能初探之:12分钟看懂VLA",
-      "url": "https://www.xiaohongshu.com/explore/6aa02c630000000011030fa6?xsec_token=AB6DN8jAtaERTO2B1v85SIyXZs0WCZNQGfRjz6blH4AtU=&xsec_source=pc_user",
-      "date": "2026-12-01",
+      "url": "https://www.xiaohongshu.com/explore/6aa02c630000000011030fa6?xsec_token=AB6DN8jAtaERTO2B1v85SIyS0I1aCvYORtvvIcTU37iDI=&xsec_source=pc_user",
+      "date": "2026-12-02",
       "summary": "可lip · 赞 912",
       "source": "小红书",
       "channel": "小红书"
     },
     {
       "title": "我取关了所有具身智能公众号",
-      "url": "https://www.xiaohongshu.com/explore/6b0a6e750000000024033b05?xsec_token=ABqw3SzO10AngPZWjixXXHjLmUctNQboO05Y0BDdZC450=&xsec_source=pc_user",
-      "date": "2026-12-01",
-      "summary": "Hedy · 赞 766",
+      "url": "https://www.xiaohongshu.com/explore/6b0a6e750000000024033b05?xsec_token=ABqw3SzO10AngPZWjixXXHjHfgwekFeTGxGwUpYuoXDPc=&xsec_source=pc_user",
+      "date": "2026-12-02",
+      "summary": "Hedy · 赞 784",
       "source": "小红书",
       "channel": "小红书"
     },
     {
-      "title": "实战！最新四大VLA模型介绍",
-      "url": "https://www.xiaohongshu.com/explore/6ad82c99000000003102ecc9?xsec_token=ABFC3IvROn2EjeLvNN87yhvWVx0CBCwkDScg9rUHDeUpA=&xsec_source=pc_user",
+      "title": "SafeWorld and Nvidia launch safety benchmark for AI-powered robots",
+      "url": "https://thenextweb.com/news/safeworld-nvidia-robot-safety-benchmark",
       "date": "2026-12-01",
-      "summary": "可lip · 赞 754",
-      "source": "小红书",
-      "channel": "小红书"
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
     },
     {
-      "title": "VLA退居二线，Agent上位训机器人",
-      "url": "https://www.xiaohongshu.com/explore/6a68b11e000000000f0060de?xsec_token=AB22T8k9Buyb6P23ryfIcx5LCu6ANIQXBAC4jhx2mxXLI=&xsec_source=pc_user",
+      "title": "iOS 27.3 Cuts Siri AI Daily Usage Limits by Up to 94%",
+      "url": "https://nitter.cf/itspdfu/status/2126710709337948615",
       "date": "2026-12-01",
-      "summary": "AI Dance · 赞 663",
-      "source": "小红书",
-      "channel": "小红书"
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
     },
     {
-      "title": "四级翻译预测之具身智能",
-      "url": "https://www.xiaohongshu.com/explore/6b0d434c000000002b0249ff?xsec_token=ABxl1GDbzZ313AMjTL6mTSaMeseORzHMRYMoVxWXsecb4=&xsec_source=pc_user",
+      "title": "Nvidia Announces Linux Support for RTX Spark on Ubuntu and Omarchy",
+      "url": "https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/",
       "date": "2026-12-01",
-      "summary": "悠扬爱讲课 · 赞 417",
-      "source": "小红书",
-      "channel": "小红书"
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
     },
     {
-      "title": "VLA死了吗? 从GPT-6 Astra回看具身智能发展",
-      "url": "https://www.xiaohongshu.com/explore/6aa3bd6b0000000026017904?xsec_token=ABXgCozsVQ55GVkprOBJ6eLqb6ORtw26kr9QRAyB4UUVQ=&xsec_source=pc_user",
+      "title": "Ask HN: Is anyone using voice for AI prompts?",
+      "url": "https://news.ycombinator.com/item?id=50722240",
       "date": "2026-12-01",
-      "summary": "杨景涵 Embodied AI · 赞 417",
-      "source": "小红书",
-      "channel": "小红书"
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
     },
     {
-      "title": "一篇看懂具身智能十大方向！",
-      "url": "https://www.xiaohongshu.com/explore/6ae849a6000000001200fdb6?xsec_token=ABpsEISMBLbqX7luUgImSYZ6pHTGTNuzS-qvA2f-K1b5g=&xsec_source=pc_user",
+      "title": "Technologists to create copy of GSA web design system amid AI-driven takeover",
+      "url": "https://www.nextgov.com/digital-government/2026/10/technologists-create-trustworthy-copy-gsa-web-design-system-amid-ai-driven-takeover/416368/",
       "date": "2026-12-01",
-      "summary": "黑马程序员AI课程 · 赞 329",
-      "source": "小红书",
-      "channel": "小红书"
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
     },
     {
-      "title": "说个暴论：现在干具身智能，相当于2016年干",
-      "url": "https://www.xiaohongshu.com/explore/6b03f26d000000001b01fa3a?xsec_token=AB7srT0cZoGZyCOcEhcji7sWLJLKBt_6w3qwNoOYystso=&xsec_source=pc_user",
+      "title": "Show HN: Run any coding agent in our own cloud from your phone (OSS)",
+      "url": "https://github.com/plexe-ai/pocketeng",
       "date": "2026-12-01",
-      "summary": "显卡煎蛋 · 赞 279",
-      "source": "小红书",
-      "channel": "小红书"
+      "summary": "",
+      "source": "Hacker News",
+      "channel": "社区"
     },
     {
-      "title": "拆装宇树G1后，才知道为什么用它做VLA研究",
-      "url": "https://www.xiaohongshu.com/explore/69e86b00000000001a023e68?xsec_token=ABzenHH2G8mCnE8uBT_JMX7CC0YhJj1UVLLaFaTcUOoDM=&xsec_source=pc_user",
+      "title": "Show HN: TinyTPA – A living miniature of Tampa International Airport",
+      "url": "https://tinytpa.com",
       "date": "2026-12-01",
-      "summary": "深蓝具身智能 · 赞 233",
-      "source": "小红书",
-      "channel": "小红书"
-    },
-    {
-      "title": "AI Awards for Atari",
-      "url": "https://ai-awards-for-atari.github.io/2026/",
-      "date": "2026-11-30",
       "summary": "",
       "source": "Hacker News",
       "channel": "社区"
     },
     {
-      "title": "AI, Crypto, and Quantum Computers. What Anthropic's announcement means for us.",
-      "url": "https://community.safebots.ai/t/ai-crypto-and-quantum-computers/47",
-      "date": "2026-11-30",
+      "title": "At least 125,000 files stolen from Global Affairs Canada system in cyberattack",
+      "url": "https://www.cbc.ca/news/canada/livestory/cyberattack-canadian-federal-government-black-october-ai-assisted-9.7442930",
+      "date": "2026-12-01",
       "summary": "",
       "source": "Hacker News",
       "channel": "社区"
     },
     {
-      "title": "A magazine editor tries to defend AI writing",
-      "url": "https://chengela.substack.com/p/an-editor-tries-to-defend-ai-writing",
-      "date": "2026-11-30",
+      "title": "Show HN: Meridian Charts – Generate PlantUML Diagrams Using AI",
+      "url": "https://drawmeridiancharts.com/",
+      "date": "2026-12-01",
       "summary": "",
       "source": "Hacker News",
       "channel": "社区"
     },
     {
-      "title": "Michael Nielsen takes down his free AI textbook after 13 years",
-      "url": "https://maccus.fr/en/michael-nielsen-deep-learning-book/",
-      "date": "2026-11-30",
+      "title": "Show HN: Dial AI Coding Agent",
+      "url": "https://dial.rootatlas.dev/",
+      "date": "2026-12-01",
       "summary": "",
       "source": "Hacker News",
       "channel": "社区"
     },
     {
-      "title": "A year of building a game with AI coding agents",
-      "url": "https://rjcorwin.github.io/blog/a-year-of-coding-with-ai.html",
-      "date": "2026-11-30",
+      "title": "Google AI mode for privacy aware individuals",
+      "url": "https://github.com/MoserMichael/tips_on_using_google_ai_mode",
+      "date": "2026-12-01",
       "summary": "",
       "source": "Hacker News",
       "channel": "社区"
     },
     {
-      "title": "A continual-learning, granular memory research harness",
-      "url": "https://aptifold.ai/",
-      "date": "2026-11-30",
+      "title": "Why Open-Weight AI Models Are Critical for Freedom – Journal of Democracy",
+      "url": "https://www.journalofdemocracy.org/online-exclusive/why-open-weight-ai-models-are-critical-for-freedom/",
+      "date": "2026-12-01",
       "summary": "",
       "source": "Hacker News",
       "channel": "社区"
     },
     {
-      "title": "Deterministic tools with probabilistic interfaces are the future of AI",
-      "url": "https://weidev.nl/blog/deterministic-tools-with-probabilistic-interfaces",
-      "date": "2026-11-30",
+      "title": "iOS 27.3 Cuts Siri AI Daily Usage Limits by Up to 94%, Even with iCloud+",
+      "url": "https://www.macobserver.com/news/ios-27-3-cuts-siri-ai-daily-usage-limits-by-up-to-94-even-with-icloud/",
+      "date": "2026-12-01",
       "summary": "",
       "source": "Hacker News",
       "channel": "社区"
     },
     {
-      "title": "GLM-5.3-Flash on a single laptop. MacBook Pro / Nvidia spark",
-      "url": "https://latencylabs.ai/blog/glm-5.3-flash-lala/",
-      "date": "2026-11-30",
+      "title": "I challenge AI companies in Brainfuck battle",
+      "url": "https://news.ycombinator.com/item?id=50721948",
+      "date": "2026-12-01",
       "summary": "",
       "source": "Hacker News",
       "channel": "社区"
     },
     {
-      "title": "(Probably) SOTA AI image detector open weights model",
-      "url": "https://huggingface.co/mesmertech/mesmer-ai-image-detector",
-      "date": "2026-11-30",
+      "title": "Past echoes of AI hardware [video]",
+      "url": "https://www.youtube.com/watch?v=odqPSo6DK4I",
+      "date": "2026-12-01",
       "summary": "",
       "source": "Hacker News",
       "channel": "社区"
     },
     {
-      "title": "Nvidia Remediation Orchestrator",
-      "url": "https://github.com/dsx-ai-factory/remediation-orchestrator",
-      "date": "2026-11-30",
+      "title": "How to dehumanize AI chatbots",
+      "url": "https://www.machinesociety.ai/p/how-to-dehumanize-ai-chatbots",
+      "date": "2026-12-01",
       "summary": "",
       "source": "Hacker News",
       "channel": "社区"
     },
     {
-      "title": "February's Steam Next Fest is canceled as Valve is swamped by AI slop",
-      "url": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/",
-      "date": "2026-11-30",
+      "title": "Shopify sites' robots.txt files are doing (mild) prompt injection",
+      "url": "https://scalperless.com/posts/shopify-robots-txt-ai-agents",
+      "date": "2026-12-01",
       "summary": "",
       "source": "Hacker News",
       "channel": "社区"
     },
     {
-      "title": "Show HN: AI yahoo finance built with Neon in 2 hours",
-      "url": "https://www.moatdaily.com/",
-      "date": "2026-11-30",
+      "title": "Show HN: Stageproof – Check Helm chart upgrades against a local kube-apiserver",
+      "url": "https://github.com/stageproof/stageproof",
+      "date": "2026-12-01",
       "summary": "",
       "source": "Hacker News",
       "channel": "社区"
     },
     {
-      "title": "College Board Says Hackers Used A.I. Tool to Access Student Accounts",
-      "url": "https://www.nytimes.com/2026/11/30/us/college-board-hacked-data-ai.html",
-      "date": "2026-11-30",
+      "title": "Status Claus – Christmas tree for AI status pages",
+      "url": "https://chromewebstore.google.com/detail/status-claus/eolnpoacdpkfeglcfbjfnjmdhilgpakb",
+      "date": "2026-12-01",
       "summary": "",
       "source": "Hacker News",
       "channel": "社区"
     },
     {
-      "title": "Show HN: Hire Your McK – I left McKinsey and built an AI version of myself",
-      "url": "https://github.com/brianlee0113/hire-your-mck",
-      "date": "2026-11-30",
-      "summary": "",
-      "source": "Hacker News",
-      "channel": "社区"
-    },
-    {
-      "title": "Amazon Launches AI-Native Docs, Sheets, Slides to Challenge Microsoft and Google",
-      "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
-      "date": "2026-11-30",
-      "summary": "",
-      "source": "Hacker News",
-      "channel": "社区"
-    },
-    {
-      "title": "Why Simon Willison isn't scared of an AI takeover [video]",
-      "url": "https://www.youtube.com/watch?v=izuAcwXLDso",
-      "date": "2026-11-30",
-      "summary": "",
-      "source": "Hacker News",
-      "channel": "社区"
-    },
-    {
-      "title": "Hanare – AI memory with no LLM on the server (90.8% on LoCoMo)",
-      "url": "https://hanare.ai/",
-      "date": "2026-11-30",
-      "summary": "",
-      "source": "Hacker News",
-      "channel": "社区"
-    },
-    {
-      "title": "Modern Tcl for the AI Era",
-      "url": "https://beetlebug.org/ztcl/",
-      "date": "2026-11-30",
-      "summary": "",
-      "source": "Hacker News",
-      "channel": "社区"
-    },
-    {
-      "title": "Mistral Multimodal Embed",
-      "url": "https://mistral.ai/news/mistral-multimodal-embed/",
-      "date": "2026-11-30",
-      "summary": "",
-      "source": "Hacker News",
-      "channel": "社区"
-    },
-    {
-      "title": "AI Agent Has the Keys to Everything. Now What?",
-      "url": "https://mihaisplace.com/blog/your-ai-agent-has-the-keys-to-everything-now-what",
-      "date": "2026-11-30",
+      "title": "Empathy – This is a skill that helps AI agents talk to humans",
+      "url": "https://github.com/danielroe/empathy",
+      "date": "2026-12-01",
       "summary": "",
       "source": "Hacker News",
       "channel": "社区"
@@ -1628,10 +1513,26 @@
       "channel": "社区"
     },
     {
+      "title": "Zero Repeat Regressions: The Golden Metric & The Future of Agentic Trust",
+      "url": "https://dev.to/gde/zero-repeat-regressions-the-golden-metric-the-future-of-agentic-trust-4857",
+      "date": "2026-11-27",
+      "summary": "Why we don't code by majority vote, opening our 375-ticket empirical ledger (including what broke), Barry Boehm's $1 : $500 : $25,000 token defect curve, the 4-Layer Verification S",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
       "title": "On reviewing AI-generated code",
       "url": "https://dev.to/nfrankel/on-reviewing-ai-generated-code-3olj",
       "date": "2026-11-26",
       "summary": "I see a lot of posts from developers who insist on reviewing every single line of code that AI agents...",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "What to do when users create multiple accounts to abuse your AI",
+      "url": "https://dev.to/hiper2d/what-to-do-when-users-create-multiple-accounts-to-abuse-your-ai-3mb2",
+      "date": "2026-11-30",
+      "summary": "Someone made six Google accounts to keep playing my AI game for free. Catching them took me deep into what your browser tells any website about you, without asking.",
       "source": "Dev.to",
       "channel": "社区"
     },
@@ -1644,42 +1545,10 @@
       "channel": "社区"
     },
     {
-      "title": "Why Your AI Release Notes Hallucinate: The \"Why vs What\" Problem in Git History",
-      "url": "https://dev.to/necoz/why-your-ai-release-notes-hallucinate-the-why-vs-what-problem-in-git-history-5ch0",
-      "date": "2026-11-24",
-      "summary": "Passing raw git diffs to LLMs produces plausible but hallucinated changelogs. Here is why extracting the real \"why\" requires linked issues and counterfactual evals.",
-      "source": "Dev.to",
-      "channel": "社区"
-    },
-    {
-      "title": "I Let Claude Code Create My AWS Account",
-      "url": "https://dev.to/aws/i-let-claude-code-create-my-aws-account-12gb",
-      "date": "2026-11-24",
-      "summary": "Every time I've helped someone start on AWS, the same thing happens. They're keen, they have an idea,...",
-      "source": "Dev.to",
-      "channel": "社区"
-    },
-    {
-      "title": "Stop AI Agents Acting on Bluffs? A Strands Decider 2B Tool Gate Test",
-      "url": "https://dev.to/aws-builders/stop-ai-agents-acting-on-bluffs-a-strands-decider-2b-tool-gate-test-5004",
-      "date": "2026-11-25",
-      "summary": "I tested Strands Decider 2B as an AI agent tool gate on 16 refund cases against Nova Pro as a judge: accuracy, thresholds, injection, latency, cost.",
-      "source": "Dev.to",
-      "channel": "社区"
-    },
-    {
-      "title": "Zero Repeat Regressions: The Golden Metric & The Future of Agentic Trust",
-      "url": "https://dev.to/gde/zero-repeat-regressions-the-golden-metric-the-future-of-agentic-trust-4857",
-      "date": "2026-11-27",
-      "summary": "Why we don't code by majority vote, opening our 375-ticket empirical ledger (including what broke), Barry Boehm's $1 : $500 : $25,000 token defect curve, the 4-Layer Verification S",
-      "source": "Dev.to",
-      "channel": "社区"
-    },
-    {
-      "title": "From a feed full of Fable 5.2 demos to a 20-episode Indian epic: how I built \"The Eighteen Days\"",
-      "url": "https://dev.to/amananandrai/from-a-feed-full-of-fable-52-demos-to-a-20-episode-indian-epic-how-i-built-the-eighteen-days-14mm",
-      "date": "2026-11-26",
-      "summary": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥  You have a right to...",
+      "title": "A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent",
+      "url": "https://dev.to/gde/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven-by-an-agent-109e",
+      "date": "2026-11-29",
+      "summary": "One static page registers four WebMCP tools. A type check, a headless Chrome test and Google's webmcp-evals smoke runner verify them with no model and no API key. Driven by webmcp-",
       "source": "Dev.to",
       "channel": "社区"
     },
@@ -1692,18 +1561,34 @@
       "channel": "社区"
     },
     {
-      "title": "A Minimal WebMCP Demo in Chrome: Typed, Tested Headless, and Driven by an Agent",
-      "url": "https://dev.to/gde/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven-by-an-agent-109e",
-      "date": "2026-11-29",
-      "summary": "One static page registers four WebMCP tools. A type check, a headless Chrome test and Google's webmcp-evals smoke runner verify them with no model and no API key. Driven by webmcp-",
+      "title": "The Third Cup: Still Unfinished Things",
+      "url": "https://dev.to/thethirdcup/the-third-cup-still-unfinished-things-2fia",
+      "date": "2026-11-30",
+      "summary": "A Young Visitor, an Old Story, and a Conversation That Continues.     It was a quiet Monday afternoon...",
       "source": "Dev.to",
       "channel": "社区"
     },
     {
-      "title": "Thinking on Constrained Deployments: Gemma E4B on 4GB 1650",
-      "url": "https://dev.to/gde/thinking-on-constrained-deployments-gemma-e4b-on-4gb-1650-2cc6",
-      "date": "2026-11-27",
-      "summary": "Gemma 4 E4B fits a 4 GB laptop card and answers like an 8 GB desktop card in 15 of 16 settings, at 1.59 times the time. The drafter nearly doubles its speed; thinking doubles its t",
+      "title": "Stop AI Agents Acting on Bluffs? A Strands Decider 2B Tool Gate Test",
+      "url": "https://dev.to/aws-builders/stop-ai-agents-acting-on-bluffs-a-strands-decider-2b-tool-gate-test-5004",
+      "date": "2026-11-25",
+      "summary": "I tested Strands Decider 2B as an AI agent tool gate on 16 refund cases against Nova Pro as a judge: accuracy, thresholds, injection, latency, cost.",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "From a feed full of Fable 5.2 demos to a 20-episode Indian epic: how I built \"The Eighteen Days\"",
+      "url": "https://dev.to/amananandrai/from-a-feed-full-of-fable-52-demos-to-a-20-episode-indian-epic-how-i-built-the-eighteen-days-14mm",
+      "date": "2026-11-26",
+      "summary": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥  You have a right to...",
+      "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "I didn't know what a \"git forge\" was until last month",
+      "url": "https://dev.to/jess/i-didnt-know-what-a-git-forge-was-until-last-month-2g0k",
+      "date": "2026-12-01",
+      "summary": "We recently announced a partnership with Entire, the Git forge for agent-human collaboration.  Do you...",
       "source": "Dev.to",
       "channel": "社区"
     },
@@ -1716,10 +1601,10 @@
       "channel": "社区"
     },
     {
-      "title": "The Third Cup: Still Unfinished Things",
-      "url": "https://dev.to/thethirdcup/the-third-cup-still-unfinished-things-2fia",
-      "date": "2026-11-30",
-      "summary": "A Young Visitor, an Old Story, and a Conversation That Continues.     It was a quiet Monday afternoon...",
+      "title": "Thinking on Constrained Deployments: Gemma E4B on 4GB 1650",
+      "url": "https://dev.to/gde/thinking-on-constrained-deployments-gemma-e4b-on-4gb-1650-2cc6",
+      "date": "2026-11-27",
+      "summary": "Gemma 4 E4B fits a 4 GB laptop card and answers like an 8 GB desktop card in 15 of 16 settings, at 1.59 times the time. The drafter nearly doubles its speed; thinking doubles its t",
       "source": "Dev.to",
       "channel": "社区"
     },
@@ -1729,6 +1614,14 @@
       "date": "2026-11-28",
       "summary": "Every week, there's a new AI model.  GPT, Claude, Gemini, DeepSeek... and then comes Pro, Flash,...",
       "source": "Dev.to",
+      "channel": "社区"
+    },
+    {
+      "title": "FizzBuzz at the Frontier: Humans Need Not Apply",
+      "url": "https://kirancodes.me/posts/log-fizzbuzz-frontier.html",
+      "date": "2026-12-01",
+      "summary": "",
+      "source": "Lobste.rs",
       "channel": "社区"
     },
     {
@@ -1748,26 +1641,10 @@
       "channel": "社区"
     },
     {
-      "title": "The need for a formally verifiable mainstream programming language",
-      "url": "https://blainehansen.me/post/mainstream-verifiable-language/",
-      "date": "2026-11-26",
-      "summary": "",
-      "source": "Lobste.rs",
-      "channel": "社区"
-    },
-    {
       "title": "Matrix Multiplication is Θ(n^2.25)",
       "url": "https://raw.githubusercontent.com/openai/math/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
       "date": "2026-11-24",
       "summary": "",
-      "source": "Lobste.rs",
-      "channel": "社区"
-    },
-    {
-      "title": "9/UX: a Macintosh-inspired desktop for 9front",
-      "url": "https://progrium.github.io/9ux/",
-      "date": "2026-11-24",
-      "summary": "I have written a story about this on the Register, but of course I can't post that here.\r\n\r\nI think this is a quite astonishing effort and could make 9front _considerably_ more usa",
       "source": "Lobste.rs",
       "channel": "社区"
     },
@@ -1932,82 +1809,90 @@
       "channel": "社区"
     },
     {
-      "title": "AI CLI 工具社区动态日报 2026-11-30",
-      "url": "https://duanyytop.github.io/agents-radar/#2026-11-30/ai-cli",
-      "date": "Mon, 30 Nov 2026",
-      "summary": "AI CLI 工具社区动态日报 2026-11-30 生成时间: 2026-11-30 03:40 UTC | 覆盖工具: 7 个 Claude Code OpenAI Codex Gemini CLI GitHub Copilot CLI OpenCode Pi Qwen Code Claude Code Skills 横向对比 跨工具 AI CLI 生态系统对比报告 生成时间：2026-11-30 | 数据来源：GitHub 社区简报（2026-11-30） 1. 生态概览 2026 年末，AI CLI 开发者工具生态系统呈现出快速迭代、智能体编排日趋成熟，同时在安全、稳定性与用户控制方面面临更大压力的特征。尽管各工具的核心功能——代码生成、模型集成与工作流自动化——依然保持稳健，但社区反馈表明，用户关注点已从“新奇性”转向“可靠性”：如今用户更看重可预测的执行表现、透明的错误处理机制以及企业级访问管理能力。多智能体系统、MCP 集成与本地优先执行模型的融合，提升了对会话容错、配置一致性与跨平台一致性的期望。工具的评价标准不再仅限于性能，更延伸至可信度、可配置性与长期可维护性。 2. 活跃度对比 工具 问题（前10） 近24小时 PR 讨论 发布状态 Claude Code 10 1 N/A 无新版本发布 OpenAI Codex 10 10 8 无新版本发布 Gemini C",
+      "title": "AI: EU Member States approve “digital expropriation” of Europeans for AI companies",
+      "url": "https://noyb.eu/en/ai-eu-member-states-approve-digital-expropriation-europeans-ai-companies",
+      "date": "2026-10-23",
+      "summary": "",
+      "source": "Lobste.rs",
+      "channel": "社区"
+    },
+    {
+      "title": "AI CLI 工具社区动态日报 2026-12-01",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-01/ai-cli",
+      "date": "Tue, 01 Dec 2026",
+      "summary": "AI CLI 工具社区动态日报 2026-12-01 生成时间: 2026-12-01 07:43 UTC | 覆盖工具: 7 个 Claude Code OpenAI Codex Gemini CLI GitHub Copilot CLI OpenCode Pi Qwen Code Claude Code Skills 横向对比 跨工具 AI CLI 生态系统对比报告 生成时间：2026-12-01 | 面向技术决策者与开发者 1. 生态概览 截至2026年末，AI CLI 开发工具生态呈现出快速迭代、智能体编排能力日趋成熟，以及对可靠性、跨平台一致性与企业级安全性的关注度持续提升的特征。尽管各大厂商均在推进核心能力演进——如多智能体工作流、会话持久化和工具集成——当前最紧迫的挑战仍集中在 模型行为可预测性、会话稳定性 以及 开发者信任度 上。社区已从基础代码生成阶段迈向构建结构化、可审计且具备韧性的开发流水线，明显转向对 可观测性、可调试性 以及 跨平台工作流连续性 的重视。 2. 活动对比 工具 问题（前10个） PR（关键进展） 讨论 发布状态 Claude Code 10个报告 1个合并，2个未完成 N/A ✅ v2.1.333（稳定版） OpenAI Codex 10个报告 10个合并（阿尔法版） ✅ 活跃（9个线程） 🔁 仅限阿尔法构建 Gemini CLI 10个",
       "source": "agents-radar 简报",
       "channel": "简报"
     },
     {
-      "title": "AI CLI Tools Digest 2026-11-30",
-      "url": "https://duanyytop.github.io/agents-radar/#2026-11-30/ai-cli-en",
-      "date": "Mon, 30 Nov 2026",
-      "summary": "AI CLI Tools Community Digest 2026-11-30 Generated: 2026-11-30 03:40 UTC | Tools covered: 7 Claude Code OpenAI Codex Gemini CLI GitHub Copilot CLI OpenCode Pi Qwen Code Claude Code Skills Cross-Tool Comparison Cross-Tool AI CLI Ecosystem Comparison Report Generated: 2026-11-30 | Data Source: GitHub Community Digests (2026-11-30) 1. Ecosystem Overview The AI CLI developer tool ecosystem in late 2026 is characterized by rapid iteration, increasing maturity in agent orchestration, and growing pressure on security, stability, and user control. While core functionality across tools remains robust—c",
+      "title": "AI CLI Tools Digest 2026-12-01",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-01/ai-cli-en",
+      "date": "Tue, 01 Dec 2026",
+      "summary": "AI CLI Tools Community Digest 2026-12-01 Generated: 2026-12-01 07:43 UTC | Tools covered: 7 Claude Code OpenAI Codex Gemini CLI GitHub Copilot CLI OpenCode Pi Qwen Code Claude Code Skills Cross-Tool Comparison Cross-Tool AI CLI Ecosystem Comparison Report Generated: 2026-12-01 | For Technical Decision-Makers & Developers 1. Ecosystem Overview The AI CLI developer tools landscape in late 2026 is characterized by rapid iteration, growing maturity in agent orchestration, and increasing focus on reliability, cross-platform consistency, and enterprise-grade security. While all major players are adv",
       "source": "agents-radar 简报",
       "channel": "简报"
     },
     {
-      "title": "AI Agents 生态日报 2026-11-30",
-      "url": "https://duanyytop.github.io/agents-radar/#2026-11-30/ai-agents",
-      "date": "Mon, 30 Nov 2026",
-      "summary": "OpenClaw 生态日报 2026-11-30 Issues: 355 | PRs: 500 | 覆盖项目: 5 个 | 生成时间: 2026-11-30 03:40 UTC OpenClaw Hermes Agent IronClaw QwenPaw ZeroClaw OpenClaw 项目深度报告 OpenClaw 项目简报 – 2026-11-30 1. 今日概览 OpenClaw 持续保持高度活跃，社区参与度显著提升：过去 24 小时内更新了 355 个问题 和 500 个拉取请求，显示出开发与用户反馈的强劲势头。项目正处于高加速的稳定化和功能优化阶段，为即将到来的版本发布做准备。目前已有两个新版本发布——v2026.11.12 与 v2026.12.1-beta.2，团队正集中解决关键稳定性问题，尤其是内存使用、会话状态损坏及安全加固方面的问题。大量拉取请求反映出对用户体验改进、回归修复以及核心可靠性的针对性努力。 2. 版本发布 ✅ v2026.11.12（2026 年 11 月 12 日发布） 摘要：以稳定性为重点的版本，包含 122 次提交、89 个拉取请求，由 38 名开发者贡献。 主要变更： 修复 工具结果过长截断 问题，现可在聊天记录中完整保留输出内容（#206880, #201795）。 强化 邮件触发器验证机制：认证发送方必须匹配白名单地址（#20675",
+      "title": "AI Agents 生态日报 2026-12-01",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-01/ai-agents",
+      "date": "Tue, 01 Dec 2026",
+      "summary": "OpenClaw 生态日报 2026-12-01 Issues: 500 | PRs: 500 | 覆盖项目: 5 个 | 生成时间: 2026-12-01 07:43 UTC OpenClaw Hermes Agent IronClaw QwenPaw ZeroClaw OpenClaw 项目深度报告 OpenClaw 项目简报 – 2026-12-01 1. 今日概览 OpenClaw 项目持续保持高度活跃，过去 24 小时内更新了 500 个问题与 500 个拉取请求（PR），充分体现了社区的积极参与和快速开发势头。项目正处于近期 beta 版发布后的关键稳定阶段，重点聚焦于修复高严重性崩溃、内存泄漏及会话损坏等问题。尽管在网关启动行为和代理恢复方面仍存在稳定性挑战，团队正通过针对性的 PR 在核心可靠性与用户体验摩擦点上取得可见进展。如此高的活动量表明，即将进入候选版本或补丁发布周期。 2. 发布情况 今日发布了两个新版本： v2026.12.1-beta.3（最新版） 亮点： 网关恢复机制：在崩溃循环安全模式暂停期间，维持 webhook 消息投递可用性。 对话隔离：确保 Claude 分叉及其压缩操作与主对话状态完全分离。 修复： 修复 macOS 上因进程继承关系检查导致的 gateway stop 失败问题。 修复 Linux ext4 文件系统下运行中的网关出现 ",
       "source": "agents-radar 简报",
       "channel": "简报"
     },
     {
-      "title": "AI Agents Ecosystem Digest 2026-11-30",
-      "url": "https://duanyytop.github.io/agents-radar/#2026-11-30/ai-agents-en",
-      "date": "Mon, 30 Nov 2026",
-      "summary": "OpenClaw Ecosystem Digest 2026-11-30 Issues: 355 | PRs: 500 | Projects covered: 5 | Generated: 2026-11-30 03:40 UTC OpenClaw Hermes Agent IronClaw QwenPaw ZeroClaw OpenClaw Deep Dive OpenClaw Project Digest – 2026-11-30 1. Today's Overview OpenClaw remains highly active with a surge in community engagement: 355 issues and 500 pull requests updated in the last 24 hours, signaling strong momentum in both development and user feedback. The project is currently in a high-velocity phase of stabilization and feature refinement ahead of upcoming releases. With two new versions released—v2026.11.12 an",
+      "title": "AI Agents Ecosystem Digest 2026-12-01",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-01/ai-agents-en",
+      "date": "Tue, 01 Dec 2026",
+      "summary": "OpenClaw Ecosystem Digest 2026-12-01 Issues: 500 | PRs: 500 | Projects covered: 5 | Generated: 2026-12-01 07:43 UTC OpenClaw Hermes Agent IronClaw QwenPaw ZeroClaw OpenClaw Deep Dive OpenClaw Project Digest – 2026-12-01 1. Today's Overview The OpenClaw project remains highly active, with 500 issues and 500 pull requests updated in the last 24 hours — a clear sign of robust community engagement and rapid development momentum. The project is in a critical phase of stabilization following recent beta releases, with a strong focus on fixing high-severity crashes, memory leaks, and session corrupti",
       "source": "agents-radar 简报",
       "channel": "简报"
     },
     {
-      "title": "AI 基础设施日报 2026-11-30",
-      "url": "https://duanyytop.github.io/agents-radar/#2026-11-30/ai-infra",
-      "date": "Mon, 30 Nov 2026",
-      "summary": "AI 基础设施日报 2026-11-30 生成时间: 2026-11-30 03:40 UTC | 覆盖项目: 6 个 vLLM SGLang llama.cpp Ollama LiteLLM Unsloth 横向对比 跨项目AI基础设施生态报告 – 2026-11-30 1. 生态概览 AI推理与服务生态正进入高度专业化与硬件收敛阶段，各项目日益根据目标工作负载分化：高吞吐云推理（vLLM、SGLang）、边缘本地执行（llama.cpp、Ollama）以及统一多提供商编排（LiteLLM）。在前沿硬件（SM120、H200、RDNA4）上仍存在关键稳定性问题，表明性能提升尚未匹配生产就绪性。与此同时，混合模型（Mamba+DFlash、MoE+GDN）和结构化输出工作流的兴起，正推动批处理、缓存管理及内核级优化方面的深度架构创新。 2. 活跃度对比 项目 开放问题 开放PR 发布状态 备注 vLLM 78 121 稳定 (v0.33.0) Blackwell SM120上存在高严重性回归；正在进行重构 SGLang 93 156 稳定 391条评论的CUDA核心转储问题暴露系统性不稳定性 llama.cpp 54 98 已修复 (b12855) Vulkan/WebGPU修复对QAT/Gemma性能至关重要 Ollama 67 89 已修复 (v0.40.18) Windows",
+      "title": "AI 基础设施日报 2026-12-01",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-01/ai-infra",
+      "date": "Tue, 01 Dec 2026",
+      "summary": "AI 基础设施日报 2026-12-01 生成时间: 2026-12-01 07:43 UTC | 覆盖项目: 6 个 vLLM SGLang llama.cpp Ollama LiteLLM Unsloth 横向对比 跨项目AI基础设施生态报告 – 2026-12-01 1. 生态概览 AI推理与服务生态正进入深度专业化与硬件融合的新阶段，各项目日益聚焦于高性能、低延迟的工作负载，覆盖多种加速器——包括NVIDIA Hopper/Blackwell、AMD ROCm/gfx950+、Intel XPU、Apple Silicon MPS以及华为Ascend NPU。代理系统、多模态推理和强化学习驱动的工作流已成为核心设计驱动力，推动优化深入至推测解码、内存隔离与批处理无关行为等领域。向Rust原生后端（vLLM、LiteLLM）及混合模型服务架构的明显转变，标志着技术栈日趋成熟：性能、稳定性与开发者体验不再需要彼此妥协。 2. 活动对比 项目 开放问题数（↑） 合并的PR数（↑） 最近发布？ vLLM 348 72 ❌ 否 SGLang 412 58 ❌ 否 llama.cpp 523 69 ❌ 否 Ollama 307 41 ❌ 否 LiteLLM 386 55 ❌ 否 Unsloth 379 63 ✅ v0.1.926-beta 注：vLLM与llama.cpp中高数量的PR",
       "source": "agents-radar 简报",
       "channel": "简报"
     },
     {
-      "title": "AI Infrastructure Digest 2026-11-30",
-      "url": "https://duanyytop.github.io/agents-radar/#2026-11-30/ai-infra-en",
-      "date": "Mon, 30 Nov 2026",
-      "summary": "AI Infrastructure Digest 2026-11-30 Generated: 2026-11-30 03:40 UTC | Projects covered: 6 vLLM SGLang llama.cpp Ollama LiteLLM Unsloth Cross-Project Comparison Cross-Project AI Infrastructure Ecosystem Report – 2026-11-30 1. Ecosystem Overview The AI inference and serving ecosystem is entering a phase of high specialization and hardware convergence, with projects increasingly diverging by target workload: high-throughput cloud inference (vLLM, SGLang), edge-local execution (llama.cpp, Ollama), and unified multi-provider orchestration (LiteLLM). Critical stability issues persist on cutting-edge",
+      "title": "AI Infrastructure Digest 2026-12-01",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-01/ai-infra-en",
+      "date": "Tue, 01 Dec 2026",
+      "summary": "AI Infrastructure Digest 2026-12-01 Generated: 2026-12-01 07:43 UTC | Projects covered: 6 vLLM SGLang llama.cpp Ollama LiteLLM Unsloth Cross-Project Comparison Cross-Project AI Infrastructure Ecosystem Report – 2026-12-01 1. Ecosystem Overview The AI inference and serving ecosystem is entering a phase of deep specialization and hardware convergence, with projects increasingly targeting high-performance, low-latency workloads across diverse accelerators—including NVIDIA Hopper/Blackwell, AMD ROCm/gfx950+, Intel XPU, Apple Silicon MPS, and Huawei Ascend NPUs. Agentic systems, multimodal reasonin",
       "source": "agents-radar 简报",
       "channel": "简报"
     },
     {
-      "title": "AI 官方内容追踪报告 2026-11-30",
-      "url": "https://duanyytop.github.io/agents-radar/#2026-11-30/ai-web",
-      "date": "Mon, 30 Nov 2026",
-      "summary": "AI 官方内容追踪报告 2026-11-30 今日更新 | 新增内容: 1 篇 | 生成时间: 2026-11-30 03:40 UTC 数据来源: Anthropic: anthropic.com — 新增 1 篇（sitemap 共 504 条） OpenAI: openai.com — 新增 0 篇（sitemap 共 1151 条） 1. 今日亮点 Anthropic 于 2026 年 11 月 29 日发布了一篇重要新研究论文《为 AI Agent 编写高效工具》（Writing Effective Tools for AI Agents），标志着在推进代理型 AI 系统实用性与可扩展性方面迈出了关键一步。该文引入了系统化的工程原则，用于构建高性能、可无缝集成至大语言模型（LLM）代理的工具——尤其在模型上下文协议（Model Context Protocol, MCP）背景下，使代理能够访问数百个工具。核心创新包括利用 Claude Code 通过评估驱动的反馈循环实现工具性能的自动优化，强调令牌效率、上下文清晰度以及功能命名规范。此次发布表明，Anthropic 正战略性转向以工具为中心的代理生态系统，确立其在面向开发者基础设施领域的领导地位，支持自主式 AI 工作流的发展。 2. Anthropic / Claude 内容亮点 研究：为 AI Agent 编写高效工",
+      "title": "AI 官方内容追踪报告 2026-12-01",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-01/ai-web",
+      "date": "Tue, 01 Dec 2026",
+      "summary": "AI 官方内容追踪报告 2026-12-01 今日更新 | 新增内容: 4 篇 | 生成时间: 2026-12-01 07:43 UTC 数据来源: Anthropic: anthropic.com — 新增 3 篇（sitemap 共 505 条） OpenAI: openai.com — 新增 1 篇（sitemap 共 1152 条） 1. 今日亮点 2026年11月30日，Anthropic发布了三份重要研究报告，标志着其战略重心向系统性AI安全及现实世界部署挑战的转移。其中最引人注目的是《多智能体系统中的模式与问题》（Patterns and Problems in Multiagent Systems），该研究识别出新兴智能体生态系统中的关键故障模式——如认识论失败和目标不兼容性——使Anthropic在预判下一代AI对齐前沿方面确立了领导地位。与此同时，他们披露了CVE-2026-97631这一存在长达18年的远程代码执行漏洞，涉及EDK II固件，展示了其通过内部模型应用在基础设施安全方面的深度参与，并实现了协同修补。这是一次罕见的公开演示，证明了大规模AI辅助网络安全审计的可行性。此外，《与AI协作》（Working with AI）基于对66家企业的访谈，提供了实证证据，揭示了AI推动的是生产率提升而非成本削减，正在重塑围绕AI增强工作流的人力资源动态与组织架构",
       "source": "agents-radar 简报",
       "channel": "简报"
     },
     {
-      "title": "Official AI Content Report 2026-11-30",
-      "url": "https://duanyytop.github.io/agents-radar/#2026-11-30/ai-web-en",
-      "date": "Mon, 30 Nov 2026",
-      "summary": "Official AI Content Report 2026-11-30 Today's update | New content: 1 articles | Generated: 2026-11-30 03:40 UTC Sources: Anthropic: anthropic.com — 1 new articles (sitemap total: 504) OpenAI: openai.com — 0 new articles (sitemap total: 1151) 1. Today's Highlights Anthropic has released a significant new research article titled “Writing Effective Tools for AI Agents” on November 29, 2026, marking a pivotal step in advancing the practicality and scalability of agentic AI systems. The post introduces systematic engineering principles for building high-performance tools that integrate seamlessly ",
+      "title": "Official AI Content Report 2026-12-01",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-01/ai-web-en",
+      "date": "Tue, 01 Dec 2026",
+      "summary": "Official AI Content Report 2026-12-01 Today's update | New content: 4 articles | Generated: 2026-12-01 07:43 UTC Sources: Anthropic: anthropic.com — 3 new articles (sitemap total: 505) OpenAI: openai.com — 1 new articles (sitemap total: 1152) 1. Today's Highlights Anthropic released three significant research papers on November 30, 2026, signaling a strategic pivot toward systemic AI safety and real-world deployment challenges. The most notable is “Patterns and Problems in Multiagent Systems”, which identifies critical failure modes—such as epistemic failures and incompatible goals—in emerging",
       "source": "agents-radar 简报",
       "channel": "简报"
     },
     {
-      "title": "AI 开源趋势日报 2026-11-30",
-      "url": "https://duanyytop.github.io/agents-radar/#2026-11-30/ai-trending",
-      "date": "Mon, 30 Nov 2026",
-      "summary": "AI 开源趋势日报 2026-11-30 数据来源: GitHub Trending + GitHub Search API | 生成时间: 2026-11-30 03:40 UTC AI 开源趋势报告 – 2026-11-30 1. 今日亮点 当前，AI 开源生态正迎来原生代理工具与基础设施的爆发式增长，能够实现本地化、自主化和高度专业化的 AI 工作流项目正迅速获得广泛认可。其中，Claude-BugHunter 与 FireCrawl 的快速崛起，得益于它们为开发者提供了安全、可扩展的代理能力，用于红队测试与知识摄入。MCP（模型控制协议）对齐框架如 google-labs-code/stitch-skills 与 obra/superpowers 的兴起，标志着代理系统标准化进程正在加速。与此同时，社区对以本地优先、隐私保护为核心的 AI 应用的关注——体现在 AutoClip、Minimind 与 Vibe-Trading 等工具中——反映出向自托管智能与数据主权转变的趋势。 2. 按类别划分的顶级项目 🔧 AI 基础设施 项目 语言 星标数（总计 / 今日新增） 摘要 firecrawl/firecrawl TypeScript 213,078 (+655) 统一 API，支持搜索、爬取并接入 550+ 数据源——构建智能代理时无需承担 API 成本或速率限制。采用率",
+      "title": "AI 开源趋势日报 2026-12-01",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-01/ai-trending",
+      "date": "Tue, 01 Dec 2026",
+      "summary": "AI 开源趋势日报 2026-12-01 数据来源: GitHub Trending + GitHub Search API | 生成时间: 2026-12-01 07:43 UTC AI 开源趋势报告 – 2026-12-01 1. 今日亮点 AI 开源生态正迎来以智能体为中心的工具与基础设施的爆发式增长，其中 Claude-BugHunter 领先推进，提供一套完整的红队测试与漏洞发现技能包，单日获星超过 1,500 颗。Firecrawl 与 OpenWebUI 持续作为基础知识基础设施的领导者，使智能体能够访问实时网络数据和结构化界面。轻量级、本地优先的 LLM 训练与部署正形成强劲势头，以 minimind 为代表，承诺仅用两小时即可从零训练一个 64M 规模的模型。与此同时，ECC、mem0 与 headroom 等智能体框架在内存管理、令牌优化与智能体韧性方面不断突破——这些正是构建生产级 AI 系统的关键支撑。 2. 按类别划分的顶级项目 🔧 AI 基础设施 项目 语言 总星数 / 今日新增 简述 firecrawl/firecrawl TypeScript 213,983 (+794) Firecrawl 正成为 AI 智能体的首选知识基础设施，连接它们与实时网络及 Alexandria——一个庞大的精选数据图书馆。其快速增长预示着向实时、原生智能体信息流的转变",
       "source": "agents-radar 简报",
       "channel": "简报"
     },
     {
-      "title": "AI Open Source Trends 2026-11-30",
-      "url": "https://duanyytop.github.io/agents-radar/#2026-11-30/ai-trending-en",
-      "date": "Mon, 30 Nov 2026",
-      "summary": "AI Open Source Trends 2026-11-30 Sources: GitHub Trending + GitHub Search API | Generated: 2026-11-30 03:40 UTC AI Open Source Trends Report – 2026-11-30 1. Today's Highlights The AI open-source ecosystem is witnessing explosive momentum in agent-native tooling and infrastructure, with projects enabling local, autonomous, and highly specialized AI workflows gaining massive traction. Notably, Claude-BugHunter and FireCrawl are surging due to their role in empowering developers with secure, scalable agent capabilities for red-teaming and knowledge ingestion. The rise of MCP (Model Control Protoc",
+      "title": "AI Open Source Trends 2026-12-01",
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-01/ai-trending-en",
+      "date": "Tue, 01 Dec 2026",
+      "summary": "AI Open Source Trends 2026-12-01 Sources: GitHub Trending + GitHub Search API | Generated: 2026-12-01 07:43 UTC AI Open Source Trends Report – 2026-12-01 1. Today's Highlights The AI open-source ecosystem is witnessing a surge in agent-centric tooling and infrastructure, with Claude-BugHunter leading the charge by offering a comprehensive skill bundle for red-teaming and vulnerability discovery—gaining over 1,500 stars in a single day. Firecrawl and OpenWebUI continue to dominate as foundational knowledge infrastructures, enabling agents to access real-time web data and structured interfaces. ",
       "source": "agents-radar 简报",
       "channel": "简报"
     },
@@ -2015,7 +1900,7 @@
       "title": "thinkingmachines/Inkling-2-Mini",
       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
       "date": "",
-      "summary": "likes 6941 · downloads 241735",
+      "summary": "likes 7156 · downloads 264829",
       "source": "HF 热门模型",
       "channel": "模型"
     },
@@ -2023,7 +1908,23 @@
       "title": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
       "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
       "date": "",
-      "summary": "likes 1001 · downloads 659285",
+      "summary": "likes 1139 · downloads 793413",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "baidu/Unlimited-SVG",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG",
+      "date": "",
+      "summary": "likes 772 · downloads 206",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "Amazon-FMR/Ergo",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "date": "",
+      "summary": "likes 614 · downloads 41",
       "source": "HF 热门模型",
       "channel": "模型"
     },
@@ -2031,15 +1932,7 @@
       "title": "SulphurAI/Sulphur-3",
       "url": "https://huggingface.co/SulphurAI/Sulphur-3",
       "date": "",
-      "summary": "likes 1575 · downloads 966925",
-      "source": "HF 热门模型",
-      "channel": "模型"
-    },
-    {
-      "title": "unsloth/Inkling-2-Mini-GGUF",
-      "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
-      "date": "",
-      "summary": "likes 1821 · downloads 4246128",
+      "summary": "likes 1641 · downloads 1033077",
       "source": "HF 热门模型",
       "channel": "模型"
     },
@@ -2047,15 +1940,31 @@
       "title": "kandinskylab/Kandinsky-ImageSR-2.0",
       "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
       "date": "",
-      "summary": "likes 510 · downloads 2958",
+      "summary": "likes 603 · downloads 4002",
       "source": "HF 热门模型",
       "channel": "模型"
     },
     {
-      "title": "Lightricks/LTX-2.5",
-      "url": "https://huggingface.co/Lightricks/LTX-2.5",
+      "title": "ibm-granite/granite-docling-v2-2b",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
       "date": "",
-      "summary": "likes 14115 · downloads 3074880",
+      "summary": "likes 271 · downloads 602",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "unsloth/Inkling-2-Mini-GGUF",
+      "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "date": "",
+      "summary": "likes 1892 · downloads 4564134",
+      "source": "HF 热门模型",
+      "channel": "模型"
+    },
+    {
+      "title": "mistralai/Mistral-Multimodal-Embed-1B",
+      "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+      "date": "",
+      "summary": "likes 245 · downloads 932",
       "source": "HF 热门模型",
       "channel": "模型"
     },
@@ -2063,15 +1972,7 @@
       "title": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
       "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
       "date": "",
-      "summary": "likes 486 · downloads 171591",
-      "source": "HF 热门模型",
-      "channel": "模型"
-    },
-    {
-      "title": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-      "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-      "date": "",
-      "summary": "likes 1211 · downloads 1626620",
+      "summary": "likes 543 · downloads 201798",
       "source": "HF 热门模型",
       "channel": "模型"
     },
@@ -2079,31 +1980,31 @@
       "title": "nvidia/Nemotron-Labs-Image-30B-A3B",
       "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
       "date": "",
-      "summary": "likes 510 · downloads 2688",
+      "summary": "likes 563 · downloads 3190",
       "source": "HF 热门模型",
       "channel": "模型"
     },
     {
-      "title": "llamaindex/OCRia-nano-1",
-      "url": "https://huggingface.co/llamaindex/OCRia-nano-1",
+      "title": "Lightricks/LTX-2.5",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5",
       "date": "",
-      "summary": "likes 504 · downloads 14857",
+      "summary": "likes 14269 · downloads 3075785",
       "source": "HF 热门模型",
       "channel": "模型"
     },
     {
-      "title": "baidu/ERNIE-5.5-Flash-Preview",
-      "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+      "title": "poseljacob/Inkling-2-Mini-tweet-v5",
+      "url": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5",
       "date": "",
-      "summary": "likes 508 · downloads 5959",
+      "summary": "likes 193 · downloads 0",
       "source": "HF 热门模型",
       "channel": "模型"
     },
     {
-      "title": "inworld/voice-isolator",
-      "url": "https://huggingface.co/inworld/voice-isolator",
+      "title": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+      "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
       "date": "",
-      "summary": "likes 1124 · downloads 28393",
+      "summary": "likes 1246 · downloads 1758702",
       "source": "HF 热门模型",
       "channel": "模型"
     },
@@ -2111,23 +2012,7 @@
       "title": "sand-ai/MAGI-2-preview",
       "url": "https://huggingface.co/sand-ai/MAGI-2-preview",
       "date": "",
-      "summary": "likes 501 · downloads 0",
-      "source": "HF 热门模型",
-      "channel": "模型"
-    },
-    {
-      "title": "inclusionAI/Ming-Image-0.2-Design",
-      "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
-      "date": "",
-      "summary": "likes 344 · downloads 1300",
-      "source": "HF 热门模型",
-      "channel": "模型"
-    },
-    {
-      "title": "Qwen/Qwen3.8-27B",
-      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
-      "date": "",
-      "summary": "likes 22141 · downloads 5121847",
+      "summary": "likes 561 · downloads 0",
       "source": "HF 热门模型",
       "channel": "模型"
     }

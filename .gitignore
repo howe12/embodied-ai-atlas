@@ -10,3 +10,5 @@ data/obs-result*.json
 data/absorb-queue.json
 data/absorb-prompt.md
 data/absorb-result*.json
+
+data/absorb-pending.json

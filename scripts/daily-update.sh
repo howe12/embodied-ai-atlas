@@ -14,6 +14,7 @@ LOG="${ATLAS_LOG:-$HOME/.dsh/logs/atlas-daily.log}"
   node scripts/observe-queue.mjs
   node scripts/absorb-queue.mjs
   python3 scripts/archive-db.py sync
+  node scripts/bump-meta.mjs
   node scripts/build-data-json.mjs
   node scripts/pack-site.mjs
   # 提交并推送（公开站才会更新）；失败不影响本地

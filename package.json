@@ -16,6 +16,7 @@
     "weread": "python3 scripts/fetch-weread.py",
     "obs:queue": "node scripts/observe-queue.mjs",
     "obs:merge": "node scripts/observe-merge.mjs",
+    "meta:bump": "node scripts/bump-meta.mjs",
     "absorb:queue": "node scripts/absorb-queue.mjs",
     "absorb:merge": "node scripts/absorb-merge.mjs"
   }

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02",
-  "source": "absorb-queue.json（68 条，absorb-result-1..5.json 全量处理）",
+  "generatedAt": "2026-12-03",
+  "source": "absorb-queue.json（历次累计；2026-12-03 队列 1 条，absorb-result-6.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -265,6 +265,10 @@
     {
       "url": "https://dev.to/gde/thinking-on-constrained-deployments-gemma-e4b-on-4gb-1650-2cc6",
       "reason": "4GB 显卡上的 LLM 端侧部署测试。"
+    },
+    {
+      "url": "https://dev.to/hiper2d/what-to-do-when-users-create-multiple-accounts-to-abuse-your-ai-3mb2",
+      "reason": "AI 应用多账号反滥用（浏览器指纹识别），属产品风控话题，与具身技术无关。"
     }
   ]
 }

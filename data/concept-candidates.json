@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03",
-  "source": "absorb-queue.json（历次累计；2026-12-03 队列 1 条，absorb-result-6.json）",
+  "generatedAt": "2026-12-04",
+  "source": "absorb-queue.json（历次累计；2026-12-04 队列 1 条，absorb-result-7.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -269,6 +269,10 @@
     {
       "url": "https://dev.to/hiper2d/what-to-do-when-users-create-multiple-accounts-to-abuse-your-ai-3mb2",
       "reason": "AI 应用多账号反滥用（浏览器指纹识别），属产品风控话题，与具身技术无关。"
+    },
+    {
+      "url": "https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj",
+      "reason": "LLM API 端点成本风控（按请求数限流失效、四步封顶支出），属应用运维与账单治理，与具身技术无关。"
     }
   ]
 }

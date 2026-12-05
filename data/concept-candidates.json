@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04",
-  "source": "absorb-queue.json（历次累计；2026-12-04 队列 1 条，absorb-result-7.json）",
+  "generatedAt": "2026-12-05",
+  "source": "absorb-queue.json（历次累计；2026-12-05 队列 11 条，absorb-result-8.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -273,6 +273,50 @@
     {
       "url": "https://dev.to/startupcafe/one-unprotected-ai-endpoint-can-drain-your-startups-api-budget-overnight-nhj",
       "reason": "LLM API 端点成本风控（按请求数限流失效、四步封顶支出），属应用运维与账单治理，与具身技术无关。"
+    },
+    {
+      "url": "https://dev.to/aws-builders/my-read-only-ai-agent-found-3-aws-root-causes-in-seconds-then-i-learned-why-it-was-never-wrong-1odd",
+      "reason": "AWS 故障诊断代理故事（SQS/Step Functions/Lambda 根因定位），属 AIOps/可观测性，与具身技术无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-04/ai-cli",
+      "reason": "AI 编程 CLI 工具社区日报（7 个编码代理），与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-04/ai-cli-en",
+      "reason": "AI 编程 CLI 工具日报英文版，与 ai-cli 条同源重复。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-04/ai-agents",
+      "reason": "Agent 运行时项目生态日报（OpenClaw 等 5 个），属代理平台运维，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-04/ai-agents-en",
+      "reason": "Agent 生态日报英文版，与 ai-agents 条同源重复。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-04/ai-infra",
+      "reason": "LLM 推理引擎/网关生态日报（vLLM/SGLang 等），属模型服务基础设施，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-04/ai-infra-en",
+      "reason": "AI 基础设施日报英文版，与 ai-infra 条同源重复。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-04/ai-web",
+      "reason": "Anthropic/OpenAI 官方内容追踪（选举研究、代理安全、后量子密码），属 AI 政策与安全治理。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-04/ai-web-en",
+      "reason": "官方内容追踪报告英文版，与 ai-web 条同源重复。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-04/ai-trending",
+      "reason": "GitHub 开源趋势日报（firecrawl/graphify 等），属代理工具链与知识检索，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-04/ai-trending-en",
+      "reason": "开源趋势日报英文版，与 ai-trending 条同源重复。"
     }
   ]
 }

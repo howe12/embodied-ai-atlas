@@ -2695,5 +2695,472 @@
     "title": "AI Agents Enable Mass Profiling",
     "excerpt": "Privacy online has always been protected by cost: the average person was never worth the effort of an investigation. We show that AI agents erode this protection. We build an agent that writes a dossier on a person using only sources that anyone can query online. When tasked with answering intrusive questions about the family, relationships, and location of consenting volunteers, AI agents match p",
     "fetchedAt": "2026-12-04 08:06:06"
+  },
+  "https://www.xiaohongshu.com/explore/6916fbd8000000000d03b935?xsec_token=ABRKZ5V_-rVaeecBgaBlrKtoiZAlMAawIfLDdVUmGrQK8=&xsec_source=pc_user": {
+    "file": "c65a45a146fe17d5.txt",
+    "chars": 126,
+    "status": "ok",
+    "title": "智驾三大路线：端到端、世界模型、VLA",
+    "excerpt": "智驾三大路线：端到端、世界模型、VLA\n智驾三大路线：端到端、世界模型、VLA的本质差异与交织#智能驾驶 #自动驾驶技术 #端到端 #VLA #世界模型 #智能化驾驶 #蔚来 #华为 #小鹏\n猜你想搜\n小鹏汽车VLA大模型功能详解\n2025-11-14"
+  },
+  "https://www.xiaohongshu.com/explore/6afd417d000000002500910b?xsec_token=ABOFoCOew1dvsYMBJdyxLFrYhQ0-j_zM138FaOkYuux3Q=&xsec_source=pc_user": {
+    "file": "93dc7b49718fba7e.txt",
+    "chars": 176,
+    "status": "ok",
+    "title": "入门具身智能的学习路线分享",
+    "excerpt": "具身智能怎么入门，这期把我自己从零转过来的路线整理了一遍，给刚读研一、或者从 CV、纯算法转过来的同学做个参考。视频中每一步我都做了视频，大家也可以对照着看，希望能帮到大家。视频内容仅供参考，如果大家有更好的入门路径也可以分享到评论区或者进群～\n#AI玩家 #具身智能 #AI教程 #AI科普 #科研 #人工智能 #从入门到精通 #学习的力量 #机器人"
+  },
+  "https://www.xiaohongshu.com/explore/6ac092a1000000001500ac55?xsec_token=AB7OMBH1yql4BlDanL-_RX8s6STZG4GHUuafbGiWBQMzg=&xsec_source=pc_user": {
+    "file": "2baf82e02d726d5b.txt",
+    "chars": 194,
+    "status": "ok",
+    "title": "一口气看懂VLA",
+    "excerpt": "想系统入门VLA，可以从这一个视频开始。从机械臂、关节和动作表示讲起，沿着RT-2、OpenVLA和π系列，一直讲到π0.7。输入输出、网络架构、训练数据、强化学习和世界模型，都放在同一条线上讲清楚。每一代遇到了什么问题，下一代又是怎么解决的，你都能顺着看下来。\n#从入门到精通 #小红书科技AMA #具身智能 #人形机器人 #人工智能 #科普 #大模型 #科研 #分享知识 #硬核科技迷"
+  },
+  "https://www.xiaohongshu.com/explore/6b042152000000001603c8d7?xsec_token=ABn5PJkyKpePc5QztSDrFp908BKUska9tQ9Op-88IXJp0=&xsec_source=pc_user": {
+    "file": "0647246cd9883c78.txt",
+    "chars": 139,
+    "status": "ok",
+    "title": "工业机器人那么牛，为什么还要具身智能？",
+    "excerpt": "二十年前工厂机器人就能干活，具身智能到底在研究啥 具身智能里的 VLA 和世界模型，跟二十年前就在工厂干活的工业机器人到底差在哪，这期五分钟给你讲明白！\n#我在小红书聊具身 #年度AI玩家 #AI科普 #AI教程 #机器人 #具身智能 #科研  #工业机器人 #科技 #智能制造"
+  },
+  "https://www.xiaohongshu.com/explore/6b01177c0000000025012e5c?xsec_token=ABgmlxbMPwVHhOLfve1g6LYcTV43NaZkK9bv0q2jBzDZ8=&xsec_source=pc_user": {
+    "file": "fa532d5677c63121.txt",
+    "chars": 251,
+    "status": "ok",
+    "title": "Claude Fable 5.2 具身能力简介",
+    "excerpt": "Anthropic 发布了 Claude Fable 5.2，除了编程，这次它控制机器人的表现也很亮眼。官方放了一段 23 秒的真机视频，一台双臂机器人还原魔方、拧瓶盖、装齿轮、画画。在 RoboDojo 这个机器人 benchmark 上，它的平均成功率是 64.9%，上一代 Fable 5.1 只有 28 左右，专门做机器人的 π0.5 只有 6.9%。今天就给大家简介一下fable5.2的具身能力。\n#我在小红书聊具身 #具身智能 #科研 #人工智能 #Agent #可迁移能力 #探索可能性"
+  },
+  "https://github.com/mattpocock/skills": {
+    "file": "76608378b6647553.txt",
+    "chars": 8000,
+    "status": "ok",
+    "title": "mattpocock / skills",
+    "excerpt": " <p \n  <a href=\"https://www.aihero.dev/s/skills newsletter\" \n    <picture \n      <source media=\"(prefers color scheme: dark)\" srcset=\"https://res.cloudinary.com/total typescript/image/upload/v1777382277/skills repo dark_2x.png\" \n      <source media=\"(prefers color scheme: light)\" srcset=\"https://res.cloudinary.com/total typescript/image/upload/v1777382277/skill repo light_2x.png\" \n      <img alt=\"",
+    "fetchedAt": "2026-12-05 08:03:12"
+  },
+  "https://github.com/bitcoin/bitcoin": {
+    "file": "f3f7900e4a420e65.txt",
+    "chars": 3490,
+    "status": "ok",
+    "title": "bitcoin / bitcoin",
+    "excerpt": " Bitcoin Core integration/staging tree\n=====================================\n\nhttps://bitcoincore.org\n\nFor an immediately usable, binary version of the Bitcoin Core software, see\nhttps://bitcoincore.org/en/download/.\n\nWhat is Bitcoin Core?\n                     \n\nBitcoin Core connects to the Bitcoin peer to peer network to download and fully\nvalidate blocks and transactions. It also includes a wall",
+    "fetchedAt": "2026-12-05 08:03:19"
+  },
+  "https://github.com/thesysdev/openui": {
+    "file": "3def475be658213e.txt",
+    "chars": 8000,
+    "status": "ok",
+    "title": "thesysdev / openui",
+    "excerpt": " <div align=\"center\" \n\n<a href=\"https://www.openui.com\" target=\"_blank\" rel=\"noopener noreferrer\" \n  <img \n    src=\"./assets/banner.png\" \n    alt=\"OpenUI   The Open Standard for Generative UI\" \n    width=\"100%\" \n    style=\"cursor: pointer;\"\n   \n</a \n\n  OpenUI   The Open Standard for Generative UI\n\n<p align=\"center\" \n  <a href=\"https://github.com/thesysdev/openui/actions/workflows/build js.yml\" <im",
+    "fetchedAt": "2026-12-05 08:03:20"
+  },
+  "https://github.com/andrewyng/openworker": {
+    "file": "5b71294a71c6eeff.txt",
+    "chars": 8000,
+    "status": "ok",
+    "title": "andrewyng / openworker",
+    "excerpt": " <h1 align=\"center\" OpenWorker</h1 \n\n<p align=\"center\" <strong A Desktop App for everyday work.<br A Harness SDK to power your AI ideas.</strong </p \n\n<p align=\"center\" <strong <a href=\"https://openworker.com\" openworker.com</a </strong  · <a href=\" use the openworker desktop app\" Desktop App</a  · <a href=\" build agentic apps using openworker harness sdk\" Harness SDK</a  · <a href=\"https://github",
+    "fetchedAt": "2026-12-05 08:03:22"
+  },
+  "https://github.com/Universidade-Livre/ciencia-da-computacao": {
+    "file": "f3312b438569bb64.txt",
+    "chars": 8000,
+    "status": "ok",
+    "title": "Universidade-Livre / ciencia-da-computacao",
+    "excerpt": " <!  \nMIT License\n\nCopyright (c) 2021 Universidade Brasileira Livre \n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, ",
+    "fetchedAt": "2026-12-05 08:03:24"
+  },
+  "https://github.com/ravindu644/Droidspaces-OSS": {
+    "file": "5b852af398d3b098.txt",
+    "chars": 7818,
+    "status": "ok",
+    "title": "ravindu644 / Droidspaces-OSS",
+    "excerpt": " English | [简体中文](./Documentation/zh CN/README.md)\n\n<img src=\"Documentation/resources/readme/hero.png\" alt=\"Real Linux on Android, systemd and all. Droidspaces runs full Linux distributions directly on your phone's own kernel.\" width=\"100%\" \n\n[![Latest release](https://img.shields.io/github/v/release/ravindu644/Droidspaces OSS?label=Release&style=for the badge)](https://github.com/ravindu644/Droid",
+    "fetchedAt": "2026-12-05 08:03:26"
+  },
+  "https://github.com/Infisical/infisical": {
+    "file": "d41cb98c070c8b1b.txt",
+    "chars": 8000,
+    "status": "ok",
+    "title": "Infisical / infisical",
+    "excerpt": " <h1 align=\"center\" \n  <picture \n    <source media=\"(prefers color scheme: dark)\" srcset=\"/img/logoname white.svg\" \n    <img width=\"300\" src=\"/img/logoname black.svg\" alt=\"infisical\" \n  </picture \n</h1 \n<p align=\"center\" \n  <p align=\"center\" <b The open source security infrastructure platform</b : Manage secrets, certificates, keys, privileged access, and AI agent access in one platform.</p \n</p \n",
+    "fetchedAt": "2026-12-05 08:03:28"
+  },
+  "https://github.com/ChromeDevTools/chrome-devtools-mcp": {
+    "file": "a67bb8d2a6b42350.txt",
+    "chars": 8000,
+    "status": "ok",
+    "title": "ChromeDevTools / chrome-devtools-mcp",
+    "excerpt": "   Chrome DevTools for agents\n\n[![npm chrome devtools mcp package](https://img.shields.io/npm/v/chrome devtools mcp.svg)](https://npmjs.org/package/chrome devtools mcp)\n\nChrome DevTools for agents ( chrome devtools mcp ) lets your coding agent (such as Antigravity, Claude, Cursor or Copilot)\ncontrol and inspect a live Chrome browser. It is available as a\nModel Context Protocol (MCP) server and as ",
+    "fetchedAt": "2026-12-05 08:03:29"
+  },
+  "https://github.com/TauricResearch/TradingAgents": {
+    "file": "1606cfe2c2a91a41.txt",
+    "chars": 7099,
+    "status": "ok",
+    "title": "TauricResearch / TradingAgents",
+    "excerpt": " <p align=\"center\" \n  <a href=\"https://tauric.ai/\" \n    <picture \n      <source media=\"(prefers color scheme: dark)\" srcset=\"assets/tauric logo dark.svg\" \n      <img src=\"assets/tauric logo.svg\" alt=\"Tauric Research\" width=\"60%\" \n    </picture \n  </a \n</p \n\n<p align=\"center\" \n  <a href=\"https://arxiv.org/abs/2412.20138\" <img alt=\"arXiv\" src=\"https://img.shields.io/badge/arXiv 2412.20138 B31B1B?log",
+    "fetchedAt": "2026-12-05 08:03:31"
+  },
+  "https://www.zhihu.com/question/2112231007864804000": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "怎么看 OpenAI  业绩暴雷不及预期， 2026 Q4 营收比预期低了 20%，连续两月没增长 ？",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:32"
+  },
+  "https://www.zhihu.com/question/2112286429263021800": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "看完 AI 动画电影《疍家风云》你有什么感受？",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:33"
+  },
+  "https://www.xiaohongshu.com/explore/6b0ff51400000000230384b1?xsec_token=ABkCSTnMFGdmIFr5gVUvQJitBSwkI8sUNsMdOr3DAemu8=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "从VLA的4年发展脉络，看它如今到底怎样？",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:34"
+  },
+  "https://www.xiaohongshu.com/explore/6b0e941a000000002c029969?xsec_token=AB6rxLasJx_OsY1-12tHacE9lBCyDXu5Qz3Iox-d9-2rU=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "具身rsi的水论文程度堪称💩里掏金",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:35"
+  },
+  "https://www.xiaohongshu.com/explore/6b0e9230000000002c025c49?xsec_token=AB6rxLasJx_OsY1-12tHacE8kMmm5LwRYgv3-9dDWHGDg=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "人形机器人运动控制，一个夕阳学科？",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:36"
+  },
+  "https://www.xiaohongshu.com/explore/6b0e8f99000000002900d071?xsec_token=AB6rxLasJx_OsY1-12tHacE3OU90C9tCV7A0pm5-pnQy8=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "杨立昆团队新成果：再“审”世界模型",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:37"
+  },
+  "https://www.xiaohongshu.com/explore/6b0d568d000000002c00fb33?xsec_token=ABTiOMWBSf_jVKQVSTDcN0-lxnJR6TsQrl4BEk9rDERJI=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "根据10余位具身大佬的AMA总结而来",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:39"
+  },
+  "https://www.xiaohongshu.com/explore/6b0cf4130000000023013e4d?xsec_token=AB6eANFADOMe_FfV9XRBYMrNbQdf5QGcBg7bJbnTndYsk=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "VLA / WAM 最多成为 LLM 的一个工具",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:40"
+  },
+  "https://www.xiaohongshu.com/explore/6b092351000000001b01c4e4?xsec_token=AB2D1rsuoNQW1F4ZsxVHVeNhy5jkUTeamVDVBcbesV5Yg=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "人形机器人运控，一个夕阳学科？",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:41"
+  },
+  "https://www.xiaohongshu.com/explore/6afe676f000000001b01f847?xsec_token=ABiv2l472RqofL6qJk5iXX2xt4Tzo2TIHJ44aJUJ2uQ_k=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "TI50榜单亚洲第二，在训灵巧手的模型",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:42"
+  },
+  "https://www.xiaohongshu.com/explore/6af000c30000000010011936?xsec_token=ABQrKsGZduc3STlM8ydpLTpXPkHX3oSk-MzRPW38tWPnM=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "具身中的强化学习2: VLA 中的强化学习",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:43"
+  },
+  "https://www.xiaohongshu.com/explore/6aed5d74000000002b0368f0?xsec_token=ABGHGQLRSI16MNklx9VW10_G3CFVrwmMbop4LcBMKzM-c=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "什么是交互式世界模型？Genie 4来了！",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:44"
+  },
+  "https://www.xiaohongshu.com/explore/6ae97b08000000000e00f760?xsec_token=ABTA_JlCXb8VLfbaApNBghYx4-55LQ_cLBQ2VgkjSYcpc=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "具身智能里的强化学习2: SuperMimic详解",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:45"
+  },
+  "https://www.xiaohongshu.com/explore/6ab3f3d60000000015013e75?xsec_token=AB4KWnQeHlwfTGW3HbPPZ6s5KtZqdG55z6ex2P7dw1tE4=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "具身每日一绷",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:46"
+  },
+  "https://www.xiaohongshu.com/explore/6ae3f9880000000019002e28?xsec_token=ABLERfwZVDKSPftnAWfiPbMbSSPnZQTITchJpf5ggBnCc=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "怎么感觉具身突然凉了",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:47"
+  },
+  "https://www.xiaohongshu.com/explore/667fdab9000000001e0137f4?xsec_token=AB4VlUTdFEUHS_K5SuHxFBzB8tNBKuaYuirt5mX-aQOUM=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "三维灵动机械臂显示器助手！🛠️",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:48"
+  },
+  "https://www.xiaohongshu.com/explore/6af48ca7000000002a02533f?xsec_token=ABw1wEXSpdQXe81a--kTTNPHDKtLm95B_1g1PX9J8TKtU=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "去 tmd 的具身智能",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:49"
+  },
+  "https://www.xiaohongshu.com/explore/6993649b000000000a032276?xsec_token=ABMH9BL7_9d9RCBv59EsBbvzhP-s7tcjmdJUiO4YcHz_w=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "春晚机器人深度剖析！人形机器人vs具身智能",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:50"
+  },
+  "https://www.xiaohongshu.com/explore/6afc9676000000002a00ca24?xsec_token=ABC8QsDeTiWw5VK4Xyf-rxV3RbcoOiQs61YDdiMfAMUwc=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "行业最大规模！具身智能黑客松比赛技术解析",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:51"
+  },
+  "https://www.xiaohongshu.com/explore/6aeddeb0000000002b02bff1?xsec_token=ABGHGQLRSI16MNklx9VW10_M6BQ4Q5peYLweQcgdBE3Ms=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "【教程】lingbotVLA2.0真机部署教程",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:52"
+  },
+  "https://www.xiaohongshu.com/explore/6ad0cca0000000001303d7ce?xsec_token=AB1N4TFyKD4pWapIaak9O8zhpcPBKmcYfwd3eMK6UVgFk=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "具身智能如何入门？课程如何学习？如何入行",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:53"
+  },
+  "https://www.xiaohongshu.com/explore/6aa10ede000000000b035bb2?xsec_token=ABb92GpSFWHVdSQrP81nUEtI2xsJQzwZ90rN34cMORJ-o=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "具身智能入门上手实操最佳套件",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:54"
+  },
+  "https://www.xiaohongshu.com/explore/6a9f8f0b0000000026033e3d?xsec_token=ABNMX_UP2aJ9W3VufohQxO6uKDW9e-SSEqjiUFV0T0bn0=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "具身智能资料，开源社区分享",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:55"
+  },
+  "https://www.xiaohongshu.com/explore/6a99325d0000000011035059?xsec_token=AB-rOd5jWSTxOG-KrPwpbOH5_Y6K4ATS5NmevGxCjePzk=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "太好玩了！具身智能青少年研学活动",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:56"
+  },
+  "https://www.xiaohongshu.com/explore/6a95aa3f0000000029010344?xsec_token=ABJKis6jMMm85P6zRvVd0a10zeN_DZ6RfGCU_oY7nGowc=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "这只具身小鸭子爆火？microduck深度分析",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:57"
+  },
+  "https://www.xiaohongshu.com/explore/6aeb173d000000001a029641?xsec_token=AB2AwQ0GYu2kWrui07m7rKWjwLxqoNQsA9_fETo3tds2g=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "具身MaaS这么方便了嘛？",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:58"
+  },
+  "https://www.xiaohongshu.com/explore/6ad1f5aa000000000200c8c9?xsec_token=ABMetvIDJfjbmq-4YuaC-EfBtYd-JtVynXcUOvMoVP8bE=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "🤖 LoopWAM登顶RoboChallenge榜单！",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:03:59"
+  },
+  "https://www.xiaohongshu.com/explore/6a76925400000000050201d6?xsec_token=ABOcTWUZwfZnDnXlAlmbPO6av0JnOcvAlaV3IeU36dwjI=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "小学生玩转具身智能？DM0.5+SO101抓取挑战",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:00"
+  },
+  "https://www.xiaohongshu.com/explore/6a31028c0000000007021bce?xsec_token=ABHKIJ4fsJDYHKH5DhLiNK2Zz9cFW-0Xq90YCvSm5lbnk=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "多智能体分层作业 打造具身智能harness🚀",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:01"
+  },
+  "https://www.xiaohongshu.com/explore/6a193b08000000003601d480?xsec_token=ABKyk9STz2WRAVLdwYpepApKbcfh5_iYTJO_r4aqwKsoU=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "深度解析具身智能低成本高效后训练",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:02"
+  },
+  "https://www.xiaohongshu.com/explore/6a17e86e000000003603024e?xsec_token=ABkp_5dRYw3hyPuHVFdJCT0O0SO0KYrP5aNkxln-pfBvc=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "PriorVLA：10条数据低成本完成高效后训练",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:03"
+  },
+  "https://www.xiaohongshu.com/explore/6a106666000000003700f382?xsec_token=ABaP0aVCWm2h61H4OjxnYJFmWyYudxpOS6VzEOf-aT3Dc=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "Realtime‑VLA FLASH 破解具身实时困局",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:04"
+  },
+  "https://www.xiaohongshu.com/explore/689f478c000000001c03f19e?xsec_token=ABv40f4kO0sUtmi16Yqn2rxYNapipAESjpHe6zLVtvQs4=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "宇树获得首届人形机器人运动会第二金🥰",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:05"
+  },
+  "https://www.xiaohongshu.com/explore/6b10204a000000002902485e?xsec_token=ABSs46tOxpEKy-n_J1jup5WwG2JoAr4chGAETxmREUydk=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "我国拟制定人形机器人伦理标准",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:06"
+  },
+  "https://www.xiaohongshu.com/explore/6afbd545000000002403370e?xsec_token=ABhkDvjSr8pjjOkJBYBb_DRbx7-RoGzc9-LNA_cUKerO8=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "具身智能入门｜第1讲：坐标系、关节、自由度",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:07"
+  },
+  "https://www.xiaohongshu.com/explore/6b10d516000000000202e691?xsec_token=ABSs46tOxpEKy-n_J1jup5W-JwSmL5OzWHKMNAKvuID84=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "近日，中国人形机器兵首次亮相",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:08"
+  },
+  "https://www.xiaohongshu.com/explore/6aec055d0000000003017b1f?xsec_token=ABPfQ_-tdwahVG0FWgjkU0wXsWTthlvD15OyQPYcNevZ8=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "🚀 ODE Policy：慢科研具身成果出炉",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:09"
+  },
+  "https://www.xiaohongshu.com/explore/6ad82c99000000003102ecc9?xsec_token=ABFC3IvROn2EjeLvNN87yhveYsDku5Nd2oxiFjwMBFB4M=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "实战！最新四大VLA模型介绍",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:10"
+  },
+  "https://www.xiaohongshu.com/explore/6b11886e000000000901b171?xsec_token=ABs8vOoaPSn7EMZzbY57DGixHN-Qsh2ZTAebDGZRXNnic=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "不想在旧行业吃冷饭，可以来具身吃口热乎的",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:11"
+  },
+  "https://www.xiaohongshu.com/explore/6b03f26d000000001b01fa3a?xsec_token=AB7srT0cZoGZyCOcEhcji7sW_1eWHKkB20EIp6JAygzrE=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "说个暴论：现在干具身智能，相当于2016年干",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:12"
+  },
+  "https://www.xiaohongshu.com/explore/6b0fa8d2000000003200f8ff?xsec_token=AB1xw-i5Gtk7hpnq0oNTXdTDWcU4QwuSBv3eeO8hHlkSU=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "具身智能的虚假繁荣",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:13"
+  },
+  "https://www.xiaohongshu.com/explore/69e86b00000000001a023e68?xsec_token=ABzenHH2G8mCnE8uBT_JMX7IqxQpIXmojivmtDPUGIxxM=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "拆装宇树G1后，才知道为什么用它做VLA研究",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:14"
+  },
+  "https://www.xiaohongshu.com/explore/6a105ea10000000008024d0b?xsec_token=ABDvW5sJ6kT1UBtSQde2IgcqKnS4cYEWykWT8Wmxg8i_4=&xsec_source=pc_user": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "机器人终于不慢半拍了：VLA 跑到 125 FPS",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:15"
+  },
+  "https://adrianfr.substack.com/p/ai-math-owes-us-trust-but-not-understanding": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "AI math owes us trust, it does not owe us understanding",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:28"
+  },
+  "https://iai.tv/articles/ais-riemann-proof-is-an-empty-triumph-auid-3749": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "AI's Riemann \"proof\" is a proof in name only",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:42"
+  },
+  "https://github.com/ShreshthRajan/syncsan/blob/main/docs/findings/ai-kernels.md": {
+    "file": "a5f3f8be4c5523e6.txt",
+    "chars": 8000,
+    "status": "ok",
+    "title": "AI-written GPU kernels: 14 of 31 that pass their tests race under the PTX model",
+    "excerpt": "   syncsan\n\nsyncsan finds data races in GPU megakernels. It runs your CUDA program unchanged under\n[NVBit](https://github.com/NVlabs/NVBit) and reports every pair of memory accesses that no barrier, fence,\nrelease/acquire or async copy wait puts in order. With  SYNCSAN_ADVERSARIAL=1  it also hands each racy load the stale\nvalue the PTX memory model allows, so you can see what the race does to your",
+    "fetchedAt": "2026-12-05 08:04:44"
+  },
+  "https://news.ycombinator.com/item?id=50768327": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "Ask HN: Did Your Agent Escape?",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:04:58"
+  },
+  "https://officechai.com/ai/martin-shkreli-claims-openai-has-disclosed-a-pbqp-result-to-us-intelligence-says-p-256-curve-has-a-practical-break/": {
+    "file": "b4ce02c77e9521be.txt",
+    "chars": 9396,
+    "status": "ok",
+    "title": "Martin Shkreli Claims OpenAI Has Disclosed a P=BQP Result to US Intelligence",
+    "excerpt": "Weeks of rumours about what AI labs might have found in cryptography now have a new and very specific claim attached. The claim comes from one of the most controversial figures in American business. Martin Shkreli, the former hedge fund manager and pharma executive who now runs the financial data startup behind Godel Terminal, posted a string of all-caps headlines on X on Friday. He said they had ",
+    "fetchedAt": "2026-12-05 08:05:01"
+  },
+  "https://www.gatesnotes.com/work/make-ai-work-for-everyone/reader/an-open-letter-to-congress": {
+    "file": "815d6fc32c6ebef7.txt",
+    "chars": 262,
+    "status": "ok",
+    "title": "An open letter to Congress: A bipartisan AI agenda for the first 100 days",
+    "excerpt": "Access Denied You don't have permission to access \"http://www.gatesnotes.com/work/make-ai-work-for-everyone/reader/an-open-letter-to-congress\" on this server. Reference #18.cddf3517.1796429102.a2bc1a6d https://errors.edgesuite.net/18.cddf3517.1796429102.a2bc1a6d",
+    "fetchedAt": "2026-12-05 08:05:03"
+  },
+  "https://www.quotelinks.com/screener.html": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "Show HN: Free AI Stock Screener",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:05:05"
+  },
+  "https://economicsofai.substack.com/p/ai-is-changing-jobs-our-data-need": {
+    "chars": 0,
+    "status": "blocked",
+    "title": "AI Is Changing Jobs. Our Data Need to Catch Up",
+    "excerpt": "",
+    "fetchedAt": "2026-12-05 08:05:18"
   }
 }

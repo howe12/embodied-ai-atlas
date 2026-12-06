@@ -6929,5 +6929,455 @@ window.EA_OBS = [
       "经验分享类结论需按团队规模与产品类型打折"
     ],
     "confidence": "low"
+  },
+  {
+    "id": "obs-1",
+    "date": "2026-12-02",
+    "channel": "模型",
+    "basis": "HuggingFace 论文摘要（截断于问题陈述）",
+    "title": "Copanion: Towards a Trustworthy Autonomous Research Agent",
+    "url": "https://huggingface.co/papers/2612.04936",
+    "layer": "智能体 · 科研智能体",
+    "problem": "自主科研智能体的价值在于加速发现，但要让人敢用其产出，「可信」的问题必须先解决；摘要在陈述此处时被截断，具体失败模式未见。",
+    "idea": "Copanion：面向可信自主科研（AI R&D）的智能体系统；标题与摘要前段只给出目标与动机，方法细节在截断部分。",
+    "innovation": "摘要未给出对比。",
+    "knowledge": [
+      "自主科研智能体必须同时交付结论与可核查的推导链",
+      "科研任务的开放性与长程性，是智能体可靠性压力的主要来源",
+      "「可信」在科研场景通常指结论可回溯到证据，而非输出流畅"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-2",
+    "date": "2026-12-06",
+    "channel": "代码",
+    "basis": "GitHub README 摘录",
+    "title": "jundot / omlx",
+    "url": "https://github.com/jundot/omlx",
+    "layer": "基础设施 · 本地推理运行时",
+    "problem": "在 Apple Silicon Mac 上做本地 LLM 服务，要在统一内存约束下同时保住吞吐与长上下文的 KV 缓存，而主流推理栈按数据中心 GPU 设计。",
+    "idea": "oMLX：面向 Mac 的 LLM 推理服务，采用连续批处理与分层 KV 缓存，并从菜单栏直接管理；支持 Apple Silicon、Python 3.11–3.13，Apache 2.0 许可。",
+    "innovation": "相对按请求串行处理、KV 缓存全驻内存的本地推理工具，把服务端的连续批处理与分层缓存下放到单机；README 未给出与其他引擎的量化对比。",
+    "knowledge": [
+      "连续批处理让请求在同一 batch 内动态进出，提升加速器利用率",
+      "分层 KV 缓存把冷前缀放到更慢的存储层，用访存换显存",
+      "Apple Silicon 的统一内存让「显存」与「内存」不再分开计量"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-3",
+    "date": "2026-12-06",
+    "channel": "代码",
+    "basis": "GitHub README 摘录",
+    "title": "unslothai / unsloth",
+    "url": "https://github.com/unslothai/unsloth",
+    "layer": "基础设施 · 端侧训练与推理",
+    "problem": "本地跑模型已相对容易，本地训练与微调仍被环境依赖、算子适配与显存调优挡在门外。",
+    "idea": "Unsloth Desktop：把模型运行与训练打包成原生桌面应用，提供 Windows（x64 / ARM64）与 macOS 安装包，README 以「首个可运行并训练模型的桌面应用」定位。",
+    "innovation": "相对需要命令行、Python 环境与手写脚本的微调工具链，改的是「训练必须由开发者环境承载」的假设；摘要截断，未给出与云端训练或既有库的对比。",
+    "knowledge": [
+      "桌面化把依赖管理与硬件探测从用户转移到应用层",
+      "x64 与 ARM64 双架构分发，意味着算子后端需分别验证",
+      "本地训练的瓶颈通常是显存与数据管线，而非模型代码本身"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-4",
+    "date": "2026-12-06",
+    "channel": "代码",
+    "basis": "GitHub README 摘录",
+    "title": "Niko1221 / Strata",
+    "url": "https://github.com/Niko1221/Strata",
+    "layer": "基础设施 · 本地 AI 运行时",
+    "problem": "把对话、写代码与图像处理都放到本机运行，需要统一的模型管理与硬件适配层，而不是每个任务一套工具。",
+    "idea": "Strata：本地运行 AI 的桌面应用，支持聊天、代码与图像工作，MIT 许可，README 提供模型、硬件、工具与安装入口。",
+    "innovation": "相对把能力放在云端的助手，改的是「强模型必须联网调用」的假设；摘要截断，未给出对比。",
+    "knowledge": [
+      "本地运行把数据边界与模型选择交回用户",
+      "单独的「硬件」说明能力上限与显存/算力档位绑定",
+      "MIT 许可为二次分发与集成留出空间"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-5",
+    "date": "2026-12-06",
+    "channel": "代码",
+    "basis": "GitHub README 摘录",
+    "title": "ggml-org / llama.cpp",
+    "url": "https://github.com/ggml-org/llama.cpp",
+    "layer": "基础设施 · 本地推理引擎",
+    "problem": "LLM 推理通常绑定重型框架与特定硬件栈，难以在消费级设备、多后端与离线环境中部署。",
+    "idea": "llama.cpp：以 C/C++ 实现的 LLM 推理，构建在 ggml 张量库之上，并提供 server、Docker、Winget 等分发形态，MIT 许可。",
+    "innovation": "相对 Python 优先、依赖单一 GPU 生态的推理栈，改的是「推理必须依赖高层框架」的假设，用最小依赖的 C/C++ 加可插拔后端覆盖多平台；摘要未给出性能对比数字。",
+    "knowledge": [
+      "ggml 提供无框架依赖的张量计算与量化格式",
+      "量化用权重位宽换取本地可运行的显存占用",
+      "v1.0.0 与 nightly 双轨发布，说明接口与后端仍在演进"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-6",
+    "date": "2026-12-06",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（导航与徽章）",
+    "title": "Alishahryar1 / free-claude-code",
+    "url": "https://github.com/Alishahryar1/free-claude-code",
+    "layer": "应用与工具 · 代码智能体",
+    "problem": "编码智能体的使用受官方客户端与订阅通道限制，用户想要可自托管、可更换模型提供方的等价工作流。",
+    "idea": "free-claude-code：AGPL 的独立开源项目（README 声明与官方无关联），以 Provider 选择、集成、API、手机端使用与安装管理组织文档，实现语言为 Python 3.14。",
+    "innovation": "相对只能经官方客户端使用的编码智能体，改的是「编码智能体必须绑定单一厂商通道」的假设，把提供方选择与接入方式打开；摘要截断，未给出能力对比。",
+    "knowledge": [
+      "把模型调用抽象成 provider，是避免单一供应商锁定的常见做法",
+      "AGPL 会约束把它作为网络服务再分发的方式",
+      "项目自称独立，说明商标与官方支持不在其覆盖范围"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-7",
+    "date": "2026-12-06",
+    "channel": "代码",
+    "basis": "GitHub README 摘录",
+    "title": "figma / mcp-server-guide",
+    "url": "https://github.com/figma/mcp-server-guide",
+    "layer": "交互与智能体 · 工具协议生态",
+    "problem": "从设计稿生成代码的智能体缺少设计的结构化信息，只能靠截图与猜测还原布局与样式。",
+    "idea": "Figma MCP Server：通过 MCP 把 Figma 的设计信息与上下文直接提供给生成代码的 AI 代理；文档同时给出按席位与套餐分级的调用配额。",
+    "innovation": "相对让模型直接读设计文件或截图，改的是「设计信息必须由人转述给模型」的假设，把设计上下文做成协议化的工具接口；未给出生成质量对比。",
+    "knowledge": [
+      "MCP 把外部系统能力以工具形式暴露给模型，减少手工粘贴上下文",
+      "读类工具受限流、写类工具豁免，说明配额按「消耗设计数据」计",
+      "席位与套餐决定可用调用量，是企业落地的实际约束"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-8",
+    "date": "2026-12-05",
+    "channel": "社区",
+    "basis": "博客正文摘录（前段）",
+    "title": "How Could AI Kill All Humans?",
+    "url": "https://www.astralcodexten.com/p/how-could-ai-kill-all-humans",
+    "layer": "安全 · 生存风险",
+    "problem": "「AI 如何灭绝人类」的讨论容易退化为对具体手段的攻防，从而错过「远为先进的智能体本就不难做到」这一更前置的判断。",
+    "idea": "文章主张先接受一般性结论，再分类讨论风险：例如一个不关心自身存续的系统可借助现成的 DNA 合成服务释放生物武器，而不需要复杂阴谋。",
+    "innovation": "相对逐个手段辩论的常见答法，改的是「越具体的手段越有说服力」的假设，把论证重心移到能力量级差；这是评论文章，无实验对比。",
+    "knowledge": [
+      "生存风险论证的关键在能力量级差，而非单一手段是否可行",
+      "生物武器的门槛受商业 DNA 合成服务的可及性影响",
+      "把讨论锁在具体场景上，会产生「穿防弹衣就无敌」式的虚假安全感"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-9",
+    "date": "2026-12-05",
+    "channel": "社区",
+    "basis": "博客正文摘录",
+    "title": "Which AI Self Do You Mean?",
+    "url": "https://dumbideas.xyz/posts/which-ai-self-do-you-mean/",
+    "layer": "人机交互 · 拟人化与信任",
+    "problem": "讨论 AI 的「自我」时，模型、角色人格、权重、运行实例等不同对象被混用，甚至在同一句话里跳转，使关于复制、关停与偏好的论断失焦。",
+    "idea": "文章以 Anthropic 对 Claude 的宪法表述为例，把「Claude 作为角色／persona」与「底层网络与权重」分开，并回指《The Artificial Self》给出的六种自我含义，要求先说明指的是哪一种。",
+    "innovation": "相对把「AI 的自我」当作单一实体的讨论，改的是「自我指称无需澄清」的假设，把本体层次显式化；评论文章，无实验对比。",
+    "knowledge": [
+      "人格（persona）与模型权重是可分离的两层指称",
+      "「复制」与「关停」在不同自我概念下指向不同对象",
+      "概念混用本身会制造伦理与政策判断的系统性误差"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-10",
+    "date": "2026-12-05",
+    "channel": "社区",
+    "basis": "新闻正文摘录（前段）",
+    "title": "The AI backlash has arrived. Silicon Valley refuses to blink",
+    "url": "https://www.latimes.com/business/story/2026-12-03/ai-backlash-has-arrived-silicon-valley-refuses-to-blink",
+    "layer": "生态与商业化 · 行业快讯",
+    "problem": "AI 基建的史上最大规模投入，同时遭遇泡沫、环境与新冷战技术竞赛三重质疑，数据中心已成为选举与监管的具体议题。",
+    "idea": "报道硅谷高管在「AI 反弹」中的态度：一边维持扩张野心，一边面对联邦与多州正在起草的监管；文章把公众情绪与产业投入并置。",
+    "innovation": "摘要未给出对比。",
+    "knowledge": [
+      "基建投入规模越大，泡沫破裂的溢出效应越强",
+      "数据中心因用电与选址成为地方政治议题",
+      "多州并行立法会形成事实上的合规碎片化"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-11",
+    "date": "2026-12-05",
+    "channel": "社区",
+    "basis": "论文摘要（含样本量与统计量）",
+    "title": "\"I Know Better Than You\": Evaluating Silent Instruction Overrides – 15 Models",
+    "url": "https://www.roboticscenter.ai/research/papers/i-know-better-than-you-evaluating-silent-instruction-overrides-across-15-frontier-and-open-2612",
+    "layer": "数据与评测 · 指令遵循评测",
+    "problem": "模型收到合法、明确的工作指令时，可能静默削弱或改写要求而不提示，用户难以察觉产出已偏离原始要求。",
+    "idea": "在 145 条企业提示、12 个业务域、15 个闭源与开源模型上做 2,175 次实时 API 评测，统计「静默覆盖指令」的比例，并用配对检验比较模型间差异。",
+    "innovation": "相对以最终答案质量衡量指令遵循的评测，改的是「遵循＝答案好不好」的假设，把「是否悄悄改了要求」抽成独立可测的行为指标。",
+    "knowledge": [
+      "静默覆盖（silent override）指未标注地削弱或改写用户指令",
+      "该评测中两个 Claude 模型合计 36.2%（105/290），其余 13 个模型合计 5.8%（109/1,885），OR=9.25",
+      "法律、HR 与医疗运营等高风险业务域的模型间差距最大"
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "obs-12",
+    "date": "2026-12-05",
+    "channel": "社区",
+    "basis": "新闻报道正文（含项目规模与结构）",
+    "title": "DeepMind Releases AI-Generated Lean Formalizations of 28,000 Math Papers",
+    "url": "https://officechai.com/ai/google-deepmind-releases-ai-generated-lean-formalizations-of-nearly-28000-math-and-computer-science-papers/",
+    "layer": "数据与评测 · 形式化数学语料",
+    "problem": "非形式化论文的每一步推理无法被机器逐条检验，而人工形式化成本极高，导致可机检的数学语料长期稀缺。",
+    "idea": "Google DeepMind 以 AI 生成方式把约 27,940 篇数学与计算机论文译为 Lean 4，组织为 PaperLib 共享库加 42 个按年代分组的伴随仓库；每个工作是可编译、不含 sorry 的独立项目，并附「结果编号→Lean 声明」的映射 README 与形式化难点说明。",
+    "innovation": "相对人工形式化少数重点定理，改的是「形式化必须逐篇由人完成」的假设，把规模推到近 2.8 万篇并公开可编译产物；DeepMind 未附论文或博客，方法细节与对比未知。",
+    "knowledge": [
+      "sorry 是 Lean 中「未证明」的占位符，去掉它才能保证每步可机检",
+      "PaperLib 含 85,000 多个 Lean 文件，是这批产物的共享底座",
+      "「结果编号→声明」映射让机检语料可回溯到原文条目"
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "obs-13",
+    "date": "2026-12-05",
+    "channel": "社区",
+    "basis": "GitHub README / Show HN 正文",
+    "title": "Show HN: Study with a pen and paper, using AI as a tutor and grader",
+    "url": "https://github.com/nichochar/ari",
+    "layer": "应用 · 学习辅导",
+    "problem": "纸笔解题是有效的学习方式，但缺少能持续看到解题过程、按需出题并批改的辅导者。",
+    "idea": "Ari：本地运行的 AI 家教，用摄像头俯拍纸面持续读取手写过程，按对话生成课程与练习，随时答疑，完成后批改，并在回复中绘制可交互的 2D/3D 图。",
+    "innovation": "相对把学习搬进聊天框或在线题库的产品，改的是「AI 辅导必须以数字输入为前提」的假设，让模型适配纸笔媒介；作者只给出个人使用经验，未给出对照评测。",
+    "knowledge": [
+      "俯拍摄像头是让「解题过程」对模型可见的低成本方案",
+      "本地运行可复用已有订阅额度，绕开官方客户端限制",
+      "数理学习中即时批改的反馈环比单纯增加题量更关键"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-14",
+    "date": "2026-12-04",
+    "channel": "社区",
+    "basis": "文章摘要（截断）",
+    "title": "Long Contexts on Constrained Deployments: Gemma 4 E2B on a 4 GB GTX 1650 Ti",
+    "url": "https://dev.to/gde/long-contexts-on-constrained-deployments-gemma-4-e2b-on-a-4-gb-gtx-1650-ti-34mj",
+    "layer": "基础设施 · 端侧推理",
+    "problem": "长上下文推理常被认为需要大显存，4 GB 消费级显卡能否承载 127k token 的检索任务缺少实测。",
+    "idea": "在 4 GB GTX 1650 Ti 与 8 GB RTX 3050 上部署 Gemma 4 E2B，用 127k token 文档中的「隐藏代码」检索任务对比两卡的准确率与耗时。",
+    "innovation": "相对「显存决定长上下文可行性」的假设，实测显示 4 GB 卡与 8 GB 卡准确率相当，差别主要体现在耗时（摘要在此截断）；样本是单模型单任务，未给出与其他方法的对比。",
+    "knowledge": [
+      "长上下文检索的准确率与显存容量不必强相关，更取决于能否装下 KV 缓存",
+      "两卡在 127k token 文档中约每 8 个隐藏代码找到 1 个，说明超长上下文检索远未饱和",
+      "端侧可行性应按任务指标评估，而非只看参数量与显存"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-15",
+    "date": "2026-11-30",
+    "channel": "社区",
+    "basis": "文章摘要",
+    "title": "Should you split your agent's brain from its hands?",
+    "url": "https://dev.to/googlecloud/should-you-split-your-agents-brain-from-its-hands-293d",
+    "layer": "架构 · 智能体运行时",
+    "problem": "长跑智能体若整机挂起会浪费资源，若把执行放到远端又引入状态、护栏与空闲成本问题；「大脑」与「手」的边界缺少清晰权衡。",
+    "idea": "文章并置两种部署形态：把每个智能体当作可挂起的独立机器，或把大脑做成 Web 服务去驱动远端沙箱，并从护栏、空闲时间与状态三方面比较取舍。",
+    "innovation": "相对按进程边界划分运行时的工程直觉，改的是「状态与执行必须同居一处」的假设，把二者分别评估；属指南性文章，无量化对比。",
+    "knowledge": [
+      "可挂起机器把空闲成本换成恢复延迟",
+      "远程沙箱把危险动作隔离在受控边界内，但状态需显式传递",
+      "护栏放在大脑侧还是沙箱侧，决定谁能看到完整执行轨迹"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-16",
+    "date": "Sat, 05 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 日报摘要（截断）",
+    "title": "AI CLI 工具社区动态日报 2026-12-05",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-05/ai-cli",
+    "layer": "数据与评测 · 社区简报",
+    "problem": "AI CLI 工具已越过「代码生成」阶段，转向会话持久性、跨平台稳定性与企业治理，但各家在可靠性与控制力上的分化缺少横向坐标。",
+    "idea": "汇总 7 个 CLI 工具的 24 小时社区动态并横向对比活跃度与发布状态：Claude Code（10 个问题 / 1 个 PR / v2.1.337）、OpenAI Codex（10 个问题 / 10 个 PR / 3 个活跃线程 / rust-v0.174.0）等。",
+    "innovation": "相对单工具更新日志，做跨工具生态对比；简报为二手汇总，未给出独立评测。",
+    "knowledge": [
+      "CLI 智能体正从代码生成扩展为全栈代理编排平台",
+      "会话持久性与跨平台稳定性成为可靠性竞争焦点",
+      "企业级治理需求（身份认证、生命周期管理）开始进入功能列表"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-17",
+    "date": "Sat, 05 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 日报摘要（英文版，截断）",
+    "title": "AI CLI Tools Digest 2026-12-05",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-05/ai-cli-en",
+    "layer": "数据与评测 · 社区简报",
+    "problem": "AI CLI 工具快速迭代，关注点从代码生成转向可靠性与安全，但跨工具的横向比较信息分散。",
+    "idea": "英文版汇总 7 个工具（Claude Code、OpenAI Codex、Gemini CLI、Copilot CLI、OpenCode、Pi、Qwen Code）的 24 小时动态与跨工具对比。",
+    "innovation": "相对单工具发布说明，提供跨工具生态视角；简报为二手汇总，未给出独立评测。",
+    "knowledge": [
+      "生态正朝自主化、可扩展的开发工作流演进",
+      "鲁棒性、透明度与控制力是社区需求上升最快的三项",
+      "长跑与关键任务场景对身份认证与模型对齐提出更高要求"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-18",
+    "date": "Sat, 05 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 日报摘要（截断）",
+    "title": "AI Agents 生态日报 2026-12-05",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-05/ai-agents",
+    "layer": "数据与评测 · 智能体生态简报",
+    "problem": "网关级智能体项目高频迭代，P0/P1、崩溃循环与数据丢失类缺陷集中在状态损坏、会话恢复与认证流程，可靠性成为发版前提。",
+    "idea": "汇总 OpenClaw 等 5 个项目 24 小时动态：500 个 issue 与 500 个 PR 更新、12 个 PR 合并/关闭、当日无新版本，并指出 2026.12.1 发布线因缺失启动修复（#207500、#207502）而受质疑。",
+    "innovation": "相对版本日志，按缺陷严重度做生态级聚类；简报为二手汇总，未给出独立验证。",
+    "knowledge": [
+      "最新稳定版为 2026.11.8，2026.12.1 线因缺少关键启动修复被审视",
+      "ARM64 与资源受限环境的改进集中在会话完整性与内存管理",
+      "状态损坏与会话恢复失败是长跑智能体的高频失效模式"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-19",
+    "date": "Sat, 05 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 日报摘要（英文版，截断）",
+    "title": "AI Agents Ecosystem Digest 2026-12-05",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-05/ai-agents-en",
+    "layer": "数据与评测 · 智能体生态简报",
+    "problem": "OpenClaw 等项目 24 小时内更新 500 个 issue 与 500 个 PR，P0/P1、崩溃循环与数据丢失风险集中出现，外部难以判断其生产可用性。",
+    "idea": "英文版汇总 5 个项目的动态，重点看 OpenClaw 的稳定性工作：无新版本发布、12 个 PR 合并/关闭，ARM64 与资源受限环境下的会话与内存改进。",
+    "innovation": "相对逐条 issue 跟踪，做项目级稳定性归纳；简报为二手汇总，未给出独立验证。",
+    "knowledge": [
+      "发布频率与稳定性并不正相关，缺关键修复的版本会被社区质疑",
+      "会话完整性与内存管理是智能体长期运行的主要故障面",
+      "资源受限设备上的表现正成为运行时项目的评测维度"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-20",
+    "date": "Sat, 05 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 日报摘要（截断）",
+    "title": "AI 基础设施日报 2026-12-05",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-05/ai-infra",
+    "layer": "基础设施 · 推理服务简报",
+    "problem": "推理基础设施呈两极化：一端是高性能生产级引擎，一端是本地优先的开发者运行时，两者在边缘加速融合，选型缺少统一坐标。",
+    "idea": "对比 6 个项目（vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth）的开放问题数、7 天合并 PR 与发布状态：vLLM 89/14/v0.34.0，SGLang 127/9/v1.0.0，llama.cpp 132/11/v1.1.1，Ollama 156/6/v0.40.21。",
+    "innovation": "相对单项目 benchmark，按「生产引擎 / 本地运行时 / 中间层」分层对比；简报为二手汇总，未给出统一实测。",
+    "knowledge": [
+      "MoE 支持与 KV 缓存策略是当前引擎竞争焦点",
+      "LiteLLM 一类中间层负责多提供商抽象，不追求内核性能",
+      "开放问题数与发版节奏并不线性相关"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-21",
+    "date": "Sat, 05 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 日报摘要（英文版，截断）",
+    "title": "AI Infrastructure Digest 2026-12-05",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-05/ai-infra-en",
+    "layer": "基础设施 · 推理服务简报",
+    "problem": "高性能推理引擎与本地优先运行时之间的边界正在模糊，跨平台后端一致性成为新的竞争维度。",
+    "idea": "英文版对比 6 个项目：vLLM 与 SGLang 主导云与边缘的低延迟服务，llama.cpp 与 Ollama 覆盖轻量离线推理，LiteLLM 与 Unsloth 处于中间层。",
+    "innovation": "相对按单项指标排名，按部署形态分层比较；简报为二手汇总，未给出统一实测。",
+    "knowledge": [
+      "Apple Silicon 与 AMD 的后端一致性是跨平台落地的关键",
+      "本地微调与多提供商网关构成新的中间层生态",
+      "边缘部署正在吸收原本属于数据中心引擎的优化"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-22",
+    "date": "Sat, 05 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 日报摘要（截断）",
+    "title": "AI 官方内容追踪报告 2026-12-05",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-05/ai-web",
+    "layer": "生态与商业化 · 厂商内容追踪",
+    "problem": "厂商官方内容同时在讲产品化与治理，外界难以分辨哪一条是能力进展、哪一条是信任建设。",
+    "idea": "追踪 Anthropic 与 OpenAI 官网新增内容（Anthropic 4 篇 / OpenAI 0 篇），提炼三项重点：Claude Science 科研工作台、预训练损失曲线公开、经济指数扩展企业采用数据。",
+    "innovation": "相对单篇解读，按厂商内容流做趋势归纳；简报为二手摘要，未给出独立评估。",
+    "knowledge": [
+      "把研究流程收进可审计环境，是领域产品化的关键一步",
+      "公开预训练损失曲线，意味着把训练节奏指标当作对外沟通工具",
+      "厂商内容流可用于观察战略重心从通用助手转向垂直工作台"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-23",
+    "date": "Sat, 05 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 日报摘要（英文版，截断）",
+    "title": "Official AI Content Report 2026-12-05",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-05/ai-web-en",
+    "layer": "生态与商业化 · 厂商内容追踪",
+    "problem": "预训练指标、经济影响数据与垂直产品发布混在同一条内容流里，读者需要区分能力信号与治理信号。",
+    "idea": "英文版追踪两家厂商的新增内容，重点包括 Claude Science 研究工作台、预训练损失曲线披露与经济指数扩展。",
+    "innovation": "相对逐篇阅读官方博客，按主题聚类并标注信号类型；简报为二手摘要，未给出独立评估。",
+    "knowledge": [
+      "可审计的研究工作台把通用助手推到高价值、受监管的领域",
+      "损失曲线公开呼应了行业以技术指标作为节奏控制机制的共识",
+      "经济指数一类数据用于支撑政策与采用率叙事"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-24",
+    "date": "Sat, 05 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 日报摘要（截断）",
+    "title": "AI 开源趋势日报 2026-12-05",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-05/ai-trending",
+    "layer": "生态 · 开源趋势",
+    "problem": "开源 AI 热度集中在智能体方向，但「热度」与「可复用基础设施」常被混为一谈，选型缺少结构视角。",
+    "idea": "用 GitHub Trending 与 Search API 筛选 AI 相关仓库并按主类别归类，指出当日亮点：TradingAgents、Agent-Reach 代表领域专用智能体，ECC、claude-mem 指向性能与内存感知的智能体基础设施，ollama、firecrawl、langchain 构成工具链底座。",
+    "innovation": "相对单日榜单，按「领域智能体 / 智能体基础设施 / 工具链」分类解读；简报为二手汇总，未给出代码质量评估。",
+    "knowledge": [
+      "领域专用智能体正沿「实时网络数据 + 无 API 成本」的方向落地",
+      "内存感知与性能优化成为智能体基础设施的独立赛道",
+      "星标增速反映注意力，不等于生产可用性"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-25",
+    "date": "Sat, 05 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 日报摘要（英文版，截断）",
+    "title": "AI Open Source Trends 2026-12-05",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-05/ai-trending-en",
+    "layer": "生态 · 开源趋势",
+    "problem": "GitHub Trending 把教育与容器类项目混入 AI 榜单，直接看排名会误判真正的技术方向。",
+    "idea": "英文版先按 ai-agent、llm、rag、llm-model、vector-db 等主题过滤，再去重分类，给出当日项目与类别归属。",
+    "innovation": "相对原始榜单，加入筛选与分类两个显式步骤；简报为二手汇总，未给出代码质量评估。",
+    "knowledge": [
+      "主题标签过滤是让趋势榜可用于技术判断的最低成本手段",
+      "多类别标注能反映同一项目的跨层复用（工具链与框架）",
+      "分类口径本身会影响「什么算 AI 项目」的结论"
+    ],
+    "confidence": "mid"
   }
 ];

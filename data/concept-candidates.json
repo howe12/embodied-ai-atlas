@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-05",
-  "source": "absorb-queue.json（历次累计；2026-12-05 队列 11 条，absorb-result-8.json）",
+  "generatedAt": "2026-12-06",
+  "source": "absorb-queue.json（2026-12-06 队列 40 条，absorb-result-9/10/11.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -47,6 +47,42 @@
         "https://mp.weixin.qq.com/s/ki9xu_JytDSn10SnLjOKLA"
       ],
       "reason": "概念表覆盖动作生成、跨本体与评测，但没有任何“触觉/力反馈”概念；而灵巧操作缺的正是这条信息通道，评测口径（一致性 > 峰值）也无处挂。"
+    },
+    {
+      "id": "soft-locomotion",
+      "name": "软体步态",
+      "def": "软体或细长机器人的分布式形变如何映射为整体刚体运动，并据此合成步态；核心是形变到位移的因果链，而不是关节角序列。",
+      "from": [
+        "http://arxiv.org/abs/2612.06272v1"
+      ],
+      "reason": "该条明确指出传统杆理论不把形变与整机刚体运动显式关联；概念表只有策略、数据、评测与场景表示，没有软体本体与步态这一层，无法锚定。"
+    },
+    {
+      "id": "codesign",
+      "name": "本体-控制协同设计",
+      "def": "把机构设计与控制策略放进同一个搜索或优化闭环，由语言模型或优化器提案、仿真或实物筛选，目标是缩短“猜测-打样-测试”的周期。",
+      "from": [
+        "http://arxiv.org/abs/2612.06259v1"
+      ],
+      "reason": "概念表的 hierarchical-policy 与 vla 都假定本体给定、只学行为；该条搜索的是本体与控制同时变化的设计空间，属于缺失的一层。"
+    },
+    {
+      "id": "aerial-navigation",
+      "name": "空中机器人导航",
+      "def": "多旋翼（含系留、多机耦合约束）在部分已知环境中的避障与路径规划；约束来自能量、通信缆绳与队形耦合。",
+      "from": [
+        "http://arxiv.org/abs/2612.06188v1"
+      ],
+      "reason": "概念表只有地面语义导航（semantic-navigation）与移动底盘类讨论，缺空中平台与系留多机这一层；硬挂到语义导航会误导。"
+    },
+    {
+      "id": "cross-view-consistency",
+      "name": "跨视角几何一致性",
+      "def": "用冻结的 3D 基础模型特征比较两个视角或两次录制的几何一致性，度量物理场景是否发生变化；可作为记忆可信度与数据筛选的判据。",
+      "from": [
+        "https://huggingface.co/papers/2612.03699"
+      ],
+      "reason": "概念表里 3dgs 是场景表示、pose-retrieval 是用位姿挑参考视图，都没有“两个时刻的场景是否还一致”这一度量层，而它正是记忆过期判断与数据筛选的入口。"
     }
   ],
   "unmapped": [
@@ -317,6 +353,78 @@
     {
       "url": "https://duanyytop.github.io/agents-radar/#2026-12-04/ai-trending-en",
       "reason": "开源趋势日报英文版，与 ai-trending 条同源重复。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2610.10703",
+      "reason": "眼镜反光去除的多来源基准与 Pixel MeanFlow 方法，属计算摄影/图像恢复，与机器人策略、本体、数据采集无交集。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.04874",
+      "reason": "终端代理的 RL 后训练与奖励作弊研究（命令行任务），属 LLM 代理训练，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.02295",
+      "reason": "LLM 代理的权重空间技能抽取与组合，不涉及机器人动作空间或本体。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2603.26738",
+      "reason": "睡眠分期的医疗视觉语言模型与规则接地解释，与具身主线无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2611.36740",
+      "reason": "视觉皮层的任务优化模型与多模态 scaling law，属计算神经科学。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.06161",
+      "reason": "NetHack 长程代理环境（可配置难度、检查点、LLM 接口），属符号游戏代理研究，不涉及感知与控制。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.02533",
+      "reason": "关于神经架构如何兼得连贯计算与远距离关联的理论设想，无机器人或策略实验。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.04123",
+      "reason": "句子级原子命题表示（slot 机制），属 NLP 表示学习，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.05100",
+      "reason": "小-大语言模型协作把人工干预固化为过程性技能，对象是文本代理，缺动作与本体约束。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.04567",
+      "reason": "隐私向量检索（服务端召回 + 客户端打分），属检索安全，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.05810",
+      "reason": "以高斯表示 token 并传播不确定性的生成模型，对象是视觉 token，非策略。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.06003",
+      "reason": "语言流模型（flow matching）的从零训练配方与并行解码，属 LLM 生成，与动作策略不同域。"
+    },
+    {
+      "url": "https://github.com/Infisical/infisical",
+      "reason": "密钥/证书/特权访问管理平台，属安全基础设施，与具身技术无关。"
+    },
+    {
+      "url": "https://github.com/mattpocock/skills",
+      "reason": "编码代理技能集合（Claude Code 插件等），属开发者工具链，与具身无关。"
+    },
+    {
+      "url": "https://github.com/bitcoin/bitcoin",
+      "reason": "比特币全节点实现的仓库说明，无研究结论，与具身无关。"
+    },
+    {
+      "url": "https://github.com/thesysdev/openui",
+      "reason": "生成式 UI 框架与 OpenUI Lang，属前端与 LLM 接口，与具身无关。"
+    },
+    {
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "reason": "让编码代理控制 Chrome DevTools 的 MCP/CLI，属浏览器自动化，与具身无关。"
+    },
+    {
+      "url": "https://dev.to/eleftheriabatsou/how-a-small-team-ships-four-products-our-ai-assisted-workflow-start-to-finish-5gmf",
+      "reason": "小团队 AI 辅助工作流自述，属团队协作经验，无具身技术内容。"
     }
   ]
 }

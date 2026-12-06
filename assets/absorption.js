@@ -330,5 +330,200 @@ window.EA_ABSORB = {
     "cause": "通用机器人需要大规模、多样的真实数据，实验室遥操作难扩展，于是用人力众包换数据规模。",
     "transferable": "用“合格时长”结算把数据质量成本外化给采集者，代价是采集者身体负荷与跨人一致性。",
     "evidence": "头戴设备重 0.78 千克（3 个双目模组 + 2 个鱼眼相机），UMI 夹爪每副 0.65 千克；设备 7 天租金 133 元；采一条任务至少 20 分钟。"
+  },
+  "https://huggingface.co/papers/2612.02599": {
+    "anchor": [
+      "object-centric"
+    ],
+    "same": "与 3D 场景重建同题：从部分观测恢复完整、可用的三维环境。",
+    "delta": "把重建做成代理式、按物体分解的拼装：LLM 代理把部分观测到的建筑、车辆、街道物体组合成一致且可分解的 3D 世界。",
+    "cause": "室外驾驶场景里每个物体只被看到一部分，逐像素重建无法补全背后结构；按物体做补全再拼装，才能得到可编辑、可分解的场景。",
+    "transferable": "object-centric 在场景表示上的用法：物体是补全与编辑的单位，场景图是可分解的；对机器人语义地图与场景记忆有参考。",
+    "evidence": "仅依据摘要 180 字符（截断于 'an LLM a'）：'assembling partially observed buildings, vehicles, and street objects into a coherent 3D world' 为原句；content 为空；代理流程与重建指标未获取。"
+  },
+  "https://huggingface.co/papers/2612.06280": {
+    "anchor": [
+      "world-model",
+      "video-pretraining"
+    ],
+    "same": "与“从视频学物理”同族：把视频当作物理常识的监督信号。",
+    "delta": "输出像素对齐的稠密物理属性图（运动相关的物理量），一次前馈、不做逐视频拟合。",
+    "cause": "既有做法要对每段视频做优化或拟合才能反推物理参数，慢且不通用；前馈网络把“反推物理”变成一次推理，才能规模化用于视频理解与预测。",
+    "transferable": "world-model 的一条上游能力：先把物理属性从视频里显式读出来，再谈预测；对机器人可作场景动力学先验，但摘要没有控制实验。",
+    "evidence": "仅依据摘要 180 字符（截断于 'without fit'）：'recovers pixel-aligned dense maps of motion-governing physical properties directly from real videos' 为原句；content 为空；物理量种类与精度未获取。"
+  },
+  "https://huggingface.co/papers/2612.06207": {
+    "anchor": [
+      "video-pretraining",
+      "3dgs"
+    ],
+    "same": "与第 13 条是同一篇论文的 HF 版：仍是“视频扩散先验 + 精确相机控制”的新视角合成。",
+    "delta": "相对第 13 条没有新增技术信息，只是换了一版更短的摘要；两条应视为一条，不应重复计入来源数。",
+    "cause": "HF Daily 与 arXiv 同时收录同一工作，摘要长度不同（180 与 220 字符），截断位置不同，但主张一致。",
+    "transferable": "无新增；提示入库去重——同一论文的多平台条目只算一次信号。",
+    "evidence": "仅依据 HF 摘要 180 字符（截断于 'continuous-tra'）并与第 13 条 arXiv 摘要对照：'preserves the frozen backbone's strengths while adding precise camera control' 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2611.33145": {
+    "anchor": [
+      "3dgs",
+      "benchmark-protocol"
+    ],
+    "same": "与具身空间推理评测同题：给视觉语言模型一个真实三维环境，问它东西在哪、怎么走。",
+    "delta": "评测环境用 3DGS 重建的真实户外校园，而不是合成场景或室内扫掠；题目是野外（in the wild）的具身空间推理。",
+    "cause": "3DGS 能从真实拍摄重建出可自由视角渲染的场景，既保留真实外观又能控制视角，适合做可复现的野外评测。",
+    "transferable": "3DGS 作为可控评测环境的价值：同一真实场景可换视角、换起点重复测；其结论（当前 VLM 空间推理不足）提示几何/物体中心先验仍有缺口。",
+    "evidence": "仅依据摘要 180 字符（截断于 'models s'）：'real-world outdoor 3D environments reconstructed with 3D Gaussian Splatting' 为原句；content 为空；模型清单、题量与分数未获取。"
+  },
+  "https://huggingface.co/papers/2612.06318": {
+    "anchor": [
+      "realtime-inference"
+    ],
+    "same": "与扩散模型推理加速同题：利用时间步之间的特征冗余，少算一些模块。",
+    "delta": "在特征缓存上做显存优化，并利用“模块特征随时间演化可预测”的观察做缓存与预测，降低缓存本身的显存开销。",
+    "cause": "缓存能跳过重复计算，但把中间特征全存下来会吃显存；若特征演化可预测，就能只存少量锚点再重建。",
+    "transferable": "对 diffusion-policy 的实时化直接相关：动作扩散同样有多步去噪，缓存与预测可减少重复前向；但本条是图像/视频 DiT，未在策略上验证。",
+    "evidence": "仅依据摘要 180 字符（截断于 'features evo'）：'Feature caching accelerates Diffusion Transformers (DiTs) by reusing intermediate features across timesteps' 为原句；content 为空；加速比与显存数字未获取。"
+  },
+  "https://huggingface.co/papers/2612.04759": {
+    "anchor": [
+      "memory",
+      "world-model"
+    ],
+    "same": "与交互式世界生成同族：边生成边接受相机或动作输入，持续产出新视角。",
+    "delta": "加入“地点恒常性”：用与视角对齐的投影记忆检索并 warp 过去的视角，再用因果可靠性线索决定该信多少。",
+    "cause": "流式生成会把已看过的场景忘掉或漂移；把过去视角按几何投影回当前视角，等于给生成器一个可查询的空间记忆。",
+    "transferable": "机器人语义地图与记忆的同构问题：记忆要按位姿对齐、要带可靠性权重、要知道何时过期；这是 memory 概念的直接案例。",
+    "evidence": "仅依据摘要 180 字符（截断于 'reliability cues an'）：'using view-aligned projective memory to retrieve and warp past views' 为原句；content 为空；指标与场景规模未获取。"
+  },
+  "http://arxiv.org/abs/2612.06316v1": {
+    "anchor": [
+      "realtime-inference"
+    ],
+    "same": "与端到端自动驾驶的 Transformer 主线同源：多相机/时序观测进网络，一次前向直接出轨迹或控制量，不做感知-预测-规划的模块化拼接。",
+    "delta": "把“堆层数换能力”换成“选择性循环”：只让部分 Transformer 块反复复用同一组权重，用迭代深度代替参数深度，目标是同时压参数量与推理开销。",
+    "cause": "摘要给出的动机是参数规模与推理成本已成为实时部署的主要障碍；权重共享的循环块能在不增加参数的前提下增加有效计算步，但每轮循环都是串行前向，延迟与迭代次数之间仍需权衡。",
+    "transferable": "对具身策略骨干同样成立的一条工程取舍：能力可以来自“同一组权重的多次迭代”而不是“更多层”。但本条目是驾驶场景，未给控制周期、延迟或成功率数字，不能直接当作机器人实时性的证据。",
+    "evidence": "仅依据队列摘要（220 字符，截断于 'looped Transform'）：'their growing parameter count and inference cost remain major obstacles to real-time deployment' 为原句；条目 content 为空，contents.json 与 data/contents/ 均无该 URL 正文；循环块数、加速比与精度对照均未获取，未作推断。"
+  },
+  "http://arxiv.org/abs/2612.06308v1": {
+    "anchor": [
+      "vla"
+    ],
+    "same": "与现有 VLA 失败预测同题：在策略之外挂一个监测器，提前判断当前 episode 是否会失败，用于中断、重试或交人。",
+    "delta": "监测信号从“策略输入、输出与隐表示”转向“这些表示彼此之间的关系（introspective features）”，即看内部特征之间的一致性结构，而不是单个特征值。",
+    "cause": "摘要的前提是现有方法只使用 policy inputs/outputs/latent 派生的信息，而作者认为表示之间的关系携带额外预测力。换言之，失败可能先表现为内部表征互相矛盾，而不是某个特征越界。",
+    "transferable": "给 VLA 运行时监控一条设计原则：先找“哪些内部量本应彼此一致”，再把不一致度当失败分数，比再训一个端到端分类头更省数据。但摘要恰在 relationship 处截断，具体关系类型与预警指标未知。",
+    "evidence": "仅依据摘要 220 字符（截断于 'relationships among'）：'Existing approaches ... rely on information derived from policy inputs, outputs, and latent representations' 为原句；content 为空，无正文；数据集、预警提前量与误报率均未获取。"
+  },
+  "http://arxiv.org/abs/2612.06306v1": {
+    "anchor": [
+      "object-centric",
+      "cross-embodiment",
+      "retargeting"
+    ],
+    "same": "与灵巧操作先验同族：从稀疏人类演示里学“手该怎么摆”，作为下游策略的先验或初始化。",
+    "delta": "把先验表示成以物体为条件的几何神经距离场（NDF）：输入物体几何，输出该物体对应的手部构型空间，同一套先验跨本体使用。",
+    "cause": "手部可行构型强依赖物体形状，按“通用抓取姿态库”建模会把物体差异抹平；稀疏演示又不足以逐物体学策略，于是把物体几何当条件变量、把构型空间当连续场来插值。",
+    "transferable": "object-centric 的一个具体用法：让“物体”成为先验的索引键，而不是把物体类别当标签；跨本体复用同一条先验时，retargeting 只需换手部运动学映射。",
+    "evidence": "仅依据摘要 220 字符：'cross-embodiment, object-aware geometric neural distance field' 与 'modeling object-dependent robot-hand configuration spaces from sparse demonstrations' 为原句；content 为空，无正文；演示条数与成功率未获取。"
+  },
+  "http://arxiv.org/abs/2612.06301v1": {
+    "anchor": [
+      "hierarchical-policy",
+      "vla"
+    ],
+    "same": "与“通用机器人策略”同一目标：一个策略覆盖多任务，而不是每任务一个专家。",
+    "delta": "把实现路径从“更大的机器人基础模型 + 更多机器人数据”转到代理式组合：由语言模型做高层编排，调用已有模型、技能或工具完成子任务。",
+    "cause": "摘要明确对比了互联网规模数据与机器人数据的稀缺性：语言模型可以靠海量文本 scaling，机器人数据没有同等规模的来源，因此单靠堆数据堆参数走不通，只能靠组合已有能力。",
+    "transferable": "这是 hierarchical-policy 在“数据不足”约束下的现实版本：能力边界由被调用技能决定，高层只负责分解与选择；代价是错误跨层传播，且需要技能接口契约。",
+    "evidence": "仅依据摘要 220 字符（截断于 'robot data is scarc'）加标题 'A Tutorial'：'One route is to train ever-larger robot foundation models ... But robot data is scarce' 为原句；教程实际提出的方法分类未读到，content 为空。"
+  },
+  "http://arxiv.org/abs/2612.06297v1": {
+    "anchor": [
+      "semantic-navigation",
+      "video-pretraining",
+      "cross-embodiment"
+    ],
+    "same": "与语义导航同题：在人活动、动态变化的环境里走到目标并与人交互，而不是只做静态点对点避障。",
+    "delta": "数据源从机器人遥操作换成第一视角人类视频：用人走路时看到的世界学“怎么绕人、怎么在人旁边停或让行”。",
+    "cause": "人类中心场景（家、诊所、办公室）的导航难点是社会性交互与动态行人，而这类数据在机器人上采集成本高；第一视角人类视频量大且天然包含人际交互。",
+    "transferable": "video-pretraining 与 cross-embodiment 的一条具体路径：把人类第一视角视频当导航策略的预训练数据，再迁到机器人本体；迁移关键是视角高度、运动学与安全距离的差异。",
+    "evidence": "仅依据摘要 220 字符（截断于 'interact with people during'）：'navigate safely in dynamic, multi-person environments' 为原句；content 为空，无正文；数据集规模与真机成功率未获取。"
+  },
+  "http://arxiv.org/abs/2612.06289v1": {
+    "anchor": [
+      "vla"
+    ],
+    "same": "与机器人基础模型的多任务后训练同题：一个多任务策略覆盖多种接触密集操作，而不是每任务一个专家。",
+    "delta": "不直接混合任务数据，而是对梯度做“外科式对齐”（surgical gradient alignment），让不同任务的更新方向不互相抵消。",
+    "cause": "摘要把问题定位在“简单 pooling 任务数据会让精密技能崩塌、并留下性能空洞”：不同任务的梯度冲突，平均后把高精度技能拉平。",
+    "transferable": "多任务训练的一条通用做法：在梯度层做任务间协调，比在数据层调混合比例更直接；对 VLA 后训练同样适用，但前提是能识别任务间是否真冲突。",
+    "evidence": "仅依据摘要 220 字符（截断于 'leaves po'）：'simply pooling task data often collapses precision skills' 为原句；content 为空，无正文；任务数、基准与提升幅度未获取。"
+  },
+  "http://arxiv.org/abs/2612.06255v1": {
+    "anchor": [
+      "3dgs"
+    ],
+    "same": "与 3DGS SLAM 同族：用高斯场景表示同时做重建与相机跟踪，而不是建图一套、定位另一套。",
+    "delta": "在跟踪前端加入聚类鲁棒的信息融合，专门处理退化场景（弱纹理、弱几何结构）。",
+    "cause": "3DGS 能渲出照片级新视角，但跟踪依赖光度与几何约束；低纹理或结构单薄时约束退化，单一线索会把误差放大，需要多源信息按可靠性加权。",
+    "transferable": "退化场景下“按可靠性融合”对机器人视觉定位与记忆检索同样必要：外观匹配不可信时应降权，而不是硬用。",
+    "evidence": "仅依据摘要 220 字符（截断于 'Recen'）：'limited texture or poor geometric structure' 为原句；content 为空，无正文；融合的具体信息源、数据集与跟踪误差未获取。"
+  },
+  "http://arxiv.org/abs/2612.06252v1": {
+    "anchor": [
+      "simulation-data",
+      "data-flywheel"
+    ],
+    "same": "与仿真教师-学生蒸馏同族：教师在仿真里用特权信息（真值位姿、接触）生成演示，学生只看观测学策略。",
+    "delta": "把数据筛选与修复交给编码代理：让 coding agent 检查并改写教师演示，使学生成功率达到特权教师水平。",
+    "cause": "摘要把失败归因于教师演示本身：学生策略表现差且（截断处）不足以复制教师。教师读得到真值状态与接触，演示里可能包含学生观测下不可复现的动作，直接模仿会学到不可执行行为。",
+    "transferable": "data-flywheel 的一个具体环节：自动筛选与修复比无脑加量更有效；但这里修复的是带特权真值的仿真演示，真机数据没有该判据，迁移需另找标准。",
+    "evidence": "仅依据摘要 220 字符（截断于 'substa'）：'trained in simulation on demonstrations from a teacher, privileged code that reads ground-truth object states and contacts' 为原句；content 为空；修复方法与成功率数字未获取。"
+  },
+  "http://arxiv.org/abs/2612.06236v1": {
+    "anchor": [
+      "teleoperation",
+      "realtime-inference"
+    ],
+    "same": "与遥操作同题：人给指令、机器人执行，回路里存在通信延迟。",
+    "delta": "把延迟补偿从“预测/滤波”转到“操作者行为建模”：认为操作者会主动补偿下行延迟，于是按风险敏感的方式建模这种补偿。",
+    "cause": "双向延迟下，操作者看到的是过期画面、机器人收到的是过期指令；若控制器假设人看到的是当前状态，就会低估风险。作者主张把人的补偿行为显式纳入，而不是只补机器人侧。",
+    "transferable": "远程操作与远程标注的延迟预算不能只算网络 RTT，还要算人的补偿策略；对 realtime-inference 的启示是“延迟要按含人的闭环计算”。",
+    "evidence": "仅依据摘要 220 字符（截断于 'compensate for the downlink delay by'）：'bidirectional network delay' 为原句；content 为空，无正文；延迟量级、实验任务与风险指标未获取。"
+  },
+  "http://arxiv.org/abs/2612.06219v1": {
+    "anchor": [
+      "benchmark-protocol",
+      "semantic-navigation"
+    ],
+    "same": "与具身搜索基准同族：在环境中找目标（这里是幸存者），考的是探索策略与感知覆盖。",
+    "delta": "把场景换成震后与火灾后的即时响应：区域要么太危险、要么太大，搜索目标是人，评价对象是找到幸存者的效率。",
+    "cause": "真实灾区不适合直接测试，机器人又被寄望承担搜索；因此需要一个可复现的仿真基准来定义任务、地图与成功判据。",
+    "transferable": "benchmark-protocol 的一个新域：搜索类任务必须报告搜索面积、时限与“找到”的判定（看到/接近/确认），否则成功率不可比。",
+    "evidence": "仅依据摘要 220 字符（截断于 'provide this capab'）：'areas that are too dangerous to search directly or too large to search quickly' 为原句；content 为空；是否纯仿真、场景数量与基线成绩未获取。"
+  },
+  "http://arxiv.org/abs/2612.06207v1": {
+    "anchor": [
+      "video-pretraining",
+      "3dgs"
+    ],
+    "same": "与新视角合成同题：给定少量视角，生成没见过的视角。",
+    "delta": "不依赖显式 3D 几何，也不对骨干做侵入式条件注入；在视频扩散骨干上加精确相机控制。",
+    "cause": "摘要指出两条既有路线各有代价：显式几何路线受重建质量限制，侵入式 conditioning 会改变骨干原生表示、丢掉预训练先验；保住骨干是为了不破坏它学到的先验。",
+    "transferable": "与 test-time-steering 同构：冻结生成模型加轻量外部控制信号，比重新训练更省；对机器人“用生成模型做场景预测”的启示是控制信号尽量外挂。",
+    "evidence": "仅依据摘要 220 字符（截断于 \"backbone's native repres\"），并与第 19 条同文 HF 摘要对照；content 为空；稀疏视角数量、轨迹长度与指标未获取。"
+  },
+  "http://arxiv.org/abs/2612.06199v1": {
+    "anchor": [
+      "teleoperation",
+      "simulation-data",
+      "retargeting"
+    ],
+    "same": "与“人类演示转成机器人可执行轨迹”同族：把人的手-物交互录下来，转成机器人能跑的参考。",
+    "delta": "用物理仿真的梯度做跟踪优化，替代主流的强化学习跟踪器。",
+    "cause": "摘要说多数 tracker 依赖 RL，算力随规模增长；物理仿真梯度可以更直接地对齐接触与轨迹，避免 RL 的采样成本。",
+    "transferable": "retargeting 的求解器选择：可微物理加梯度对比 RL，前者样本效率高，但依赖可微仿真与接触模型质量。",
+    "evidence": "仅依据摘要 220 字符（截断于 'compute grows'）：'most trackers rely on reinforcement learning, whose compute grows' 为原句；content 为空；跟踪精度、速度与数据集未获取。"
   }
 };

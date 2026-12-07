@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06",
-  "source": "absorb-queue.json（2026-12-06 队列 40 条，absorb-result-9/10/11.json）",
+  "generatedAt": "2026-12-07",
+  "source": "absorb-queue.json（2026-12-07 队列 6 条，absorb-result-12.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -83,6 +83,18 @@
         "https://huggingface.co/papers/2612.03699"
       ],
       "reason": "概念表里 3dgs 是场景表示、pose-retrieval 是用位姿挑参考视图，都没有“两个时刻的场景是否还一致”这一度量层，而它正是记忆过期判断与数据筛选的入口。"
+    },
+    {
+      "id": "on-device-inference",
+      "name": "端侧推理运行时",
+      "def": "在消费级 GPU 或机器人本体算力上管理模型驻留、连续批处理与分层 KV 缓存，用有限内存支撑长上下文与多请求；核心取舍是吞吐、延迟与内存三者互相牵制，而不只是把模型压小。",
+      "from": [
+        "https://github.com/jundot/omlx",
+        "https://github.com/unslothai/unsloth",
+        "https://github.com/Niko1221/Strata",
+        "https://dev.to/gde/long-contexts-on-constrained-deployments-gemma-4-e2b-on-a-4-gb-gtx-1650-ti-34mj"
+      ],
+      "reason": "概念表的 realtime-inference 指控制周期内的端到端延迟、distillation-quantization 指策略压缩，都没有“推理服务运行时”这一层（模型驻留/批处理/KV 缓存分层）。本期 4 条端侧条目（oMLX、Unsloth、Strata、Gemma 长上下文实测）都落在这层，且是 VLA 上机的前置条件。"
     }
   ],
   "unmapped": [
@@ -425,6 +437,14 @@
     {
       "url": "https://dev.to/eleftheriabatsou/how-a-small-team-ships-four-products-our-ai-assisted-workflow-start-to-finish-5gmf",
       "reason": "小团队 AI 辅助工作流自述，属团队协作经验，无具身技术内容。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.04936",
+      "reason": "自主科研智能体（AI R&D）的可信性研究，摘要截断，与具身感知/动作无关。"
+    },
+    {
+      "url": "https://github.com/andrewyng/openworker",
+      "reason": "桌面智能体应用与 Harness SDK，属通用软件智能体与权限治理，无机器人内容。"
     }
   ]
 }

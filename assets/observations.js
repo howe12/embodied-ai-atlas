@@ -7379,5 +7379,401 @@ window.EA_OBS = [
       "分类口径本身会影响「什么算 AI 项目」的结论"
     ],
     "confidence": "mid"
+  },
+  {
+    "id": "obs-1",
+    "date": "2026-12-07",
+    "channel": "代码",
+    "basis": "GitHub README 摘录",
+    "title": "jesdga95 / basalt",
+    "url": "https://github.com/jesdga95/basalt",
+    "layer": "基础设施 · 本地推理引擎",
+    "problem": "本地跑大模型时，MoE 的专家权重放不进单卡显存；而主流本地推理栈对 Blackwell（sm_120）与 Arm64 桌面设备（DGX Spark）的支持往往滞后。",
+    "idea": "Basalt 是一个本地 LLM 推理引擎：把放不进 VRAM 的 MoE 专家留在系统内存、可选扩展到多 GPU，在 Linux/Windows x64 与 DGX Spark 上运行，并以 OpenAI 与 Anthropic 兼容 API 对外服务。",
+    "innovation": "相对按「整模型装进显存」设计的本地运行时，它把 MoE 专家溢出到系统 RAM 当作一等部署形态；摘要未给出与具体推理栈的性能对比。",
+    "knowledge": [
+      "MoE 的显存压力主要来自专家权重，而非注意力主干",
+      "兼容 OpenAI/Anthropic 接口可复用现有客户端与工具链",
+      "sm_120 是 Blackwell 架构的 CUDA 计算能力标识"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-2",
+    "date": "2026-12-07",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（含论文标题）",
+    "title": "RinDig / icm-architect",
+    "url": "https://github.com/RinDig/icm-architect",
+    "layer": "智能体 · 上下文工程",
+    "problem": "多智能体框架用编排代码表达流程，流程状态藏在代码与运行时里，人与模型都难以直接看出系统当前走到哪一步。",
+    "idea": "icm-architect 是一个 Agent Skill，把流程、想法或问题重构为 ICM 工作区：编号文件夹承载顺序、层级承载上下文范围、Markdown 文件承载状态；提供「构建」与「重构」两种模式。",
+    "innovation": "相对以编排代码为中心的多智能体框架，它把顺序与作用域编码进目录结构，让单个 agent 按需读取文件即可完成同样的分工，且结构对人直接可读。",
+    "knowledge": [
+      "ICM 用目录编号代替显式调度代码来表达执行顺序",
+      "层级即上下文作用域，可减少无关上下文注入",
+      "遵循 SKILL.md 的 Agent Skills 格式可跨 agent 复用"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-3",
+    "date": "2026-12-07",
+    "channel": "代码",
+    "basis": "GitHub README 摘录",
+    "title": "ArnasDon / wacrm",
+    "url": "https://github.com/ArnasDon/wacrm",
+    "layer": "应用 · 垂直业务系统",
+    "problem": "中小团队在 WhatsApp 上做客户沟通时，要么用 SaaS CRM 承担订阅与数据托管，要么自建却缺少共享收件箱、销售管道与自动化。",
+    "idea": "wacrm 是基于官方 WhatsApp Business API 的 MIT 自托管 CRM，提供共享收件箱、联系人、销售管道、群发与无代码自动化，可 fork 后自行品牌化托管。",
+    "innovation": "相对 Kommo、Trengo、Chatwoot 等方案，它把「可 fork、可品牌、数据自持」作为差异点；摘要未给出功能或成本对比细节。",
+    "knowledge": [
+      "WhatsApp Business API 是官方合规的消息接入通道",
+      "共享收件箱把多人协作放进同一会话上下文",
+      "Next.js 与 Supabase 组合降低了自托管与二次开发门槛"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-4",
+    "date": "2026-12-07",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（仅项目状态与定位）",
+    "title": "BitterSecurity / Decepticon",
+    "url": "https://github.com/BitterSecurity/Decepticon",
+    "layer": "安全 · 自主渗透测试",
+    "problem": "自主红队 agent 容易退化成「跑一遍 nmap 再写报告」的脚本封装，缺少多步攻击决策与工具链闭环。",
+    "idea": "Decepticon 是自主红队 agent，当前以 CLI/TUI 形式通过 Docker Compose 本地运行，正在整体移植到 Rust，并准备 Windows/Linux/macOS 桌面应用。",
+    "innovation": "摘要只给出对该类工具「只会扫描+写报告」的自我对照，未给出具体方法差异。",
+    "knowledge": [
+      "红队自动化与扫描器包装的差别在多步决策与工具编排",
+      "Docker Compose 交付用于固定可复现的攻击环境",
+      "移植到 Rust 通常指向分发体积与运行时依赖的收敛"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-5",
+    "date": "2026-12-06",
+    "channel": "社区",
+    "basis": "产品页文案（Agum 官网）",
+    "title": "Show HN: Agum – A Good User Messenger",
+    "url": "https://agum.com",
+    "layer": "应用 · 桌面通信",
+    "problem": "如今给朋友直接发文件通常要先上传云盘或协作工具，留下副本且受配额限制；缺少可用的点对点直传桌面客户端。",
+    "idea": "Agum 是桌面 IM：用三词 WHIM ID 加好友，支持在线/离开状态与文本聊天，文件走 P2P 或 Magic Wormhole 加密中继，界面与音效复刻 ICQ、AIM、MSN。",
+    "innovation": "相对云盘中转，它把文件传输拉回端到端直连或加密中继；摘要未给出与其它 IM 的加密或性能对比。",
+    "knowledge": [
+      "Magic Wormhole 用短口令在两端建立加密通道",
+      "可记忆的三词句柄降低了交换公钥地址的门槛",
+      "中继只在直连失败时转发，内容仍是端到端加密"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-6",
+    "date": "2026-12-06",
+    "channel": "社区",
+    "basis": "产品页文案（art50-marking）",
+    "title": "Show HN: EU AI Act Article 50(2) marking checks, run locally in the browser",
+    "url": "https://derbaroser-eng.github.io/art50-marking/",
+    "layer": "治理 · AI 内容标记合规",
+    "problem": "第 50(2) 条要求 AI 生成内容的标记同时满足有效、可互操作、鲁棒、可靠四项属性，但合规方缺少能在本地运行、可留证、可接入 CI 的最小实现。",
+    "idea": "一个在浏览器本地运行的标记就绪度检查页，外加 EUR 29 工具包：仅用标准库的 Python 脚本向 JPEG 的 APP1 XMP、PNG 的 iTXt XMP 写入标记，其它格式写 sha256 绑定的 .art50.json 侧车文件，并提供 verify 子命令与退出码、对照四项属性的自查清单与第 50(4) 条披露模板。",
+    "innovation": "相对「声明已打标」，它把标记变成可执行断言：未标记文件与单字节篡改必须验证失败；摘要未给出与商业标记服务的对比。",
+    "knowledge": [
+      "IPTC 的 DigitalSourceType=trainedAlgorithmicMedia 用于声明内容由算法生成",
+      "JPEG 走 APP1、PNG 走 iTXt 承载 XMP，容器位置决定下游工具能否读到",
+      "无元数据容器的文件可用 sha256 侧车清单补上可校验标记"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-7",
+    "date": "2026-12-06",
+    "channel": "社区",
+    "basis": "文章摘要与要点（Requesty 网关实测）",
+    "title": "Token prices fell 81% in a year while GPU rental got more expensive",
+    "url": "https://www.requesty.ai/blog/falling-price-of-tokens-2026",
+    "layer": "生态与商业化 · 推理经济",
+    "problem": "单位 token 价格快速下降常被直接当成「推理变便宜」的证据，但价格、用量与算力成本三者的关系没有被拆开，容易误判真实成本趋势。",
+    "idea": "用 Requesty 网关 2025-01 至 2026-11 的实际计费数据拆解：百万 token 账单价从 1.89 美元降到 0.35 美元，并把降幅归因到缓存、模型未调价与用量结构变化。",
+    "innovation": "相对厂商定价页，它以网关实付账单为口径，并把「单价降」与「总支出」分开；摘要未给出与其它统计口径的对比。",
+    "knowledge": [
+      "单价下降不等于总支出下降，用量增长可以完全抵消降幅",
+      "缓存命中可解释约一半的单价降幅",
+      "Agent 负载的 prompt 更长，token 增速快于请求增速"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-8",
+    "date": "2026-12-06",
+    "channel": "社区",
+    "basis": "文章正文摘录（开篇与方法一）",
+    "title": "How to Collect Good Ideas",
+    "url": "https://aishwaryagoel.com/how-to-collect-good-ideas/",
+    "layer": "方法论 · 创意采集",
+    "problem": "「如何判断一个想法好不好」没有统一答案：对一个人好的想法对另一个人未必成立，因此真正该问的是「什么对我好、我该收集什么」。",
+    "idea": "把「凭空想点子」换成「建立采集习惯」：沿师承与影响梳理创作家谱，收集已经让自己产生共鸣的材料，让方向从中生长出来。",
+    "innovation": "相对以「点子评估标准」为中心的讨论，它把重点移到个人化的输入管道；原文未给出对比对象。",
+    "knowledge": [
+      "创作沿影响链生长，研究来源比复制成品风格更有用",
+      "「没有什么是原创」意味着价值在筛选与重组",
+      "判断标准应当个人化，而非套用通用打分表"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-9",
+    "date": "2026-12-06",
+    "channel": "社区",
+    "basis": "产品页文案（Summit Smash）",
+    "title": "Show HN: Summit Smash a turn based artillery game in the browser",
+    "url": "https://games123.net/",
+    "layer": "应用 · 网页游戏",
+    "problem": "回合制炮术游戏的乐趣来自「风与弹道可被学习」，但多数作品把它做成一次性猜谜，且缺少把战斗与后方治理绑在一起的持续压力。",
+    "idea": "Summit Smash：每回合设定角度与装药、参照风向开火，山体由瓦片构成可逐块炸毁；玩家同时用税收维持火药与修复，高税引发骚乱；每局山形与地貌随机，10 分钟后停战结算。",
+    "innovation": "相对纯弹道对战的炮术游戏，它把「被破坏的地形」与「国家治理」两套状态叠进同一回合循环；摘要未给出同类对比。",
+    "knowledge": [
+      "未命中的弹着点本身构成风向的可读反馈",
+      "可破坏地形把掩体变成会耗尽的资源",
+      "税率与民心是与战斗并行的第二条资源曲线"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-10",
+    "date": "2026-12-06",
+    "channel": "社区",
+    "basis": "站点文案（useland.space）",
+    "title": "Show HN: Find ideas worth building with AI",
+    "url": "https://useland.space",
+    "layer": "应用 · 灵感目录",
+    "problem": "开发者与设计师寻找「值得做的项目」和设计参考时，信息散落在多个榜单与画廊，检索与筛选成本高。",
+    "idea": "useland.space 把手挑的项目点子与 Awwwards、Dribbble、Typewolf、Godly 等设计来源聚成一个可浏览的目录。",
+    "innovation": "摘要未给出对比。",
+    "knowledge": [
+      "灵感站点的价值取决于策展口径，而不是索引规模",
+      "设计画廊常被当作风格与工艺的基线参考",
+      "「点子」类内容难以验证，可行性仍需自行判断"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-11",
+    "date": "2026-12-06",
+    "channel": "社区",
+    "basis": "研究博客摘要（Tufa Labs）",
+    "title": "Tufazip: Learning to Compress a Billion Bytes of Wikipedia – Tufa Labs",
+    "url": "https://tufalabs.ai/research/tufazip/",
+    "layer": "数据 · 神经压缩",
+    "problem": "以神经网络作为唯一预测模型的压缩器，必须把模型自身也算进压缩体积：离线权重越大，压缩收益越容易被自身开销吃掉。",
+    "idea": "tufazip 用 34M 参数的离线模型量化到 4.33 MB 作为初始权重，把其中两层复制成 12 层、163M 参数的 Transformer，压缩与解压两端在过程中继续同步学习，从而无需传输完整权重；十亿字节维基百科被压到 105.39 MB（含权重与解码器）。",
+    "innovation": "相对需要传输大模型权重的神经压缩方案，它让编解码器从同一小初始权重以相同方式演化，把模型开销压到 4.33 MB；摘要未给出与其它神经压缩器的直接对比。",
+    "knowledge": [
+      "文本压缩基准通常把模型与解码器的体积计入总大小",
+      "用少量离线层复制扩展深度，可在不传输权重的前提下增大容量",
+      "编解码对称的在线学习要求两端的更新完全可复现"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-12",
+    "date": "2026-12-06",
+    "channel": "社区",
+    "basis": "基准页面（tryenzo.ai，149 次运行）",
+    "title": "Benchmarking 8 Mac dictation apps (149 runs): latency, error rate, CPU, RAM",
+    "url": "https://tryenzo.ai/benchmark",
+    "layer": "数据与评测 · 语音听写延迟",
+    "problem": "Mac 听写工具的选型多依赖宣传语，缺少同一音频、同一机器上跨应用、跨语句长度的延迟、错误率与资源占用对照。",
+    "idea": "用 8 款 Mac 听写应用、149 次运行、5 秒到 5 分钟四档语句长度做统一音频基准，报告「停止说话到出字」的中位时延，并给出错误率、空闲 CPU 与内存。",
+    "innovation": "相对单应用自测，它固定音频与语句长度做横向对照，并公开每次运行的散点；摘要未给出与其它评测的对比。",
+    "knowledge": [
+      "听写体验的瓶颈常是停止说话后的尾延迟，而非实时预览",
+      "空闲 CPU 与内存决定常驻输入工具的真实代价",
+      "长语句会放大不同实现之间的时延差距"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-13",
+    "date": "Sun, 06 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要",
+    "title": "AI CLI 工具社区动态日报 2026-12-06",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-06/ai-cli",
+    "layer": "数据与评测 · 社区简报",
+    "problem": "7 个 AI CLI 工具的 issue、PR、讨论与发布状态分散在各自仓库，难以在同一时间窗横向比较，尤其难以判断它们能否在自有环境安全稳定运行。",
+    "idea": "按日汇总 Claude Code、OpenAI Codex、Gemini CLI、GitHub Copilot CLI、OpenCode、Pi、Qwen Code 的 24 小时活跃度与发布状态，并给出跨工具生态对比。",
+    "innovation": "相对单仓库公告，它把同一时间窗的活跃度、发布通道与稳定/安全态势并置；摘要未给出与其它榜单的对比。",
+    "knowledge": [
+      "评价重心正从「能否写代码」转向可审计性、隐私与成本可见性",
+      "issue/PR 数只反映活跃度，不反映质量",
+      "nightly 与 Alpha 通道并存意味着稳定性分层"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-14",
+    "date": "Sun, 06 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（英文版）",
+    "title": "AI CLI Tools Digest 2026-12-06",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-06/ai-cli-en",
+    "layer": "数据与评测 · 社区简报",
+    "problem": "同一批 AI CLI 工具的动态对英文读者同样分散，缺少英文版的横向对照与决策依据。",
+    "idea": "以英文版日报聚合 7 个 AI CLI 工具的活跃度、PR 与发布状态，并附面向技术决策者的跨工具生态对比。",
+    "innovation": "与中文版同源镜像；相对单仓库公告，它提供跨工具的同一时间窗对照。",
+    "knowledge": [
+      "双语镜像便于跨社区引用同一组事实",
+      "「仅 Alpha 构建」说明该工具的发布通道尚未稳定",
+      "企业采购更看重合规证据，而非功能清单长度"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-15",
+    "date": "Sun, 06 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要",
+    "title": "AI Agents 生态日报 2026-12-06",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-06/ai-agents",
+    "layer": "数据与评测 · 智能体生态简报",
+    "problem": "agent 框架在稳定期仍每天产生数百 issue/PR，会话状态、内存与安全类高危缺陷容易被功能改动淹没。",
+    "idea": "对 OpenClaw、Hermes Agent、IronClaw、QwenPaw、ZeroClaw 做日报：给出 436 个新 issue、500 个 PR 的活跃度，说明 v2026.10.35（extended-stable，仅网关版本）的发布内容，并按稳定性、安全、平台修复归类。",
+    "innovation": "相对仓库 issue 列表，它按主题聚合修复并区分 LTS 与日常版本；摘要未给出与其它 tracker 的对比。",
+    "knowledge": [
+      "「extended-stable 仅网关版本」意味着 LTS 与功能版已经分叉",
+      "会话状态损坏是长驻 agent 的典型故障面",
+      "平台特定修复（macOS、ARM64）通常滞后于主线"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-16",
+    "date": "Sun, 06 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（英文版）",
+    "title": "AI Agents Ecosystem Digest 2026-12-06",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-06/ai-agents-en",
+    "layer": "数据与评测 · 智能体生态简报",
+    "problem": "OpenClaw 等 5 个 agent 项目的 24 小时动态对英文读者同样难以横向判断，稳定性与安全信号被日更噪声稀释。",
+    "idea": "以英文版深度简报覆盖 OpenClaw、Hermes Agent、IronClaw、QwenPaw、ZeroClaw，汇总 436 issue / 500 PR 与 v2026.10.35 稳定版状态。",
+    "innovation": "与中文版同源镜像；相对仓库 issue 列表，它按故障面聚类并标注发布通道。",
+    "knowledge": [
+      "issue 与 PR 双高反映维护强度，而非用户满意度",
+      "仅网关版本发布缩小了升级面，也放慢了功能落地",
+      "安全加固与体验优化同批发布时需分开评估风险"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-17",
+    "date": "Sun, 06 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要",
+    "title": "AI 基础设施日报 2026-12-06",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-06/ai-infra",
+    "layer": "基础设施 · 推理服务简报",
+    "problem": "推理栈的优化点分散在调度、量化、内核与硬件后端，只看单个项目的 release note 难以判断生态整体在往哪里收敛。",
+    "idea": "横向汇总 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 的开放 issue/PR 与发布状态，并按调度、量化、后端内核归类活动。",
+    "innovation": "相对逐项目 changelog，它把六个栈放进同一时间窗对照，暴露共同瓶颈（显存、后端覆盖）；摘要未给出与其它周报的对比。",
+    "knowledge": [
+      "FP8/NVFP4 与调度器创新是当前吞吐优化的两条主线",
+      "SM120、Hexagon、Vulkan 等后端覆盖决定边缘硬件的可用性",
+      "无新版本但 PR 高企，说明项目处于重构期而非冻结期"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-18",
+    "date": "Sun, 06 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（英文版）",
+    "title": "AI Infrastructure Digest 2026-12-06",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-06/ai-infra-en",
+    "layer": "基础设施 · 推理服务简报",
+    "problem": "推理与服务生态的进展横跨六个项目与多种硬件后端，英文读者缺少同一时间窗的汇总来判断收敛方向。",
+    "idea": "英文版跨项目报告对比 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 的活跃度与发布状态，聚焦 Qwen4、MoE、Mamba2 的跨硬件优化。",
+    "innovation": "与中文版同源镜像；相对单项目 release note，它给出跨栈的共同瓶颈视图。",
+    "knowledge": [
+      "生态关注点正从纯性能指标转向可靠性、正确性与开发者体验",
+      "多模态与 MoE 支持是内核分叉的主要驱动力",
+      "消费级 GPU 与边缘 SoC 正在共享同一批优化成果"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-19",
+    "date": "Sun, 06 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要",
+    "title": "AI 官方内容追踪报告 2026-12-06",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-06/ai-web",
+    "layer": "生态与商业化 · 厂商内容追踪",
+    "problem": "前沿实验室的立场与安全承诺散落在各家博客，研究者与决策者难以按日追踪变化，也难以比较两家在同一议题上的动作。",
+    "idea": "每日抓取 Anthropic 与 OpenAI 的站点新增内容（本期 Anthropic 2 篇、OpenAI 0 篇），并提炼要点：与 OpenAI 联合披露新发现的加密漏洞、以及把预训练损失作为共享研发进度指标的论文。",
+    "innovation": "相对单篇公告，它把两家同日内容并置，暴露「联合声明 + 指标共识」这类协同信号；摘要未给出与其它追踪项目的对比。",
+    "knowledge": [
+      "预训练损失被提议为跨实验室可比的研发进度指标",
+      "联合披露漏洞意味着安全议题上的制度化协作",
+      "以 sitemap 增量做追踪，覆盖面受站点结构限制"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-20",
+    "date": "Sun, 06 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（英文版）",
+    "title": "Official AI Content Report 2026-12-06",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-06/ai-web-en",
+    "layer": "生态与商业化 · 厂商内容追踪",
+    "problem": "两家头部实验室的官方内容对英文读者同样分散，缺少按日对齐的对比视角来判断其安全与治理取向。",
+    "idea": "英文版追踪 Anthropic 与 OpenAI 的站点新增（Anthropic 2 篇、OpenAI 0 篇），要点包括联合披露加密漏洞与以预训练损失衡量研发进度的研究。",
+    "innovation": "与中文版同源镜像；相对单篇公告，它提供同日并置的协同信号。",
+    "knowledge": [
+      "「篇/日」的追踪粒度适合发现协同，不适合深读",
+      "把预训练损失当共享指标仍需跨实验室统一口径",
+      "安全披露正成为厂商对外发布内容的常规组成"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-21",
+    "date": "Sun, 06 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要",
+    "title": "AI 开源趋势日报 2026-12-06",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-06/ai-trending",
+    "layer": "生态与商业化 · 开源趋势",
+    "problem": "GitHub Trending 只给星标增量，无法说明「为什么涨」；本地推理、agent 框架与记忆层分属不同类目，趋势信号被切碎。",
+    "idea": "按基础设施、智能体等类别汇总当日趋势项目与星标增量，并归纳三条主线：消费级硬件上的本地推理、多智能体工作流、持久化记忆层。",
+    "innovation": "相对单一 Trending 榜单，它把跨类目的项目放进同一叙事（自托管 agent 栈）；摘要未给出与其它趋势报告的对比。",
+    "knowledge": [
+      "星标增量是注意力指标，不等于实际采用",
+      "本地推理的卖点正从「能跑」转向「消费级硬件上的性能」",
+      "记忆层独立成类，说明 agent 状态管理正在产品化"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-22",
+    "date": "Sun, 06 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（英文版）",
+    "title": "AI Open Source Trends 2026-12-06",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-06/ai-trending-en",
+    "layer": "生态与商业化 · 开源趋势",
+    "problem": "英文读者面对同一批 Trending 项目时，同样缺少把本地推理、agent 框架与记忆层放进一条叙事的汇总。",
+    "idea": "英文版趋势报告按类别汇总当日项目与星标增量，指出本地/自托管 agent 系统与 agent 原生基础设施的爆发。",
+    "innovation": "与中文版同源镜像；相对单一榜单，它把跨类目项目组织成同一趋势判断。",
+    "knowledge": [
+      "隐私、成本与自主性是自托管浪潮的共同驱动",
+      "记忆层与多智能体框架往往成对出现",
+      "「免费接入高端模型」类项目的高星标反映价格敏感度"
+    ],
+    "confidence": "mid"
   }
 ];

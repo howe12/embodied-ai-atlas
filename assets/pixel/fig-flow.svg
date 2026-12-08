@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="流匹配一次生成动作块并按控制周期执行">
+  <rect width="960" height="300" fill="#f7f3e7"/>
+  <g stroke="#16224a" stroke-width="2" fill="none">
+    <rect x="28" y="54" width="226" height="150" fill="#fffdf8"/>
+    <rect x="330" y="54" width="300" height="150" fill="#fffdf8"/>
+    <rect x="704" y="54" width="226" height="150" fill="#fffdf8"/>
+    <path d="M254 129h70" marker-end="url(#a)"/>
+    <path d="M630 129h68" marker-end="url(#a)"/>
+    <path d="M760 250h130" stroke-dasharray="5 5"/>
+  </g>
+  <defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#16224a"/></marker></defs>
+  <g font-family="Noto Serif SC, Songti SC, serif" fill="#16224a">
+    <text x="44" y="38" font-size="13" letter-spacing="2" fill="#2457d6">01 / 观测</text>
+    <text x="44" y="84" font-size="19" font-weight="700">图像 + 指令 + 关节状态</text>
+    <text x="44" y="112" font-size="13" fill="#5b6478">控制环每 20ms 取一次</text>
+    <text x="44" y="136" font-size="13" fill="#5b6478">需要“现在做什么”</text>
+    <text x="348" y="38" font-size="13" letter-spacing="2" fill="#2457d6">02 / 生成一个动作块</text>
+    <text x="348" y="84" font-size="19" font-weight="700">噪声 → 10 步修正</text>
+    <text x="348" y="112" font-size="13" fill="#5b6478">一次得到 50 步动作</text>
+    <text x="348" y="136" font-size="13" fill="#5b6478">这一步的耗时不计入控制周期</text>
+    <text x="722" y="38" font-size="13" letter-spacing="2" fill="#2457d6">03 / 执行</text>
+    <text x="722" y="84" font-size="19" font-weight="700">按 50Hz 走 50 步</text>
+    <text x="722" y="112" font-size="13" fill="#5b6478">每步 20ms，合计 1 秒</text>
+    <text x="722" y="136" font-size="13" fill="#5b6478">执行完再生成下一块</text>
+    <text x="44" y="252" font-size="13" fill="#5b6478">示意图不是论文原图；50Hz / 50 步 / 10 步去噪来自 π0 Deep Note。</text>
+    <text x="823" y="278" font-size="12" fill="#e0a12a" text-anchor="end">时间 →</text>
+  </g>
+  <g stroke="#e0a12a" stroke-width="2">
+    <path d="M716 166h184"/><path d="M716 161v10"/><path d="M900 161v10"/>
+    <path d="M716 180h184" stroke-dasharray="2 5"/>
+  </g>
+</svg>

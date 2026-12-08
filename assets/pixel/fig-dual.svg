@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="双系统按频率拆分语义与动作">
+  <rect width="960" height="300" fill="#f7f3e7"/>
+  <g stroke="#16224a" fill="#fffdf8" stroke-width="2">
+    <rect x="50" y="45" width="300" height="82"/>
+    <rect x="50" y="170" width="300" height="82"/>
+    <rect x="500" y="45" width="410" height="82" fill="#f2ecdb"/>
+    <rect x="500" y="170" width="410" height="82" fill="#f2ecdb"/>
+    <path d="M350 86h140" marker-end="url(#d)"/>
+    <path d="M350 211h140" marker-end="url(#d)"/>
+  </g>
+  <defs><marker id="d" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#16224a"/></marker></defs>
+  <g font-family="Noto Serif SC, Songti SC, serif" fill="#16224a">
+    <text x="68" y="70" font-size="13" letter-spacing="2" fill="#2457d6">SYSTEM 2 / 慢</text>
+    <text x="68" y="95" font-size="18" font-weight="700">语义：现在要做什么？</text>
+    <text x="68" y="116" font-size="12" fill="#5b6478">VLM · 约 10Hz · 子任务/子目标</text>
+    <text x="68" y="195" font-size="13" letter-spacing="2" fill="#2457d6">SYSTEM 1 / 快</text>
+    <text x="68" y="220" font-size="18" font-weight="700">动作：下一步怎么动？</text>
+    <text x="68" y="241" font-size="12" fill="#5b6478">DiT / 流匹配 · 最高 120Hz</text>
+    <text x="520" y="70" font-size="13" letter-spacing="2" fill="#e0a12a">为什么拆</text>
+    <text x="520" y="95" font-size="17" font-weight="700">语义推理需要大模型与上下文</text>
+    <text x="520" y="116" font-size="13" fill="#5b6478">动作控制需要低延迟；同一频率会互相拖慢</text>
+    <text x="520" y="195" font-size="13" letter-spacing="2" fill="#e0a12a">怎么接</text>
+    <text x="520" y="220" font-size="17" font-weight="700">cross-attention 读取语义 token</text>
+    <text x="520" y="241" font-size="13" fill="#5b6478">GR00T N1：两个系统端到端联合训练</text>
+    <text x="50" y="290" font-size="12" fill="#5b6478">示意图不是论文原图；10Hz / 120Hz 来自 GR00T N1 Deep Note。</text>
+  </g>
+</svg>

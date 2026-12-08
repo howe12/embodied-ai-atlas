@@ -21,6 +21,7 @@
     <p class="beginner-scene">${esc(b.scene)}</p>
     <div class="term-grid">${terms}</div>
     <div class="timeline">${timeline}</div>
+    ${b.figure ? `<figure class="concept-figure"><img src="${esc(b.figure.src)}" alt="${esc(b.figure.caption)}"><figcaption><b>${esc(b.figure.caption)}</b><span>${esc(b.figure.credit)}</span></figcaption></figure>` : ''}
   </section>` : '';
   const practiceHtml = (b.stuck && b.stuck.length) ? `<section class="practice-layer">
     <div class="practice-head"><p class="eyebrow">PRACTICE / 先做再懂</p><h2>你可能卡在这里</h2></div>
@@ -62,6 +63,6 @@
     </div>
     ${practiceHtml}
     <section class="recall-box concept-recall"><h2>3 分钟自测</h2><p class="section-lead">不是复述定义。先选一题，用朴素的话回答，再展开对照。</p>
-      ${(d.questions || []).map((q) => `<details><summary><span class="qtype">${esc(q.type)}</span> ${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join('')}
+      ${((d.questions || (d.beginner || {}).questions) || []).map((q) => `<details><summary><span class="qtype">${esc(q.type)}</span> ${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join('')}
       <p class="paper-meta"><a href="today.html">→ 今天 6 分钟</a></p></section>`;
 })();

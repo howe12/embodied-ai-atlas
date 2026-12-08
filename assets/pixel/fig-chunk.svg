@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="动作块把生成延迟摊到一段执行上">
+  <rect width="960" height="300" fill="#f7f3e7"/>
+  <g font-family="Noto Serif SC, Songti SC, serif" fill="#16224a">
+    <text x="40" y="40" font-size="13" letter-spacing="2" fill="#2457d6">动作块 / ACTION CHUNK</text>
+    <text x="40" y="78" font-size="19" font-weight="700">一次生成一段，控制器按 20ms 逐步执行</text>
+    <text x="40" y="104" font-size="13" fill="#5b6478">生成时间被“摊”到整段执行里；块内只看旧观测，块边界才更新。</text>
+  </g>
+  <g stroke="#16224a" fill="#fffdf8" stroke-width="2">
+    <rect x="60" y="140" width="400" height="70"/>
+    <rect x="460" y="140" width="400" height="70"/>
+    <rect x="60" y="230" width="800" height="34" fill="#efe9d8"/>
+  </g>
+  <g stroke="#2457d6" stroke-width="2">
+    <path d="M60 220v-30"/><path d="M460 220v-30"/><path d="M860 220v-30"/>
+  </g>
+  <g font-family="Noto Serif SC, Songti SC, serif" fill="#16224a">
+    <text x="80" y="170" font-size="16" font-weight="700">块 A：50 步 = 1 秒</text>
+    <text x="80" y="193" font-size="12" fill="#5b6478">0–1000ms · 块内开环执行</text>
+    <text x="480" y="170" font-size="16" font-weight="700">块 B：50 步 = 1 秒</text>
+    <text x="480" y="193" font-size="12" fill="#5b6478">1000–2000ms · 到边界才更新观测</text>
+    <text x="80" y="253" font-size="12" fill="#5b6478">0ms</text>
+    <text x="430" y="253" font-size="12" fill="#5b6478">1000ms</text>
+    <text x="820" y="253" font-size="12" fill="#5b6478">2000ms</text>
+    <text x="60" y="290" font-size="12" fill="#e0a12a">块越长 → 决策频率越低，但块内反应越慢。</text>
+  </g>
+</svg>

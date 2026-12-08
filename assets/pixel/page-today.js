@@ -7,6 +7,12 @@
   const claim = n.claims[0];
   const ev = c.evidence[0];
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]));
+  const b = c.beginner || {};
+  document.getElementById('beginnerLayer').innerHTML = b.scene ? `<section class="beginner-layer">
+    <div class="beginner-head"><p class="eyebrow">START HERE / 零基础入口</p><h2>先看一个场景</h2></div>
+    <p class="beginner-scene">${esc(b.scene)}</p>
+    <div class="term-grid">${(b.terms || []).slice(0, 3).map((t) => `<div class="term"><b>${esc(t.term)}</b><p>${esc(t.plain)}</p></div>`).join('')}</div>
+  </section>` : '';
   document.getElementById('todayBody').innerHTML = `
     <div class="today-grid">
       <article class="today-card"><span class="tag">CONCEPT / 01</span><h2>${esc(c.name)}</h2><p class="en">${esc(c.en)}</p><p>${esc(c.definition)}</p><a href="concept.html?id=${esc(c.id)}">看完整概念页 →</a></article>

@@ -74,9 +74,9 @@
     "vla"
   ],
   "review": {
-    "status": "pending",
-    "reviewer": "Supervisor-Skills / pre-submission-reviewer (method reference)",
-    "auditedAt": "",
+    "status": "warn",
+    "reviewer": "internal pilot audit（Supervisor-Skills rubric）",
+    "auditedAt": "2026-12-08",
     "issues": [
       "作者自评；无可复现权重",
       "“逼近基线”需保留条件"

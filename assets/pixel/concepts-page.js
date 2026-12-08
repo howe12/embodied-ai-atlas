@@ -65,6 +65,8 @@
     }).join('');
     const contrasts = (c.contrast || []).map((id) => `<a href="#c-${id}" data-c="${id}">${nameOf(id)}</a>`).join(' · ');
     const examples = (c.examples || []).map((x) => `<a href="${x.u}" target="_blank" rel="noopener">${x.t} ↗</a>`).join('');
+    const full = (window.EA_CONCEPT_DETAILS || []).find((d) => d.id === c.id);
+    const fullLink = full ? `<a href="concept.html?id=${c.id}">完整概念页 →</a>` : '';
     $('#detailBody').innerHTML = `
       <div>
         <p class="eyebrow">CONCEPT / ${c.layer}</p>
@@ -73,7 +75,7 @@
         <h4>定义</h4><p>${c.def}</p>
         <h4>根本问题</h4><p>${c.problem}</p>
         <h4>对照概念</h4><p>${contrasts || '—'}</p>
-        <div class="pager-line"><span>${n ? n + ' 张吸收卡' : '还没有吸收卡'}</span><a href="interpretations.html?concept=${c.id}">在解读库中查看 →</a></div>
+        <div class="pager-line"><span>${n ? n + ' 张吸收卡' : '还没有吸收卡'}</span><span>${fullLink}${fullLink ? ' · ' : ''}<a href="interpretations.html?concept=${c.id}">在解读库中查看 →</a></span></div>
       </div>
       <div>
         <h4>代表工作</h4><div class="c-examples">${examples || '<p>—</p>'}</div>

@@ -672,3 +672,27 @@ a.p-card{text-decoration:none;color:inherit}
 @media(max-width:900px){.note-grid{grid-template-columns:1fr}.note-compare{min-width:620px}}
 #noteCompare .p-table-wrap{overflow:auto;border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(22,34,74,.9)}
 @media(max-width:900px){#noteCompare .p-table-wrap{overflow:auto}}
+
+/* concept detail pilot */
+.d-en{font-family:var(--pixel);font-size:8px;letter-spacing:.14em;color:var(--muted);margin:6px 0 10px}
+.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:18px}
+.concept-main h2{font-family:var(--serif);font-weight:400;font-size:25px;margin:22px 0 5px;border-bottom:1px solid rgba(22,34,74,.2);padding-bottom:4px}
+.concept-main p,.concept-main li{font-family:var(--serif);font-size:14px;line-height:1.75;color:#3c465e}
+.concept-side{display:flex;flex-direction:column;gap:14px}
+.concept-box{border:2px solid var(--ink);background:var(--cream);box-shadow:4px 4px 0 rgba(22,34,74,.9);padding:13px}
+.concept-box h3{font-family:var(--pixel);font-size:8px;letter-spacing:.08em;color:var(--cobalt);margin:0 0 8px}
+.concept-box p,.concept-box li{font-family:var(--serif);font-size:12px;line-height:1.65;color:#3c465e;margin:4px 0}
+.contrast-row{border-top:1px dashed rgba(22,34,74,.22);padding:8px 0}
+.contrast-row b{font-family:var(--serif);font-size:16px;font-weight:400}
+.contrast-row a{color:var(--cobalt);text-decoration:none}
+.contrast-row p{margin:3px 0 0}
+.evidence-card{border-top:1px solid rgba(22,34,74,.22);padding:9px 0}
+.ev-meta{font-family:var(--pixel);font-size:6.5px;color:var(--orange);margin:0 0 3px!important}
+.evidence-card h3{font-family:var(--serif);font-weight:400;font-size:15px;margin:0 0 4px}
+.ev-quote{font-style:italic;color:#2b3550}
+.evidence-card dl{display:grid;grid-template-columns:42px 1fr;gap:3px 6px;font-size:11px;margin:4px 0}
+.evidence-card dt{font-family:var(--pixel);font-size:6.5px;color:var(--muted);padding-top:2px}
+.evidence-card dd{margin:0}
+.ev-take{border-left:2px solid var(--amber);padding-left:8px}
+.evidence-card > a{font-family:var(--cjk);font-size:10px;color:var(--cobalt)}
+@media(max-width:900px){.concept-grid{grid-template-columns:1fr}}

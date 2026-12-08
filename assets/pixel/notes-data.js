@@ -66,9 +66,9 @@ window.EA_NOTES = [
       "action-chunk"
     ],
     "review": {
-      "status": "pending",
-      "reviewer": "Supervisor-Skills / pre-submission-reviewer (method reference)",
-      "auditedAt": "",
+      "status": "warn",
+      "reviewer": "internal pilot audit（Supervisor-Skills rubric）",
+      "auditedAt": "2026-12-08",
       "issues": [
         "等待逐条 claim 核验",
         "作者自报数据需标注"
@@ -152,9 +152,9 @@ window.EA_NOTES = [
       "vla"
     ],
     "review": {
-      "status": "pending",
-      "reviewer": "Supervisor-Skills / pre-submission-reviewer (method reference)",
-      "auditedAt": "",
+      "status": "warn",
+      "reviewer": "internal pilot audit（Supervisor-Skills rubric）",
+      "auditedAt": "2026-12-08",
       "issues": [
         "作者自评；无可复现权重",
         "“逼近基线”需保留条件"
@@ -239,9 +239,9 @@ window.EA_NOTES = [
       "cross-embodiment"
     ],
     "review": {
-      "status": "pending",
-      "reviewer": "Supervisor-Skills / pre-submission-reviewer (method reference)",
-      "auditedAt": "",
+      "status": "warn",
+      "reviewer": "internal pilot audit（Supervisor-Skills rubric）",
+      "auditedAt": "2026-12-08",
       "issues": [
         "作者自评为主",
         "仿真/单一真机本体，外推需谨慎"

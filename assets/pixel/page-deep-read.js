@@ -3,7 +3,9 @@
   const N = window.EA_NOTES || [];
   if (!N.length) return;
   const tabs = document.getElementById('noteTabs'), body = document.getElementById('noteBody'), cmp = document.getElementById('noteCompare');
-  let cur = 0;
+  const wanted = new URLSearchParams(location.search).get('note');
+  let cur = Math.max(0, N.findIndex((n) => n.id === wanted));
+  const detailIds = new Set((window.EA_CONCEPT_DETAILS || []).map((d) => d.id));
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   function drawTabs() {
     tabs.innerHTML = N.map((n, i) => `<button type="button" class="chip-pixel${i === cur ? ' on' : ''}" data-i="${i}">${esc(n.source.title.split(':')[0])}</button>`).join('');
@@ -36,7 +38,7 @@
         <p><b>差异</b> ${esc(n.relations.delta)}</p>
         <p><b>归因</b> ${esc(n.relations.cause)}</p>
         <p><b>可迁移</b> ${esc(n.relations.transferable)}</p></section>
-      <section class="note-box"><h3>概念锚点</h3><p>${(n.anchors || []).map((a) => `<a href="concepts.html#c-${esc(a)}">${esc(a)}</a>`).join(' · ')}</p>
+      <section class="note-box"><h3>概念锚点</h3><p>${(n.anchors || []).map((a) => detailIds.has(a) ? `<a href="concept.html?id=${esc(a)}">${esc(a)} →</a>` : `<a href="concepts.html#c-${esc(a)}">${esc(a)}</a>`).join(' · ')}</p>
         <p><b>审查</b> <span class="stamp">${esc(n.review.status)}</span> ${esc(n.review.issues.join('；'))}</p></section>
     </aside>`;
     const rows = [

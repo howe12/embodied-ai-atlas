@@ -75,9 +75,9 @@
     "cross-embodiment"
   ],
   "review": {
-    "status": "pending",
-    "reviewer": "Supervisor-Skills / pre-submission-reviewer (method reference)",
-    "auditedAt": "",
+    "status": "warn",
+    "reviewer": "internal pilot audit（Supervisor-Skills rubric）",
+    "auditedAt": "2026-12-08",
     "issues": [
       "作者自评为主",
       "仿真/单一真机本体，外推需谨慎"

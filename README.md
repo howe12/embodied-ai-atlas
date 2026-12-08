@@ -123,6 +123,8 @@ library/                121 个站内论文/专题镜像页
 - 规则：`knowledge/README.md`
 - 生成：`npm run notes:build`
 - 目标：页面结论必须能回落到 claim 的 `quote / source / setting / baseline`
+- 概念页样例：`concept.html?id=flow-matching`，数据源 `knowledge/concepts/flow-matching.json`
+- 生成：`npm run concepts:build`
 
 ## 4. 内容流水线
 

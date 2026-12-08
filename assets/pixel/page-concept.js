@@ -14,8 +14,6 @@
   const timeline = (b.timeline || []).map((t) => `<div class="tl-step"><span>${esc(t.t)}</span><b>${esc(t.label)}</b><p>${esc(t.desc)}</p></div>`).join('');
   const stuck = (b.stuck || []).map((x) => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('');
   const tasks = (b.tasks || []).map((t, i) => `<article class="task-card"><p class="ev-meta">TASK ${String(i + 1).padStart(2, '0')} · ${esc(t.level)} · ${esc(t.ai)}</p><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p></article>`).join('');
-  const check = (b.checklist || []).map((x) => `<li><input type="checkbox"> ${esc(x)}</li>`).join('');
-  const ex = b.exercises ? `<div class="ex-row"><b>基础</b><p>${esc(b.exercises['基础'])}</p></div><div class="ex-row"><b>进阶</b><p>${esc(b.exercises['进阶'])}</p></div><div class="ex-row"><b>挑战</b><p>${esc(b.exercises['挑战'])}</p></div>` : '';
   const beginnerHtml = b.scene ? `<section class="beginner-layer">
     <div class="beginner-head"><p class="eyebrow">START HERE / 零基础入口</p><h2>先看一个场景</h2></div>
     <p class="beginner-scene">${esc(b.scene)}</p>
@@ -27,8 +25,6 @@
     <div class="practice-head"><p class="eyebrow">PRACTICE / 先做再懂</p><h2>你可能卡在这里</h2></div>
     <div class="stuck-list">${stuck}</div>
     <h2 class="practice-title">任务卡</h2><div class="task-grid">${tasks}</div>
-    <h2 class="practice-title">检查清单</h2><ul class="check-list">${check}</ul>
-    <h2 class="practice-title">分层练习</h2><div class="ex-list">${ex}</div>
   </section>` : '';
   document.title = `${c.name} · 具身智能全景台`;
   const notesById = Object.fromEntries(N.map((n) => [n.id, n]));

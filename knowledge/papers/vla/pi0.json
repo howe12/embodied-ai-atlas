@@ -1,0 +1,77 @@
+{
+  "id": "paper:vla-pi0",
+  "type": "paper",
+  "source": {
+    "title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
+    "url": "https://arxiv.org/abs/2410.24164",
+    "venue": "Physical Intelligence, 2024.10",
+    "code": "https://github.com/Physical-Intelligence/openpi"
+  },
+  "problem": "通用机器人控制要同时满足开放语义理解与 50Hz 级连续灵巧执行；RT-2/OpenVLA 的离散动作 token + 自回归解码在频率、精度和动作分块上都有结构性上限。",
+  "priorAssumptions": [
+    "动作可以像文本一样离散成 token，并复用 VLM 的自回归接口。",
+    "逐 token 串行解码足以支撑控制频率。",
+    "单步动作预测不需要显式建模一整段轨迹。"
+  ],
+  "method": {
+    "summary": "PaliGemma VLM 主干（约 3B）+ 从零初始化的 action expert（约 300M），在同一个 Transformer 中用两套权重处理图文 token 与机器人状态/带噪动作 token；用条件流匹配直接生成连续动作块。",
+    "modules": [
+      "VLM 主干：SigLIP-So400m 视觉编码器 + Gemma 2B 语言模型；图文 token 走 VLM 权重。",
+      "Action expert：约 300M，窄宽度（width=1024, mlp_dim=4096），处理本体状态 q_t 与带噪动作 token。",
+      "块状因果注意力：图文块 → 状态块 → 动作块；块内双向，块间只能看过去。",
+      "动作分块：一次输出 50 步动作（action chunk），推理约 10 步去噪积分，支撑最高约 50Hz。"
+    ],
+    "trainingObjective": "条件流匹配：A_t^τ = τA_t + (1−τ)ε，网络回归速度场 ε − A_t，损失为 MSE。",
+    "actionRepresentation": "连续动作块；流匹配生成，而非离散 token 自回归。",
+    "worldRepresentation": "不做显式未来观测预测；语义来自 VLM 预训练，动作由 action expert 生成。"
+  },
+  "claims": [
+    {
+      "claim": "π0 用 50 步动作块与约 10 步去噪支撑 50Hz 灵巧操作。",
+      "metric": "动作块 50 步；去噪约 10 步；最高约 50Hz",
+      "setting": "作者展示的灵巧操作任务（如叠衣服）",
+      "baseline": "OpenVLA、Octo 等离散/扩散基线",
+      "quote": "模型一次性输出 50 步的动作块，推理时只需约 10 步去噪积分，可支撑高达 50 Hz 的高频灵巧操作。",
+      "source": "https://arxiv.org/abs/2410.24164",
+      "confidence": "mid"
+    },
+    {
+      "claim": "作者自报 π0 在评测中超过 OpenVLA(7B) 与 Octo(93M)，π0-small(470M) 也超过两者。",
+      "metric": "作者自报任务成功率对比",
+      "setting": "作者自建的真机灵巧操作评测",
+      "baseline": "OpenVLA 7B、Octo 93M",
+      "quote": "π0 在作者自报的评测中超越 OpenVLA(7B)与 Octo (93M)；即便缩小版 π0-small(470M) 也胜过这两个基线。",
+      "source": "https://arxiv.org/abs/2410.24164",
+      "confidence": "low"
+    }
+  ],
+  "limitations": [
+    "性能对比为作者自报，非独立第三方复现。",
+    "论文发表时数据集与权重未完全开源。",
+    "展示任务集中在叠衣等灵巧操作，不能外推到所有通用任务。"
+  ],
+  "relations": {
+    "sameFamily": [
+      "π0.5",
+      "GR00T N1"
+    ],
+    "delta": "相对 RT-2/OpenVLA：把离散 token 自回归头换成连续流匹配 action expert，并一次生成动作块。",
+    "cause": "离散化损失精度、串行解码限制频率、token 序列难以表达动作块；流匹配在连续空间一次生成整段轨迹。",
+    "transferable": "VLM 主干 + 轻量高频动作专家 + 动作块，是后续分层/双系统 VLA 的共同骨架。"
+  },
+  "anchors": [
+    "vla",
+    "flow-matching",
+    "action-chunk"
+  ],
+  "review": {
+    "status": "pending",
+    "reviewer": "Supervisor-Skills / pre-submission-reviewer (method reference)",
+    "auditedAt": "",
+    "issues": [
+      "等待逐条 claim 核验",
+      "作者自报数据需标注"
+    ]
+  },
+  "order": 1
+}

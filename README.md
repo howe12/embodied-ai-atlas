@@ -115,6 +115,15 @@ library/                121 个站内论文/专题镜像页
 
 ---
 
+## 3.5 Deep Note 试点
+
+`deep-read.html` 是深读笔记的第一版样例：π0 / π0.5 / GR00T N1 的方法模块、claim 证据表、同族差异与审查状态。
+
+- 数据源：`knowledge/papers/vla/*.json`
+- 规则：`knowledge/README.md`
+- 生成：`npm run notes:build`
+- 目标：页面结论必须能回落到 claim 的 `quote / source / setting / baseline`
+
 ## 4. 内容流水线
 
 ```

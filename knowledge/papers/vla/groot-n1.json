@@ -1,0 +1,87 @@
+{
+  "id": "paper:vla-groot-n1",
+  "type": "paper",
+  "source": {
+    "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+    "url": "https://arxiv.org/abs/2503.14734",
+    "venue": "NVIDIA, 2025.03",
+    "code": "https://github.com/NVIDIA/Isaac-GR00T"
+  },
+  "problem": "通用人形机器人同时面临本体自由度高、真机数据稀缺、语义推理慢与实时控制快的频率冲突。",
+  "priorAssumptions": [
+    "单一 VLA 可以用同一频率同时完成慢语义推理与快动作生成。",
+    "真机遥操作数据足以支撑通用人形基础模型。",
+    "不同本体的状态/动作空间可以直接共享。"
+  ],
+  "method": {
+    "summary": "显式双系统：System 2 用 Eagle-2 VLM（约 10Hz）做视觉-语言推理；System 1 用 DiT + 流匹配（最高 120Hz）生成 16 步连续动作块；两系统通过 cross-attention 紧耦合、端到端联合训练。",
+    "modules": [
+      "System 2：Eagle-2（SmolLM2 + SigLIP-2），取 LLM 第 12 层中间表示，约 10Hz。",
+      "System 1：DiT 动作头，AdaLN 注入去噪步；self-attention 处理动作/状态，cross-attention 读取 VLM token。",
+      "动作分块 H=16；流匹配训练，推理 K=4 步欧拉积分。",
+      "具身感知状态/动作编码器 + 相对末端执行器动作空间，支持跨本体。",
+      "数据金字塔：人类视频 / 合成数据 / 真机遥操作。"
+    ],
+    "trainingObjective": "流匹配速度场回归：A_t^τ = τA_t + (1−τ)ε，V_θ 逼近 ε − A_t，损失为 MSE；时间步用偏置 Beta 分布采样。",
+    "actionRepresentation": "连续 16 步动作块；相对末端执行器动作空间。",
+    "worldRepresentation": "不显式预测未来观测；通过 VLM 语义表征与数据金字塔获得世界知识。"
+  },
+  "claims": [
+    {
+      "claim": "GR00T N1 用 System 2 约 10Hz + System 1 最高 120Hz 的显式双系统解耦语义与实时控制。",
+      "metric": "VLM 约 10Hz；动作模块最高 120Hz；动作块 16 步",
+      "setting": "NVIDIA L40 GPU，bf16",
+      "baseline": "单系统 VLA / 纯离散 token VLA",
+      "quote": "System 2 是预训练的视觉-语言模块（VLM，采用 Eagle-2），以约 10 Hz 慢速运行……System 1 是一个扩散 Transformer，一次推理输出 16 步连续电机动作块，以高达 120 Hz 的频率闭环执行。",
+      "source": "https://arxiv.org/abs/2503.14734",
+      "confidence": "high"
+    },
+    {
+      "claim": "流匹配仅需 K=4 步欧拉积分，16 步动作块在 L40 上约 63.9ms。",
+      "metric": "K=4；16 步块；63.9ms/块",
+      "setting": "L40 GPU，bf16",
+      "baseline": "多步扩散采样",
+      "quote": "论文发现 K = 4 步即可在所有本体上良好工作；公开权重 GR00T-N1-2B 在 L40 GPU 上以 bf16 采样一个 16 步动作块约 63.9 ms。",
+      "source": "https://arxiv.org/abs/2503.14734",
+      "confidence": "mid"
+    },
+    {
+      "claim": "GR00T-N1-2B 约 2.2B 参数（VLM 约 1.34B），预训练约 50,000 H100 GPU 小时，权重/数据/仿真基准开放。",
+      "metric": "2.2B 参数；VLM 1.34B；50k H100 小时",
+      "setting": "GR00T-N1-2B 公开检查点",
+      "baseline": "闭源人形基础模型",
+      "quote": "公开权重 GR00T-N1-2B 共约 2.2B 参数，其中 VLM 约 1.34B；预训练约耗 50,000 H100 GPU 小时。",
+      "source": "https://arxiv.org/abs/2503.14734",
+      "confidence": "high"
+    }
+  ],
+  "limitations": [
+    "绝大多数性能数字为 NVIDIA 作者自评，评测以仿真为主，真机集中在 GR-1。",
+    "缺乏独立第三方在统一基准下的复现。",
+    "“DiT”是 NVIDIA 命名，技术实质是流匹配；术语需区分。"
+  ],
+  "relations": {
+    "sameFamily": [
+      "π0",
+      "π0.5"
+    ],
+    "delta": "相对 π0 的双权重 MoE：用显式双系统 + cross-attention 桥接，System 2/1 频率解耦；增加数据金字塔与跨本体编码。",
+    "cause": "语义 VLM 天然慢、动作控制天然快；单系统同频率会互相牵制。",
+    "transferable": "双系统频率解耦、相对末端执行器动作空间、具身感知编码器，可迁移到其他人形/多本体基础模型。"
+  },
+  "anchors": [
+    "dual-system",
+    "flow-matching",
+    "cross-embodiment"
+  ],
+  "review": {
+    "status": "pending",
+    "reviewer": "Supervisor-Skills / pre-submission-reviewer (method reference)",
+    "auditedAt": "",
+    "issues": [
+      "作者自评为主",
+      "仿真/单一真机本体，外推需谨慎"
+    ]
+  },
+  "order": 3
+}

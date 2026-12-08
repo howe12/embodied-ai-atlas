@@ -17,6 +17,7 @@
     "obs:queue": "node scripts/observe-queue.mjs",
     "obs:merge": "node scripts/observe-merge.mjs",
     "meta:bump": "node scripts/bump-meta.mjs",
+    "notes:build": "node scripts/build-notes.mjs",
     "absorb:queue": "node scripts/absorb-queue.mjs",
     "absorb:merge": "node scripts/absorb-merge.mjs"
   }

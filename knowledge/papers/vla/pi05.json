@@ -1,0 +1,86 @@
+{
+  "id": "paper:vla-pi05",
+  "type": "paper",
+  "source": {
+    "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+    "url": "https://arxiv.org/abs/2504.16054",
+    "venue": "Physical Intelligence, 2025.04",
+    "code": ""
+  },
+  "problem": "VLA 在受控环境可用，但开放世界家庭要求对新物体、新布局、新背景鲁棒，并能完成 10–15 分钟的多阶段长程任务。",
+  "priorAssumptions": [
+    "单一高层语义策略可以同时承担“想做什么”和“怎么做”。",
+    "仅靠机器人演示数据足以覆盖开放世界语义。",
+    "离散动作 token 足以支撑高频连续控制。"
+  ],
+  "method": {
+    "summary": "在 π0 的双流结构上把高层与底层合进同一个 Transformer：高层用 FAST 离散 token 自回归生成自然语言子任务，底层用流匹配 action expert 输出 50 步连续动作块；用异构数据协同训练 + 两阶段配方（先离散统一，再加流匹配）。",
+    "modules": [
+      "高层：自回归离散 token，生成子任务语言 ℓ̂；先预测相关物体 bounding box，再输出子任务。",
+      "底层：流匹配 action expert，以 ℓ̂ 为条件，输出 50 步（约 1 秒）连续关节动作块。",
+      "两阶段训练：预训练 α=0，全部用 next-token（文本/FAST 动作/框）；后训练 α=10.0，加入流匹配损失。",
+      "异构协同训练：多机器人移动操作、多环境静态机器人、π0 跨本体数据、网络 VQA/字幕/检测、口头分步指令、带框高层子任务。"
+    ],
+    "trainingObjective": "组合损失：文本/FAST 动作 token 交叉熵 + α × 流匹配速度场 MSE；预训练 α=0，后训练 α=10.0。",
+    "actionRepresentation": "高层离散 FAST token；底层连续动作块（流匹配）。",
+    "worldRepresentation": "不显式预测未来观测；通过高层子任务与异构语义数据获得开放世界泛化。"
+  },
+  "claims": [
+    {
+      "claim": "π0.5 在约 100 个训练环境、约 400 小时移动操作数据上训练，在 3 个全新真实住宅完成 10–15 分钟长程任务。",
+      "metric": "训练环境约 100 个；数据约 400 小时；测试 3 个全新住宅；任务 10–15 分钟",
+      "setting": "Physical Intelligence 自建真机家用评测",
+      "baseline": "在测试住宅直接采数训练的基线上界",
+      "quote": "在约 100 个训练环境（约 400 小时移动操作数据，采集地点从 3 处扩展到 104 处）训练后，π0.5 在 3 个全新真实住宅上的表现逼近了“直接在测试住宅里采数训练”的基线。",
+      "source": "https://arxiv.org/abs/2504.16054",
+      "confidence": "mid"
+    },
+    {
+      "claim": "高层离散子任务 + 底层流匹配动作块，在同一个模型里实现分层两级推理。",
+      "metric": "高层自回归；底层 50 步动作块；约 50Hz",
+      "setting": "π0.5 方法描述",
+      "baseline": "π0 的单层流匹配 VLA",
+      "quote": "高层用自回归离散 token（FAST tokenizer）生成自然语言子任务；底层用流匹配 action expert，根据该子任务输出 50 步（约 1 秒）的连续关节动作块。",
+      "source": "https://arxiv.org/abs/2504.16054",
+      "confidence": "high"
+    },
+    {
+      "claim": "两阶段训练先用离散 token 统一异构数据，再用流匹配补控制精度。",
+      "metric": "预训练 α=0；后训练 α=10.0",
+      "setting": "π0.5 训练配方",
+      "baseline": "π0 的纯流匹配训练",
+      "quote": "预训练阶段（离散统一，α = 0）……后训练 / 专门化阶段（加上流匹配，α = 10.0）。",
+      "source": "https://arxiv.org/abs/2504.16054",
+      "confidence": "high"
+    }
+  ],
+  "limitations": [
+    "真机评测与全部消融均为 Physical Intelligence 实验室自评；训练数据与权重未开源。",
+    "“全新住宅”虽不在训练集，但布局/物体仍属常见家居分布，难度边界需读者判断。",
+    "长程任务仍依赖高层子任务质量；底层没有显式轨迹规划/碰撞检测。"
+  ],
+  "relations": {
+    "sameFamily": [
+      "π0",
+      "GR00T N1"
+    ],
+    "delta": "相对 π0：增加高层离散子任务与异构数据协同训练；相对纯分层：高层与底层共享同一 Transformer 参数。",
+    "cause": "开放世界与长程任务需要语义规划；纯连续底层缺少可解释的中间子任务，纯离散高层又损失控制精度。",
+    "transferable": "“离散高层 + 连续底层 + 两阶段训练”可迁移到家用、仓储等长程多阶段任务。"
+  },
+  "anchors": [
+    "hierarchical-policy",
+    "flow-matching",
+    "vla"
+  ],
+  "review": {
+    "status": "pending",
+    "reviewer": "Supervisor-Skills / pre-submission-reviewer (method reference)",
+    "auditedAt": "",
+    "issues": [
+      "作者自评；无可复现权重",
+      "“逼近基线”需保留条件"
+    ]
+  },
+  "order": 2
+}

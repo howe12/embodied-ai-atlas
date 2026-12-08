@@ -126,6 +126,12 @@ library/                121 个站内论文/专题镜像页
 - 概念页样例：`concept.html?id=flow-matching`，数据源 `knowledge/concepts/flow-matching.json`
 - 生成：`npm run concepts:build`
 
+## 3.6 今天 6 分钟
+
+`today.html`：一个概念 + 一条证据 + 一个问题，6 分钟计时，先写三句话再对照。进度与复述只存 localStorage，不上传。
+
+概念页 `concept.html?id=flow-matching` 底部有 3 分钟自测。
+
 ## 4. 内容流水线
 
 ```

@@ -37,5 +37,10 @@
         <section class="concept-box"><h3>修订</h3>${(d.revisions || []).map((r) => `<p><b>${esc(r.version)}</b> · ${esc(r.date)}<br>${esc(r.change)}</p>`).join('')}</section>
         <section class="concept-box"><h3>审查</h3><p><span class="stamp">${esc(d.review.status)}</span> ${esc(d.review.reviewer)} · ${esc(d.review.auditedAt)}</p><ul>${(d.review.issues || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
       </aside>
-    </div>`;
+    </div>
+    <section class="recall-box concept-recall"><h2>3 分钟自测</h2><p class="section-lead">先不看上面的定义，点开问题，用自己的话回答，再对照。</p>
+      <details><summary>它要解决什么问题？</summary><p>${esc(d.problem)}</p></details>
+      <details><summary>它和 ${esc(nameOf(d.contrasts[0]?.id || ''))} 的关键差别？</summary><p>${esc(d.contrasts[0]?.why || '')}</p></details>
+      <details><summary>它的代价是什么？</summary><p>${esc(d.boundary[2] || '')}</p></details>
+      <p class="paper-meta"><a href="today.html">→ 今天 6 分钟</a></p></section>`;
 })();

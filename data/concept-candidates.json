@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07",
-  "source": "absorb-queue.json（2026-12-07 队列 6 条，absorb-result-12.json）",
+  "generatedAt": "2026-12-08",
+  "source": "absorb-queue.json（2026-12-07 队列 6 条 → absorb-result-12.json；2026-12-08 队列 2 条 → absorb-result-13.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -92,7 +92,8 @@
         "https://github.com/jundot/omlx",
         "https://github.com/unslothai/unsloth",
         "https://github.com/Niko1221/Strata",
-        "https://dev.to/gde/long-contexts-on-constrained-deployments-gemma-4-e2b-on-a-4-gb-gtx-1650-ti-34mj"
+        "https://dev.to/gde/long-contexts-on-constrained-deployments-gemma-4-e2b-on-a-4-gb-gtx-1650-ti-34mj",
+        "https://github.com/jesdga95/basalt"
       ],
       "reason": "概念表的 realtime-inference 指控制周期内的端到端延迟、distillation-quantization 指策略压缩，都没有“推理服务运行时”这一层（模型驻留/批处理/KV 缓存分层）。本期 4 条端侧条目（oMLX、Unsloth、Strata、Gemma 长上下文实测）都落在这层，且是 VLA 上机的前置条件。"
     }
@@ -445,6 +446,14 @@
     {
       "url": "https://github.com/andrewyng/openworker",
       "reason": "桌面智能体应用与 Harness SDK，属通用软件智能体与权限治理，无机器人内容。"
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect",
+      "reason": "通用代码智能体的 Agent Skills 技能包，用编号文件夹/层级/markdown 组织工作流与状态；属软件智能体工程，无机器人感知、动作或数据内容。"
+    },
+    {
+      "url": "https://github.com/jesdga95/basalt",
+      "reason": "本地 LLM 推理引擎（MoE 专家卸载到系统内存，兼容 OpenAI/Anthropic API）；属推理服务运行时层，无具身任务内容，相关缺口已并入候选 on-device-inference。"
     }
   ]
 }

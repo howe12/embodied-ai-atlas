@@ -43,11 +43,12 @@
       <a href="deep-read.html?note=${encodeURIComponent(n.id)}">在深读中查看 →</a></article>`;
   }).join('');
   box.innerHTML = `
-    <section class="page-head"><div><p class="eyebrow">CONCEPT / ${esc(d.layer)}</p><h1>${esc(d.name)}</h1><p class="d-en">${esc(d.en)}</p><p>${esc(d.definition)}</p></div>
+    <section class="page-head"><div><p class="eyebrow">CONCEPT / ${esc(d.layer)}</p><h1>${esc(d.name)}</h1><p class="d-en">${esc(d.en)}</p><p>${esc((d.beginner || {}).oneLine || d.definition)}</p></div>
       <div class="page-stats"><div><b>${(d.evidence || []).length}</b>证据</div><div><b>${(d.contrasts || []).length}</b>对照</div><div><b>${(d.revisions || []).length}</b>修订</div></div></section>
     ${beginnerHtml}
     <div class="concept-grid">
       <article class="concept-main">
+        <h2>技术定义</h2><p>${esc(d.definition)}</p>
         <h2>根本问题</h2><p>${esc(d.problem)}</p>
         <h2>边界</h2><ul>${(d.boundary || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
         <h2>对照</h2>${(d.contrasts || []).map((x) => `<div class="contrast-row"><b><a href="concept.html?id=${esc(x.id)}">${esc(nameOf(x.id))}</a></b><p>${esc(x.why)}</p></div>`).join('')}

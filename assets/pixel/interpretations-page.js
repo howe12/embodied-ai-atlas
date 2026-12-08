@@ -37,6 +37,9 @@
       const text = [o.title, o.problem, o.idea, o.innovation, o.layer, ...(o.knowledge || []), ...((a && a.anchor) || []).map(nameOf)].join(' ').toLowerCase();
       return !q || text.includes(q);
     });
+    $('#statO').textContent = O.length;
+    $('#statA').textContent = Object.keys(A).length;
+    $('#statC').textContent = C.length;
     $('#countLine').textContent = `显示 ${rows.length} / ${O.length}` + (conceptParam ? ` · 概念：${nameOf(conceptParam)}` : '');
     const box = $('#ledger'); box.innerHTML = '';
     if (!rows.length) { box.innerHTML = '<p class="empty-pixel">没有匹配的条目。清掉筛选，或换一个词。</p>'; return; }

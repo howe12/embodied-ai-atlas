@@ -12,7 +12,7 @@
   const dates = [...new Set(items.map((x) => x.date).filter(Boolean))].sort().reverse();
   const esc = PixelLedger.esc;
   PixelLedger.init({
-    eyebrow: 'MONITOR / ARCHIVE', title: '归档', lead: '372 条按日期归档的素材。选一个日期，按渠道筛选；firstSeen / lastSeen 用来看它何时进入视野。',
+    eyebrow: 'MONITOR / ARCHIVE', title: '归档', lead: `${items.length} 条按日期归档的素材。选一个日期，按渠道筛选；firstSeen / lastSeen 用来看它何时进入视野。`,
     stats: [{ n: items.length, label: '条目' }, { n: dates.length, label: '日期' }, { n: chans.length, label: '渠道' }],
     items, dates,
     filters: chans.map((c) => ({ label: c, test: (x) => x.channel === c })),

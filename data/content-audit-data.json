@@ -1,0 +1,319 @@
+{
+  "counts": {
+    "observations": 487,
+    "absorption": 47,
+    "concepts": 32,
+    "concept_details": 3,
+    "notes": 3,
+    "digest": 6,
+    "feed": 264,
+    "archive": 1265
+  },
+  "overlaps": {
+    "feed_obs": 146,
+    "obs_archive": 485,
+    "feed_duplicate_urls": 0,
+    "archive_duplicate_urls": 0
+  },
+  "quality": {
+    "observations_missing_required": 0,
+    "observations_missing_knowledge3": 0,
+    "absorption_invalid_anchors": 0,
+    "absorption_empty_anchor": 0,
+    "digest_missing_sources": 0,
+    "notes_missing_claims": 0,
+    "concept_details_without_evidence": 0
+  },
+  "concept_coverage": [
+    {
+      "id": "vla",
+      "name": "视觉-语言-动作模型",
+      "layer": "模型组织",
+      "absorption": 13,
+      "detail": false
+    },
+    {
+      "id": "world-model",
+      "name": "世界模型",
+      "layer": "模型组织",
+      "absorption": 13,
+      "detail": false
+    },
+    {
+      "id": "wam",
+      "name": "世界-动作模型",
+      "layer": "模型组织",
+      "absorption": 10,
+      "detail": false
+    },
+    {
+      "id": "simulation-data",
+      "name": "仿真数据",
+      "layer": "数据",
+      "absorption": 6,
+      "detail": false
+    },
+    {
+      "id": "benchmark-protocol",
+      "name": "基准口径",
+      "layer": "评测",
+      "absorption": 6,
+      "detail": false
+    },
+    {
+      "id": "3dgs",
+      "name": "3D 高斯泼溅",
+      "layer": "感知与定位",
+      "absorption": 5,
+      "detail": false
+    },
+    {
+      "id": "video-pretraining",
+      "name": "视频预训练",
+      "layer": "数据",
+      "absorption": 5,
+      "detail": false
+    },
+    {
+      "id": "realtime-inference",
+      "name": "实时推理",
+      "layer": "系统与部署",
+      "absorption": 4,
+      "detail": false
+    },
+    {
+      "id": "object-centric",
+      "name": "物体中心表示",
+      "layer": "感知与定位",
+      "absorption": 3,
+      "detail": false
+    },
+    {
+      "id": "action-expert",
+      "name": "动作专家",
+      "layer": "模型组织",
+      "absorption": 3,
+      "detail": false
+    },
+    {
+      "id": "teleoperation",
+      "name": "遥操作",
+      "layer": "数据",
+      "absorption": 3,
+      "detail": false
+    },
+    {
+      "id": "data-flywheel",
+      "name": "数据飞轮",
+      "layer": "数据",
+      "absorption": 3,
+      "detail": false
+    },
+    {
+      "id": "cross-embodiment",
+      "name": "跨本体",
+      "layer": "数据",
+      "absorption": 3,
+      "detail": false
+    },
+    {
+      "id": "memory",
+      "name": "持久记忆",
+      "layer": "系统与部署",
+      "absorption": 3,
+      "detail": false
+    },
+    {
+      "id": "action-chunk",
+      "name": "动作块",
+      "layer": "动作与控制",
+      "absorption": 2,
+      "detail": true
+    },
+    {
+      "id": "discrete-token",
+      "name": "离散动作 token",
+      "layer": "动作与控制",
+      "absorption": 2,
+      "detail": false
+    },
+    {
+      "id": "flow-matching",
+      "name": "流匹配",
+      "layer": "动作与控制",
+      "absorption": 2,
+      "detail": true
+    },
+    {
+      "id": "retargeting",
+      "name": "动作重定向",
+      "layer": "动作与控制",
+      "absorption": 2,
+      "detail": false
+    },
+    {
+      "id": "monolithic-vla",
+      "name": "单体 VLA",
+      "layer": "模型组织",
+      "absorption": 2,
+      "detail": false
+    },
+    {
+      "id": "hierarchical-policy",
+      "name": "分层策略",
+      "layer": "模型组织",
+      "absorption": 2,
+      "detail": false
+    },
+    {
+      "id": "dual-system",
+      "name": "双系统",
+      "layer": "模型组织",
+      "absorption": 2,
+      "detail": true
+    },
+    {
+      "id": "semantic-navigation",
+      "name": "语义导航",
+      "layer": "系统与部署",
+      "absorption": 2,
+      "detail": false
+    },
+    {
+      "id": "pose-retrieval",
+      "name": "位姿检索",
+      "layer": "感知与定位",
+      "absorption": 1,
+      "detail": false
+    },
+    {
+      "id": "diffusion-policy",
+      "name": "扩散策略",
+      "layer": "动作与控制",
+      "absorption": 1,
+      "detail": false
+    },
+    {
+      "id": "residual-rl",
+      "name": "残差强化学习",
+      "layer": "动作与控制",
+      "absorption": 1,
+      "detail": false
+    },
+    {
+      "id": "test-time-steering",
+      "name": "测试时引导",
+      "layer": "动作与控制",
+      "absorption": 1,
+      "detail": false
+    },
+    {
+      "id": "real-robot-eval",
+      "name": "真机评测",
+      "layer": "评测",
+      "absorption": 1,
+      "detail": false
+    },
+    {
+      "id": "visual-corruption",
+      "name": "视觉损坏鲁棒性",
+      "layer": "评测",
+      "absorption": 1,
+      "detail": false
+    },
+    {
+      "id": "distillation-quantization",
+      "name": "蒸馏与量化",
+      "layer": "系统与部署",
+      "absorption": 1,
+      "detail": false
+    },
+    {
+      "id": "regression-head",
+      "name": "连续回归头",
+      "layer": "动作与控制",
+      "absorption": 0,
+      "detail": false
+    },
+    {
+      "id": "libero",
+      "name": "LIBERO",
+      "layer": "评测",
+      "absorption": 0,
+      "detail": false
+    },
+    {
+      "id": "simplerenv",
+      "name": "SimplerEnv",
+      "layer": "评测",
+      "absorption": 0,
+      "detail": false
+    }
+  ],
+  "digest": [
+    {
+      "id": "flow-vs-diffusion",
+      "title": "流匹配为什么替代扩散成为 VLA 主流动作头",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "dual-system",
+      "title": "双系统不是分层：按频率切 vs 按抽象切",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "cairn-steering",
+      "title": "Cairn：冻结 VLA，用物体 3D 轨迹在测试时引导",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "hog-wam",
+      "title": "HOG-WAM：用未来 HOG 监督逼视觉表征学结构，推理零开销",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "suga-grad-surgery",
+      "title": "SuGA：多任务 VLA 后训练，前向排“任务×噪声档”、反向按模块关门",
+      "date": "2026-12-07"
+    },
+    {
+      "id": "dexndf-torus",
+      "title": "DexNDF：把灵巧手的可行构型做成环面上的距离场",
+      "date": "2026-12-07"
+    }
+  ],
+  "notes": [
+    {
+      "id": "paper:vla-pi0",
+      "title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
+      "claims": 2
+    },
+    {
+      "id": "paper:vla-pi05",
+      "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+      "claims": 3
+    },
+    {
+      "id": "paper:vla-groot-n1",
+      "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+      "claims": 3
+    }
+  ],
+  "details": [
+    {
+      "id": "action-chunk",
+      "name": "动作块",
+      "evidence": 3
+    },
+    {
+      "id": "dual-system",
+      "name": "双系统",
+      "evidence": 2
+    },
+    {
+      "id": "flow-matching",
+      "name": "流匹配",
+      "evidence": 3
+    }
+  ]
+}

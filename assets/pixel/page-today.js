@@ -11,14 +11,21 @@
     <div class="today-grid">
       <article class="today-card"><span class="tag">CONCEPT / 01</span><h2>${esc(c.name)}</h2><p class="en">${esc(c.en)}</p><p>${esc(c.definition)}</p><a href="concept.html?id=${esc(c.id)}">看完整概念页 →</a></article>
       <article class="today-card"><span class="tag">EVIDENCE / 01</span><blockquote>“${esc(claim.quote)}”</blockquote><p class="ev-meta">${esc(n.source.venue)} · ${esc(claim.metric)}</p><a href="deep-read.html?note=${encodeURIComponent(n.id)}">看 Deep Note →</a></article>
-      <article class="today-card question"><span class="tag">QUESTION / 01</span><h3>如果流匹配从 10 步压到 4 步，会先损失什么？</h3><p>先自己回答，再看下面的对照。不要直接搜答案。</p></article>
+      <article class="today-card question"><span class="tag">QUESTION / 04</span><h3>先选一题，用朴素的话回答</h3>
+        <ol class="question-list">
+          <li><b>朴素</b> 不用术语，π0 到底让机器人多做了什么？</li>
+          <li><b>第一性</b> 50Hz 是控制频率，10 步是生成步数；把 10 步压到 4 步，省的是哪段时间？哪个环节没省？</li>
+          <li><b>反事实</b> 如果控制只要 5Hz，流匹配的“少步”还是核心优势吗？瓶颈会转到哪？</li>
+          <li><b>证伪</b> 什么实验结果会让你认为“流匹配不是关键，数据规模才是”？</li>
+        </ol><p>先自己回答，再看下面的对照。不要直接搜答案。</p></article>
     </div>`;
   document.getElementById('todayHint').textContent = `${c.name} · ${n.source.title.split(':')[0]} · 6 分钟`;
   document.getElementById('recallAnswer').innerHTML = `
-    <p><b>问题</b> ${esc(c.problem)}</p>
-    <p><b>做法</b> ${esc(n.method.summary)}</p>
-    <p><b>代价</b> ${esc(c.boundary[2] || '')}</p>
-    <p><b>证据</b> ${esc(claim.claim)}（${esc(claim.setting)}）</p>`;
+    <p><b>朴素</b> 不是“模型小所以快”，而是“一次生成一段连续动作，再用少步去噪把它成形”；快在生成方式，不在参数量。</p>
+    <p><b>第一性</b> 50Hz 是控制环频率，约 10 步是生成一个动作块内部的去噪次数。压到 4 步，省的是“每块生成时间”；控制周期、传感器读取和执行器动作并没有因此变快。</p>
+    <p><b>反事实</b> 如果控制只要 5Hz，少步去噪的实时优势会变小，瓶颈更可能转到数据、泛化和接触精度；流匹配仍可能保留多峰，但“实时”不再是卖点。</p>
+    <p><b>证伪</b> 如果同等数据/参数量/控制频率下，离散 token 或单步回归达到同等精度与多峰表达，那么“流匹配是关键”这个判断就不成立。</p>
+    <p class="paper-meta">这是推理要点，不是论文原话；证据见 ${esc(n.source.title.split(':')[0])} 的 claim 01。</p>`;
   // timer
   const clock = document.getElementById('clock'), start = document.getElementById('startTimer'), reset = document.getElementById('resetTimer');
   let left = 360, timer = null, running = false;

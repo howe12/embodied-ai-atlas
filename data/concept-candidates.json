@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08",
-  "source": "absorb-queue.json（2026-12-07 队列 6 条 → absorb-result-12.json；2026-12-08 队列 2 条 → absorb-result-13.json）",
+  "generatedAt": "2026-12-09",
+  "source": "absorb-queue.json（2026-12-09 队列 59 条 → absorb-result-14..17.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -17,7 +17,8 @@
       "name": "空间推理",
       "def": "让模型不只知道“物体在哪”，还能判断距离、遮挡、拓扑、可达性与可交互区域，并据此决定下一步动作。",
       "from": [
-        "https://mp.weixin.qq.com/s/yKiOzM1CVQ0UgC3nkiBRXw"
+        "https://mp.weixin.qq.com/s/yKiOzM1CVQ0UgC3nkiBRXw",
+        "http://arxiv.org/abs/2612.11628v1"
       ],
       "reason": "该条主张三维视觉从“恢复空间”转向“利用空间”；概念表的 object-centric 讲物体锚点、semantic-navigation 讲语言导航，都不覆盖“几何+语言的空间关系推理”。"
     },
@@ -53,7 +54,8 @@
       "name": "软体步态",
       "def": "软体或细长机器人的分布式形变如何映射为整体刚体运动，并据此合成步态；核心是形变到位移的因果链，而不是关节角序列。",
       "from": [
-        "http://arxiv.org/abs/2612.06272v1"
+        "http://arxiv.org/abs/2612.06272v1",
+        "http://arxiv.org/abs/2612.11540v1"
       ],
       "reason": "该条明确指出传统杆理论不把形变与整机刚体运动显式关联；概念表只有策略、数据、评测与场景表示，没有软体本体与步态这一层，无法锚定。"
     },
@@ -93,9 +95,28 @@
         "https://github.com/unslothai/unsloth",
         "https://github.com/Niko1221/Strata",
         "https://dev.to/gde/long-contexts-on-constrained-deployments-gemma-4-e2b-on-a-4-gb-gtx-1650-ti-34mj",
-        "https://github.com/jesdga95/basalt"
+        "https://github.com/jesdga95/basalt",
+        "https://github.com/magnitudedev/magnitude"
       ],
       "reason": "概念表的 realtime-inference 指控制周期内的端到端延迟、distillation-quantization 指策略压缩，都没有“推理服务运行时”这一层（模型驻留/批处理/KV 缓存分层）。本期 4 条端侧条目（oMLX、Unsloth、Strata、Gemma 长上下文实测）都落在这层，且是 VLA 上机的前置条件。"
+    },
+    {
+      "id": "test-time-scaling",
+      "name": "测试时算力扩展",
+      "def": "在推理时把算力花在深度（同一候选上串行迭代细化）或广度（并行多候选再选择）上，按准确率、延迟、吞吐与成本权衡组合策略；与 test-time-steering 的区别是不引入外部先验，只做采样与挑选。",
+      "from": [
+        "http://arxiv.org/abs/2612.11710v1"
+      ],
+      "reason": "该条讨论视觉生成的测试时扩展策略；概念表只有 test-time-steering（外部几何/轨迹先验引导），没有“推理预算怎么在深度与广度之间分配”的锚点。"
+    },
+    {
+      "id": "care-robot-delegation",
+      "name": "照护任务委托",
+      "def": "把哪些照护任务交给机器人、辅助过程中控制权归谁，作为技术与伦理的共同约束；落地取决于一线专业人员的判断，而不只由能力指标决定。",
+      "from": [
+        "http://arxiv.org/abs/2612.11631v1"
+      ],
+      "reason": "该条是照护机器人的定性研究，核心是任务委托与控制权归属；概念表全是技术概念（策略、数据、评测），没有“人机职责划分”这类锚点。"
     }
   ],
   "unmapped": [
@@ -454,6 +475,158 @@
     {
       "url": "https://github.com/jesdga95/basalt",
       "reason": "本地 LLM 推理引擎（MoE 专家卸载到系统内存，兼容 OpenAI/Anthropic API）；属推理服务运行时层，无具身任务内容，相关缺口已并入候选 on-device-inference。"
+    },
+    {
+      "url": "http://arxiv.org/abs/2612.11668v1",
+      "reason": "车联网通信研究（SAE J2735 消息与协同驾驶的信息相关性），属通信层，未涉及车载感知-规划-控制或机器人本体。"
+    },
+    {
+      "url": "http://arxiv.org/abs/2612.11612v1",
+      "reason": "水声通信链路规划（介质而非调制解调器是瓶颈），属通信层，未涉及机器人感知、动作或评测。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.11715",
+      "reason": "通用视觉 Transformer 架构（循环复用参数、固定大小视觉记忆），非机器人持久记忆，未涉及策略或动作。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2611.35512",
+      "reason": "文生图的属性控制界面（参数化词控件），属生成式图像交互，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2609.33066",
+      "reason": "非张量程序化生成 + Lean 4 验证的决策框架，无感知/动作环节，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.10752",
+      "reason": "Lean 4 形式化的 XOR/布尔表达力证明，属理论基准，与机器人无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.04778",
+      "reason": "多模态推理链（文本与视觉潜变量交错），通用 VLM 推理，不输出动作。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.11686",
+      "reason": "4D 场景合成/编辑（RGB+XYZ 显式对应），属生成模型，无机器人闭环实验。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.10113",
+      "reason": "眼科多模态影像生成（2D 模态 + OCT 体数据），医学影像专用，与机器人无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.10511",
+      "reason": "金融实务智能体基准，属通用 agent 评测，非机器人策略或本体。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.11484",
+      "reason": "通用多模态 MoE 大模型发布，仅可作骨干规模参考，与具身控制无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.08354",
+      "reason": "跨模态表征收敛的理论分析（Platonic Representation Hypothesis），无机器人实验。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.11421",
+      "reason": "大规模 LLM 训练的可观测性/诊断系统，与具身策略无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.09390",
+      "reason": "用生成图像暴露多模态模型遗漏的自我解释方法，属 VLM 评估，非机器人感知评测。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.11002",
+      "reason": "免训练图像编辑的滑杆控制，属生成式图像交互，与具身无关。"
+    },
+    {
+      "url": "https://github.com/helm/helm",
+      "reason": "Kubernetes Chart 包管理工具，基础设施软件，与具身无关。"
+    },
+    {
+      "url": "https://github.com/ruvnet/ruflo",
+      "reason": "多智能体工作台/编排产品，README 以图片为主无技术正文，与具身无关。"
+    },
+    {
+      "url": "https://github.com/prettier/prettier",
+      "reason": "代码格式化器，与具身无关。"
+    },
+    {
+      "url": "https://github.com/fluxcd/flux2",
+      "reason": "Kubernetes 的 GitOps 同步工具，与具身无关。"
+    },
+    {
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "reason": "AI 工程学习资源仓库，正文仅含头图与徽章，与具身无关。"
+    },
+    {
+      "url": "https://github.com/nodejs/node",
+      "reason": "Node.js 运行时，与具身无关。"
+    },
+    {
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "reason": "自主红队（渗透测试）智能体，安全领域，与具身无关。"
+    },
+    {
+      "url": "https://www.poynter.org/reporting-editing/2026/mcclatchy-forces-journalists-use-ai-summaries/",
+      "reason": "新闻机构强制使用 AI 摘要的劳资争议报道，无技术内容，与具身无关。"
+    },
+    {
+      "url": "https://jaz-lang.ai/",
+      "reason": "极简 LLM agent 框架（Python 对象即上下文），属 agent 工程，与具身策略无关。"
+    },
+    {
+      "url": "https://nocompiler.dev/",
+      "reason": "基于 Lean 4 的带类型汇编/二进制优化框架，属编译与验证，与具身无关。"
+    },
+    {
+      "url": "https://medlogprotocol.ai/",
+      "reason": "医疗 AI 的部署日志/审计协议，属医疗治理，与具身无关。"
+    },
+    {
+      "url": "https://dev.to/gde/why-your-agentsmd-rots-the-987-reflex-ceiling-the-d-n-c-law-and-keeping-agent-guardrails-3dj4",
+      "reason": "agent 配置文件（AGENTS.md）维护经验，属 agent 工程，与具身无关。"
+    },
+    {
+      "url": "https://ncase.me/alexnot-paper/AlexNot2026.pdf",
+      "reason": "纯符号 AI 的最小实验（ALEXNOT），属 AGI 路线讨论，与具身控制无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-08/ai-cli",
+      "reason": "AI CLI 工具社区日报（7 个工具），工程工具层动态，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-08/ai-cli-en",
+      "reason": "同上日报的英文版，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-08/ai-agents",
+      "reason": "agent 项目生态日报（OpenClaw 等），与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-08/ai-agents-en",
+      "reason": "同上日报的英文版，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-08/ai-infra",
+      "reason": "推理服务生态日报（vLLM/SGLang 等），工程动态汇总，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-08/ai-infra-en",
+      "reason": "同上日报的英文版，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-08/ai-web",
+      "reason": "官方博客内容追踪（Anthropic/OpenAI），行业动态，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-08/ai-web-en",
+      "reason": "同上报告的英文版，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-08/ai-trending",
+      "reason": "开源趋势日报（本地推理与 agent 基础设施），行业信号，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-08/ai-trending-en",
+      "reason": "同上日报的英文版，与具身无关。"
     }
   ]
 }

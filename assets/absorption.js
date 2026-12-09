@@ -525,5 +525,184 @@ window.EA_ABSORB = {
     "cause": "摘要说多数 tracker 依赖 RL，算力随规模增长；物理仿真梯度可以更直接地对齐接触与轨迹，避免 RL 的采样成本。",
     "transferable": "retargeting 的求解器选择：可微物理加梯度对比 RL，前者样本效率高，但依赖可微仿真与接触模型质量。",
     "evidence": "仅依据摘要 220 字符（截断于 'compute grows'）：'most trackers rely on reinforcement learning, whose compute grows' 为原句；content 为空；跟踪精度、速度与数据集未获取。"
+  },
+  "http://arxiv.org/abs/2612.11709v1": {
+    "anchor": [
+      "object-centric"
+    ],
+    "same": "与 object-centric 同题：把“物体”当作可寻址的锚点来做 grounding 与后续操作，而不是只交一张像素级分割。",
+    "delta": "把单目 3D grounding 的输入从直接提示（类别名、点、框）扩到任意提示；作者用大规模多域 3D 数据训练，强调跨新类别、新场景、新相机泛化。",
+    "cause": "摘要指出既有单目 3D 检测器虽然泛化变好，但只支持简单直接提示——提示形式成了能力瓶颈；开放提示才能把“语言指向的物体”直接落到 3D 位置。",
+    "transferable": "对“语言指令 → 物体 3D 位置 → 抓取/导航目标”这条链路是前置模块：锚点越开放，下游策略越不必为每类物体重训。但摘要未给提示类型、精度指标与失败模式，不能据此判断真机可用性。",
+    "evidence": "仅依据摘要 220 字符（截断于 'boxes) '）：'most only support simple, direct prompts (e.g., category names, points, boxes)' 与 'generalize across novel categories, scenes, and cameras' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.11705v1": {
+    "anchor": [
+      "world-model",
+      "teleoperation"
+    ],
+    "same": "与 teleoperation 同源（从人类演示学灵巧技能），与 world-model 同题（先学一个可预测的动力学模型）。",
+    "delta": "把“接触知识”从策略参数里挪到一个共享的、以接触为中心的世界模型里；多个灵巧技能共用同一个模型，而不是每个任务各训一个 model-free 策略。",
+    "cause": "摘要把代价说清楚：model-free 方法把物理交互知识隐式编码进策略参数，因而受限（原文在 'lim' 处截断，未给出受限的具体方面）；抽出共享世界模型是为了让接触知识可复用。",
+    "transferable": "呼应站点“复用”的另一种路径：技能复用不必复用策略权重，可以复用接触动力学模型。但摘要未给任务数、成功率或 sim-to-real 结果，不能断言优于 model-free。",
+    "evidence": "仅依据摘要 220 字符（截断于 'lim'）：'conventional model-free approaches implicitly encode physical interaction knowledge within policy parameters, lim[ited]' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.11683v1": {
+    "anchor": [
+      "semantic-navigation",
+      "memory"
+    ],
+    "same": "与 semantic-navigation 同题（按语言指令导航），与 memory 同题（把历史观测存下来供后续检索）。",
+    "delta": "把室内 VLN 的配方搬到无人机：显式做传感器 grounding、在训练数据里增加时间多样性、并加情节记忆（episodic memory）。",
+    "cause": "摘要说空中 VLN 更难且研究更少，无人机要理解自由指令并穿越环境；三个组件分别对应“感知信号要对齐到指令”“数据要覆盖时间变化”“长航程要记住走过哪里”。",
+    "transferable": "对“记忆何时有用”的实证提示：记忆要和传感器对齐、时间多样性一起加，才可能在长指令上不迷路；这与 memory 概念里“减少重复搜索”的判断一致，但摘要无成功率/航程数字。",
+    "evidence": "仅依据摘要 220 字符（截断于 'traverse'）：'must interpret free-form instructions and traverse' 为原句；标题列举 'Sensor Grounding, Temporal Diversity and Episodic Memory'；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.11656v1": {
+    "anchor": [
+      "wam",
+      "video-pretraining"
+    ],
+    "same": "与 wam 同题（联合建模世界与动作），与 video-pretraining 同源（拿视频模型的动态先验当表征/初始化）。",
+    "delta": "框架只用视频：把动作表示成以机器人为中心、与相机解耦的“动作视频”，从而在闭环控制与统一策略生成里复用视频模型。",
+    "cause": "摘要点明 WAM 的瓶颈是视频与动作之间的表征鸿沟（representation gap）；让动作也以视频形式出现，就能直接借用视频预训练，而不必另造动作头。",
+    "transferable": "这是“统一表示换复用”的一条路：动作若与观测同域，视频预训练的规模就能流向控制。摘要未说明解码开销，不能据此判断实时性。",
+    "evidence": "仅依据摘要 220 字符（截断于 'video an'）：'the representation gap between video an[d action]' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.11650v1": {
+    "anchor": [
+      "semantic-navigation"
+    ],
+    "same": "与 semantic-navigation 同题：语义地图是语言/目标落地的载体。",
+    "delta": "地图不再是建好就固定的语义栅格，而是提示条件化的实时语义建图：同一块农田按作物种类、生长期、作业目标切换语义层，同时保留作物几何。",
+    "cause": "摘要说常规语义建图继承了既有的（固定类别体系，原文在 'inherit a' 处截断），而植株级任务要求几何保真 + 语义可切换；把语义做成提示的函数，才不必为每种作物重建一张图。",
+    "transferable": "对“语义地图会过期”的另一种解法：不是重扫，而是换提示重新解释同一张几何图，与 memory 的“何时该信旧图”互补。摘要无精度/延迟数字。",
+    "evidence": "仅依据摘要 220 字符（截断于 'inherit a'）：'Plant-level agricultural tasks require maps that preserve crop geometry while remaining adaptable to changes in crop type, growth stage, and deployment objective' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.11634v1": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与 world-model 同题：先学一个能预测未来状态的动力学模型，再用它做目标条件的规划/控制。",
+    "delta": "对象换成中空可变形线性物体（软管/线缆）：不押注单一仿真器，而是学一个目标条件的预测动力学，用来做布线。",
+    "cause": "摘要的动机很直接：任何单一仿真器都难以可靠刻画 HDLO 的形变；与其修仿真器，不如从数据学动力学。这正是 world-model 与“仿真数据”两条路线的差异。",
+    "transferable": "线缆/软管这类“高维形变 + 长程接触”任务，模型误差会沿布线长度累积；摘要未给误差或成功率，无法判断能迁移到多长的布线。",
+    "evidence": "仅依据摘要 220 字符（截断于 'hos'）：'difficult to capture reliably with any single simulator' 与 'goal-conditioned hos[e]...' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.11628v1": {
+    "anchor": [
+      "vla"
+    ],
+    "same": "与 vla 同题：视觉-语言输入直接出动作。",
+    "delta": "在 VLA 里显式建立 3D 空间理解，再用它引导动作生成，而不是只靠 2D 语义特征隐式推断位置。",
+    "cause": "摘要说 VLA 从预训练 VLM 继承的是丰富语义，但 3D 空间理解及其对动作生成的引导仍然困难；语义强、几何弱是既有 VLA 的结构性缺口。",
+    "transferable": "与候选概念 spatial-reasoning 指向同一缺口（该概念尚未进入概念表，故不能作锚点）：要让“往左十厘米抓杯柄”可靠，几何必须显式进入策略，而不是指望 VLM 特征自带。摘要无指标。",
+    "evidence": "仅依据摘要 220 字符（截断于 'We pr'）：'inherit rich semantic knowledge from pretrained vision-language models (VLMs), yet developing 3D spatial understanding and using it to guide action generation remain challenging' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.11606v1": {
+    "anchor": [
+      "world-model",
+      "hierarchical-policy"
+    ],
+    "same": "与 world-model 同题（用预测模型做规划），与 hierarchical-policy 同题（短程能力组合成长程计划）。",
+    "delta": "不改权重、不加训练，只在推理时把 JEPA 世界模型的短程能力组合成长程计划；并先复现 Hamiltonian JEPA，量化它在目标变远时的崩塌。",
+    "cause": "摘要把失败量化了：PushT 上目标移远后成功率从 92% 掉到 31% 与 17%（500 个测试回合）。短程基准的高分不能外推到长程，因此要“短跳 + 长计划”的组合，而不是换更大模型。",
+    "transferable": "对具身长程任务的直接警示：世界模型的误差随规划步数累积，评测必须把目标距离当自变量报告。数字来自摘要，方法细节与基线对比未获取。",
+    "evidence": "仅依据摘要 220 字符（截断于 'from '）：'its success on PushT drops from 92% to 31% and 17% (500 test episodes) when the goal is moved from [near to far]' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.11564v1": {
+    "anchor": [
+      "semantic-navigation",
+      "video-pretraining"
+    ],
+    "same": "与 semantic-navigation 同题（目标条件导航），与 video-pretraining 同源（用野外第一视角视频补数据）。",
+    "delta": "用几何能量引导的聚合与细化，把野外 egocentric 视频转成可用于导航策略的信号，减少对机器人演示的依赖。",
+    "cause": "摘要说导航 VLA 严重依赖机器人演示，采集贵且覆盖不到密集杂物；野外视频覆盖更广但与机器人动作不同域，所以需要几何约束来筛选与对齐。",
+    "transferable": "这是“跨域数据 + 几何先验”的组合拳：视频提供覆盖，几何提供可靠性，与 test-time-steering 的思路一致（外部几何先验在推理时纠偏）。摘要无成功率。",
+    "evidence": "仅依据摘要 220 字符（截断于 'offer a s'）：'rely heavily on robot demonstrations, which are costly to collect and provide limited coverage of dense clutter' 与标题的 'Geometric Energy-Guided' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.11546v1": {
+    "anchor": [
+      "3dgs"
+    ],
+    "same": "与 3dgs 同题：用高斯基元表示场景、渲染新视角。",
+    "delta": "把静态 3DGS 扩到动态内窥镜场景：用表面结构化的形变图约束肠壁的形变与折叠。",
+    "cause": "摘要说难点在狭窄腔道内壁会形变、折叠；纯 3DGS 的刚体假设撑不住，必须把形变绑定到表面结构上。",
+    "transferable": "对“可形变场景的动态重建”有借鉴：形变先验挂在表面上，比逐帧独立拟合稳。属医疗视觉，不涉及机器人动作；摘要无精度指标。",
+    "evidence": "仅依据摘要 220 字符（截断于 'lum'）：'the wall deforms and folds within a narrow lum[en]' 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.00324": {
+    "anchor": [
+      "distillation-quantization"
+    ],
+    "same": "与 distillation-quantization 同一取舍：用小模型/蒸馏换端侧延迟与算力。",
+    "delta": "把蒸馏目标换成语音情感（vocal affect）估计，模型压到 157 KB，目标设备是手机；摘要称运算更少、推理更快，且快于 WavLM/Wav2Small。",
+    "cause": "摘要把收益归因于两处：修正后的训练目标与损失（'revised training targets and los[ses]'），而不只是把网络缩小；这解释了小模型为何仍可用。",
+    "transferable": "对“端侧感知”的参考：窄任务（语音情感）能被蒸馏到 157 KB；但这是语音通道，不是策略压缩，不能据此推断机器人本体算力预算。",
+    "evidence": "仅依据摘要 220 字符（截断于 'los'）：'A 157 KB distilled speech model estimates vocal affect on mobile devices with far fewer operations and faster inference than WavLM/Wav2Small' 为原句；content 为空；准确率数字未给出。"
+  },
+  "https://huggingface.co/papers/2612.11656": {
+    "anchor": [
+      "wam",
+      "video-pretraining"
+    ],
+    "same": "与第 6 条同文（arXiv 2612.11656）的 HF 镜像；与 wam、video-pretraining 同题。",
+    "delta": "同一工作的另一处摘要措辞：强调“只用视频”的框架，以及机器人中心、相机解耦的动作视频表示，支持闭环控制与统一策略生成。",
+    "cause": "与第 6 条同一动机：视频与动作的表征鸿沟；用动作视频把两者放进同一域。",
+    "transferable": "与第 6 条相同：统一表示换复用。两处摘要均未给延迟与成功率。",
+    "evidence": "仅依据摘要 220 字符（截断于 'generatio'）：'video-only framework that uses a robot-centric, camera-decoupled action video representation to enable efficient closed-loop robot control' 为原句；与第 6 条同文，content 为空。"
+  },
+  "https://huggingface.co/papers/2612.10013": {
+    "anchor": [
+      "real-robot-eval",
+      "data-flywheel"
+    ],
+    "same": "与 real-robot-eval 同题（判断机器人做到哪一步、是否失败），与 data-flywheel 同题（用自动打分替代人工标注）。",
+    "delta": "把“进度”当成稠密奖励来预测：视觉-语言奖励模型加由粗到细的视觉 grounding，并配套新基准与训练数据。",
+    "cause": "摘要说这样能改进进度估计与失败检测，进而（'enhanc' 后截断，未说明提升的是训练还是评测）；进度信号比二值成功率信息量大，这是稠密奖励的动机。",
+    "transferable": "对数据飞轮的自动化环节有直接价值：稠密奖励可同时用于 RL 训练与失败诊断，减少人工看视频。但摘要未给准确率、基准规模与真机占比。",
+    "evidence": "仅依据摘要 220 字符（截断于 'enhanc'）：'A vision-language reward model with coarse-to-fine visual grounding improves robot progress estimation and failure detection, supported by a new benchmark and training data' 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.10781": {
+    "anchor": [
+      "visual-corruption"
+    ],
+    "same": "与 visual-corruption 同题：在受控视觉变化（相机位置/视角）下检验策略是否真的学到结构。",
+    "delta": "指出“演示本身有效”不等于策略可靠：相机一移 visuomotor 策略就崩；作者用暂停裁剪、可见性保护的视角重渲染、测试时采样三件事来修。",
+    "cause": "摘要的因果链是：演示在固定视角下“看起来成功”，策略却可能编码了视角捷径；重渲染制造视角多样性，测试时采样提高闭环稳定性。",
+    "transferable": "对评测口径的提醒：只看示范数据是否合法不够，必须报告相机/视角扰动下的成功率。摘要未给具体降幅数字。",
+    "evidence": "仅依据摘要 220 字符（截断于 'shifts '）：'A framework combining pause trimming, visibility-guarded viewpoint re-rendering, and test-time sampling improves closed-loop reliability of visuomotor policies under camera shifts' 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.11691": {
+    "anchor": [
+      "distillation-quantization"
+    ],
+    "same": "与 distillation-quantization 同题：教师到学生的知识传递。",
+    "delta": "把“传递了什么”变成可测的问题：正确答案无法区分“学会”与“照抄”，教师的错误才能暴露抄袭。",
+    "cause": "摘要的逻辑是：学生答对可能本来就会，只有教师答错而学生跟着错，才能证明知识（含错误）被搬运；据此区分“模仿导入教师的错”与“选择把学生自己的错固化”。",
+    "transferable": "对模仿学习/蒸馏评测的直接启发：要测“是否真学到”，得看错误是否同步，而不只看成功率。摘要未给实验规模。",
+    "evidence": "仅依据摘要 220 字符（截断于 'mistakes '）：'Correct answers cannot say, because an imported answer looks like one the student already knew. A teacher's mistakes' 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2611.40749": {
+    "anchor": [
+      "simulation-data",
+      "world-model"
+    ],
+    "same": "与 simulation-data 同题（用仿真造数据/场景），与 world-model 同题（把场景动力学做成可执行的代码世界模型）。",
+    "delta": "把“真实到仿真”的场景构建交给智能体框架：任务专用的 agent harness 写/改仿真代码，并支持递归自我改进，动态场景重建随之变好。",
+    "cause": "摘要说框架围绕任务特定 agent harness 组织世界构建；即让模型自己迭代仿真代码，而不是人手搭场景。",
+    "transferable": "这是 data-flywheel 在仿真侧的变体：闭环从“采数据”前移到“造环境”。风险是仿真代码的正确性无人担保，摘要未讨论验证。",
+    "evidence": "仅依据摘要 220 字符（截断于 'reconstruct'）：'structures world construction around task-specific agent harnesses and enables recursive self-improvement' 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.08887": {
+    "anchor": [
+      "benchmark-protocol",
+      "teleoperation"
+    ],
+    "same": "与 benchmark-protocol 同题（评测口径），与 teleoperation 同题（人类演示是输入）。",
+    "delta": "把“演示分布偏移”做成受控变量：在人类演示的系统性变化下评测上下文学习与视觉-语言策略，而不是只在精选演示上比。",
+    "cause": "摘要说该基准暴露了基于视频的适配（video-based adaptati[on]）的显著局限——策略依赖演示的“整洁度”，一偏就掉。",
+    "transferable": "对“演示数据质量”的量化：评测应把演示偏移列为自变量。摘要未给降幅，也未说明仿真或真机。",
+    "evidence": "仅依据摘要 220 字符（截断于 'adaptati'）：'evaluates in-context learning and vision-language policies under controlled shifts in human demonstrations' 为原句；content 为空。"
   }
 };

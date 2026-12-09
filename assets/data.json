@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "2026.12.7",
-    "updatedAt": "2026-12-08",
-    "nextReview": "2027-01-22",
+    "version": "2026.12.8",
+    "updatedAt": "2026-12-09",
+    "nextReview": "2027-01-23",
     "staleAfterDays": 45,
     "title": "具身智能全景台",
     "subtitle": "Embodied AI Atlas",
@@ -2991,6 +2991,14 @@
     ]
   },
   "changelog": [
+    {
+      "v": "2026.12.8",
+      "date": "2026-12-09",
+      "tag": "维护",
+      "items": [
+        "每日流水线自动更新版本、快照日期与复核日期"
+      ]
+    },
     {
       "v": "2026.12.7",
       "date": "2026-12-08",

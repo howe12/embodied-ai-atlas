@@ -704,5 +704,233 @@ window.EA_ABSORB = {
     "cause": "摘要说该基准暴露了基于视频的适配（video-based adaptati[on]）的显著局限——策略依赖演示的“整洁度”，一偏就掉。",
     "transferable": "对“演示数据质量”的量化：评测应把演示偏移列为自变量。摘要未给降幅，也未说明仿真或真机。",
     "evidence": "仅依据摘要 220 字符（截断于 'adaptati'）：'evaluates in-context learning and vision-language policies under controlled shifts in human demonstrations' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.13645v1": {
+    "anchor": [
+      "vla",
+      "test-time-steering"
+    ],
+    "same": "与 vla 同题：解释视觉-语言-动作模型内部表征，进而控制它的行为。与 test-time-steering 同目标：不改训练目标，在推理阶段把行为拉向期望区域。",
+    "delta": "引导量不是加在输入或采样上的外部先验，而是从 SAE 特征里取出方向、直接改权重，属于“权重空间的推理时引导”，与概念表里“不改权重”的 steering 正好相反。",
+    "cause": "摘要给的动机是 VLA 可解释性严重不足：LLM/VLM 的解释工具没被搬过来，而 VLA 失败有直接物理后果，所以要先读懂内部特征才谈得上定向改行为。",
+    "transferable": "给“部署后纠偏”提供第三条路：重训 / 输入侧引导 / 权重编辑。代价是权重编辑的作用面难界定，摘要没给跨任务副作用，不能据此认为可安全上线。",
+    "evidence": "仅依据摘要 230 字符（截断于 'Furt'）：`interpretability remains critically underexplored` 与 `the direct physical consequences of failures` 为原句；标题为 `Weights-based SAE Steering`；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.13621v1": {
+    "anchor": [
+      "simulation-data",
+      "world-model"
+    ],
+    "same": "与 simulation-data 同题：造可交互的仿真场景供训练与评测。与 world-model 同题：要的是“动了会怎样”的可交互世界，而不只是静态重建。",
+    "delta": "起点是真机采集而非手工建模：把真实房间里的可动部件、小物体与被交互塑造的杂乱布置连同物理属性一起恢复，得到可交互世界（标题：from real captures to physically interactive worlds）。",
+    "cause": "摘要说真实场景本身就记录了人怎么用空间（小物体、可动部件、由互动形成的杂乱），因此重建必须同时恢复几何与物理，否则“可交互”无从谈起。",
+    "transferable": "对 sim-to-real 的另一半（real-to-sim）有用：把部署现场扫成可交互场景，比从零搭仿真更贴近真实分布。摘要未给物理参数精度、接触仿真误差与下游策略收益。",
+    "evidence": "仅依据摘要 230 字符（截断于 'phy'）：`small objects, movable parts, and cluttered arrangements shaped by their interactions` 与 `recovering the detailed geometry as well as phy` 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.13613v1": {
+    "anchor": [
+      "vla",
+      "realtime-inference"
+    ],
+    "same": "与 vla 同题：把视觉观测与自然语言指令映射成机器人操作的统一接口。与 realtime-inference 同关切：部署时的时延与算力预算。",
+    "delta": "评测从 GPU 工作站搬到资源受限的嵌入式平台，做硬件感知的闭环评测，而不是再刷一遍离线或仿真成功率。",
+    "cause": "摘要指出 VLA 在资源受限的嵌入式平台上部署困难——统一接口好用，但真实本体算力撑不住，因此硬件必须进入评测口径。摘要截断于 'embedde'。",
+    "transferable": "呼应站点反复强调的“基准口径”：同一策略在 A100 与本体算力上的成功率不可横比，端侧闭环评测是上线前的必答题。摘要未给平台型号、延迟数字与掉点幅度。",
+    "evidence": "仅依据摘要 230 字符（截断于 'embedde'）：`deploying VLA models on resource-constrained embedde` 与标题 `Hardware-Aware Closed-Loop Evaluation` 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.13611v1": {
+    "anchor": [
+      "hierarchical-policy"
+    ],
+    "same": "与 hierarchical-policy 同题：高层策略把复杂任务拆成可执行子任务，降低低层 VLA 策略的推理负担。",
+    "delta": "关注点从“分层结构”挪到“子任务监督从哪来”：提出可扩展的子任务监督方案，而不是每条轨迹人工打标。",
+    "cause": "摘要说多数现有机器人数[据缺少子任务标签]，因此高层拆分能力难以规模化；摘要截断于 'most existing robot d'，未说明监督是自动生成、弱监督还是仿真回放。",
+    "transferable": "分层策略的瓶颈常常不在结构而在标签：谁能低成本造出子任务监督，谁才能把分层真正跑通。摘要未给数据规模与成功率。",
+    "evidence": "仅依据摘要 230 字符（截断于 'most existing robot d'）：`high-level policies to decompose complex tasks into executable subtasks` 与标题 `Scalable Subtask Supervision` 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.13580v1": {
+    "anchor": [
+      "realtime-inference",
+      "action-chunk"
+    ],
+    "same": "与 realtime-inference 同题：把延迟压进控制周期。与 action-chunk 相关：都要一次产出多步动作，但这里由编码 LLM 直接生成动作串，而不是训练好的策略头。",
+    "delta": "用“动作—停止解耦”破解 horizon–latency 两难：让 LLM 负责生成长动作串，再由独立机制决定何时停；路线是不训 VLA/WAM，直接用 LLM 控机器人。",
+    "cause": "摘要把两难说清楚了：要长视野就得生成长动作串，而长串会把延迟拖垮。摘要截断于 'generating fr'，未给解耦后的延迟数字。",
+    "transferable": "给“用通用 LLM 当机器人策略”的成本结构一个具体解法：把“做什么”和“何时停”拆开设计、分开评测。但缺少安全兜底与失败率，不能据此判断可上线。",
+    "evidence": "仅依据摘要 230 字符（截断于 'generating fr'）：`horizon-latency dilemma: generating fr` 与 `without end-to-end Vision-Language-Action (VLA) or World-Action Model (WAM) training` 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.13548v1": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同关切：评测必须说清口径。这里把“代码可用”本身变成口径：有没有指到代码、跑起来要什么、现在还能不能跑。",
+    "delta": "把一句附录声明变成全领域可测量的三问，并给出领域规模的统计，而不是个案检查。",
+    "cause": "摘要说机器人论文越来越爱写“代码已公开”，但没人按整个领域的规模测过这句话的成色。摘要截断于 'fie'。",
+    "transferable": "与站点强调的“自评/第三方、可复现、口径不可横比”一致：复现性应作为独立评测维度。摘要未给采样论文数与可运行比例。",
+    "evidence": "仅依据摘要 230 字符（截断于 'fie'）：`Robotics papers increasingly say that their source code is available` 与 `have not been measured at the scale of a whole fie` 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.13532v1": {
+    "anchor": [
+      "wam",
+      "hierarchical-policy"
+    ],
+    "same": "与 wam 同题：联合建模视觉观测与动作、把“预测未来”当表征约束。与 hierarchical-policy 同构：高层出接触行为，低层出动作。",
+    "delta": "把触觉接进世界-动作模型，并给出 TouchAtlas：32,081 条多模态轨迹、105 个任务、26 种接触行为，且刻意覆盖同一任务内的不同做法。",
+    "cause": "摘要把数据动机写在“within-task strategies / shared contact behaviors”上：接触任务的难点是同一个任务有多种完成方式，数据必须覆盖这种多样性，否则分层学的只是最省事的那一种。",
+    "transferable": "对“接触密集操作缺数据”是直接补位；分层的好处是接触行为可以跨任务共享。摘要未给成功率、真机迁移结果与触觉硬件规格。",
+    "evidence": "仅依据摘要 230 字符（截断于 'behavior'）：`32,081 multimodal trajectories across 105 tasks and 26 contact behaviors` 与 `diverse within-task strategies` 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.13518v1": {
+    "anchor": [
+      "realtime-inference"
+    ],
+    "same": "与 realtime-inference 同题：在车端把 VLM 驾驶程序服务化，实时性由“送进模型的画面有多新”定义。",
+    "delta": "把问题从“模型跑多快”换成“输入有多旧”：按摄像头流做快速且新鲜的 serving，而不是常规的请求-批处理式服务。",
+    "cause": "摘要说 VLM 正成为自动驾驶的推理核心（例如轨迹规划程序），但车端实时服务很难，且与常规[服务]不同。摘要截断于 'trad'。",
+    "transferable": "“新鲜度”这个指标值得直接搬到机器人：过期观测比慢一点更危险。主站实时推理页可借用这个口径。摘要未给延迟分布与掉帧策略。",
+    "evidence": "仅依据摘要 230 字符（截断于 'trad'）：`serving these VLM programs efficiently on a vehicle in real time is challenging` 与 `Unlike a trad` 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.13513v1": {
+    "anchor": [
+      "data-flywheel"
+    ],
+    "same": "与 data-flywheel 同题：用离线/部署经验持续训练，形成“采集—训练—再用”的闭环。",
+    "delta": "闭环里去掉奖励标注：从无奖励的离线经验学通用策略与 successor features，再按给定奖励“检索”策略，无需额外学习或规划；并支持持续训练。",
+    "cause": "机制是 successor features 让“策略”与“奖励”解耦，因此换奖励不必重训。摘要截断于 'pla'，未给检索精度与持续训练的遗忘程度。",
+    "transferable": "对“数据飞轮卡在标注成本”是一个可行替代：先学与奖励无关的行为基座，再按任务检索。摘要把场景放在通用 agent，未提机器人数据，不能假设可直接用于操作。",
+    "evidence": "仅依据摘要 230 字符（截断于 'pla'）：`learn general-purpose policies and successor features from reward-free offline data` 与 `retrieve a policy for a given reward function without additional learning or pla` 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.13474v1": {
+    "anchor": [
+      "data-flywheel",
+      "teleoperation"
+    ],
+    "same": "与 data-flywheel 同题：自改进闭环。与 teleoperation 同源：靠专家干预把策略从错误状态拉回来，这类干预数据本质上是遥操作式的示范。",
+    "delta": "把 DAgger 做成 agentic 的自改进框架：既在分布外状态被拉回，又试图把在线专家干预的成本压下来。",
+    "cause": "摘要的因果是复合误差把 VLA 推到分布外状态后难以恢复，DAgger 靠专家干预修正分布偏移，但在线[干预太贵]。摘要截断于 'online '。",
+    "transferable": "对“真机失败数据怎么高效补”是标准答案的变体：纠偏要花人力，得让框架自己决定何时请人。摘要未给干预次数、人力成本与成功率。",
+    "evidence": "仅依据摘要 230 字符（截断于 'online '）：`compounding errors push them into out-of-distribution states` 与 `DAgger addresses this distribution shift through expert interventions, but online` 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.13438v1": {
+    "anchor": [
+      "wam",
+      "realtime-inference"
+    ],
+    "same": "与 wam 同题：联合预测未来观测与动作。与 realtime-inference 同关切：推理延迟直接决定表示还能不能用。",
+    "delta": "把 WAM 拆到云-边：云端出大模型表示、边端出动作，并显式处理“云表示到手时已经过期”的异步问题。",
+    "cause": "摘要的因果是：远程部署能用上大的具身基础模型，但推理延迟会让云端表示在用于生成动作之前就陈旧。摘要截断于 'd'（deployment）。",
+    "transferable": "与“端侧推理运行时”是同一取舍的两种切法：不是把模型压小，而是把计算分层并容忍陈旧。摘要未给网络条件、过期阈值与成功率掉点。",
+    "evidence": "仅依据摘要 230 字符（截断于 'd'）：`inference latency can make cloud representations stale before they are used for action generation` 与 `training and d` 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.12957": {
+    "anchor": [
+      "distillation-quantization"
+    ],
+    "same": "与 distillation-quantization 同题：用低比特表示换取部署效率，代价是精度损失与分布偏移。",
+    "delta": "把“选量化配方”交给 agent 自动搜索，并连带协同设计 GPU kernel；针对具体部署条件（GPU-模型对）而非通用配方。",
+    "cause": "作者的前提是配方必须按部署条件定制、人工试错成本太高，因此让 agent 在真实服务栈上边试边挑。摘要未给精度损失与加速比。",
+    "transferable": "对机器人端侧部署同样成立：量化的收益取决于硬件与内核，不能照抄论文里的配方。摘要未给搜索成本与泛化到新 GPU 的表现。",
+    "evidence": "仅依据摘要：`automatically discovers deployment-specific quantization schemes and co-designs GPU kernels` 与 `outperforming state-of-the-art methods across diverse GPU-model pairs` 为原句（摘要完整，无截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.07966": {
+    "anchor": [
+      "regression-head",
+      "action-chunk"
+    ],
+    "same": "与 regression-head 同题：网络直接回归连续动作。与 action-chunk 同形：回归的目标是一次多步动作块。",
+    "delta": "极简基线：冻结的预训练视觉特征 + L1 回归动作块，就能在操作任务上拿到有竞争力的成功率。标题叫 World Action Model，但方法本身不含世界模型。",
+    "cause": "摘要给的机制是“特征足够好时，动作头可以很笨”。摘要截断于 'succe'，未给对比对象与任务集。",
+    "transferable": "对“非上大 VLA 或世界模型不可”的默认假设是个反例，适合当消融基线；同时提醒别把“名字里有 WAM”当成真有未来预测。摘要未给具体数字。",
+    "evidence": "仅依据摘要 230 字符（截断于 'succe'）：`regresses action chunks directly from frozen pretrained visual features with an L1 loss` 与 `competitive robot manipulation succe` 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.11416": {
+    "anchor": [
+      "dual-system"
+    ],
+    "same": "与 dual-system 同题但取向相反：dual-system 把“慢想”和“快做”拆成两个系统，这条把重复决策压成单个 System One 模型。",
+    "delta": "面向“在备选项里挑一个”的重复决策（屏幕元素 / 物理环境里的动作），用一个模型跨数字与物理环境统一处理。",
+    "cause": "摘要说这类 agent 必须反复基于当前观测在候选中选择，多模块拼接会带来一致性与延迟成本。摘要截断于 'screen '，未给双系统基线的对照。",
+    "transferable": "对“分层或双系统是否必要”是一个反例：若任务主要是离散选择而非连续控制，单模型更划算。摘要未给成功率与延迟。",
+    "evidence": "仅依据摘要 230 字符（截断于 'screen '）：`repeatedly choose among alternatives grounded in the current observation` 与 `from interface elements on a screen` 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.13496": {
+    "anchor": [
+      "3dgs"
+    ],
+    "same": "与 3dgs 同题：用高斯基元表示场景并渲染新视角。",
+    "delta": "前馈式的单遍增强器：按高斯合成权重在多个深度采样输入视图，再学习把采样颜色与渲染结果融合，专门补新视角质量。",
+    "cause": "摘要的机制是“渲染不足的地方让采样去补”，而不是重训整个 3DGS。摘要截断于 'no'（novel view）。",
+    "transferable": "对“把 3DGS 当可采样的参考记忆”这条路线有用：渲染质量直接决定检索与比对是否可信。摘要未给指标提升与额外耗时。",
+    "evidence": "仅依据摘要 230 字符（截断于 'no'）：`samples input views at multiple depths suggested by Gaussian compositing weights` 与 `improving no` 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.10395": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：给 agent 能力定一套可比的评测口径（共享任务规格 + 保留各框架原生流程的适配器）。",
+    "delta": "用“证据链接”把结论绑到可核查的产物上，而不是只看最终答案对错。",
+    "cause": "摘要说这类评测与常规评测不同——若不保留各 agent 框架的原生工作流，测到的就是适配器而不是能力。摘要截断于 'evaluatio'。",
+    "transferable": "对“评测要可复现、可审计”是直接呼应，可作为站点评测口径页的例证。对象是科研 agent，不是机器人策略，迁移时需替换任务与证据形态。",
+    "evidence": "仅依据摘要 230 字符（截断于 'evaluatio'）：`shared task specifications and adapters that preserve each agent framework's native workflow` 与 `Unlike evaluatio` 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.11322": {
+    "anchor": [
+      "distillation-quantization"
+    ],
+    "same": "与 distillation-quantization 同题：蒸馏（把教师能力搬到学生），这里讨论的是 on-policy 蒸馏的成立条件。",
+    "delta": "给出“教师可及性”的判据：只有当教师的输出分布落在学生可表示的流形上，on-policy 蒸馏才成立；同架构教师更可靠，跨架构则未必可及。",
+    "cause": "摘要用统计流形解释跨架构蒸馏为何失败——不是训练不充分，而是目标分布根本不在学生的表示范围内。摘要截断于 'te'。",
+    "transferable": "提醒“大模型蒸馏到小策略”有硬边界：先看表示容量，再谈蒸馏配方。主站的压缩页可直接引用这个判据。摘要未给实验规模与量化差距。",
+    "evidence": "仅依据摘要 230 字符（截断于 'te'）：`only when their output distributions lie on the student` 与 `same-architecture te` 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.08251": {
+    "anchor": [
+      "distillation-quantization"
+    ],
+    "same": "与 distillation-quantization 同题：蒸馏。这里的教师是同一策略在 hindsight 信息下给出的逐 token 目标。",
+    "delta": "用 hindsight 把结果奖励变成逐 token 的稠密监督，并且走 off-policy，绕开 GRPO 给整条轨迹同一个标量的问题。",
+    "cause": "摘要说结果奖励（如 GRPO）对轨迹里每个 token 给同一个标量，信号稀疏且越来越弱。摘要截断于 'o'。",
+    "transferable": "“信用分配”问题在机器人长程任务里同样存在；但这是 LLM RL，未涉及动作与观测。摘要未给提升幅度。",
+    "evidence": "仅依据摘要 230 字符（截断于 'o'）：`assigns the same scalar reward to every token in a trajectory` 与 `increasingly weak learning signal o` 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.09310": {
+    "anchor": [
+      "distillation-quantization"
+    ],
+    "same": "与 distillation-quantization 同题：自蒸馏（学生与教师同源），目标是稳定训练而不是压缩。",
+    "delta": "用“探索校准”约束外推目标，控制生成熵，从而稳住 on-policy 自蒸馏，并提升跨随机种子的稳定性。",
+    "cause": "摘要把失败原因归到自蒸馏目标的外推导致熵失控，校准是为了不让分布塌缩或爆炸。摘要完整，未截断。",
+    "transferable": "属 LLM 训练稳定性技巧，与机器人策略无直接关系，不提议新概念。",
+    "evidence": "仅依据摘要：`calibrating extrapolated targets to control generation entropy` 与 `improving task performance and cross-seed stability` 为原句（摘要完整）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.06285": {
+    "anchor": [
+      "realtime-inference"
+    ],
+    "same": "与 realtime-inference 同题：端侧手机控制场景下的效率（延迟、算力、内存）。",
+    "delta": "把效率问题从“策略多小多快”扩到“它作用的环境”：环境侧也能省（缓存、复用状态、减少重算），而不是只压缩模型。",
+    "cause": "摘要说多数工作把效率只当 agent 设计问题，忽略它所处的环境（几乎总是[手机 GUI]）。摘要截断于 'almost always '。",
+    "transferable": "对机器人端侧同样成立：延迟预算里有相当一部分花在环境交互与状态重建上，不只是模型推理。摘要未给节省比例与任务成功率。",
+    "evidence": "仅依据摘要 230 字符（截断于 'almost always '）：`treats efficiency as a question of agent design alone` 与 `almost always` 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.12298": {
+    "anchor": [
+      "realtime-inference"
+    ],
+    "same": "与 realtime-inference 同题：流式生成必须跟上输入节奏。",
+    "delta": "约束更硬：只能看已经观测到的语音，不能“看未来”，因此要学无前瞻（without looking ahead）的在线动作生成。",
+    "cause": "摘要说现有方法常把未来语音泄漏进生成，离线指标好看但流式不可用。摘要截断于 'leak f'。",
+    "transferable": "与机器人“因果在线策略”同构：训练时若用了未来观测，部署时就会塌。主站实时推理页可引用这条“不许偷看”的纪律。摘要未给延迟与自然度指标。",
+    "evidence": "仅依据摘要 230 字符（截断于 'leak f'）：`require online motion generation conditioned only on the observed speech` 与 `often leak f` 为原句；content 为空。"
+  },
+  "https://github.com/hindsightai/hindsight": {
+    "anchor": [
+      "memory"
+    ],
+    "same": "与 memory 同题：给 agent 一层跨会话、跨任务的持久记忆。",
+    "delta": "卖点不是“回忆对话历史”，而是让 agent 从经验里学（learn, not just remember）；作者声称在长期记忆任务上优于 RAG 与知识图谱。",
+    "cause": "正文说多数记忆系统只做对话召回，而 agent 真正需要的是随时间变聪明；截断处之后是性能与精度章节。",
+    "transferable": "与机器人“持久记忆”同构：记忆的价值在复用经验而非存日志；但这是通用 agent 记忆服务，正文未提具身或机器人接入，迁移需自行验证。",
+    "evidence": "依据正文全文（该条正文约 8000 字符，队列内前 1200 字符仅为徽章与链接）：`Hindsight™ is an agent memory system built to create smarter agents that learn over time` 与 `It eliminates the shortcomings of alternative techniques such as RAG and knowledge graph` 为原句。"
   }
 };

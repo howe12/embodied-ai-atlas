@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09",
-  "source": "absorb-queue.json（2026-12-09 队列 59 条 → absorb-result-14..17.json）",
+  "generatedAt": "2026-12-10",
+  "source": "absorb-queue.json（2026-12-10 队列 60 条 → absorb-result-18..21.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -45,7 +45,8 @@
       "name": "触觉感知",
       "def": "用视触觉、压阻、电容等传感器获取接触力与滑移信息，支撑灵巧操作的闭环控制；落地瓶颈是批量一致性与长期漂移，而非单点精度。",
       "from": [
-        "https://mp.weixin.qq.com/s/ki9xu_JytDSn10SnLjOKLA"
+        "https://mp.weixin.qq.com/s/ki9xu_JytDSn10SnLjOKLA",
+        "http://arxiv.org/abs/2612.13510v1"
       ],
       "reason": "概念表覆盖动作生成、跨本体与评测，但没有任何“触觉/力反馈”概念；而灵巧操作缺的正是这条信息通道，评测口径（一致性 > 峰值）也无处挂。"
     },
@@ -117,6 +118,33 @@
         "http://arxiv.org/abs/2612.11631v1"
       ],
       "reason": "该条是照护机器人的定性研究，核心是任务委托与控制权归属；概念表全是技术概念（策略、数据、评测），没有“人机职责划分”这类锚点。"
+    },
+    {
+      "id": "remote-assistance",
+      "name": "远程支援与接管",
+      "def": "在自主运行之外保留一条“人不在现场、但在环内”的支援通道（远程确认、脱困、接管），核心是把支援职能分类并界定接管权限与责任边界；与 teleoperation 的区别是它服务于部署期兜底，不以采数据为目的。",
+      "from": [
+        "http://arxiv.org/abs/2612.13616v1"
+      ],
+      "reason": "该条用三个问题推导载客车辆远程支援职能的分类，并指出标准与法规命名、边界不一致；概念表只有 teleoperation（为采数据而遥控），没有“部署期远程支援/接管”这一层，属运营与责任侧缺口。"
+    },
+    {
+      "id": "active-ir-slam",
+      "name": "主动红外 SLAM",
+      "def": "在无光或弱光环境用主动红外投影与双目获取强度与深度并完成定位建图；代价是投影点阵会污染结构特征，需要在感知端补偿“自带光源既是信号又是干扰”的矛盾。",
+      "from": [
+        "http://arxiv.org/abs/2612.13533v1"
+      ],
+      "reason": "概念表没有 SLAM / 几何状态估计这一类锚点；该条把主动 IR 的鲁棒性与投影点阵干扰作为核心问题，是导航与操作共同的前置感知能力。"
+    },
+    {
+      "id": "calibration-free-vio",
+      "name": "无标定视觉惯性里程计",
+      "def": "不依赖相机内参与 IMU 外参标定即可运行的视觉惯性里程计，面向换镜头、换装与参数过期的真实部署；价值是把“先标定再运行”的前提本身变成可去掉的假设。",
+      "from": [
+        "https://huggingface.co/papers/2612.12068"
+      ],
+      "reason": "概念表缺少状态估计层；该条直接把标定前提当瓶颈（内参与外参常未知或过期），属导航/操作共用但未被概念化的能力。"
     }
   ],
   "unmapped": [
@@ -627,6 +655,142 @@
     {
       "url": "https://duanyytop.github.io/agents-radar/#2026-12-08/ai-trending-en",
       "reason": "同上日报的英文版，与具身无关。"
+    },
+    {
+      "url": "http://arxiv.org/abs/2612.13598v1",
+      "reason": "社会机器人面部行为识别（真笑/假笑），属 HRI 情感感知，未涉及策略、数据或评测口径。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.11879",
+      "reason": "LLM 后训练检查点的 task vector 复用与评测加速，与机器人策略无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.13358",
+      "reason": "视频生成/编辑的 MMDiT 稀疏化，属生成模型推理优化，无机器人动作或观测。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.13564",
+      "reason": "卫星/航拍影像的开放词汇变化定位（遥感），与具身技术无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.11873",
+      "reason": "深度 RL 策略优化的 EM 方法综述，属通用 RL 理论，未涉及机器人。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2610.37599",
+      "reason": "移动端图像生成/编辑基准，与机器人策略无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.13444",
+      "reason": "巴西葡语文本嵌入模型，属 NLP 基础模型。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.07483",
+      "reason": "文档解析训练数据构造，属数据工程，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.06757",
+      "reason": "LLM 的 on-policy 后训练与自适应课程，未涉及机器人策略。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.11698",
+      "reason": "扩散 Transformer 的局部编辑，属生成模型。"
+    },
+    {
+      "url": "https://github.com/mksglu/context-mode",
+      "reason": "编码 agent 的上下文管理插件，属 agent 工程基础设施，与机器人无关。"
+    },
+    {
+      "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+      "reason": "桌面端本地 AI 工作室（产品发布），无技术机制。"
+    },
+    {
+      "url": "https://github.com/langbot-app/LangBot",
+      "reason": "面向 IM 的多平台 bot 平台，与具身无关。"
+    },
+    {
+      "url": "https://github.com/ethanplusai/sellbird",
+      "reason": "销售外呼/冷邮件 agent，与具身无关。"
+    },
+    {
+      "url": "https://github.com/rancher/rancher",
+      "reason": "Kubernetes 容器管理平台，与具身技术无关。"
+    },
+    {
+      "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+      "reason": "AI 副业赚钱合集，无技术内容。"
+    },
+    {
+      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "reason": "LLM 研究时“先猜答案再找支持证据”（search smuggling）的行为批评，属科研方法论，无机器人内容。"
+    },
+    {
+      "url": "https://www.rameznaam.com/p/what-happens-when-ai-aligns-itself",
+      "reason": "AI 自改对齐原则的实验与治理讨论，与具身技术无关。"
+    },
+    {
+      "url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
+      "reason": "博通财报（AI 芯片销售驱动），属资本市场信息。"
+    },
+    {
+      "url": "https://www.unite.ai/microsoft-asks-congress-to-pass-comprehensive-ai-safety-legislation/",
+      "reason": "美国 AI 安全立法提案（前沿模型发布前政府评估），属监管议题。"
+    },
+    {
+      "url": "https://dvshkn.com/blog/2026-01-09-on-ai-and-the-industrialization-of-software/",
+      "reason": "AI 编码 agent 是否工业化软件的随笔，与具身无关。"
+    },
+    {
+      "url": "https://tinker-docs.thinkingmachines.ai/tinker/serving/overview/",
+      "reason": "托管式微调模型推理服务（LoRA serving），属 LLM 产品。"
+    },
+    {
+      "url": "https://www.assetroom.net/blog/ai-boom-index-investors-lost-decade",
+      "reason": "AI 行情与指数投资集中度分析，属金融内容。"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "reason": "Google AI Ultra 订阅在第三方编码 agent 中的试点公告，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-09/ai-cli",
+      "reason": "AI CLI 工具社区日报（编码 agent 生态），与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-09/ai-agents",
+      "reason": "ADE 桌面 agent 生态日报，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-09/ai-infra",
+      "reason": "LLM 推理基础设施日报（vLLM 等），与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-09/ai-web",
+      "reason": "Anthropic / OpenAI 官方内容追踪，属公司动态与 AI for science。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-09/ai-trending",
+      "reason": "GitHub AI 开源趋势日报（agent 框架/本地推理），与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-09/ai-cli-en",
+      "reason": "AI CLI 工具社区日报（编码 agent 生态），与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-09/ai-agents-en",
+      "reason": "ADE 桌面 agent 生态日报，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-09/ai-infra-en",
+      "reason": "LLM 推理基础设施日报（vLLM 等），与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-09/ai-web-en",
+      "reason": "Anthropic / OpenAI 官方内容追踪，属公司动态与 AI for science。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-09/ai-trending-en",
+      "reason": "GitHub AI 开源趋势日报（agent 框架/本地推理），与具身无关。"
     }
   ]
 }

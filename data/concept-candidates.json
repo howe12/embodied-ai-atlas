@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10",
-  "source": "absorb-queue.json（2026-12-10 队列 60 条 → absorb-result-18..21.json）",
+  "generatedAt": "2026-12-11",
+  "source": "absorb-queue.json（2026-12-11 队列 48 条 → absorb-result-22..25.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -145,6 +145,52 @@
         "https://huggingface.co/papers/2612.12068"
       ],
       "reason": "概念表缺少状态估计层；该条直接把标定前提当瓶颈（内参与外参常未知或过期），属导航/操作共用但未被概念化的能力。"
+    },
+    {
+      "id": "adaptive-control",
+      "name": "自适应控制 / 在线辨识",
+      "def": "在任务重复之间在线辨识机器人的局部模型（负载、摩擦、节拍），据此调整控制器参数或前馈量，而不是重新训练策略；靠“重复性红利”吸收部署后的缓慢漂移。",
+      "from": [
+        "http://arxiv.org/abs/2612.15412v1",
+        "http://arxiv.org/abs/2612.15397v1"
+      ],
+      "reason": "概念表全是策略/数据/评测层概念，缺控制层的“在线自整定”；而固定工位场景里它比 RL 微调便宜得多，是一条被 VLA 叙事盖过的路线。"
+    },
+    {
+      "id": "aerial-manipulation",
+      "name": "空中操作",
+      "def": "以飞行平台为基座的抓取与接触操作；核心矛盾是载荷、气流、重心耦合带来的位姿不确定性，常与柔性/顺应机构搭配，并把臂的形变与平台位姿一起做全身规划。",
+      "from": [
+        "http://arxiv.org/abs/2612.15255v1"
+      ],
+      "reason": "概念表只有地面操作与语义导航，缺“平台形态”这一层，飞行基座 + 柔性臂的全身规划无处挂靠。"
+    },
+    {
+      "id": "6dof-tracking",
+      "name": "六自由度位姿跟踪",
+      "def": "从视觉、惯性或主动信标实时解算并跟踪设备/物体的 6DoF 位姿；产出位姿，而不是消费位姿。",
+      "from": [
+        "http://arxiv.org/abs/2612.15245v1"
+      ],
+      "reason": "pose-retrieval 是“用候选位姿挑参考视图”的下游用法，概念表没有“位姿解算/跟踪”这个上游环节，而机器人定位与位姿闭环反馈都依赖它。"
+    },
+    {
+      "id": "sparse-feature-support",
+      "name": "稀疏特征支撑集",
+      "def": "冻结的视觉基础模型里只有极少数维度/通道真正支撑下游任务，其余高度冗余；据此可裁剪通道省算力而不必重训表征。",
+      "from": [
+        "https://huggingface.co/papers/2612.14001"
+      ],
+      "reason": "概念表有 visual-corruption（鲁棒性）但没有“表征冗余度/支撑集”这一层，而它直接决定端侧部署的算力预算。"
+    },
+    {
+      "id": "model-merging",
+      "name": "模型合并",
+      "def": "把多个分别微调出的专家（OFT/LoRA 适配器等）合成一份权重，免去联合训练；难点在参数空间的几何结构与合并后的技能干扰。",
+      "from": [
+        "https://huggingface.co/papers/2612.09279"
+      ],
+      "reason": "概念表有 distillation-quantization（压缩）与 cross-embodiment（多本体训练），缺“多专家权重合并”这一层，而多任务 VLA 常靠它上线。"
     }
   ],
   "unmapped": [
@@ -791,6 +837,78 @@
     {
       "url": "https://duanyytop.github.io/agents-radar/#2026-12-09/ai-trending-en",
       "reason": "GitHub AI 开源趋势日报（agent 框架/本地推理），与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.12407",
+      "reason": "LLM 论证强度打分方法（贝叶斯相关性 vs 输出概率），与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.14050",
+      "reason": "医学图像分割，用文本引导替代几何提示，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2611.41556",
+      "reason": "LLM 权重血缘度量，属模型治理工具，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.11711",
+      "reason": "GUI/computer-use agent 的动作偏好学习，不涉及物理控制与执行频率。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.14961",
+      "reason": "工业视觉质检的缺陷样本生成，属视觉质检而非具身操作/评测主线。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.13385",
+      "reason": "循环语言模型的规模律研究，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.14592",
+      "reason": "规则定义的命名实体识别，属 NLP 工程，与具身无关。"
+    },
+    {
+      "url": "https://github.com/forcedotcom/sf-skills",
+      "reason": "Salesforce 企业 SaaS 的 agent 技能/插件库，与具身无关。"
+    },
+    {
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "reason": "Nous Research 的 agent 仓库；抓取正文只有徽章与链接，无可判读技术内容。"
+    },
+    {
+      "url": "https://github.com/zed-industries/gpui",
+      "reason": "Rust GPU 加速 UI 框架，与具身无关。"
+    },
+    {
+      "url": "https://github.com/koala73/worldmonitor",
+      "reason": "地缘政治实时情报看板；名字里的 world 与具身世界模型无关。"
+    },
+    {
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "reason": "agentic 编码工具链，与具身无关。"
+    },
+    {
+      "url": "https://www.anthropic.com/research/working-papers/2026-04",
+      "reason": "AI 能力指数（AECI）的递归自我改进经济学预测，与具身技术无直接关系。"
+    },
+    {
+      "url": "https://colorschemer.com/app",
+      "reason": "配色系统桌面应用，与具身无关。"
+    },
+    {
+      "url": "https://storerouter.ai/blog/on-agentic-commerce",
+      "reason": "agentic commerce 的路线评论（结账 vs 发现），与具身无关。"
+    },
+    {
+      "url": "https://github.com/multica-ai/multica",
+      "reason": "面向编码 agent 的团队看板，与具身无关。"
+    },
+    {
+      "url": "https://github.com/actava-ai/lattice",
+      "reason": "面向科学发现的并行 agent harness，与具身无关。"
+    },
+    {
+      "url": "https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/",
+      "reason": "AI 辅助数学物理（量子场论/Yang-Mills）的报道，与具身无关。"
     }
   ]
 }

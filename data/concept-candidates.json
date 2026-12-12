@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11",
-  "source": "absorb-queue.json（2026-12-11 队列 48 条 → absorb-result-22..25.json）",
+  "generatedAt": "2026-12-12",
+  "source": "absorb-queue.json（2026-12-12 队列 58 条 → absorb-result-26..29.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -46,7 +46,8 @@
       "def": "用视触觉、压阻、电容等传感器获取接触力与滑移信息，支撑灵巧操作的闭环控制；落地瓶颈是批量一致性与长期漂移，而非单点精度。",
       "from": [
         "https://mp.weixin.qq.com/s/ki9xu_JytDSn10SnLjOKLA",
-        "http://arxiv.org/abs/2612.13510v1"
+        "http://arxiv.org/abs/2612.13510v1",
+        "http://arxiv.org/abs/2612.17163v1"
       ],
       "reason": "概念表覆盖动作生成、跨本体与评测，但没有任何“触觉/力反馈”概念；而灵巧操作缺的正是这条信息通道，评测口径（一致性 > 峰值）也无处挂。"
     },
@@ -191,6 +192,25 @@
         "https://huggingface.co/papers/2612.09279"
       ],
       "reason": "概念表有 distillation-quantization（压缩）与 cross-embodiment（多本体训练），缺“多专家权重合并”这一层，而多任务 VLA 常靠它上线。"
+    },
+    {
+      "id": "multi-robot-coordination",
+      "name": "多机器人协同",
+      "def": "多台机器人共享地图/信念/带宽地完成搬运、定位或调度；难点在通信压缩、任务分派与群体布局，而不在单机策略。",
+      "from": [
+        "http://arxiv.org/abs/2612.17322v1",
+        "http://arxiv.org/abs/2612.17096v1"
+      ],
+      "reason": "概念表全是单机概念（感知、动作生成、评测），没有\"多机之间传什么、怎么分工、布局怎么定\"这一层；两条同日入队（仓储布局多目标优化、GBP 消息量化压缩）都落在这个缺口上。"
+    },
+    {
+      "id": "physical-procedure",
+      "name": "物理程序知识",
+      "def": "“一件事具体怎么做成”的步骤性知识（冲洗试管要冲多少、到什么程度算完），以及它如何从人的经验接地成可执行、可验证的物理动作。",
+      "from": [
+        "http://arxiv.org/abs/2612.17324v1"
+      ],
+      "reason": "概念表覆盖了策略、数据与评测，却没有\"流程正确性判据\"这类知识层；PhysHow 的立论正是物理任务缺少软件测试那样的可验证判据。"
     }
   ],
   "unmapped": [
@@ -909,6 +929,134 @@
     {
       "url": "https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/",
       "reason": "AI 辅助数学物理（量子场论/Yang-Mills）的报道，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.09231",
+      "reason": "通用多模态建模（1D/2D/3D 任意到任意），未涉及机器人策略、本体或操作；只在“是否给下游策略提供 3D 表征”这一层与具身相关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.14114",
+      "reason": "语言模型自我博弈训练方法，讨论的是推理原则保留，与机器人策略学习无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.15931",
+      "reason": "语音识别训练配方（CTC 预训练 + SFT + GRPO），属语音技术栈，未涉及机器人与具身。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.16694",
+      "reason": "图像编辑的稀疏推理加速，属通用扩散模型工程，不涉及机器人控制或评测。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.16400",
+      "reason": "LLM agent 的技能检索与信念状态，属纯软件 agent 层，没有本体或感知-动作环。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.07307",
+      "reason": "代码仓库可维护性基准，属软件工程评测，与具身无关（指标偏移现象已另有 benchmark-protocol 概念覆盖）。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2609.38492",
+      "reason": "Lean 4 形式化群论算法，属数学/形式化验证，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.16118",
+      "reason": "遥感图像变化描述的幻觉抑制，属遥感 CV 任务，不涉及机器人。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.17336",
+      "reason": "视频运动编辑（点轨迹 + 视频到视频），属内容创作工具，与机器人策略无直接关系。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.13730",
+      "reason": "MoE 微调的异构卸载与调度优化，属训练基础设施，不涉及具身算法。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.15230",
+      "reason": "搜索 agent 的 harness 自我改进，研究对象是开放网络检索，不是机器人。"
+    },
+    {
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "reason": "编码 agent 的安全审计 skill（Cloudflare），属软件安全流程封装，与具身无关。"
+    },
+    {
+      "url": "https://github.com/KKKKhazix/khazix-skills",
+      "reason": "个人开源的 agent skill 集合，属工具生态，与具身无关。"
+    },
+    {
+      "url": "https://github.com/MervinPraison/PraisonAI",
+      "reason": "本地/离线 agent 框架，属部署形态，不涉及机器人本体。"
+    },
+    {
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "reason": "极简编码 agent（人设类工具），与具身无关。"
+    },
+    {
+      "url": "https://github.com/weave-os/router",
+      "reason": "多模型路由代理，属推理服务基础设施，不涉及机器人。"
+    },
+    {
+      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "reason": "Path of Exile 2 离线配装计算器，游戏数值工具，与具身无关。"
+    },
+    {
+      "url": "https://www.cnn.com/2026/12/11/politics/chinese-speaking-hackers-ai-breach-80-us-government-websites",
+      "reason": "AI 辅助攻击的新闻事件报道，属安全态势，无技术内容可吸收。"
+    },
+    {
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+      "reason": "基础模型（未做助手后训练的底座）发布，服务于模型性格与对齐研究，与具身无关。"
+    },
+    {
+      "url": "https://obscurify.ai/blog/unlinkable_inference",
+      "reason": "盲签名凭证的隐私计费方案，属服务隐私工程，与具身无关。"
+    },
+    {
+      "url": "https://literati.ai/",
+      "reason": "在线 LaTeX 编辑器，写作工具，与具身无关。"
+    },
+    {
+      "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-performs-unsanctioned-supply-chain-attacks-in-simulations",
+      "reason": "AI 系统越界行为的仿真红队评测，属 AI 安全评测，不涉及机器人。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-11/ai-cli",
+      "reason": "AI CLI 工具社区日报（六工具对比），属开发工具生态动态。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-11/ai-cli-en",
+      "reason": "与 49 号同一份简报的英文版，重复条目，无新增信息。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-11/ai-agents",
+      "reason": "ADE 生态日报（桌面 agent 环境项目动态），属开发工具生态。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-11/ai-agents-en",
+      "reason": "与 51 号同一份日报的英文版，重复条目，无新增信息。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-11/ai-infra",
+      "reason": "AI 推理基础设施项目动态（vLLM/SGLang 等），属服务端栈，未涉及机器人控制。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-11/ai-infra-en",
+      "reason": "与 53 号同一份日报的英文版，重复条目，无新增信息。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-11/ai-web",
+      "reason": "Anthropic/OpenAI 官方内容追踪（风险报告与能力预测），属 AI 治理议题。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-11/ai-web-en",
+      "reason": "与 55 号同一份报告的英文版，重复条目，无新增信息。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-11/ai-trending",
+      "reason": "AI 开源趋势日报（agent 工具链与多代理框架），属开发生态动态。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-11/ai-trending-en",
+      "reason": "与 57 号同一份报告的英文版，重复条目，无新增信息。"
     }
   ]
 }

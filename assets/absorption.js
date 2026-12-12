@@ -1188,5 +1188,244 @@ window.EA_ABSORB = {
     "cause": "正文的三段式：训练时改权重 → 发布时冻结 → 使用时只读。",
     "transferable": "对具身系统的直接含义：部署后的适应要么靠外置记忆/技能库，要么靠在线 RL 改权重（见本站 residual-rl 与数据飞轮），两者代价完全不同。正文未给实证数据。",
     "evidence": "依据正文：`the setting where \"no weight updates are allowed\"` 与 `Unless something writes it down, the next session makes the same mistake again` 为原句；摘要为空。"
+  },
+  "http://arxiv.org/abs/2612.17334v1": {
+    "anchor": [
+      "teleoperation",
+      "retargeting"
+    ],
+    "same": "与遥操作采数据同属“人给演示→学策略”的模仿学习路线，仍是把人的动作变成机器人能执行的动作。",
+    "delta": "演示来源换成动捕手套与 DexUMI 类外骨骼——只记录观测到的运动学（手/腕位姿），不含机器人的关节指令，因此要把“看到的手”反推成机器人动作。",
+    "cause": "穿戴式动捕比遥操作采得快、采得多；代价是少掉了执行器那一层，演示与机器人动作不再一一对应，必须补一个推断环节。",
+    "transferable": "“只记录末端位姿的廉价演示 + 反解出可执行动作”是可扩展的采集范式；灵巧手这类高维动作空间尤其吃这一套。",
+    "evidence": "摘要：`kinematic demonstrations from motion-capture gloves and DexUMI-style exoskeletons are easier and faster to collect than demonstrations collected via robot teleoperation, but they record only observed`（原摘要在此截断，后半句不可见）。"
+  },
+  "http://arxiv.org/abs/2612.17331v1": {
+    "anchor": [
+      "test-time-steering"
+    ],
+    "same": "与“先生成候选动作、再按外部约束筛/修正”的测试时控制同路：动作由生成器给出，物理可行性交给后置环节把关。",
+    "delta": "把任务所需 wrench、摩擦锥与力矩上限做成“抓得住”的硬约束，同时管住接近、路径搬运、放置与换手，并在线上加安全过滤；用 GPU 加速这套生成。",
+    "cause": "多指抓取能否撑住任务需要的力由接触决定；只优化位姿不检查接触，到真机会打滑或超力矩，所以接触条件必须显式进约束。",
+    "transferable": "“生成 + 在线安全过滤”的两段式可以挂到任何动作生成器后面；接触密集任务里，接触可行性应作为独立可检验项。",
+    "evidence": "标题含 `Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering`；摘要：`contacts sustaining prescribed task wrenches within friction cones and effort bounds at the reached posture, alongside collision-free acquisition, waypoint transport, recep`（截断）。"
+  },
+  "http://arxiv.org/abs/2612.17317v1": {
+    "anchor": [
+      "cross-embodiment",
+      "retargeting"
+    ],
+    "same": "全身动作跟踪是 humanoid 技能的基础，做法仍是“参考运动 → 跟踪策略”，与既有 motion tracking 同族。",
+    "delta": "提出一个规范化接口（canonical interface），让同一个策略在没见过的 humanoid 上零样本跟踪运动，取代给每台机器人单独训一个 tracker。",
+    "cause": "人形硬件快速分化，按机器人逐个训 tracker 追不上硬件迭代；把本体差异收进统一接口，才能一策多用。",
+    "transferable": "“跨本体先统一输入表征/动作空间，再谈泛化”与 cross-embodiment 同向；规范化接口是新本体接入的省事做法，也是 retargeting 的上位替代。",
+    "evidence": "标题 `Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids`；摘要：`existing trackers still require per-robot training, motivating a single policy t`（截断）。"
+  },
+  "http://arxiv.org/abs/2612.17272v1": {
+    "anchor": [
+      "world-model",
+      "data-flywheel"
+    ],
+    "same": "与“学一个动力学模型、交给 MPPI/规划器用”的模型式控制同路。",
+    "delta": "承认训练日志本身可能是错的、且错日志在某些工况下占多数，此时只靠日志无法判断哪一组与真机一致；FACT 改为先策展动力学模型（区分可信与不可信日志）再喂给 MPPI。",
+    "cause": "瓶颈从模型容量转成数据质量——错日志训出的模型会让 MPPI 自信地做出不安全动作。",
+    "transferable": "数据飞轮的关键环节本来就是“自动筛选与标注”；这里给出一个具体形态：先判别日志可信度，再决定信不信学到的动力学。",
+    "evidence": "摘要：`A dynamics model trained on consistently wrong logs can make MPPI confidently unsafe. When faulty logs form a majority in a regime, the logs alone cannot reliably identify which group matches the deployed robot.`"
+  },
+  "http://arxiv.org/abs/2612.17206v1": {
+    "anchor": [
+      "vla",
+      "wam",
+      "semantic-navigation"
+    ],
+    "same": "与语言指令驱动的 VLA/WAM 导航同族：把指令映射成三维运动。",
+    "delta": "指出 VLA 与 WAM 常把空间结构留在观测之外（原文 `often leave spatial structure i`），因此改成几何预测式：先预测视角变换后的几何会怎么变，再据此推理动作。",
+    "cause": "语言指令要落到三维运动，模型必须知道“这个动作会让画面怎么变”；只对齐图像—指令—动作，学不到这层因果。",
+    "transferable": "“显式预测几何变化”是把世界模型约束接到 VLA 上的一条具体路径；对需要精确空间关系的导航与操作都通用。",
+    "evidence": "标题含 `Geometry-Predictive VLA for Fine-Grained UAV Navigation`；摘要：`Vision-language-action models (VLAs) and world action models (WAMs) often leave spatial structure i`（截断）。"
+  },
+  "http://arxiv.org/abs/2612.17195v1": {
+    "anchor": [
+      "world-model",
+      "simulation-data"
+    ],
+    "same": "与“通过可微仿真器反传梯度、高效训机器人策略”的一阶 MBRL 同路。",
+    "delta": "指出接触丰富的动力学是混合系统（接触开/关两种模式），即使软接触仿真也不连续，因此要在混合转移上做 MBRL。",
+    "cause": "接触切换处梯度不连续，一阶方法跨越接触事件时会失真；不处理这点，学到的策略在接触密集任务上就退化。",
+    "transferable": "可微仿真的可用边界在接触处——这直接决定“仿真数据”能否替代真机；接触多的任务必须额外处理转移的不连续性。",
+    "evidence": "摘要：`First-order model-based reinforcement learning (MBRL) trains robot policies efficiently by propagating gradients through a differentiable simulator. Contact-rich dynamics, however, are hybrid, and even a soft-contact sim`（截断）。"
+  },
+  "http://arxiv.org/abs/2612.17172v1": {
+    "anchor": [
+      "discrete-token",
+      "realtime-inference"
+    ],
+    "same": "与“把动作离散成 token 交给语言模型”的路线同族，也是“机器人用 agent”这一支。",
+    "delta": "观察是“需要显式推理”与“文本式动作表征”内在绑定：用文本表示动作就得逐步推理，推理就吃掉实时性；因此把动作表征换成代码/Python 式接口，试图同时要实时与开放世界泛化。",
+    "cause": "实时执行与开放世界泛化看似冲突，冲突的根因在动作表征——文本 token 天生串行、天生慢。",
+    "transferable": "选动作表征时要把推理开销一起算进去：离散 token 的表达力与延迟是同一个旋钮，这也是离散动作路线最需要被检验的代价。",
+    "evidence": "标题 `PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent`；摘要：`the need for explicit reasoning is intrinsically tied to text-based action representa`（截断）。"
+  },
+  "http://arxiv.org/abs/2612.17166v1": {
+    "anchor": [
+      "diffusion-policy",
+      "test-time-steering"
+    ],
+    "same": "共享自主里的扩散策略：操作者用运动引导表达操作意图，模型按引导去噪出动作。",
+    "delta": "把信息流反转——不只操作者→机器人，还让机器人把“自己有哪些策略模式”揭示给操作者，使引导落在模型真能做到的范围里。",
+    "cause": "单向信息流下，操作者的引导可能指向模型不会的模式；先让模型自报能力边界，共享才有效。",
+    "transferable": "人机共享控制的关键是“能力可解释”：把策略的多峰模式显式暴露出来，等于给操作者一张可用动作菜单，而不是让他盲给引导。",
+    "evidence": "标题含 `Revealing Policy Modes through Guided Diffusion for Shared Autonomy`；摘要：`information flows only in one direction: from the operat`（截断）。"
+  },
+  "http://arxiv.org/abs/2612.17132v1": {
+    "anchor": [
+      "realtime-inference",
+      "wam",
+      "action-chunk"
+    ],
+    "same": "与“异步动作块把 VLA 推理与机器人执行重叠起来”的思路同路——想用块来掩盖推理延迟。",
+    "delta": "指出异步分块的根因没被解决：新块仍基于过期观测（原文 `each new chunk is sti`），于是用 horizon 条件化的世界模型预测执行时刻的观测来对齐。",
+    "cause": "延迟消不掉时，正确做法不是硬压延迟，而是让策略“看到”它将要执行时的世界。",
+    "transferable": "世界模型在实时控制里的第一个用途可能不是规划，而是补上推理延迟造成的观测时差——这条对任何慢策略都成立。",
+    "evidence": "摘要：`The high inference latency of vision-language-action (VLA) policies remains a major obstacle to real-time robot control. Asynchronous action chunking overlaps VLA inference with robot execution, but each new chunk is sti`（截断）。"
+  },
+  "http://arxiv.org/abs/2612.17077v1": {
+    "anchor": [
+      "residual-rl",
+      "cross-embodiment"
+    ],
+    "same": "与“先给参考策略/轨迹、再用 RL 只学修正量”的残差 RL 同路。",
+    "delta": "修正对象不是轨迹形状而是本体差异：名义相同的差速底盘因制造公差实际不同，语言指令要跨这些个体一致执行，就得免标定地学到每台的残差。",
+    "cause": "语言指令本身不含硬件参数，一致性的缺口落在低层控制上；这类偏差无法建模，只能靠现场数据补。",
+    "transferable": "残差 RL 的一个高价值用法是吃掉“同型号个体差异”这类不可建模的偏差，而不只是修补轨迹。",
+    "evidence": "摘要：`a language-derived command is useful only if a low-level controller realizes it consistently across nominally identical differential-drive robots`（截断于 `Manufact`）。"
+  },
+  "http://arxiv.org/abs/2612.17072v1": {
+    "anchor": [
+      "cross-embodiment",
+      "memory"
+    ],
+    "same": "与“把技能/经验迁到新本体、新相机、新场景”的跨本体迁移同路。",
+    "delta": "迁移对象不是权重也不是数据，而是开发者在实现与调试任务中积累的本地经验——经验本身要能被带走。",
+    "cause": "换本体/相机/场景后，现有学习式方法都要重新采数据、重训，经验每次归零，重复付同样的学费。",
+    "transferable": "要让经验可复用，得先把它写成可读的结构（程序、检查表、约束），而不是留在权重里；这是 cross-embodiment 的一条非学习式路线。",
+    "evidence": "标题 `From My Robot to Yours: Turning Local Experience into Transferable Robot Skills`；摘要：`learning-based approaches typically require new data and retrainin`（截断）。"
+  },
+  "https://huggingface.co/papers/2612.08451": {
+    "anchor": [
+      "memory"
+    ],
+    "same": "与长程 agent 的持久记忆同路：把历史观测压缩存下来供后续检索。",
+    "delta": "联合优化两件事——压缩视觉记忆的保真度、以及 cache-aware 的执行方式，在保持任务表现的同时降成本。",
+    "cause": "记忆的代价分两段：压缩带来的保真度损失，与缓存/调度的开销；只优化一段会把成本推给另一段。",
+    "transferable": "记忆用在长程任务上时，瓶颈不是“记不记得”，而是“存多清楚 + 取多快”的联合权衡——这条对机器人记忆同样成立。",
+    "evidence": "摘要：`jointly optimizing compressed visual memory fidelity and cache-aware execution while preserving task performance`。"
+  },
+  "https://huggingface.co/papers/2612.17284": {
+    "anchor": [
+      "world-model",
+      "benchmark-protocol"
+    ],
+    "same": "与“测视频模型是否真懂时序因果”的时间箭头（Arrow of Time）评测同路。",
+    "delta": "发现该评测对视频编解码的非对称伪影敏感——模型可能只是在吃 codec 留下的方向线索，而不是理解时间方向。",
+    "cause": "评测数据经有损编码，编码过程本身不对称（帧间预测有方向），于是“看得出因果”里混进了压缩捷径。",
+    "transferable": "基准口径会被数据管线污染：任何“看起来会某事”的评测都要先排除管线给的捷径，世界模型的能力主张尤其需要交叉验证。",
+    "evidence": "标题含 `Can Secretly Cheat with Compression Artifacts Instead`；摘要：`Arrow of Time evaluation in video and world models is sensitive to asymmetric video codec artifacts`。"
+  },
+  "https://huggingface.co/papers/2611.38678": {
+    "anchor": [
+      "world-model",
+      "distillation-quantization"
+    ],
+    "same": "与 Diffusion Forcing 一类的视频/世界模型蒸馏同路：把多步扩散教师压成少步自回归学生。",
+    "delta": "关键在教师类型——因果教师优于双向教师：让学生在自己的 rollout 上（带噪声历史）接受教师评分，做 on-policy 蒸馏。",
+    "cause": "交互式世界模型推理时只能看过去；训练目标若按双向教师对齐，就与推理时的可用信息不一致。",
+    "transferable": "蒸馏一致性不只要求“输出像教师”，还要求“可用历史与推理时一致”；对实时世界模型与世界-动作模型都适用。",
+    "evidence": "标题 `Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation`；摘要：`by having a Diffusion-Forcing teacher score on-policy student rollouts under noised history, improving long vi`（截断）。"
+  },
+  "https://huggingface.co/papers/2612.16508": {
+    "anchor": [
+      "flow-matching"
+    ],
+    "same": "与流匹配/扩散模型的偏好对齐后训练同路：不改推理结构，只改训练目标。",
+    "delta": "把奖励改写成“与奖励加权的特征分布做匹配”，从而在不求奖励梯度的情况下做后训练；视觉生成与具身控制都受益。",
+    "cause": "奖励梯度沿采样链反传代价高且不稳；匹配特征分布可以绕开这条梯度路径。",
+    "transferable": "后训练可以直接借力已训好的表征，不必对奖励求导——这对动作生成（策略后训练）比像素生成更有价值。",
+    "evidence": "摘要：`post-trains flow models by matching samples to reward-weighted feature distributions` 与 `without reward gradients`。"
+  },
+  "https://huggingface.co/papers/2612.13194": {
+    "anchor": [
+      "3dgs"
+    ],
+    "same": "与 3D 高斯泼溅的人体化身（avatar）表示同路：一组高斯基元当可渲染资产。",
+    "delta": "前馈式地给高斯化身套风格——用 token 调制，而不是逐风格优化，一次前向出结果。",
+    "cause": "逼真化身已易得，游戏/影视/远程在场所需的多样风格成了新需求；逐风格微调太慢。",
+    "transferable": "与策略学习无关，但说明 3DGS 资产正从“重建”走向“可编辑的一次前向变换”；若把 3DGS 当参考记忆，这类编辑能力会影响记忆的可复用性。",
+    "evidence": "标题 `TokenBrush: Feed-Forward Gaussian Avatar Stylization via Token Modulation`；摘要：`As photorealistic 3D Gaussian avatars become easy to obtain, there is a growing demand to present them in diverse artistic styles`。"
+  },
+  "https://huggingface.co/papers/2612.17132": {
+    "anchor": [
+      "realtime-inference",
+      "wam",
+      "action-chunk"
+    ],
+    "same": "与同批 arXiv 版（2612.17132v1）的同一工作 WM4VLA 重复，仍是“用世界模型补异步动作块的观测时差”。",
+    "delta": "此处 HuggingFace 版摘要更明确：用 horizon 条件化的世界模型预测执行时刻观测，以降低延迟（原文含 `enabling real-time control with lower l`）。",
+    "cause": "与 arXiv 版同因：异步分块的新块基于过期观测，世界模型负责把“将要看到的”提前给出。",
+    "transferable": "与 arXiv 版同：世界模型的第一用途可以是补偿推理延迟，而不是做规划。两张卡分别按 URL 记录，内容不重复计数。",
+    "evidence": "摘要：`WM4VLA forecasts execution-time observations with a horizon-conditioned world model to align asynchronous VLA inference and robot execution`。"
+  },
+  "https://huggingface.co/papers/2612.15277": {
+    "anchor": [
+      "wam",
+      "vla"
+    ],
+    "same": "与“VLM 提供任务理解 + 动作模块执行”的世界-动作模型（WAM）同路。",
+    "delta": "用“可操控性（steerability）预训练”来扩规模：先让模型学会按指令/引导改变生成，再拿来做世界-动作模型。",
+    "cause": "操作任务既要任务级推理又要精确高效执行，只靠 VLM 微调难以兼顾，于是把可控性单独做成预训练目标。",
+    "transferable": "“先把可控性当预训练目标、再谈动作”是可复用的训练顺序；也解释了 WAM 相比 VLA 多出来的那部分能力从哪来。",
+    "evidence": "标题 `Steer-S1: Scaling World-Action Models via Steerability Pretraining`；摘要：`Vision-language models (VLMs) provide strong task understanding and long-horizon re`（截断）。"
+  },
+  "https://huggingface.co/papers/2611.40844": {
+    "anchor": [
+      "memory",
+      "benchmark-protocol"
+    ],
+    "same": "与“用真实用户长程轨迹评测 agent”同路。",
+    "delta": "用真实长期多模态用户轨迹 + 人格设定 + 隐式偏好问卷做四类任务，结论落在记忆与…（摘要在此截断）。",
+    "cause": "个人智能体的难点是跨天的偏好与上下文保持，短程基准测不出来。",
+    "transferable": "长程评测的口径（真实轨迹、隐式偏好而非显式问卷）对机器人长程任务评测有借鉴；但研究对象是个人 agent，不是本体。",
+    "evidence": "摘要：`using real long-term multimodal user traces, personas, and implicit-preference surveys across four tasks, showing that memory an`（截断）。"
+  },
+  "https://huggingface.co/papers/2612.16851": {
+    "anchor": [
+      "simulation-data"
+    ],
+    "same": "与“生成 3D 世界资产”同路，目标却是可直接用的城市级语义网格。",
+    "delta": "从单张布局（语义图 + 高度图）出发，逐级施加语义条件、再用视频扩散补真实感，生成细节化城市网格。",
+    "cause": "仿真/数字孪生缺的往往不是单个物体而是成套场景；逐级条件比一次性生成更可控。",
+    "transferable": "与仿真数据同源：场景供给决定仿真数据规模，“级联语义条件”是可复用的可控生成结构。",
+    "evidence": "摘要：`generates detailed semantic urban meshes from semantic and height maps by cascading semantic conditioning across generation stages`。"
+  },
+  "https://www.xiaohongshu.com/explore/6916fbd8000000000d03b935?xsec_token=ABRKZ5V_-rVaeecBgaBlrKtqCfp77vfBz9cZF8upp2sjo=&xsec_source=pc_user": {
+    "anchor": [
+      "vla",
+      "world-model"
+    ],
+    "same": "与本站“端到端 / 世界模型 / VLA”的路线三分法同构，只是场景换成智能驾驶。",
+    "delta": "用三条路线对照讲智驾的技术分野；但抓到的“正文”只是页面模板（导航、备案号、推荐流），只有标题与话题标签可用。",
+    "cause": "社区内容的信号价值在标题与热度（1345 赞）；正文常被登录墙或模板遮挡，不能当技术依据。",
+    "transferable": "可作为“路线三分法在智驾侧同样被使用”的外部信号，佐证本站的概念划分；具体技术细节不可引用。",
+    "evidence": "仅标题 `智驾三大路线：端到端、世界模型、VLA` 与 `赞 1345` 可见；正文为页面模板与备案信息，无技术正文。"
+  },
+  "https://www.xiaohongshu.com/explore/6b0ff51400000000230384b1?xsec_token=ABkCSTnMFGdmIFr5gVUvQJihQhxndz7I8qfU6Z_AP9eFs=&xsec_source=pc_user": {
+    "anchor": [
+      "vla"
+    ],
+    "same": "与本站把 VLA 当作一条演进路线来梳理的做法一致。",
+    "delta": "以四年为跨度回顾 VLA 的发展脉络并给出当下评价；同样只抓到标题与热度（33 赞）。",
+    "cause": "同上：社区平台正文不可得，能用的只有标题、作者与热度。",
+    "transferable": "仅可作“中文社区在做 VLA 历史梳理”的信号；不可引用其具体判断。",
+    "evidence": "仅标题 `从VLA的4年发展脉络，看它如今到底怎样？`、作者 `深蓝具身智能`、`赞 33` 可见；正文为页面模板。"
   }
 };

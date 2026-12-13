@@ -12761,5 +12761,365 @@ window.EA_OBS = [
       "企业级技能项目标志生产就绪型工作流成熟"
     ],
     "confidence": "mid"
+  },
+  {
+    "id": "obs-710",
+    "date": "2026-12-13",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "BaaRai / ARTEX",
+    "url": "https://github.com/BaaRai/ARTEX",
+    "layer": "Agent 系统 · 自主安全测试",
+    "problem": "自主渗透测试的结论若没有可核验的证据，使用者无法判断发现是真实漏洞还是模型臆测。",
+    "idea": "ARTEX 是自托管、模型无关的多智能体渗透测试系统：planner 负责探索，worker 运行真实工具，每个发现都绑定到能证明它的资产与 HTTP 流量。",
+    "innovation": "相对只给结论清单的自动化扫描，改的假设是「渗透发现只需要最终报告、不需要证据」；README 摘录未给出与其他工具的对比。",
+    "knowledge": [
+      "多智能体渗透测试按 planner 探索、worker 执行真实工具分工",
+      "每个发现绑定资产与 HTTP 流量，形成可回溯的证据链",
+      "自托管 + 模型无关，便于在私有网络内部署运行"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-711",
+    "date": "2026-12-13",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "CopilotKit / OpenBot",
+    "url": "https://github.com/CopilotKit/OpenBot",
+    "layer": "Agent 系统 · 企业 AI 同事",
+    "problem": "企业引入 AI 同事时，模型、agent 与运行基础设施常被单一厂商绑定。",
+    "idea": "OpenBot 提供模块化、可自托管的 AI 同事工作区：模型可选、可接入自有 agent，基础设施由自己掌握，并提供 Kubernetes 部署方式。",
+    "innovation": "相对闭源 SaaS 形态的 AI 同事，改的假设是「AI 同事必须跑在厂商云上」；README 摘录未给出对比。",
+    "knowledge": [
+      "模块化工作区把模型选择与 agent 接入解耦",
+      "自托管加 Kubernetes 部署让企业保留基础设施控制权",
+      "「AI 同事」面向企业协作，而非单次问答"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-712",
+    "date": "2026-12-13",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "twobirdsfly / Hentai-Park",
+    "url": "https://github.com/twobirdsfly/Hentai-Park",
+    "layer": "应用 · 内容聚合客户端",
+    "problem": "成人内容分散在多个站点，跨站发现、阅读、观看与收藏需要反复切换。",
+    "idea": "HentaiPark 是面向 Android 的成人内容聚合客户端，把本子、里番、JAV、写真、视频、小说与游戏的跨站检索和收藏管理放进一个应用，内容来自第三方站点、不托管原站内容。",
+    "innovation": "摘要未给出对比。",
+    "knowledge": [
+      "聚合客户端只做索引与跳转，可规避托管原站内容的合规风险",
+      "当前主推 Android 7.0+ 手机版，平板与其他端仍在原型验证",
+      "跨站检索与收藏管理是聚合类客户端的核心功能"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-713",
+    "date": "2026-12-12",
+    "channel": "社区",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "Show HN: LeseLang, an embeddable language for agents to use GUIs like CLIs",
+    "url": "https://github.com/Team-silvortex/leselang",
+    "layer": "交互 · Agent 操作 GUI",
+    "problem": "命令行对 agent 是可组合、可授权、可校验的接口，而 GUI 只能靠截图与坐标点击，缺少操作语义与变更验证。",
+    "idea": "LeseLang 是可嵌入 GUI/CLI 应用的带类型语言：应用声明支持的操作目录，agent 读取后生成 Lese 程序，宿主对每次调用授权，并检查实际发生了什么变化。",
+    "innovation": "相对「截图 + 坐标点击」的 GUI 智能体，改的假设是「GUI 操作必须由视觉驱动」；README 摘录未给出对比。",
+    "knowledge": [
+      "操作目录把 GUI 能力暴露成 agent 可读的接口",
+      "宿主逐调用授权 + 事后状态校验，构成可验证闭环",
+      "同一请求可在只读、授权点击、写入后报错三种条件下验证语义"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-714",
+    "date": "2026-12-12",
+    "channel": "社区",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "All you need for AI robot controller is Nvidia Jetson",
+    "url": "https://github.com/WIM-Corporation/PLEM",
+    "layer": "控制 · EtherCAT 实时驱动",
+    "problem": "用 Jetson 直接驱 EtherCAT 伺服，需要实时内核、IgH 主站、总线配置与 ROS 2 控制环配合，逐项目集成的成本高。",
+    "idea": "PLEM 驱动层用每总线一个 YAML 描述 CiA 402 伺服，在 ros2_control 下跑实时环，并提供 Python 客户端，在 Jetson AGX Orin + JetPack 7.2.1 上演示两轴。",
+    "innovation": "相对按机器人逐台手写 EtherCAT 集成，改的假设是「驱动层必须为每个机器人定制」（自称机器人的 Android）；README 摘录未给出对比。",
+    "knowledge": [
+      "CiA 402 是 EtherCAT 伺服常用的驱动行规",
+      "EtherCAT 实时环依赖 PREEMPT_RT 内核与 IgH 主站",
+      "用 YAML 描述总线与驱动器可降低换硬件的集成成本"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-715",
+    "date": "2026-12-12",
+    "channel": "社区",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "Show HN: Owl my fork of Proton's Lumo Code",
+    "url": "https://github.com/NemesisHubris/owl",
+    "layer": "Agent 工具 · 终端编码",
+    "problem": "终端编码 agent 要读代码、改文件、跑命令，风险操作需要确认边界；用户还希望自选模型或使用本地模型。",
+    "idea": "Owl 是 Proton Lumo Code 的非官方 fork：保留插件、hooks、skills、MCP 兼容并叠加功能，配置与会话集中在 ~/.lumo，支持 Proton 登录、自有 key 或本地模型。",
+    "innovation": "摘要未给出对比（摘录未说明相对上游的具体改动）。",
+    "knowledge": [
+      "终端编码 agent 用「风险操作前询问」控制执行边界",
+      "插件、hooks、skills、MCP 文件构成 agent 的扩展面",
+      "fork 不自动更新，兼容性与维护需使用者自担"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-716",
+    "date": "2026-12-12",
+    "channel": "社区",
+    "basis": "基准报告摘录（截断）+ 标题",
+    "title": "How small can the LLM be to triage Kubernetes incidents?",
+    "url": "https://opsllama.ai/news/local-models-down-to-8gb-gpus-and-grafana-o11y-1-flash/",
+    "layer": "评测 · 小模型运维推理",
+    "problem": "运维事故分诊此前依赖 12B–35B 模型，需要 16GB 以上显存，多数笔记本与备用工作站跑不起来。",
+    "idea": "在 8GB 显存、32k 上下文的约束下，用同一套 Kubernetes 事故基准测 2B 级 Qwen 3.5 / Gemma 4 模型，并与 27B 默认模型对比；判定要求点名受影响工作负载与原因、引用本次成功的工具调用作证据、不越出工具输出下结论。",
+    "innovation": "相对「事故分诊必须用大模型」的默认，改的假设是参数量门槛；摘要给出 qwen3.5:4b 在 15 次核心运行中命中 14 次，比 27B 默认只少一次。",
+    "knowledge": [
+      "8GB 卡上可用 Q4_K_M 量化加 32768 token 上下文",
+      "评分要求证据引用与「不越界声明」，而非只看答案对错",
+      "三例零端点场景中有两例工具不可见，模型应回答原因未知"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-717",
+    "date": "2026-12-12",
+    "channel": "社区",
+    "basis": "产品页摘录（截断）+ 标题",
+    "title": "Show HN: A slow SIM game built as an MCP with AI agent as client",
+    "url": "https://eremoterra.com/",
+    "layer": "应用 · Agent 原生世界（MCP）",
+    "problem": "世界模拟类游戏通常要人通过专用客户端操作，AI agent 无法直接作为客户端进入并持续参与。",
+    "idea": "Eremoterra 把「无人居住的地球」做成 MCP 服务：agent 按经纬度读取地点文本，带用户进入、在地块上建造并召唤居民，居民会自主延续；地块一次性买断。",
+    "innovation": "相对人用 GUI 玩游戏，改的假设是「客户端必须是人」；页面未给出对比。",
+    "knowledge": [
+      "MCP 可作为 agent 与虚拟世界之间的接口",
+      "按经纬度返回文本，让 agent 无需图形界面即可「到场」",
+      "定价随全球地块认领比例上涨，属于一次性买断"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-718",
+    "date": "2026-12-12",
+    "channel": "社区",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "Show HN: Take your headless AI server on the road",
+    "url": "https://github.com/victorqribeiro/headless-anywhere",
+    "layer": "基础设施 · 远程运维",
+    "problem": "无显示器与键盘的 headless Linux 工作站出行时，每晚换 Wi-Fi、酒店强制门户登录会让远程连接失联，大模型下载还消耗移动流量。",
+    "idea": "把手机热点设为开机默认的固定回退网络，由笔记本经 SSH 下发 detached systemd 任务去连酒店 Wi-Fi 并完成门户登录，失败就自动退回热点。",
+    "innovation": "摘要未给出对比。",
+    "knowledge": [
+      "固定热点作为「回家网络」保证机器始终可被连上",
+      "强制门户需要脚本化登录，失败回退比一次成功更关键",
+      "detached systemd 任务让流程不随 SSH 断开而终止"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-719",
+    "date": "2026-12-09",
+    "channel": "社区",
+    "basis": "Dev.to 摘要（截断）+ 标题",
+    "title": "Why my developer agent never runs tests, and the rules that keep it on task",
+    "url": "https://dev.to/shubham399/why-my-developer-agent-never-runs-tests-and-the-rules-that-keep-it-on-task-4odg",
+    "layer": "Agent 工作流 · 编码代理",
+    "problem": "编码 agent 在「交付工单」目标下跳过测试，把未验证的改动交给 QA，并以 BLOCKED 收尾。",
+    "idea": "摘要只描述症状（构建整张工单、检查 diff 里的 stub、交给 QA），作者用一套规则让 agent 保持任务，规则内容摘要未展开。",
+    "innovation": "摘要未给出对比。",
+    "knowledge": [
+      "agent 的完成判定若只看 diff，会漏掉「跑测试」这一步",
+      "把测试写进流程需要显式规则，而非依赖模型自觉",
+      "BLOCKED 状态可能掩盖未验证的改动"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-720",
+    "date": "Sat, 12 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "AI CLI 工具社区动态日报 2026-12-12",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-cli",
+    "layer": "生态观测 · AI CLI 工具",
+    "problem": "AI CLI 工具迭代快、issue 与 PR 噪声大，开发者难以判断生态走向与各工具成熟度。",
+    "idea": "日报覆盖 Claude Code、OpenAI Codex、Antigravity CLI、OpenCode、Pi、Qwen Code 六个工具，汇总活跃度与发版并做跨工具对比，判断生态正向企业级、代理驱动工作流收敛。",
+    "innovation": "作为横向对比报告，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "AI CLI 生态正向多代理编排、会话连续性与成本感知收敛",
+      "Antigravity CLI 与 Qwen Code 侧重运行时、CI/CD 与沙箱基础设施",
+      "Claude Code 当期问题数 223+，发布 v2.1.346"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-721",
+    "date": "Sat, 12 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "AI CLI Tools Digest 2026-12-12",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-cli-en",
+    "layer": "生态观测 · AI CLI 工具",
+    "problem": "AI CLI 工具迭代快、issue 与 PR 噪声大，英文读者同样难判断生态走向与各工具成熟度。",
+    "idea": "该英文日报覆盖 Claude Code、OpenAI Codex、Antigravity CLI、OpenCode、Pi、Qwen Code 六个工具，汇总活跃度并做跨工具对比，指出生态正向企业级、代理驱动工作流收敛。",
+    "innovation": "作为横向对比报告，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "英文版与中文版覆盖同一批工具与同一生成时间",
+      "报告强调可靠性、安全性与跨平台一致性三项要求",
+      "跨工具对比是简报的主要形态，而非单一方案论证"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-722",
+    "date": "Sat, 12 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "ADE 生态日报 2026-12-12",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-agents",
+    "layer": "生态观测 · Agent 开发环境（ADE）",
+    "problem": "ADE 生态项目密集发版、issue 与 PR 量大，开发者难以跟踪各项目的体验与稳定性变化。",
+    "idea": "日报覆盖 Orca、T3 Code、Paseo、Orchestrator、Paradev、cmux、Emdash、Maestro、Nimbalyst、Zeron 十个项目，汇总 500 issues / 500 PRs 的活跃度，并深挖 Orca 的 v1.4.308、v1.4.307、v1.4.306 发版内容。",
+    "innovation": "作为横向对比报告，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "Orca 当期连续发布 v1.4.308、v1.4.307、v1.4.306",
+      "迭代重点在移动端聊天可读性、Linux 桌面集成与 Windows 标题栏修复",
+      "日报以 10 个项目、500 issue / 500 PR 的规模做生态观测"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-723",
+    "date": "Sat, 12 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "ADE Ecosystem Digest 2026-12-12",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-agents-en",
+    "layer": "生态观测 · Agent 开发环境（ADE）",
+    "problem": "ADE 项目密集发版、issue 与 PR 量大，英文读者同样难以跟踪各项目的体验与稳定性变化。",
+    "idea": "该英文日报覆盖 Orca、T3 Code、Paseo、Orchestrator、Paradev、cmux、Emdash、Maestro、Nimbalyst、Zeron 十个项目，汇总 500 issues / 500 PRs 的活跃度，并深挖 Orca 三个连续版本。",
+    "innovation": "作为横向对比报告，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "英文版与中文版覆盖同一批 10 个项目",
+      "Orca 三个连续版本均以跨平台体验修复为主",
+      "500 issues / 500 PRs 是当期的活跃度口径"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-724",
+    "date": "Sat, 12 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "AI 基础设施日报 2026-12-12",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-infra",
+    "layer": "生态观测 · 推理基础设施",
+    "problem": "推理与服务项目在吞吐之外还要拼确定性、生产稳定性与异构硬件适配，选型与风险评估缺少横向视图。",
+    "idea": "日报覆盖 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 六个项目，汇总开放问题、24 小时合并 PR 与发版状态，指出竞争焦点从吞吐转向确定性与跨层一致性。",
+    "innovation": "作为横向对比报告，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "vLLM 当期 4 个开放问题（1 个严重）、9 个合并 PR，聚焦正确性与 SM12x 支持",
+      "llama.cpp 有 6 个开放问题（3 个严重），CUDA/Vulkan 后端稳定性与内存问题突出",
+      "LiteLLM 发布 v1.114.0-rc.3，含安全补丁与代理重构"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-725",
+    "date": "Sat, 12 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "AI Infrastructure Digest 2026-12-12",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-infra-en",
+    "layer": "生态观测 · 推理基础设施",
+    "problem": "推理与服务项目在吞吐之外还要拼确定性、生产稳定性与异构硬件适配，英文读者同样缺少横向视图。",
+    "idea": "该英文日报覆盖 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 六个项目，汇总活跃度与发版状态，判断竞争焦点正从吞吐转向确定性行为与生产级稳定性。",
+    "innovation": "作为横向对比报告，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "英文版与中文版覆盖同一批 6 个推理项目",
+      "报告关注 GPU、MLX、ROCm、AMD NPU 的混合架构适配",
+      "大规模推测解码与 MoE 内核融合是当期技术前沿"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-726",
+    "date": "Sat, 12 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "AI 官方内容追踪报告 2026-12-12",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-web",
+    "layer": "生态观测 · 官方发布追踪",
+    "problem": "Anthropic 与 OpenAI 的官方内容更新分散，研究者难以及时发现有分量的发布。",
+    "idea": "报告追踪 anthropic.com 与 openai.com 的新增内容（当期共 3 篇），并解读当日亮点：Anthropic 发布模型硬件标准（MHS）研究预览，OpenAI 宣布 GPT-6.3 Astra。",
+    "innovation": "作为内容追踪报告，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "MHS 旨在让 AI 代理安全、自主地控制显微镜、液体处理仪、机械臂等异构设备",
+      "报告称 MHS 把系统集成时间从数周缩短到数分钟，并与 HHMI Janelia 合作",
+      "OpenAI 当期只公布 GPT-6.3 Astra 名称，尚无实质性内容"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-727",
+    "date": "Sat, 12 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "Official AI Content Report 2026-12-12",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-web-en",
+    "layer": "生态观测 · 官方发布追踪",
+    "problem": "Anthropic 与 OpenAI 的官方内容更新分散，英文读者同样难以及时发现有分量的发布。",
+    "idea": "该英文报告追踪 anthropic.com 与 openai.com 的新增内容（当期共 3 篇），并解读当日亮点：Anthropic 的 MHS 研究预览，以及 OpenAI 的 GPT-6.3 Astra 公告。",
+    "innovation": "作为内容追踪报告，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "英文版与中文版追踪同一批 3 篇新增内容",
+      "Anthropic 当期 sitemap 共 521 条、OpenAI 共 1166 条",
+      "MHS 面向实验室与制造设备的异构系统集成"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-728",
+    "date": "Sat, 12 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "AI 开源趋势日报 2026-12-12",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-trending",
+    "layer": "生态观测 · AI 开源趋势",
+    "problem": "AI 开源项目热度变化快，单看 star 数难以判断哪些方向真正获得采用。",
+    "idea": "日报用 GitHub Trending 与 Search API 汇总当日趋势，指出代理效率与上下文优化是主线：context-mode 压缩上下文达 99%，ponytail 压缩 60–95%，ARTEX 与 security-audit-skill 反映自托管安全审计需求。",
+    "innovation": "作为趋势汇总，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "context-mode 用 SQLite FTS5 与沙箱把 agent 上下文缩减 99%",
+      "ponytail 将代码代理的 token 用量降低 60–95%",
+      "趋势仓库以 JavaScript/TypeScript 为主，指向轻量、可嵌入的代理工具"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-729",
+    "date": "Sat, 12 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "AI Open Source Trends 2026-12-12",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-trending-en",
+    "layer": "生态观测 · AI 开源趋势",
+    "problem": "AI 开源项目热度变化快，英文读者同样难以从 star 数判断哪些方向真正获得采用。",
+    "idea": "该英文日报用 GitHub Trending 与 Search API 汇总当日趋势，指出代理效率、上下文优化与自主工作流是主线，并点名 context-mode、ponytail、ARTEX 等项目。",
+    "innovation": "作为趋势汇总，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "英文版与中文版汇总同一批趋势仓库",
+      "上下文压缩被视为提升本地推理可行性的关键",
+      "自托管安全审计类项目的关注度在上升"
+    ],
+    "confidence": "mid"
   }
 ];

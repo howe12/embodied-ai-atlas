@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12",
-  "source": "absorb-queue.json（2026-12-12 队列 58 条 → absorb-result-26..29.json）",
+  "generatedAt": "2026-12-13",
+  "source": "absorb-queue.json（2026-12-13 队列 20 条 → absorb-result-30..31.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -211,6 +211,16 @@
         "http://arxiv.org/abs/2612.17324v1"
       ],
       "reason": "概念表覆盖了策略、数据与评测，却没有\"流程正确性判据\"这类知识层；PhysHow 的立论正是物理任务缺少软件测试那样的可验证判据。"
+    },
+    {
+      "id": "instrument-standard",
+      "name": "物理设备接口标准",
+      "def": "给显微镜、移液器、机械臂等实验室与制造设备定义统一控制接口，让 AI agent 跨异构设备安全自主地操作，把系统集成从周级压到分钟级。",
+      "from": [
+        "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-web",
+        "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-web-en"
+      ],
+      "reason": "概念表覆盖策略、数据与评测，没有“agent 控制物理设备的接口标准”这一系统集成层；该条是二手简报，细节需回 Anthropic 原发布核对。"
     }
   ],
   "unmapped": [
@@ -1057,6 +1067,78 @@
     {
       "url": "https://duanyytop.github.io/agents-radar/#2026-12-11/ai-trending-en",
       "reason": "与 57 号同一份报告的英文版，重复条目，无新增信息。"
+    },
+    {
+      "url": "https://github.com/BaaRai/ARTEX",
+      "reason": "自主渗透测试多智能体，属安全测试，未涉及机器人本体或策略。"
+    },
+    {
+      "url": "https://github.com/CopilotKit/OpenBot",
+      "reason": "企业 AI coworker 工作台，属软件 agent 宿主。"
+    },
+    {
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "reason": "成人内容聚合客户端，与具身无关。"
+    },
+    {
+      "url": "https://github.com/Team-silvortex/leselang",
+      "reason": "agent 操作 GUI 的可嵌入语言，属软件自动化，无本体与动作。"
+    },
+    {
+      "url": "https://github.com/NemesisHubris/owl",
+      "reason": "终端编码 agent 分叉，属开发工具。"
+    },
+    {
+      "url": "https://opsllama.ai/news/local-models-down-to-8gb-gpus-and-grafana-o11y-1-flash/",
+      "reason": "K8s 事故分诊基准，属运维 LLM 评测，不涉及机器人。"
+    },
+    {
+      "url": "https://eremoterra.com/",
+      "reason": "MCP 慢节奏世界模拟游戏，非机器人仿真或训练数据。"
+    },
+    {
+      "url": "https://github.com/victorqribeiro/headless-anywhere",
+      "reason": "旅行用无头工作站联网工具，属办公网络。"
+    },
+    {
+      "url": "https://dev.to/shubham399/why-my-developer-agent-never-runs-tests-and-the-rules-that-keep-it-on-task-4odg",
+      "reason": "编码 agent 流程复盘，无具身内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-cli",
+      "reason": "AI CLI 工具生态简报，无具身内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-cli-en",
+      "reason": "与 11 号同一份日报的英文版，重复条目，无新增信息。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-agents",
+      "reason": "ADE 生态简报，无具身内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-agents-en",
+      "reason": "与 13 号同一份日报的英文版，重复条目，无新增信息。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-infra",
+      "reason": "AI 推理服务栈简报，无具身内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-infra-en",
+      "reason": "与 15 号同一份日报的英文版，重复条目，无新增信息。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-web-en",
+      "reason": "与 17 号同一份报告的英文版，MHS 内容重复，候选只在 17 号记录一次。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-trending",
+      "reason": "开源趋势简报，无具身内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-trending-en",
+      "reason": "与 19 号同一份报告的英文版，重复条目，无新增信息。"
     }
   ]
 }

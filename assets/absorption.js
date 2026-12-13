@@ -1427,5 +1427,15 @@ window.EA_ABSORB = {
     "cause": "同上：社区平台正文不可得，能用的只有标题、作者与热度。",
     "transferable": "仅可作“中文社区在做 VLA 历史梳理”的信号；不可引用其具体判断。",
     "evidence": "仅标题 `从VLA的4年发展脉络，看它如今到底怎样？`、作者 `深蓝具身智能`、`赞 33` 可见；正文为页面模板。"
+  },
+  "https://github.com/WIM-Corporation/PLEM": {
+    "anchor": [
+      "realtime-inference"
+    ],
+    "same": "与实时推理同路：都把“在一个控制周期内完成闭环”当成硬约束，调度与时序是重点。",
+    "delta": "PLEM 做的是策略之下的驱动层：Jetson 上跑 EtherCAT 伺服，一总线一个 YAML，ros2_control 下实时环路，外加 Python 客户端；不含感知/决策模型。",
+    "cause": "上层策略再快，若驱动层不在确定性的实时环路里，端到端闭环仍无法保证；驱动抽象需要独立于策略演进。",
+    "transferable": "端到端延迟预算要把驱动层算进去；“一总线一配置 + ROS2 控制接口”是把新硬件接进策略栈的可复用做法。",
+    "evidence": "正文：`runs EtherCAT servo drives from an NVIDIA Jetson with one YAML file per bus, a real time loop under ros2_control, and a Python client`。"
   }
 };

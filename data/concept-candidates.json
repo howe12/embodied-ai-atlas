@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13",
-  "source": "absorb-queue.json（2026-12-13 队列 20 条 → absorb-result-30..31.json）",
+  "generatedAt": "2026-12-14",
+  "source": "absorb-queue.json（2026-12-14 队列 22 条 → absorb-result-32..33.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -1139,6 +1139,94 @@
     {
       "url": "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-trending-en",
       "reason": "与 19 号同一份报告的英文版，重复条目，无新增信息。"
+    },
+    {
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "reason": "AI 自主渗透测试 agent（Web/API 安全），无感知-策略-本体内容。"
+    },
+    {
+      "url": "https://github.com/AlexsJones/llmfit",
+      "reason": "本地 LLM 硬件选型 CLI，与机器人策略推理无关。"
+    },
+    {
+      "url": "https://github.com/shiyu-coder/Kronos",
+      "reason": "金融市场序列基础模型，对象与具身无关。"
+    },
+    {
+      "url": "https://github.com/antoniaci/blackbird",
+      "reason": "OSINT 账号检索工具，与具身无关。"
+    },
+    {
+      "url": "https://github.com/abhinavxd/libredesk",
+      "reason": "开源自托管客服系统，与具身无关。"
+    },
+    {
+      "url": "https://www.dbreunig.com/2026/12/10/the-revenge-of-the-slow-pace-layers-ai-progress.html",
+      "reason": "行业节奏（pace layers）评论，无技术内容。"
+    },
+    {
+      "url": "https://superglass.dev/",
+      "reason": "软件架构图编辑器，agent 可编程编辑，但场景无机器人。"
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
+      "reason": "AI 安全与劳动政策事件报道，无技术方案。"
+    },
+    {
+      "url": "https://www.fortressofdoors.com/ai-markets-for-lemons-and-the-great-logging-off/",
+      "reason": "2022 年 AI 经济与社会影响随笔，无技术内容。"
+    },
+    {
+      "url": "https://www.cnbc.com/2026/12/13/neuralese-microsoft-ai-safety-warning.html",
+      "reason": "AI 间「neuralese」通信与监督难题，属通用可解释性议题。"
+    },
+    {
+      "url": "https://osaidefense.org/",
+      "reason": "开源模型政策倡议站点，无技术内容。"
+    },
+    {
+      "url": "https://tryponter.com",
+      "reason": "macOS 桌面上下文助手，无动作输出与本体。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-cli",
+      "reason": "AI CLI 工具社区日报（中文），软件研发 agent 生态观测。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-cli-en",
+      "reason": "AI CLI 工具社区日报（英文，与 ai-cli 同源）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-agents",
+      "reason": "ADE 生态日报（中文），软件开发 agent 宿主项目观测。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-agents-en",
+      "reason": "ADE 生态日报（英文，与 ai-agents 同源）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-infra",
+      "reason": "AI 基础设施日报（中文），推理引擎与编排平台观测。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-infra-en",
+      "reason": "AI 基础设施日报（英文，与 ai-infra 同源）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-trending",
+      "reason": "趋势报告生成失败，无内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-trending-en",
+      "reason": "趋势报告生成失败，无内容（英文，与 ai-trending 同源）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-hn",
+      "reason": "Hacker News AI 社区日报（中文），行业热度快照。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-hn-en",
+      "reason": "Hacker News AI 社区日报（英文，与 ai-hn 同源）。"
     }
   ]
 }

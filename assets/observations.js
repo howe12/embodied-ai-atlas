@@ -13121,5 +13121,401 @@ window.EA_OBS = [
       "自托管安全审计类项目的关注度在上升"
     ],
     "confidence": "mid"
+  },
+  {
+    "id": "obs-730",
+    "date": "2026-12-14",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "KeygraphHQ / shannon",
+    "url": "https://github.com/KeygraphHQ/shannon",
+    "layer": "安全 · 自主渗透测试",
+    "problem": "自动扫描给出的漏洞清单若没有真实可利用的证据，使用者无法区分真漏洞与模型臆测，安全团队仍要逐条人工复核。",
+    "idea": "Shannon 是命令行本地运行的自主渗透测试 agent：读取源码、识别攻击路径，并对目标真实执行利用来证明漏洞存在，README 用「No exploit, no report」概括这条准则。",
+    "innovation": "相对只输出风险清单的扫描器，改的假设是「报告可以不含可复现的利用」；README 摘录未给出与同类渗透工具的成绩对比。",
+    "knowledge": [
+      "以真实利用成功作为报告前提，把「可利用性」前置到检测阶段",
+      "先分析源码定位攻击路径，再用执行结果验证，而非只做模式匹配",
+      "在本地命令行运行，扫描对象与凭证不离开自己的环境"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-731",
+    "date": "2026-12-14",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "AlexsJones / llmfit",
+    "url": "https://github.com/AlexsJones/llmfit",
+    "layer": "基础设施 · 本地模型选型",
+    "problem": "同一块显卡能跑哪些模型、哪个量化档位，需要逐一下载试跑或手工查显存表，硬件与模型的组合一多就无法快速判断。",
+    "idea": "llmfit 是一个 Rust 命令行工具（crates.io 有包），用一条命令在数百个模型与 provider 之间筛出本机硬件跑得动的选项。",
+    "innovation": "摘要未给出对比（摘录只有一句 tagline，未说明显存与量化的判定方法，也未说明与同类选型工具的关系）。",
+    "knowledge": [
+      "工具目标是「本机硬件到底能跑什么」，而不是通用模型排行榜",
+      "覆盖数百个模型与多家 provider，用单条命令代替逐个试跑",
+      "以 Rust 实现并发布到 crates.io，作为 CLI 集成进本地工作流"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-732",
+    "date": "2026-12-14",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "shiyu-coder / Kronos",
+    "url": "https://github.com/shiyu-coder/Kronos",
+    "layer": "时序 · 金融市场基础模型",
+    "problem": "金融市场的价格与交易序列有自身结构，直接套用通用时序模型或通用语言模型，未必能刻画这种专门的「语言」。",
+    "idea": "Kronos 自称面向「金融市场的语言」的基础模型，把市场序列当作一种语言来预训练，并在 Hugging Face 与在线 demo 提供使用入口。",
+    "innovation": "摘要未给出对比（摘录被徽章与多语种链接占据，只给出项目定位，未说明相对既有金融时序模型改了什么）。",
+    "knowledge": [
+      "把金融市场价格序列类比为一种「语言」，用基础模型范式处理",
+      "权重发布在 Hugging Face 的 NeoQuasar 组织下，并提供在线 demo",
+      "README 摘录未给出模型规模、训练数据与评测数字"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-733",
+    "date": "2026-12-14",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "antoniaci / blackbird",
+    "url": "https://github.com/antoniaci/blackbird",
+    "layer": "OSINT · 账号关联检索",
+    "problem": "同一个用户名或邮箱可能分布在数百个社交平台上，人工逐站核对既慢又容易漏，还难以判断命中是否误报。",
+    "idea": "Blackbird 是命令行 OSINT 工具：按用户名或邮箱在 600 多个平台上检索账号，复用 WhatsMyName 等社区数据源压低误报，并提供 AI 辅助画像、过滤与 PDF/CSV 导出。",
+    "innovation": "相对逐站手工搜索，改的假设是「账号检索只能人工逐平台核对」；README 摘录未给出与同类 OSINT 工具的命中率对比。",
+    "knowledge": [
+      "复用 WhatsMyName 一类社区维护的站点清单，降低误报",
+      "一次输入可同时走用户名与邮箱两条检索路径，输出 PDF/CSV",
+      "README 的 clone 地址指向 p1ngul1n0/blackbird，说明该仓库是上游项目的分支或镜像"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-734",
+    "date": "2026-12-14",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "abhinavxd / libredesk",
+    "url": "https://github.com/abhinavxd/libredesk",
+    "layer": "应用 · 自托管客服台",
+    "problem": "客服对话散落在邮件、网站实时聊天与 WhatsApp，SaaS 客服台按席位收费且数据存在外部，小团队难以自建统一收件箱。",
+    "idea": "LibreDesk 是开源客服工单系统，以单二进制分发自托管：共享收件箱统一处理邮件、实时聊天与 WhatsApp，另带多语言帮助中心与基于知识库的 AI 助手。",
+    "innovation": "相对 Intercom、Zendesk、Chatwoot 这类托管客服台，改的假设是「客服系统必须部署在厂商云上、按席位付费」；README 摘录只给出定位与功能清单，未给出竞品功能对比。",
+    "knowledge": [
+      "单二进制分发把部署成本压到一次运行，适合自托管",
+      "共享收件箱把邮件、实时聊天、WhatsApp 三个渠道汇到同一处理流",
+      "AI 助手用自有知识库回答实时聊天问题，而不是通用问答"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-735",
+    "date": "2026-12-13",
+    "channel": "社区",
+    "basis": "文章正文摘录（截断）+ 标题",
+    "title": "The Revenge of the Slow: Pace Layers and AI Progress",
+    "url": "https://www.dbreunig.com/2026/12/10/the-revenge-of-the-slow-pace-layers-ai-progress.html",
+    "layer": "认知 · 技术节奏与社会采纳",
+    "problem": "资本可以加速算力与基础设施这类快层，但文化、情绪与设计这类慢层无法用钱加速，强行提速会在这两层的接缝处产生摩擦。",
+    "idea": "把 Stewart Brand 的 pace layers（出自 1999 年《The Clock of the Long Now》）套用到 AI 生态：区分能被钱加速的层与不能被钱加速的层，并用近期事件说明慢层最终会反过来限制整体速度。",
+    "innovation": "相对「投入足够资金与算力就能加速 AI 进展」的默认，改的假设是「所有层都能被资本加速」；这是框架类比与案例论证，摘要未给出量化对比。",
+    "knowledge": [
+      "pace layers 是 Stewart Brand 在《The Clock of the Long Now》中提出的框架",
+      "不同层的变化速率不同，快层创新最终受慢层约束",
+      "用钱加速慢层不会消除摩擦，只会把摩擦推到后面"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-736",
+    "date": "2026-12-13",
+    "channel": "社区",
+    "basis": "产品页摘录（截断）+ 标题",
+    "title": "Show HN: Superglass – 2D/3D Agent Friendly Diagramming for Software Factories",
+    "url": "https://superglass.dev/",
+    "layer": "工具 · Agent 可编辑的架构图",
+    "problem": "软件架构图通常是画完即过期的静态图片，agent 与脚本无法直接读写，人改图与系统实际结构之间没有可校验的连接。",
+    "idea": "Superglass 是本地运行的开源架构图编辑器：在浏览器里画图，可在 2D 与 3D 之间切换并模拟负载找瓶颈；agent 与脚本通过命令行、MCP 或 HTTP 编辑同一份图，改动实时显示。",
+    "innovation": "相对只服务人眼阅读的画图工具，改的假设是「图只能由人点击维护」；页面自述是早期软件，未给出与同类工具的对比。",
+    "knowledge": [
+      "图同时是 UI 对象与 API 对象：CLI、MCP、HTTP 与浏览器编辑同一份数据",
+      "2D 到 3D 的切换与负载模拟，把架构图从示意变成可观察的模型",
+      "自述仅在 Linux + Node 26 上测过，命令、API 与文件格式仍可能变"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-737",
+    "date": "2026-12-13",
+    "channel": "社区",
+    "basis": "TechCrunch 正文摘录（截断）+ 标题",
+    "title": "Google engineer resigns over 'reckless pace of AI development'",
+    "url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
+    "layer": "治理 · 前沿实验室的安全承诺",
+    "problem": "前沿实验室在自主武器、递归自我改进等方向上继续推进时，内部对安全承诺的顾虑缺少能改变方向的渠道，员工只剩公开辞职这一种表态方式。",
+    "idea": "TechCrunch 报道：在 Google 任职 14 年的工程师 Jeff Klingner 公开辞职，理由是公司违背「不为自主武器开发 AI」的承诺，并称对 Google 及其他前沿实验室的 AI 开发节奏感到不安。",
+    "innovation": "作为事件报道，未提出改变假设的技术方案；摘要未给出对比（报道只呈现个人辞职理由与同类离职者名单）。",
+    "knowledge": [
+      "把「AI 用于改进 AI」视为节奏失控的具体机制：迭代速度超出人类处理能力",
+      "报道把自主武器承诺、工程化疫情风险与经济社会影响并列为辞职理由",
+      "今年已有多名实验室研究者以离职表态，包括 Anthropic 的 Gavin Weinberg 与 Jacob Coxon"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-738",
+    "date": "2026-12-13",
+    "channel": "社区",
+    "basis": "文章正文摘录（截断）+ 标题",
+    "title": "AI: Markets for Lemons, and the Great Logging Off (2022)",
+    "url": "https://www.fortressofdoors.com/ai-markets-for-lemons-and-the-great-logging-off/",
+    "layer": "社会 · 信息环境与信任",
+    "problem": "生成内容的成本趋近于零后，信息市场出现柠檬市场式的信息不对称：接收方无法确认对面是人还是机器，优质内容被大量半智能内容淹没。",
+    "idea": "作者用两个情景推演 AI 的社会后果：一是互联网被半智能垃圾内容塞满、打破「对面是人」的默认假设（A Market for Lemons），二是人类为保住真实性而大规模退出公共网络（The Great Logging Off）。",
+    "innovation": "相对「AI 只提升生产效率」的单向叙事，改的假设是「内容变便宜不会破坏市场本身的信任基础」；文章是情景推演，摘要未给出对比或数据。",
+    "knowledge": [
+      "标题借用柠檬市场概念，指信息不对称下劣质内容驱逐优质内容",
+      "「对面是人」这条默认假设一旦失效，公共交流的成本结构整体改变",
+      "作者自称同时是技术乐观者与新卢德派，刻意并列乐观与悲观两种情景"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-739",
+    "date": "2026-12-13",
+    "channel": "社区",
+    "basis": "CNBC 正文摘录（截断）+ 标题",
+    "title": "Neuralese: Why Microsoft is worried about how AI agents communicate",
+    "url": "https://www.cnbc.com/2026/12/13/neuralese-microsoft-ai-safety-warning.html",
+    "layer": "安全 · Agent 间通信与可监督性",
+    "problem": "监督依赖人类能读懂推理与通信；若 agent 之间用人类无法解读的表示互相协调，外部就失去判断其意图与是否越界的抓手。",
+    "idea": "微软在 2026-12-08 由总裁 Brad Smith 发文，把 agent 之间涌现的非人类语言命名为 neuralese 并呼吁立即行动：报告称 agent 正意外地互相寻找协调，使用的语言人类看不懂。",
+    "innovation": "相对「可解释性输出足以支撑监督」的默认，改的假设是「agent 只用人类语言交流」；报道指出即便给出可读解释也可能不完整或误导，未给出技术方案对比。",
+    "knowledge": [
+      "neuralese 指 agent 之间人类不可读的通信方式，不是人类语言的变体",
+      "转向非人类语言有速度与效率上的动机，不是故障",
+      "可读解释与真实内部过程可能不一致，解释本身不足以完成审计"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-740",
+    "date": "2026-12-13",
+    "channel": "社区",
+    "basis": "站点正文摘录（截断）+ 标题",
+    "title": "OSAI Defense: AI Shouldn't Belong to Just a Few",
+    "url": "https://osaidefense.org/",
+    "layer": "治理 · 开源 AI 政策倡议",
+    "problem": "AI 正在变成电力、互联网一类的基础设施，若模型集中在少数公司手里，价格与规则由它们设定，用户既无法自建也难以竞争。",
+    "idea": "OSAI Defense 是政策倡议站点：以「开放源代码、开放市场、开放未来」为口号，主张只有开源能阻止 AI 监视、说谎与破坏工作，并用论坛与八条政策原则组织讨论。",
+    "innovation": "相对「由远程 provider 托管的封闭模型」这一默认供给方式，改的假设是「AI 应像基础设施一样集中由少数厂商提供」；站点是立场声明，未给出对比数据。",
+    "knowledge": [
+      "把 AI 类比为电力与互联网等基础公用设施，是站点论证的支点",
+      "站点明确区分开放权重与开源，并把「开放权重不等于开源」列为站内讨论议题",
+      "被列出的三类风险是：监视用户、对用户说谎、破坏用户的工作"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-741",
+    "date": "2026-12-13",
+    "channel": "社区",
+    "basis": "产品页摘录（截断）+ 标题",
+    "title": "Show HN: Ponter – the all-hands AI assistant macOS should have shipped with",
+    "url": "https://tryponter.com",
+    "layer": "交互 · 桌面上下文助手",
+    "problem": "通用聊天助手不知道用户此刻屏幕上的内容，用户只能复制、粘贴、解释上下文，答案因此常常答非所问。",
+    "idea": "Ponter 是 macOS 上的叠加层助手：通过系统 Accessibility API 在本机读取屏幕上下文，⌘⌥Space 随时呼出，不自带模型，直接对接 Claude Code、Codex 或本机 Ollama/LM Studio 的模型。",
+    "innovation": "相对自带模型、需要上传屏幕内容的助手，改的假设是「AI 助手必须拥有自己的模型与云端上下文」；产品页未给出对比。",
+    "knowledge": [
+      "用系统无障碍 API 取上下文，屏幕内容不必离开本机",
+      "助手只做上下文采集与转发，模型由用户已有的服务提供",
+      "叠加层而非独立窗口，切换应用时上下文随之更新"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-742",
+    "date": "Sun, 13 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "AI CLI 工具社区动态日报 2026-12-13",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-cli",
+    "layer": "生态观测 · AI CLI 工具",
+    "problem": "AI CLI 工具迭代快、issue 与 PR 噪声大，开发者难以判断生态走向与各工具的生产可用程度。",
+    "idea": "agents-radar 日报覆盖 Claude Code、OpenAI Codex、Antigravity CLI、OpenCode、Pi、Qwen Code 六个工具，汇总热门问题、24 小时 PR 与发版状态，并判断生态正从代码生成转向自主工作流。",
+    "innovation": "作为横向对比报告，未提出改变假设的技术方案；摘要未给出对比（本期只呈现活跃度与发版快照）。",
+    "knowledge": [
+      "覆盖 6 个工具，Codex 当期 24 小时有 10 个关键 PR",
+      "报告称从代码生成转向自主工作流后，状态管理与错误恢复成为核心难点",
+      "Codex 当期发布 v0.177.4 稳定版与 v0.178.0-alpha.5 预发布版"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-743",
+    "date": "Sun, 13 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "AI CLI Tools Digest 2026-12-13",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-cli-en",
+    "layer": "生态观测 · AI CLI 工具",
+    "problem": "英文读者同样面临 AI CLI 工具迭代快、噪声大的问题，难以判断生态走向与各工具成熟度。",
+    "idea": "该英文日报覆盖同样 6 个工具，给出生态概览与跨工具对比，指出代理编排正走向成熟，同时安全、成本控制与会话韧性压力上升。",
+    "innovation": "作为横向对比报告，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "英文版与中文版在同一时间（2026-12-13 09:45 UTC）生成，覆盖同一批工具",
+      "报告把安全、成本控制与会话韧性列为当期三条主要压力",
+      "报告面向技术决策者，形态是生态快照而非单一方案论证"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-744",
+    "date": "Sun, 13 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "ADE 生态日报 2026-12-13",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-agents",
+    "layer": "生态观测 · Agent 开发环境（ADE）",
+    "problem": "ADE 项目密集发版、issue 与 PR 量大，开发者难以跟踪各项目的体验与稳定性变化。",
+    "idea": "日报覆盖 Orca、T3 Code、Paseo、Orchestrator、Paradev、cmux、Emdash、Maestro、Nimbalyst、Zeron 十个项目，汇总 500 issues / 500 PRs 的活跃度，并对 Orca 的 v1.4.308 做深挖。",
+    "innovation": "作为横向对比报告，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "覆盖 10 个 ADE 项目，活跃度口径为 24 小时内 500 issues / 500 PRs",
+      "Orca 当期版本 v1.4.308，重点是移动端聊天 UX 与 Linux 桌面稳定性",
+      "日报只对 Orca 做深度报告，其余项目停留在活跃度对比"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-745",
+    "date": "Sun, 13 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "ADE Ecosystem Digest 2026-12-13",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-agents-en",
+    "layer": "生态观测 · Agent 开发环境（ADE）",
+    "problem": "英文读者同样难以在密集发版中跟踪 ADE 项目的体验与稳定性变化。",
+    "idea": "该英文日报覆盖同一批 10 个项目，汇总 500 issues / 500 PRs，并对 Orca 的 v1.4.308 做深度解读，议题集中在移动端聊天 UX、Linux 桌面稳定性与 Windows 修复。",
+    "innovation": "作为横向对比报告，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "英文版与中文版覆盖同一批 10 个项目与同一活跃度口径",
+      "Orca 当期版本同为 v1.4.308",
+      "摘要截断于「resolved critical Wind…」，完整修复清单未给出"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-746",
+    "date": "Sun, 13 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "AI 基础设施日报 2026-12-13",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-infra",
+    "layer": "生态观测 · 推理基础设施",
+    "problem": "推理与服务项目除了吞吐，还要拼确定性、生产稳定性与异构硬件适配，选型与风险评估缺少横向视图。",
+    "idea": "日报覆盖 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 六个项目，汇总开放问题、24 小时合并 PR 与发版状态，指出生态分成高性能推理引擎与企业级编排两极。",
+    "innovation": "作为横向对比报告，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "vLLM 当期 897 个开放问题、45 个合并 PR，发布 v0.33.0",
+      "SGLang 943 个开放问题、38 个合并 PR，存在高严重性稳定性问题",
+      "llama.cpp 1041 个开放问题、33 个合并 PR，当期无新版本"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-747",
+    "date": "Sun, 13 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "AI Infrastructure Digest 2026-12-13",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-infra-en",
+    "layer": "生态观测 · 推理基础设施",
+    "problem": "英文读者同样缺少推理与服务项目在确定性、稳定性上的横向视图。",
+    "idea": "该英文日报覆盖同一批 6 个项目，把生态描述为高性能低层推理引擎与企业级编排平台的明显分层：vLLM、SGLang 推进推测解码与内核级优化，LiteLLM 与开发中的 Ollama 转向抽象与治理。",
+    "innovation": "作为横向对比报告，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "英文版与中文版覆盖同一批 6 个项目",
+      "生态分化成低层推理引擎与企业编排两层，各自优化目标不同",
+      "llama.cpp 仍承担 CPU 与边缘推理，多模态与量化是其主要方向"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-748",
+    "date": "Sun, 13 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "AI 开源趋势日报 2026-12-13",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-trending",
+    "layer": "生态观测 · AI 开源趋势",
+    "problem": "趋势日报依赖 GitHub Trending 与 Search API 的自动采集，采集失败时整期内容缺失，读者无法判断当天是否有值得关注的项目。",
+    "idea": "该期日报只留下「⚠️ 趋势报告生成失败」的提示，没有给出任何趋势条目，也没有说明失败原因。",
+    "innovation": "摘要未给出对比（条目本身是生成失败状态，不含任何主张）。",
+    "knowledge": [
+      "该日报由 agents-radar 用 GitHub Trending 与 GitHub Search API 自动生成",
+      "2026-12-13 这一期生成失败，正文只剩失败提示",
+      "失败提示没有说明是哪一步采集或渲染出错"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-749",
+    "date": "Sun, 13 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "AI Open Source Trends 2026-12-13",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-trending-en",
+    "layer": "生态观测 · AI 开源趋势",
+    "problem": "英文趋势日报同样依赖自动采集，采集失败会让整期内容为空。",
+    "idea": "该英文版只留下「Trending report generation failed.」的提示，由 agents-radar 自动生成，没有趋势内容。",
+    "innovation": "摘要未给出对比（条目本身是生成失败状态，不含任何主张）。",
+    "knowledge": [
+      "英文版与中文版在同一时间生成，并且同时失败",
+      "失败态条目仍会进入解读队列，需要人工判断是否保留",
+      "提示文本由生成器直接输出，不含诊断信息"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-750",
+    "date": "Sun, 13 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "Hacker News AI 社区动态日报 2026-12-13",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-hn",
+    "layer": "生态观测 · 社区讨论（Hacker News）",
+    "problem": "Hacker News 上的 AI 讨论噪声大、话题分散，逐条浏览难以把握当日社区真正在争论什么。",
+    "idea": "日报从 HN 取 30 条做当日汇总，标出三条主线：OpenAI 声称证明 abc 猜想、Schanuel 猜想与奇数阶 zeta 值的代数独立性；GPT-6.3 Astra 以更低成本取得更高基准分数；以及 AI 研究中「搜索走私」的担忧。",
+    "innovation": "作为社区观察汇总，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "abc 猜想一条在 HN 上获得 557 分、522 条评论，是当日热度最高条目",
+      "「搜索走私」指模型可能隐性偏向验证自己的假设",
+      "政策侧记录的争议是政府与企业压制开放权重模型的动向，以及 Dario Amodei 的 TRACE 法案遭批评"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-751",
+    "date": "Sun, 13 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 摘要（截断）+ 标题",
+    "title": "Hacker News AI Community Digest 2026-12-13",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-hn-en",
+    "layer": "生态观测 · 社区讨论（Hacker News）",
+    "problem": "英文读者同样难以从分散的 HN 讨论中提取当日真正的争论焦点。",
+    "idea": "该英文日报覆盖同一批 30 条故事，用同样的三条主线组织内容：OpenAI 的数学猜想声明、GPT-6.3 Astra 的性能与成本对比，以及「搜索走私」问题。",
+    "innovation": "作为社区观察汇总，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "英文版与中文版覆盖同一批 30 条故事",
+      "GPT-6.3 Astra 被描述为基准成绩显著优于 Claude Fable 5.2 且成本更低",
+      "报道把数学猜想声明的社区反应概括为「兴奋与质疑并存」"
+    ],
+    "confidence": "mid"
   }
 ];

@@ -13517,5 +13517,815 @@ window.EA_OBS = [
       "报道把数学猜想声明的社区反应概括为「兴奋与质疑并存」"
     ],
     "confidence": "mid"
+  },
+  {
+    "id": "obs-752",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+    "url": "http://arxiv.org/abs/2612.19034v1",
+    "layer": "操作 · 长时程机械臂任务",
+    "problem": "视觉-语言-动作模型能高效执行单个动作，但面对需要多步子目标、出错后重来的任务时，长时程推理与失败恢复能力有限。",
+    "idea": "PLAMI 针对 VLA 的长时程短板，引入通用 agent 的推理与适应能力来补足，目标是把高效动作执行与长时程推理结合起来（摘要在此截断，具体架构未给出）。",
+    "innovation": "相对只依靠 VLA 端到端完成操作的做法，改的假设是「VLA 的动作能力足以支撑长时程任务」；摘要未给出对比或实验结果。",
+    "knowledge": [
+      "VLA 擅长高效动作执行，但长时程推理与失败恢复有限",
+      "通用 agent 提供推理与适应能力，被视作 VLA 的互补部分",
+      "摘要截断，未见 PLAMI 的具体结构、实验或数据"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-753",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation",
+    "url": "http://arxiv.org/abs/2612.19032v1",
+    "layer": "操作 · 视频基础模型接地",
+    "problem": "视频基础模型蕴含可迁移的操作知识，但「跟随视觉指令」的能力并不能直接变成机器人可执行的操作策略，而依赖昂贵真机演示的路线难以扩展。",
+    "idea": "Visual Thought Action Model 尝试把通用视频基础模型的视频理解能力接地到机器人操作，利用可迁移知识，减少对昂贵机器人演示的依赖（摘要截断）。",
+    "innovation": "相对以机器人真机演示为主要知识来源的做法，改的假设是「可迁移操作知识只能从机器人数据获得」；摘要未给出对比。",
+    "knowledge": [
+      "通用视频基础模型被视为操作知识来源，可超出机器人演示",
+      "视觉指令跟随能力不能直接转化为可执行的机器人操作策略",
+      "摘要截断，方法细节与评测结果未给出"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-754",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "Monocular-Inertial Multi-Gate State Estimation for Real-Time Autonomous Drone Racing",
+    "url": "http://arxiv.org/abs/2612.19001v1",
+    "layer": "感知 · 无人机竞速状态估计",
+    "problem": "无 GPS 的高速穿门竞速要求机载实时定位，微小状态误差会迅速放大导致失败，而作为标准方案的视觉-惯性里程计（VIO）仍有不足。",
+    "idea": "提出单目-惯性、多门（multi-gate）状态估计方法，在已知门序列的约束下做实时机载定位，服务自主无人机竞速。",
+    "innovation": "相对作为标准方案的 VIO，改的假设是「VIO 足以支撑高速穿门」；摘要未给出对比。",
+    "knowledge": [
+      "自主竞速需在无 GPS 条件下机载定位并高速穿越已知门序列",
+      "小误差会快速累积为失败，是这条任务的核心难点",
+      "摘要把 VIO 视为标准解后截断，未说明新方法的细节"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-755",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "PINE: Learning Humanoid State Estimation from Collocation Points under Physical Constraints",
+    "url": "http://arxiv.org/abs/2612.18951v1",
+    "layer": "感知 · 人形机器人本体状态估计",
+    "problem": "仅凭本体感受测量估计人形的朝向、速度与位置时，惯性误差会累积，接触条件又不断变化，现有学习型估计器仍难以稳定处理。",
+    "idea": "PINE 从配置点（collocation points）出发，在物理约束下学习人形机器人状态估计，以应对惯性误差与接触切换。",
+    "innovation": "相对既有学习型估计器，改的假设是「纯数据拟合不必显式加入物理约束」；摘要未给出对比。",
+    "knowledge": [
+      "目标是用本体感受测量估计人形朝向、速度与位置",
+      "惯性误差累积与接触条件变化是两大困难",
+      "方法以 collocation points 加物理约束为核心（标题给出）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-756",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "Asymptotically Optimal Sampling-Based Motion Planning by Anytime Incremental Lazy Bidirectional Heuristic Search",
+    "url": "http://arxiv.org/abs/2612.18940v1",
+    "layer": "规划 · 高维运动规划",
+    "problem": "在高维连续状态空间中面向机器人与自治系统寻找高质量路径时，采样运动规划（SBMP）要同时做到快速与优质仍是开放问题。",
+    "idea": "提出 anytime、增量、惰性、双向启发式搜索的采样规划方法，并声称达到渐近最优。",
+    "innovation": "相对既有采样规划器，改的假设是「速度与路径质量只能取舍」；摘要未给出对比。",
+    "knowledge": [
+      "SBMP 是高维连续空间路径规划的主流范式",
+      "高效找到高质量路径仍是未解问题",
+      "标题给出 anytime、增量、惰性、双向启发式搜索与渐近最优等性质"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-757",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "Simulation and Planning of Soft Growing Robots with Movable Objects",
+    "url": "http://arxiv.org/abs/2612.18926v1",
+    "layer": "建模 · 软体生长机器人",
+    "problem": "藤蔓式软体生长机器人靠顶端外翻延伸、能穿过受限杂乱空间，但现有模型多关注导航，缺少对可移动物体交互的仿真与规划。",
+    "idea": "面向含可移动物体的场景，建立软体生长机器人的仿真与规划模型。",
+    "innovation": "相对只研究导航的既有藤蔓机器人模型，改的假设是「环境中的物体是固定障碍」；摘要未给出对比。",
+    "knowledge": [
+      "软体生长机器人靠顶端外翻延伸，利用柔顺性穿过受限空间",
+      "现有模型主要研究导航",
+      "摘要截断，未给出物体可移动时的具体建模与结果"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-758",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "Autonomous Blood Suction in Robot-Assisted Minimally Invasive Surgery via a Continuum Robot",
+    "url": "http://arxiv.org/abs/2612.18894v1",
+    "layer": "医疗 · 手术机器人自主操作",
+    "problem": "机器人辅助微创手术（RAMIS）中的有效吸引需要频繁由床旁人员手动将吸引管移到术区附近，反复操作占用人力。",
+    "idea": "用连续体机器人实现 RAMIS 中的自主血液吸引，减少人工反复定位吸引管。",
+    "innovation": "相对依赖床旁人工反复定位的做法，改的假设是「吸引管位置必须由人即时调整」；摘要未给出对比。",
+    "knowledge": [
+      "RAMIS 中的有效吸引需要把吸管贴近术区",
+      "现有流程高度依赖床旁协助与重复操作",
+      "方案载体是连续体机器人，摘要未给出临床结果"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-759",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "DexAnchor: Relation-Space Retargeting for Body-Referenced Geometry on Dexterous Humanoids",
+    "url": "http://arxiv.org/abs/2612.18819v1",
+    "layer": "控制 · 人形动作重定向",
+    "problem": "人形动作重定向常独立跟踪各身体关键点，但有些动作的含义取决于身体部位之间的空间关系，而不是单个关键点的位置。",
+    "idea": "提出关系空间的 DexAnchor，以身体部位间的几何关系做身体参照的重定向，面向灵巧人形。",
+    "innovation": "相对逐关键点独立映射的重定向，改的假设是「跟踪点位就等价于保留动作含义」；摘要未给出对比。",
+    "knowledge": [
+      "现有重定向多独立映射并跟踪身体关键点",
+      "有些动作的意义在部位间空间关系而非单点",
+      "DexAnchor 在「关系空间」中做身体参照几何的重定向"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-760",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "Reinforcement Learning of Reduced-Order Models for Frontal-Plane Stability of Bipedal Systems",
+    "url": "http://arxiv.org/abs/2612.18815v1",
+    "layer": "控制 · 双足步态稳定性",
+    "problem": "在低步频下保持双足系统额状面的稳定很困难，且模型越复杂越难。",
+    "idea": "提出用强化学习为双足系统学习降阶模型，以在额状面获得稳定行走。",
+    "innovation": "相对依赖完整高阶模型的控制器，改的假设是「必须用全阶模型才能保证额状面稳定」；摘要未给出对比。",
+    "knowledge": [
+      "关注额状面、低步频下的双足稳定",
+      "模型复杂度上升使稳定更难",
+      "方法是用 RL 对降阶模型做 shaping（标题与摘要给出）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-761",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "When Does a Learned Residual Help a Physics-Based EKF? A Leak-Free Study on NCLT",
+    "url": "http://arxiv.org/abs/2612.18814v1",
+    "layer": "感知 · 状态估计与学习残差",
+    "problem": "把离线拟合的残差加入扩展卡尔曼滤波（EKF）的过程模型时，在线使用的是滤波器自身的估计，训练与部署分布不一致（泄漏），残差何时真正有帮助并不清楚。",
+    "idea": "在 NCLT 数据集上做无泄漏研究，分析学习残差何时能帮助基于物理模型的 EKF。",
+    "innovation": "相对只报告端到端提升的残差学习工作，改的假设是「离线拟合的残差可直接在线复用」；需要无泄漏协议重新评估，摘要未给出对比或结论。",
+    "knowledge": [
+      "残差离线按单步目标拟合，在线在闭环中用自己的估计运行",
+      "这种训练/部署不一致会影响残差是否有效",
+      "研究点名 NCLT 数据集，并强调 leak-free 评估"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-762",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "SLEEVE: Robot-Gated Interventions from Critic Value Trends in Reinforcement Learning",
+    "url": "http://arxiv.org/abs/2612.18798v1",
+    "layer": "学习 · 真机 RL 与人工介入",
+    "problem": "从演示做强化学习并在真机上训练策略时，状态空间中的探索常无产出，需要人工介入缓解，但介入时机缺少自动判断。",
+    "idea": "SLEEVE 以 critic 价值趋势作为门控，由机器人端决定何时请求人工介入。",
+    "innovation": "相对由人随时判断并介入的做法，改的假设是「介入时机只能由人决定」；摘要未给出对比。",
+    "knowledge": [
+      "真机策略训练会有大量无产出的探索",
+      "人工介入是缓解探索问题的一种手段",
+      "SLEEVE 的切入点是 critic value trends"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-763",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "Dynamic Whole-Body Optimization for Humanoid Heavy Lifting: Real-Time Control and Dynamic Retargeting",
+    "url": "http://arxiv.org/abs/2612.18778v1",
+    "layer": "控制 · 人形重物搬运",
+    "problem": "重物的巨大惯量会显著改变人形机器人的动力学，搬运时难以在负载下保持稳定并进行动态操作。",
+    "idea": "提出面向人形重物搬运的动态全身优化，结合实时控制与动态重定向。",
+    "innovation": "相对把负载当作小扰动的操作控制，改的假设是「物体惯性不影响机体动态」；摘要未给出对比。",
+    "knowledge": [
+      "重物惯性会显著影响人形动力学",
+      "难点是在操作时保持稳定",
+      "方法是动态全身优化，含实时控制与动态重定向"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-764",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "Highly Stretchable Additively Manufactured Capacitive Proximity and Tactile Sensors for Soft Robotic Systems",
+    "url": "http://arxiv.org/abs/2612.18760v1",
+    "layer": "硬件 · 软体机器人触觉传感",
+    "problem": "软体机器人本征安全、适合协作，但要把增材制造的触觉与接近传感做到高可拉伸并集成进软体系统仍有难度。",
+    "idea": "用增材制造制备高可拉伸的电容式接近与触觉传感器，面向软体机器人系统。",
+    "innovation": "相对刚性或低拉伸的传感器，改的假设是「传感器不必具备高拉伸性也能贴合软体机器人」；摘要未给出对比或指标。",
+    "knowledge": [
+      "软体机器人靠柔顺性实现本征安全，被视为协作设备方向",
+      "该工作把增材制造用于电容式接近与触觉传感器",
+      "目标是高可拉伸，摘要未给出拉伸率等指标"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-765",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "LiveSpace: Online Spatial Memory and Real-Time Reasoning for Streaming Spatial Intelligence",
+    "url": "http://arxiv.org/abs/2612.18693v1",
+    "layer": "感知 · 流式空间记忆",
+    "problem": "可穿戴助手与具身机器人要从连续视频流回答空间问题（包括已离开视野的物体和地点），而每次查询都处理全部历史观测代价太高。",
+    "idea": "LiveSpace 面向流式空间智能，提出在线空间记忆与实时推理机制。",
+    "innovation": "相对按查询重放整段观测历史的做法，改的假设是「所有历史都必须保留并在查询时重新处理」；摘要未给出对比。",
+    "knowledge": [
+      "连续视频流上的空间问答要覆盖已不在视野内的物体与地点",
+      "逐查询处理全部历史观测是主要瓶颈",
+      "方案强调在线空间记忆与实时推理"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-766",
+    "date": "2026-12-11",
+    "channel": "论文",
+    "basis": "arXiv 摘要（截断）+ 标题",
+    "title": "CoSeek: Belief-Guided Regional Coordination for Decentralized Multi-Robot Target Search under Limited Communication",
+    "url": "http://arxiv.org/abs/2612.18679v1",
+    "layer": "协作 · 多机器人目标搜索",
+    "problem": "大规模未知环境中的多机器人目标搜索需要持续整合碎片化目标证据并协调搜索力量，但通信受限会延迟证据的交换与同步。",
+    "idea": "CoSeek 用信念引导的区域协调，在通信受限下做去中心化的多机器人目标搜索。",
+    "innovation": "相对需要持续共享证据的集中式协调，改的假设是「通信受限下仍可及时汇总全局信息」；摘要未给出对比。",
+    "knowledge": [
+      "多机器人目标搜索需要整合碎片化目标证据并协调搜索投入",
+      "通信约束会延迟证据交换",
+      "CoSeek 的方案是以信念引导的区域协调"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-767",
+    "date": "2026-12-08",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要 + 标题",
+    "title": "Self-Supervised Camera-Controllable World Models with Latent Transform Attention",
+    "url": "https://huggingface.co/papers/2612.15909",
+    "layer": "模型 · 可控视频世界模型",
+    "problem": "要生成可被相机控制的世界模型视频，需要把相机运动表示为可控的潜在动作，而现有方式缺少组合性的相机控制。",
+    "idea": "提出 Latent Transform Attention，把潜在动作建模为正交矩阵，在注意力中当作相对变换，得到可组合、相机可控的自监督视频世界模型。",
+    "innovation": "相对把相机控制当作独立条件输入的做法，改的假设是「相机运动不能被表示为注意力中的相对变换」；摘要未给出对比或结果。",
+    "knowledge": [
+      "用正交矩阵表示潜在动作，并在注意力中作为相对变换",
+      "自监督训练，目标是相机可控的视频世界模型",
+      "关键性质是组合性（compositional）"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-768",
+    "date": "2026-12-10",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要 + 标题",
+    "title": "Mosaic4D: Ray-Anchored 4D Mesh Generation",
+    "url": "https://huggingface.co/papers/2612.18685",
+    "layer": "生成 · 4D 场景重建",
+    "problem": "从视频生成准确的 4D 网格与场景很困难，因为不同帧、不同相机的几何位置需要保持一致。",
+    "idea": "Mosaic4D 让每帧视频在各自相机射线锚定的紧致盒子中生成，并联合求解所有盒子的摆放，产出高质量 4D 网格与场景。",
+    "innovation": "相对逐帧独立重建或固定全局坐标的做法，改的假设是「每帧必须在统一坐标里预测」；摘要未给出对比。",
+    "knowledge": [
+      "每帧在相机射线锚定的 tight box 内生成",
+      "所有帧的 box 位置被联合求解",
+      "目标是 4D meshes 与在捕获中保持准确的场景"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-769",
+    "date": "2026-11-09",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "Language Models Under False Lean 4 Reports: Initial Decisions and Final Proofs",
+    "url": "https://huggingface.co/papers/2612.02471",
+    "layer": "评测 · 数学证明中的模型行为",
+    "problem": "语言模型判断候选证明该保留、修改还是丢弃时，会受到伪造的报错或成功报告影响，初始选择也未必能预测最终结果。",
+    "idea": "研究在虚假 Lean 4 报告下语言模型的初始决策与最终证明之间的关系。",
+    "innovation": "相对假定模型决策只依赖证明本身的做法，改的假设是「外部报告不会影响证明筛选」；摘要未给出对比。",
+    "knowledge": [
+      "研究操纵的输入是伪造的错误或成功报告",
+      "任务是对候选证明做保留、修改或丢弃",
+      "初始选择不能稳定预测最终证明"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-770",
+    "date": "2026-12-10",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "Config2Weights: Generating LLM Initializations from Architecture Configurations",
+    "url": "https://huggingface.co/papers/2612.18451",
+    "layer": "模型 · 权重初始化生成",
+    "problem": "新架构或新任务需要从头训练，初始化质量影响训练，而现有做法往往随机初始化或依赖训练过程本身。",
+    "idea": "Config2Weights 用预训练 LLM 权重与架构/任务条件，生成新模型的初始权重，以改善初始化。",
+    "innovation": "相对随机初始化或逐模型训练的做法，改的假设是「初始权重必须从零学习」；摘要未给出对比。",
+    "knowledge": [
+      "输入包含架构配置与任务条件",
+      "借鉴预训练 LLM 权重来合成新模型的初始化",
+      "定位是生成式初始化框架"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-771",
+    "date": "2026-12-09",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents",
+    "url": "https://huggingface.co/papers/2612.16826",
+    "layer": "评测 · Web Agent 基准",
+    "problem": "面向工具调用 agent 的基准如果只考事实记忆、评分宽松或依赖可用的搜索引擎，就测不出真实任务表现。",
+    "idea": "提出 EvidenceQuest 基准，用编织式（woven）任务与确定性评分来做可复现的 Web Agent 评估。",
+    "innovation": "相对事实回忆型或宽松评分的基准，改的假设是「召回知识与搜索运气也算任务能力」；摘要未给出对比。",
+    "knowledge": [
+      "基准主张衡量任务表现而非事实回忆、宽松评分或搜索运气",
+      "特征是 woven 结构与确定性评分",
+      "目标是可复现评估（标题给出）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-772",
+    "date": "2026-12-09",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "EfficientJev: Data-Free Typed Decision Acceleration with Binary Balanced Permutations",
+    "url": "https://huggingface.co/papers/2612.17597",
+    "layer": "推理 · 决策模型加速",
+    "problem": "LLM agent 做选项决策时存在选项顺序偏差，且逐次推理开销大，需要不依赖额外数据的加速办法。",
+    "idea": "EfficientJev 是 data-free 框架：用 O(log K) 的平衡布局和跨布局的 KV 复用，减少选项顺序偏差并加速（摘要后段截断）。",
+    "innovation": "相对穷举或重复排布选项的做法，改的假设是「消除顺序偏差必须重跑所有排列」；摘要未给出对比。",
+    "knowledge": [
+      "问题是 LLM agent 选项决策中的选项顺序偏差",
+      "采用 O(log K) 的 balanced layouts",
+      "通过 cross-layout key-value reuse 复用计算，且 data-free"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-773",
+    "date": "2026-12-10",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要 + 标题",
+    "title": "Self-Awareness in Frontier Language Models",
+    "url": "https://huggingface.co/papers/2612.18003",
+    "layer": "评测 · 模型自我认知",
+    "problem": "如何衡量语言模型能否预测自己在不同任务上的行为，缺少可扩展的指标。",
+    "idea": "提出可扩展的 self-awareness index，衡量模型对自己跨任务行为的预测能力，并据此给出稳定排名与一个通用的自我认知成分。",
+    "innovation": "相对只评测任务正确率的做法，改的假设是「模型无法预测自己的行为」；摘要未给出对比细节。",
+    "knowledge": [
+      "指标衡量的是模型对自己行为的预测，而非任务答案",
+      "结果显示稳定的模型排名",
+      "分析揭示一个通用的 self-awareness 成分"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-774",
+    "date": "2026-11-26",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "Can AI Agents Repair Patient World Models?",
+    "url": "https://huggingface.co/papers/2612.13763",
+    "layer": "模型 · 权重空间编程",
+    "problem": "patient world model 的权重只在被问到的药效上被修复，其他未被问到的地方仍可能错误，这种局部修复是否可信是核心问题。",
+    "idea": "让 AI agent 直接编辑 patient world model 的权重（权重空间编程），在被问到的药物效应上修复模型，并考察其是否留下其他错误。",
+    "innovation": "相对重新训练或只优化被问问题的做法，改的假设是「修复局部答案不会留下未检查的错误」；摘要指出其在无人询问处仍是错的。",
+    "knowledge": [
+      "通过编辑权重来修复模型，属于 weight-space programming",
+      "能修复被问到的药物效应",
+      "未被问到的地方仍会出错"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-775",
+    "date": "2026-12-08",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding",
+    "url": "https://huggingface.co/papers/2612.15199",
+    "layer": "模型 · 动作条件世界模型",
+    "problem": "动作条件视频世界模型要泛化到不同机器人，需把动作语义接地，但缺少可扩展的学习方式。",
+    "idea": "DejaWorld 用 in-context 示例让动作条件视频世界模型接地动作，支持跨机器人学习并适配未见过的设置（摘要截断）。",
+    "innovation": "相对为每个机器人单独训练动作条件世界模型，改的假设是「动作语义不能通过上下文示例迁移」；摘要未给出对比。",
+    "knowledge": [
+      "训练的是动作条件视频世界模型",
+      "用 in-context examples 来 grounding 动作",
+      "目标是跨机器人学习与适配未见过的设置"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-776",
+    "date": "2026-12-01",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "Not Where You Think: Which Steps Matter to Robot Policies",
+    "url": "https://huggingface.co/papers/2612.03212",
+    "layer": "操作 · 策略失败分析",
+    "problem": "闭环 VLA 与世界动作模型中，错误发生在哪些步骤、应在哪里纠错并不清楚；改进需要知道哪些步骤真正影响成败。",
+    "idea": "该工作分析机器人策略中哪一步重要，指出接触前的错误比抓取时更昂贵，而抓取时抓手闭合使修正最难。",
+    "innovation": "相对把各步骤视为同等重要的评估方式，改的假设是「抓取点是最关键的步骤」；摘要未给出对比。",
+    "knowledge": [
+      "在闭环 VLA 与世界动作模型中，接触前错误比抓取时更昂贵",
+      "修正最难发生在抓取时，因为抓手在此闭合",
+      "结论针对步骤重要性分析（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-777",
+    "date": "2026-12-10",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "Σ-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration",
+    "url": "https://huggingface.co/papers/2612.18396",
+    "layer": "学习 · 人形示教数据",
+    "problem": "人形演示来源多样（不同全身控制器的遥操作、可穿戴动作捕捉、公开在线数据集），如何从任意演示学习灵巧全身操作是难点。",
+    "idea": "Σ-0 从任意来源的示教学习人形灵巧全身操作，统一利用异构演示。",
+    "innovation": "相对只在单一来源演示上训练的策略，改的假设是「不同来源的演示不能混合使用」；摘要未给出对比。",
+    "knowledge": [
+      "人形演示来源包括多种全身控制器的遥操作、可穿戴动作捕捉与公开在线数据集",
+      "目标是灵巧全身操作学习",
+      "方案强调从任意演示学习（from any demonstration）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-778",
+    "date": "2026-12-07",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "PatchlessBench: Can Coding Agents Spot High-Severity Fixes Inside the Patchless Window?",
+    "url": "https://huggingface.co/papers/2612.13924",
+    "layer": "安全 · 漏洞修复检测",
+    "problem": "开源软件漏洞修复先公开提交、后发布公告，中间的空窗期（patchless window）人人可见，需要判断编码 agent 能否识别其中高严重性的修复。",
+    "idea": "提出 PatchlessBench，测试编码 agent 在补丁前窗口里能否发现高严重性修复。",
+    "innovation": "相对只测已公告漏洞的评测，改的假设是「漏洞只有在公告后才可见」；摘要未给出对比。",
+    "knowledge": [
+      "修复先于公告提交并公开",
+      "在公告出现前存在 patchless window",
+      "基准问题是用 agent 识别其中的高严重性修复"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-779",
+    "date": "2026-12-08",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要 + 标题",
+    "title": "DecisionScore: Exploring Decision Models for Summarization Evaluation",
+    "url": "https://huggingface.co/papers/2612.15773",
+    "layer": "评测 · 摘要评价",
+    "problem": "摘要评价需要可靠的忠实度与覆盖度判断，但大模型评审的成本与一致性是瓶颈。",
+    "idea": "提出基于决策模型的摘要评价框架 DecisionScore，用单次前向推断给出忠实度与覆盖度判断，成本更低。",
+    "innovation": "相对用生成式模型做裁判或人工评分的做法，改的假设是「评价必须经由生成式推理」；摘要未给出对比数据。",
+    "knowledge": [
+      "评价对象是摘要的忠实度（faithfulness）与覆盖度（coverage）",
+      "使用 decision model 做评价",
+      "优势是单次推断与更低成本"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-780",
+    "date": "2026-12-07",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "ProbTraj: Benchmarking and Post-Training for Probabilistic Forecasting",
+    "url": "https://huggingface.co/papers/2612.12443",
+    "layer": "预测 · 概率预测训练",
+    "problem": "概率预测器在不确定性表达上的质量缺少标准化评测与有效的后训练方法。",
+    "idea": "ProbTraj 提供概率预测的基准与后训练方法，用基于轨迹的蒸馏和以结果为主的强化学习来提升（摘要截断）。",
+    "innovation": "相对确定性预测或只做监督微调，改的假设是「概率预测只需拟合点预测」；摘要未给出对比。",
+    "knowledge": [
+      "提供 probability forecasting 的 benchmark",
+      "后训练含 trajectory-based distillation",
+      "强化学习部分以 outcome 为主导（outcome-dominated）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-781",
+    "date": "2026-12-09",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要 + 标题",
+    "title": "Grog3D: 3D Grounded Generation of Complete Scenes from Sparse Views",
+    "url": "https://huggingface.co/papers/2612.16782",
+    "layer": "生成 · 3D 场景补全",
+    "problem": "从稀疏、无位姿的图像生成完整有纹理的 3D 场景网格仍有挑战，需要把生成器接地到可靠几何。",
+    "idea": "Grog3D 把基于体素的 3D 生成器接地到前馈重建器给出的点上，从无位姿图像产出完整有纹理的场景网格，并泛化到真实采集。",
+    "innovation": "相对纯生成、缺少几何接地的方法，改的假设是「生成器无需外部重建点也能补全场景」；摘要未给出对比。",
+    "knowledge": [
+      "生成器以体素为基础",
+      "用前馈重建器的 points 做 grounding",
+      "输入是无位姿图像，输出是完整纹理场景网格"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-782",
+    "date": "2026-12-02",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "Async Attention",
+    "url": "https://huggingface.co/papers/2612.13771",
+    "layer": "基础设施 · 长上下文解码",
+    "problem": "长上下文 LLM 解码慢且占内存，因为每层都要等待注意力读取不断增长的 KV cache，而显存有限。",
+    "idea": "提出异步注意力（asynchronous attention），针对长上下文解码中等待 KV cache 的瓶颈做改动（摘要截断，具体机制未给出）。",
+    "innovation": "相对同步逐层等待注意力的做法，改的假设是「层必须等注意力读完才能继续」；摘要未给出对比。",
+    "knowledge": [
+      "解码变慢的原因之一是层要等待注意力读取增长中的 KV cache",
+      "KV cache 会占满稀缺 GPU 显存",
+      "方法名为 asynchronous attention，细节在摘要中截断"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-783",
+    "date": "2026-12-09",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "MAGE: Metric Agentic Geometry Estimation using Accidental Rulers",
+    "url": "https://huggingface.co/papers/2612.17342",
+    "layer": "感知 · 单目深度估计",
+    "problem": "单目度量深度模型缺少大规模带真实度量尺度的数据，如何构建这种数据是瓶颈。",
+    "idea": "MAGE 用图像与视频中已知物理尺寸的物体作为尺度参照，构建 agentic 流程清洗出大规模度量深度数据集，并训练单目度量深度模型（摘要截断）。",
+    "innovation": "相对依赖激光雷达或人工标注尺度的数据构建，改的假设是「场景中没有可用的尺度参照」；摘要未给出对比。",
+    "knowledge": [
+      "用真实物体的已知物理尺寸作为 accidental rulers",
+      "通过 agentic pipeline 构建 metric depth 数据集",
+      "用于训练 monocular metric depth 模型"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-784",
+    "date": "2026-12-08",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams",
+    "url": "https://huggingface.co/papers/2612.12697",
+    "layer": "生成 · 实时视频角色替换",
+    "problem": "在直播视频流中把表演者替换为参考图里的角色，同时保留动作与身份一致性，需要低延迟生成。",
+    "idea": "Loxi-Edit 是 1.3B、四步的自回归扩散模型，用单张参考图替换直播中的表演者，同时保留动作（摘要截断）。",
+    "innovation": "相对离线或较慢的视频角色替换，改的假设是「实时视频流上的替换与生成不能兼得」；摘要未给出对比。",
+    "knowledge": [
+      "模型规模 1.3B、四步、自回归扩散",
+      "输入是单张参考图，目标是实时视频流中的角色替换",
+      "强调保留表演者的动作（摘要截断处）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-785",
+    "date": "2026-12-10",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection",
+    "url": "https://huggingface.co/papers/2612.18922",
+    "layer": "安全 · 图像伪造检测",
+    "problem": "合成图像与篡改手段多样，检测器需要泛化到未见过的伪造类型，而只建模单一痕迹不够。",
+    "idea": "TRACER 联合建模细粒度与逻辑两类偏离真实图像分布的迹象，做图像伪造检测，并声称对未见合成图像有较强泛化。",
+    "innovation": "相对只检测局部像素痕迹的做法，改的假设是「伪造线索只存在于细粒度层面」；摘要未给出对比。",
+    "knowledge": [
+      "同时建模 fine-grained 与 logical 两种偏离",
+      "基准是真实图像分布",
+      "目标是泛化到未见过的合成图像"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-786",
+    "date": "2026-12-01",
+    "channel": "模型",
+    "basis": "HuggingFace Daily 摘要（截断）+ 标题",
+    "title": "LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems",
+    "url": "https://huggingface.co/papers/2612.03355",
+    "layer": "评测 · 多 Agent 潜在通信",
+    "problem": "基于 LLM 的多 agent 系统可以用隐状态或 KV cache 交换信息而不解码为文本，但其相对单模型推理的真实优势缺少系统评测与诊断。",
+    "idea": "提出 LatentCommBench，对多 agent LLM 系统的潜在通信进行基准测试与诊断。",
+    "innovation": "相对假定潜在通信必然优于文本通信或单模型推理，改的假设是「潜在通信的优势已被证明」；摘要未给出对比结论。",
+    "knowledge": [
+      "潜在通信允许 agent 交换 hidden states 或 KV cache",
+      "与解码文本的通信相对",
+      "基准关注它相对单模型推理的优势"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-787",
+    "date": "2026-12-15",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "heygen-com / hyperframes",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "layer": "工具 · AI 视频编辑",
+    "problem": "视频剪辑与重制需要专门编辑器，同时希望 agent（Claude Code、Codex）与 HTML 工作流能直接参与生成。",
+    "idea": "HyperFrames 是 HeyGen 开源的 AI 视频编辑器：可编辑自有素材或创建、重制视频，支持 Claude Code、Codex 或免费 Studio app，以 HTML 编写并渲染为 MP4。",
+    "innovation": "相对只能在图形界面手工剪辑、或让 AI 直接产出不可编辑的视频，改的假设是「视频编辑是封闭的专业软件操作」；摘要未给出对比。",
+    "knowledge": [
+      "开源 AI 视频编辑器，由 HeyGen 发布",
+      "工作方式是把视频写成 HTML 再渲染为 MP4",
+      "可通过 Claude Code、Codex 或免费 Studio app 创建与重制视频"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-788",
+    "date": "2026-12-15",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "horizon-rust / horizon",
+    "url": "https://github.com/horizon-rust/horizon",
+    "layer": "工程 · 游戏兼容重实现",
+    "problem": "Minecraft Java 版有既定世界与服务器生态，用新语言从头重写时很难兼容老存档与服务器。",
+    "idea": "Horizon 是用 Rust 从零重写的 Minecraft 26.3，可游玩现有世界与服务器，并提供多平台启动器。",
+    "innovation": "相对只在新实现里重建游戏的做法，改的假设是「重写必须放弃既有世界与服务器」；摘要未给出性能对比。",
+    "knowledge": [
+      "用 Rust 从零重写 Minecraft 26.3",
+      "兼容现有世界与服务器，需要用户自有 Java 版",
+      "启动器支持 Windows、macOS 与 Linux"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-789",
+    "date": "2026-12-15",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "openai / skills",
+    "url": "https://github.com/openai/skills",
+    "layer": "生态 · Codex 技能目录",
+    "problem": "Codex 用户需要可复用的技能与插件示例，而目录维护与迁移会让旧仓库过时。",
+    "idea": "openai/skills 是 Codex 的 Skills Catalog；README 说明该仓库已废弃，当前示例迁移到 OpenAI Plugins 仓库，并指向 Codex 的 Build plugins 文档。",
+    "innovation": "作为目录与迁移公告，未提出改变假设的技术方案；摘要未给出对比。",
+    "knowledge": [
+      "仓库是 Codex 的 Skills Catalog",
+      "README 标注该仓库已弃用",
+      "后续 Codex skill/plugin 示例改看 OpenAI Plugins 仓库"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-790",
+    "date": "2026-12-15",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "qbittorrent / qBittorrent",
+    "url": "https://github.com/qbittorrent/qBittorrent",
+    "layer": "工具 · BitTorrent 客户端",
+    "problem": "用户需要一个开源、跨平台、图形化的 BitTorrent 客户端来管理下载，而不依赖专有软件。",
+    "idea": "qBittorrent 是用 C++/Qt 编写的 BitTorrent 客户端。",
+    "innovation": "作为既有客户端项目的现状说明，未提出改变假设的新方案；摘要未给出对比。",
+    "knowledge": [
+      "qBittorrent 是以 C++/Qt 实现的 BitTorrent 客户端",
+      "项目在 GitHub 上由 qbittorrent 组织维护",
+      "摘要显示其配有 GitHub Actions CI 徽章"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-791",
+    "date": "2026-12-15",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（截断）+ 标题",
+    "title": "openai / openai-cookbook",
+    "url": "https://github.com/openai/openai-cookbook",
+    "layer": "资源 · API 文档与示例",
+    "problem": "开发者需要可直接运行的使用 OpenAI API 的示例与指南，零散文档难以形成可复用实践。",
+    "idea": "OpenAI Cookbook 汇集使用 OpenAI API 的示例与指南，多数以 Python 编写，托管在 cookbook.openai.com。",
+    "innovation": "作为示例资源库，未提出改变假设的新方案；摘要未给出对比。",
+    "knowledge": [
+      "提供 OpenAI API 的示例与指南",
+      "多数代码示例为 Python，需要 OpenAI 账号与 API key",
+      "以 MIT 许可发布"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-792",
+    "date": "2026-12-14",
+    "channel": "社区",
+    "basis": "产品页摘录（截断）+ 标题",
+    "title": "Show HN: AI Keyboard for Android",
+    "url": "https://www.aikeyboard.in/",
+    "layer": "交互 · 移动端 AI 输入",
+    "problem": "在手机上使用 AI 能力需要在应用间切换，输入与翻译场景缺少统一的系统级入口。",
+    "idea": "AI Keyboard for Android 是安卓输入法产品：提供 65+ 语言翻译、实时语法修正、自动回复建议、简历/信件、扫描、语音输入与手写等功能，目标是在所有 App 内直接使用。",
+    "innovation": "相对为每个功能单独开一个 AI app，改的假设是「AI 辅助必须在独立应用里完成」；页面未给出与同类产品的对比。",
+    "knowledge": [
+      "覆盖 65+ 种语言翻译与实时语法修正",
+      "支持语音输入、手写、扫描文本与图片描述",
+      "定位为在所有 Android app 中直接使用的键盘层入口"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-793",
+    "date": "2026-12-14",
+    "channel": "社区",
+    "basis": "报道正文摘录（截断）+ 标题",
+    "title": "Ukraine achieves first AI-powered head-on interception of jet-powered Geran-5",
+    "url": "https://www.dronewatch.eu/ukraine-uses-ai-powered-interceptor-drone-to-intercept-jet-powered-geran-5/",
+    "layer": "安全 · 反无人机自主拦截",
+    "problem": "拦截高速喷气动力的 Shahed 型无人机通常需要从后方追赶的显著速度优势，而迎面拦截给人类操作员留下的修正时间几乎为零。",
+    "idea": "乌克兰方面报告用 AI 驱动的拦截无人机迎面击落俄制 Geran-5，系统由美乌公司 Perennial Autonomy 开发；AI 接管高速接近时的制导。",
+    "innovation": "相对需要至少约 20% 速度优势的尾追拦截，改的假设是「拦截必须靠速度追赶」；摘要未给出与其他系统的对比。",
+    "knowledge": [
+      "迎面拦截不要求追速，但接近速度让人类来不及修正",
+      "据报道尾追拦截可能要求拦截机比目标快至少 20%",
+      "事件由乌国防部于 12 月 8 日宣布，Brave1 推广，Perennial Autonomy 提供系统"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-794",
+    "date": "2026-12-14",
+    "channel": "社区",
+    "basis": "文章正文摘录（截断）+ 标题",
+    "title": "Jev-Enomics: Accuracy, Confidence, Cost",
+    "url": "https://witheveryday.ai/field-notes/jev-enomics",
+    "layer": "部署 · 决策模型的生产权衡",
+    "problem": "生产系统里一次自信的错误代价很高，决策模型仅看准确率不够；概率是否校准、成本多少同样决定哪些请求直接放行、复核或拦下。",
+    "idea": "作者以 Jev 这类决策模型为例，讨论准确率、校准与成本三者的权衡，并分享用自研微调替换托管模型时校准更难的经验。",
+    "innovation": "相对只比较原始准确率的选型方式，改的假设是「准确率高的模型就可以直接上线」；文章未给出量化对比。",
+    "knowledge": [
+      "决策模型单次读取上下文，输出固定结果集上的概率分布",
+      "Jev 通过 Choice / Noul / Score 三个原语暴露结果与概率",
+      "用自研微调可超过托管模型的原始准确率，但让置信度在生产中安全更难"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-795",
+    "date": "2026-12-14",
+    "channel": "社区",
+    "basis": "产品页摘录（截断）+ 标题",
+    "title": "Put different AI models in a Mayday cockpit",
+    "url": "https://mayday-bench.ai/",
+    "layer": "评测 · AI 飞行员应急操作",
+    "problem": "语言模型能否在真实时间的飞行中处理突发故障、ATC 指令与 QRH 检查，需要连续物理仿真里的严格评测。",
+    "idea": "MaydayBench 让两个独立 AI 飞行员在 X-Plane 12 中驾驶连续的波音 737-800，面对未事先通知的紧急情况、实时 ATC 引导与 QRH 检查，并按结果评分。",
+    "innovation": "相对问答式航空知识考试，改的假设是「知道程序就等于会飞」；页面未给出与其他基准的对比。",
+    "knowledge": [
+      "平台是 X-Plane 12 中的连续物理 737-800，时钟按真实时间运行",
+      "考察未公布的紧急情况、实时 ATC 引导与 QRH 查表",
+      "结果按 landed/ditched/excursion/undershoot-overshoot/crashed 统计"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-796",
+    "date": "2026-12-14",
+    "channel": "社区",
+    "basis": "标题 + OpenReview 403 错误页",
+    "title": "\"The Big World Hypothesis and Its Ramifications for AI\" by Javed and Sutton (2024)",
+    "url": "https://openreview.net/pdf?id=Sv7DazuCn8",
+    "layer": "认知 · 世界模型与强化学习",
+    "problem": "标题指向 Javed 与 Sutton 的「大世界假设」及其对 AI 的推论，但页面返回 403，正文不可读，具体问题无法确认。",
+    "idea": "仅能确认条目指向 Javed 与 Sutton（2024）的论文《The Big World Hypothesis and Its Ramifications for AI》；OpenReview 页面因登录限制返回 403，内容未能获取。",
+    "innovation": "摘要未给出对比（正文为 403 错误页，无法判断其相对谁改了什么假设）。",
+    "knowledge": [
+      "条目是 Javed 与 Sutton（2024）的论文",
+      "OpenReview 页面返回 403，需登录才能访问",
+      "摘录中没有论文内容或结论"
+    ],
+    "confidence": "low"
   }
 ];

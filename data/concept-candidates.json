@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-14",
-  "source": "absorb-queue.json（2026-12-14 队列 22 条 → absorb-result-32..33.json）",
+  "generatedAt": "2026-12-15",
+  "source": "absorb-queue.json（2026-12-15 队列 46 条 → absorb-result-34..37.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -47,7 +47,8 @@
       "from": [
         "https://mp.weixin.qq.com/s/ki9xu_JytDSn10SnLjOKLA",
         "http://arxiv.org/abs/2612.13510v1",
-        "http://arxiv.org/abs/2612.17163v1"
+        "http://arxiv.org/abs/2612.17163v1",
+        "http://arxiv.org/abs/2612.18760v1"
       ],
       "reason": "概念表覆盖动作生成、跨本体与评测，但没有任何“触觉/力反馈”概念；而灵巧操作缺的正是这条信息通道，评测口径（一致性 > 峰值）也无处挂。"
     },
@@ -199,7 +200,8 @@
       "def": "多台机器人共享地图/信念/带宽地完成搬运、定位或调度；难点在通信压缩、任务分派与群体布局，而不在单机策略。",
       "from": [
         "http://arxiv.org/abs/2612.17322v1",
-        "http://arxiv.org/abs/2612.17096v1"
+        "http://arxiv.org/abs/2612.17096v1",
+        "http://arxiv.org/abs/2612.18679v1"
       ],
       "reason": "概念表全是单机概念（感知、动作生成、评测），没有\"多机之间传什么、怎么分工、布局怎么定\"这一层；两条同日入队（仓储布局多目标优化、GBP 消息量化压缩）都落在这个缺口上。"
     },
@@ -221,6 +223,90 @@
         "https://duanyytop.github.io/agents-radar/#2026-12-12/ai-web-en"
       ],
       "reason": "概念表覆盖策略、数据与评测，没有“agent 控制物理设备的接口标准”这一系统集成层；该条是二手简报，细节需回 Anthropic 原发布核对。"
+    },
+    {
+      "id": "state-estimation",
+      "name": "状态估计",
+      "def": "从惯性、视觉与本体测量解算机器人/无人机的位姿、速度与接触状态；误差会随积分漂移与接触切换累积，核心是估计器与可观测性设计。",
+      "from": [
+        "http://arxiv.org/abs/2612.19001v1",
+        "http://arxiv.org/abs/2612.18951v1",
+        "http://arxiv.org/abs/2612.18814v1"
+      ],
+      "reason": "概念表只有 pose-retrieval（用位姿挑参考视图），缺上游的状态估计环节；同日无人机竞速 VIO、人形本体状态估计、EKF 学习残差三条都落在此缺口，已有 calibration-free-vio、6dof-tracking 候选也指向同一层。"
+    },
+    {
+      "id": "motion-planning",
+      "name": "运动规划",
+      "def": "在高维连续状态空间中找可行且高质量的路径/轨迹；核心取舍是采样效率、最优性与随时可用（anytime）之间的平衡。",
+      "from": [
+        "http://arxiv.org/abs/2612.18940v1"
+      ],
+      "reason": "概念表有策略/数据/评测，缺运动规划层；本条是采样运动规划算法。"
+    },
+    {
+      "id": "soft-growing-robot",
+      "name": "软体生长机器人",
+      "def": "从尖端外翻生长、靠柔顺性穿过狭小杂乱空间的细长机器人；需要建模它与可移动物体的交互并据此规划。",
+      "from": [
+        "http://arxiv.org/abs/2612.18926v1"
+      ],
+      "reason": "概念表没有软体/生长机器人本体与规划层；soft-locomotion 候选只覆盖形变-步态，不覆盖生长与物体交互。"
+    },
+    {
+      "id": "surgical-autonomy",
+      "name": "手术机器人自主",
+      "def": "在微创手术中由机械臂自主完成吸引、定位等辅助动作，替代床边助手反复摆位；难点是术野动态变化下的定位与安全边界。",
+      "from": [
+        "http://arxiv.org/abs/2612.18894v1"
+      ],
+      "reason": "概念表没有医疗/手术自主层；本条是连续体机器人自主血吸引。"
+    },
+    {
+      "id": "legged-locomotion",
+      "name": "足式运动控制",
+      "def": "双足/四足机器人的平衡、步态与稳定性控制；常用降阶模型与强化学习，在模型复杂度与控制频率之间取舍。",
+      "from": [
+        "http://arxiv.org/abs/2612.18815v1"
+      ],
+      "reason": "概念表只有高层策略、数据与评测，缺底层足式稳定控制；本条讨论降阶模型下的额状面双足稳定。"
+    },
+    {
+      "id": "intervention-learning",
+      "name": "人机干预学习",
+      "def": "在真实机器人 RL 训练中由机器人自行判断何时请求、人类介入给出修正，把有限的人工介入转化为学习信号。",
+      "from": [
+        "http://arxiv.org/abs/2612.18798v1"
+      ],
+      "reason": "概念表没有训练期人机干预层；teleoperation 是为采数据遥控，remote-assistance 是部署期接管，都不覆盖训练中的介入时机。"
+    },
+    {
+      "id": "scene-mesh-reconstruction",
+      "name": "场景网格重建",
+      "def": "从单目视频或稀疏视角恢复完整、可渲染的三维/四维场景网格；强调几何完整与跨视角一致，而不只是新视角外观渲染。",
+      "from": [
+        "https://huggingface.co/papers/2612.18685",
+        "https://huggingface.co/papers/2612.16782"
+      ],
+      "reason": "概念表有 3dgs（场景表示）与 4d-perception 候选（前馈联合求解），缺面向完整网格/4D 场景的重建生成层。"
+    },
+    {
+      "id": "metric-depth",
+      "name": "单目度量深度",
+      "def": "从单张图像或视频估计带真实物理尺度的深度，用画面中已知尺寸的物体作尺度参照，服务于空间测量与机器人场景理解。",
+      "from": [
+        "https://huggingface.co/papers/2612.17342"
+      ],
+      "reason": "概念表没有度量尺度/单目深度层；pose-retrieval 与 4d-perception 候选都不覆盖用图像内参照物定尺度。"
+    },
+    {
+      "id": "aerial-interception",
+      "name": "空中自主拦截",
+      "def": "无人机在高速交战中自主探测、跟踪目标、预测拦截点并修正航迹，把人类来不及反应的末段闭环交给机载算法。",
+      "from": [
+        "https://www.dronewatch.eu/ukraine-uses-ai-powered-interceptor-drone-to-intercept-jet-powered-geran-5/"
+      ],
+      "reason": "概念表没有空中制导/拦截层；aerial-navigation 候选只覆盖避障与路径规划，不覆盖高速拦截与末段制导。"
     }
   ],
   "unmapped": [
@@ -1227,6 +1313,86 @@
     {
       "url": "https://duanyytop.github.io/agents-radar/#2026-12-13/ai-hn-en",
       "reason": "Hacker News AI 社区日报（英文，与 ai-hn 同源）。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.02471",
+      "reason": "形式化证明/语言模型决策研究，与具身机器人无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.18451",
+      "reason": "LLM 初始化生成，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.17597",
+      "reason": "LLM agent 决策加速，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.18003",
+      "reason": "前沿语言模型自我预测，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.13763",
+      "reason": "患者世界模型/医疗决策，非机器人环境模型。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.15773",
+      "reason": "摘要评价方法，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.12443",
+      "reason": "概率预测/时间序列基准，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.13771",
+      "reason": "LLM 长上下文解码系统，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.12697",
+      "reason": "实时视频角色替换，与具身策略无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.18922",
+      "reason": "图像伪造检测，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.03355",
+      "reason": "多 LLM agent 潜在通信基准，与具身无关。"
+    },
+    {
+      "url": "https://github.com/heygen-com/hyperframes",
+      "reason": "AI 视频编辑器，与具身无关。"
+    },
+    {
+      "url": "https://github.com/horizon-rust/horizon",
+      "reason": "Minecraft Rust 重写，与具身无关。"
+    },
+    {
+      "url": "https://github.com/openai/skills",
+      "reason": "Codex 技能目录，与具身无关。"
+    },
+    {
+      "url": "https://github.com/Alishahryar1/free-claude-code",
+      "reason": "编码 agent 开源实现，与具身无关。"
+    },
+    {
+      "url": "https://github.com/qbittorrent/qBittorrent",
+      "reason": "BitTorrent 客户端，与具身无关。"
+    },
+    {
+      "url": "https://github.com/openai/openai-cookbook",
+      "reason": "OpenAI API 示例，与具身无关。"
+    },
+    {
+      "url": "https://www.aikeyboard.in/",
+      "reason": "Android AI 输入法，与具身无关。"
+    },
+    {
+      "url": "https://witheveryday.ai/field-notes/jev-enomics",
+      "reason": "生产 LLM 决策模型的校准/成本权衡，与具身无关。"
+    },
+    {
+      "url": "https://openreview.net/pdf?id=Sv7DazuCn8",
+      "reason": "OpenReview 403，仅有标题，无法判断与具身主线关系。"
     }
   ]
 }

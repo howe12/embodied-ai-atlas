@@ -1437,5 +1437,130 @@ window.EA_ABSORB = {
     "cause": "上层策略再快，若驱动层不在确定性的实时环路里，端到端闭环仍无法保证；驱动抽象需要独立于策略演进。",
     "transferable": "端到端延迟预算要把驱动层算进去；“一总线一配置 + ROS2 控制接口”是把新硬件接进策略栈的可复用做法。",
     "evidence": "正文：`runs EtherCAT servo drives from an NVIDIA Jetson with one YAML file per bus, a real time loop under ros2_control, and a Python client`。"
+  },
+  "http://arxiv.org/abs/2612.19034v1": {
+    "anchor": [
+      "vla",
+      "dual-system"
+    ],
+    "same": "与本站“VLA 负责高效执行、慢推理交给通用 agent”的双系统思路同路。",
+    "delta": "PLAMI 用通用 agent 的推理与适应能力补 VLA 在长程操作与失败恢复上的短板。",
+    "cause": "VLA 动作执行高效，但长程推理与出错后恢复有限；通用 agent 具备互补的推理与适应能力，两者能力需要拼接。",
+    "transferable": "把长程推理与失败恢复从 VLA 执行器中拆出来，是可复用的系统拆分方式。",
+    "evidence": "摘要：`Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities`（截断）。"
+  },
+  "http://arxiv.org/abs/2612.19032v1": {
+    "anchor": [
+      "video-pretraining",
+      "vla"
+    ],
+    "same": "与“用视频基础模型给操作策略补可迁移知识”同路。",
+    "delta": "提出 Visual Thought Action Model，尝试把视频基础模型中的知识接地为可泛化的机器人操作。",
+    "cause": "机器人演示数据昂贵，通用视频基础模型是可迁移操作知识的潜在来源；但视觉指令跟随并不直接等同于有效的动作泛化。",
+    "transferable": "视频预训练的表征要经过动作接地才可能迁移到操作，直接把视频模型当策略并不够。",
+    "evidence": "标题 `Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation`；摘要：`video foundation models offer a promising source of transferable manipulation knowledge beyond costly robot demonstrations. Yet visual instruction following does not directly translate into effec`（截断）。"
+  },
+  "http://arxiv.org/abs/2612.18819v1": {
+    "anchor": [
+      "retargeting"
+    ],
+    "same": "与动作重定向（retargeting）同题：把源动作映射到人形机器人。",
+    "delta": "DexAnchor 在关系空间而非独立身体关键点上做身体参照几何的重定向，适配依赖身体部位空间关系的动作。",
+    "cause": "人形动作重定向常独立映射身体关键点，但对“含义取决于部位间空间关系”的动作不够好。",
+    "transferable": "重定向的目标表征应保留身体部位之间的关系，而不只对齐单个关键点；对灵巧操作动作迁移有借鉴。",
+    "evidence": "标题 `DexAnchor: Relation-Space Retargeting for Body-Referenced Geometry on Dexterous Humanoids`；摘要：`Humanoid motion retargeting often tracks independently mapped body landmarks. This representation is poorly suited to motions where meaning depends on spatial relationships between body parts`（截断）。"
+  },
+  "http://arxiv.org/abs/2612.18778v1": {
+    "anchor": [
+      "retargeting"
+    ],
+    "same": "与动作重定向（retargeting）相关：把动作/负载映射到人形并实时控制。",
+    "delta": "针对人形机器人搬运重物，做动态全身优化、实时控制与动态重定向；重物大惯量会显著影响机器人动力学。",
+    "cause": "重物惯量改变系统动力学，既要保持稳定又要完成搬运，固定动作模板不够，需要随负载动态重定向和优化。",
+    "transferable": "重定向不只看运动学，还要把负载惯量纳入；是人形搬运场景下 retargeting 与全身控制结合的思路。",
+    "evidence": "标题 `Dynamic Whole-Body Optimization for Humanoid Heavy Lifting: Real-Time Control and Dynamic Retargeting`；摘要：`Dynamic manipulation of heavy payloads presents a significant challenge... The large inertia of the object can substantially affect the robot's dynamics...`（截断）。"
+  },
+  "http://arxiv.org/abs/2612.18693v1": {
+    "anchor": [
+      "memory"
+    ],
+    "same": "与持久记忆（memory）同题：为连续观测流维护可检索的历史空间信息。",
+    "delta": "面向连续视频流的在线空间记忆与实时推理，回答“已不在视野中的物体/地点”问题。",
+    "cause": "离线回答每个问题时重扫全部历史不可行；可穿戴助手与具身机器人又需要回答当前视野之外的空间问题。",
+    "transferable": "空间记忆要支持“视野外回忆”，意味着在线增量维护与按需检索，而不是存全量历史重算。",
+    "evidence": "标题 `LiveSpace: Online Spatial Memory and Real-Time Reasoning for Streaming Spatial Intelligence`；摘要：`must answer spatial questions from continuous video streams, including questions about objects and places no longer in view. Processing the entire observation history for each quer`（截断）。"
+  },
+  "https://huggingface.co/papers/2612.15909": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与探索世界模型（world-model）同题：用视频学可交互预测。",
+    "delta": "把潜在动作建模为正交矩阵，作为注意力中的相对变换，得到可组合的相机可控视频世界模型。",
+    "cause": "要让世界模型按相机运动生成一致视角，需在潜在空间里表达可控的相对变换，而不是只被动预测下一帧。",
+    "transferable": "用正交矩阵参数化潜在相机/动作变换，是视频世界模型可控性的低成本实现；与机器人采集视角变化相关。",
+    "evidence": "标题 `Self-Supervised Camera-Controllable World Models with Latent Transform Attention`；摘要：`Latent Transform Attention models latent actions as orthogonal matrices used as relative transformations in attention, yielding compositional camera-controllable video world models`"
+  },
+  "https://huggingface.co/papers/2612.16826": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：强调可复现、可横比的评测口径。",
+    "delta": "EvidenceQuest 用交织（woven）任务与确定性评分评测 Web agent，避免把任务表现误测成事实记忆或评测随意性。",
+    "cause": "工具型 agent 的评测若只考事实回忆、评分宽松或依赖搜索引擎运气，就测不出真实任务能力。",
+    "transferable": "确定性评分 + 交织任务设计，是为 agent 建可复现基准的口径做法；对机器人任务基准有借鉴。",
+    "evidence": "标题 `EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents`；摘要：`Benchmarks for tool-using agents should measure task performance, not fact recall, lenient grading, or luck with a working search engine.`"
+  },
+  "https://huggingface.co/papers/2612.15199": {
+    "anchor": [
+      "world-model",
+      "cross-embodiment"
+    ],
+    "same": "与世界模型 + 跨本体同题：用动作条件视频预测做跨机器人学习。",
+    "delta": "DejaWorld 用上下文示例把动作接进动作条件视频世界模型，使其能跨机器人迁移并适应未见设置（摘要后段截断）。",
+    "cause": "动作条件世界模型若不能把动作语义与观测动态对齐，就难以跨不同机器人/设置复用。",
+    "transferable": "用 in-context 示例给动作条件世界模型接地，是跨本体复用视频世界模型的一条路径。",
+    "evidence": "标题 `DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding`；摘要：`trains action-conditioned video world models to ground actions using in-context examples, enabling cross-robot learning and adaptation to unseen setups while improving ro`（截断）。"
+  },
+  "https://huggingface.co/papers/2612.03212": {
+    "anchor": [
+      "vla",
+      "wam"
+    ],
+    "same": "同时涉及 VLA 与世界-动作模型，与本站两条动作生成路线都相关。",
+    "delta": "分析闭环 VLA/WAM 中哪些步骤真正重要：接触前错误比抓取时更贵，而抓取时因夹爪闭合最难纠正。",
+    "cause": "策略误差的代价随阶段不同；抓取阶段夹爪闭合后纠正窗口收窄，导致错误代价和可纠正性错位。",
+    "transferable": "评测与训练重点应按阶段分配（接触前 vs 抓取后），不能只看总成功率。",
+    "evidence": "标题 `Not Where You Think: Which Steps Matter to Robot Policies`；摘要：`In closed-loop vision-language-action and world action models, errors before contact are more costly than at grasp, and corrections are hardest at grasp because the gripper closes`（截断）。"
+  },
+  "https://huggingface.co/papers/2612.18396": {
+    "anchor": [
+      "teleoperation",
+      "retargeting"
+    ],
+    "same": "与跨数据源示范学习、动作重定向同题。",
+    "delta": "Σ-0 从任意示范学习人形机器人灵巧全身操作；示范来源包括不同全身控制器下的遥操作、可穿戴人体动作捕捉和公开在线数据集。",
+    "cause": "人形示范来源多样、控制器各异，学习器需要吸收异构示范，而不是绑定单一遥操作管线。",
+    "transferable": "把异构人/机器人示范统一进同一训练管线，关键是重定向与数据源归一；对数据飞轮有借鉴。",
+    "evidence": "标题 `Σ-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration`；摘要：`Humanoid demonstrations now come from diverse sources, including teleoperation through different whole-body controllers, wearable human motion capture, and public online datasets.`"
+  },
+  "https://huggingface.co/papers/2612.13924": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：给 coding agent 能力定可复现的评测口径。",
+    "delta": "PatchlessBench 评测编码 agent 能否在“补丁已公开但公告未发布”的窗口里识别高危安全修复。",
+    "cause": "漏洞修复先提交、公告后发布，中间存在信息公开的窗口；agent 能否在这段时间发现问题值得单独测量。",
+    "transferable": "基准口径可针对“时间窗口”设计，而不只是任务难度；对评测设计有方法学参考。",
+    "evidence": "标题 `PatchlessBench: Can Coding Agents Spot High-Severity Fixes Inside the Patchless Window?`；摘要：`When a vulnerability in open-source software is fixed, the fix is committed in public before anyone announces it. Until the advisory appears, the fix is visible to everyone and fla`（截断）。"
+  },
+  "https://mayday-bench.ai/": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：按统一场景、评分标准评测 AI 能力。",
+    "delta": "MaydayBench 让 AI 飞行员在 X-Plane 12 连续物理 737-800 模拟中处理未通告故障、实时 ATC 与 QRH 检查，并按结果分类评分。",
+    "cause": "要用真实时间、连续物理与突发事件检验 AI 在危急驾驶中的决策，而非静态问答。",
+    "transferable": "突发故障+实时时钟+明确结果分级（landed/ditched/crashed）的评测设计，对具身 agent 的长程应急评测有借鉴。",
+    "evidence": "正文：`Two independent AI pilots fly a continuous-physics Boeing 737-800 inside X-Plane 12 through unannounced emergencies, live ATC vectoring, and physical QRH checklist lookups while the simulator clock runs in real time.`；结果列含 `Landed / Ditched / Excursion / Undershoot / Overshoot / Crashed`。"
   }
 };

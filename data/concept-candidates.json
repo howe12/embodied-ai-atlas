@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15",
-  "source": "absorb-queue.json（2026-12-15 队列 46 条 → absorb-result-34..37.json）",
+  "generatedAt": "2026-12-16",
+  "source": "absorb-queue.json（2026-12-16 队列 53 条 → absorb-result-38..41.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -307,6 +307,72 @@
         "https://www.dronewatch.eu/ukraine-uses-ai-powered-interceptor-drone-to-intercept-jet-powered-geran-5/"
       ],
       "reason": "概念表没有空中制导/拦截层；aerial-navigation 候选只覆盖避障与路径规划，不覆盖高速拦截与末段制导。"
+    },
+    {
+      "id": "constrained-optimization",
+      "name": "约束优化与安全控制",
+      "def": "把安全与任务进度写成显式约束/目标并联合求解（KKT 式条件、约束强化学习），而不是只在专家轨迹里隐式权衡；用于驾驶与人形/足式控制。",
+      "from": [
+        "http://arxiv.org/abs/2612.22962v1",
+        "http://arxiv.org/abs/2612.22782v1"
+      ],
+      "reason": "概念表只有 residual-rl、regression-head 等动作生成结构，没有“安全约束如何进入优化/RL”的锚点；SuperSafe 与 KKT 规划都落在这里。"
+    },
+    {
+      "id": "humanoid-whole-body",
+      "name": "人形全身控制",
+      "def": "在同一个人形策略里处理运动跟踪、平衡、搬运等全身任务，并按任务调度已有运动跟踪器/全身控制器；难点是安全约束与技能组合。",
+      "from": [
+        "http://arxiv.org/abs/2612.22962v1",
+        "http://arxiv.org/abs/2612.22832v1"
+      ],
+      "reason": "队列连续出现人形全身运动跟踪与跟踪器能力匹配，概念表只有通用动作表示与（候选）legged-locomotion，没有人形全身控制层。"
+    },
+    {
+      "id": "runtime-monitoring",
+      "name": "运行时行为监控",
+      "def": "训练后用信号时序逻辑（STL）等可验证规约在运行期检查策略行为是否满足任务语义意图，并给出监控信号，而不只依赖奖励塑形。",
+      "from": [
+        "http://arxiv.org/abs/2612.22822v1"
+      ],
+      "reason": "概念表没有安全/规约运行时检查；奖励设计与 STL 形式化监控不是同一层。"
+    },
+    {
+      "id": "uncertainty-aware-control",
+      "name": "不确定性感知控制",
+      "def": "把感知（RGB-D 反投影、深度）与执行反馈当作带后验分布的估计而非精确值，用后验引导机器人决策与纠错。",
+      "from": [
+        "http://arxiv.org/abs/2612.22791v1"
+      ],
+      "reason": "概念表有（候选）state-estimation，但没有“把估计不确定性显式传入 agent 控制”的锚点；Bayesian-RUA 正缺此层。"
+    },
+    {
+      "id": "human-robot-interaction",
+      "name": "持续人机交互",
+      "def": "机器人在真实服务中长期跟踪多用户、跨话题切换的指令与要求，并把交互流转化成可执行的长程任务；核心是对话连续性与任务状态跟踪。",
+      "from": [
+        "http://arxiv.org/abs/2612.22771v1"
+      ],
+      "reason": "LinkAgent 讲多用户说话人切换与长程执行，概念表只有策略/世界模型/导航，没有 HRI 连续交互层。"
+    },
+    {
+      "id": "exoskeleton-control",
+      "name": "外骨骼助力控制",
+      "def": "用生物力学在环的建模与实测，把人体运动映射为外骨骼的助力控制；难点是个体差异与可迁移的运动结构。",
+      "from": [
+        "http://arxiv.org/abs/2612.22762v1"
+      ],
+      "reason": "概念表没有可穿戴助力/外骨骼控制；legged-locomotion 仍是候选且讲步态平衡。"
+    },
+    {
+      "id": "autonomous-driving",
+      "name": "端到端自动驾驶",
+      "def": "从传感器输入直接产生轨迹/控制的驾驶策略，可与 VLA、世界模型和规划器结合；核心矛盾是安全约束与行驶进度的权衡。",
+      "from": [
+        "http://arxiv.org/abs/2612.22840v1",
+        "http://arxiv.org/abs/2612.22782v1"
+      ],
+      "reason": "概念表没有驾驶任务层；Reins 的 agentic driving 与 KKT 的安全-进度规划都需要一个驾驶锚点。"
     }
   ],
   "unmapped": [
@@ -1393,6 +1459,130 @@
     {
       "url": "https://openreview.net/pdf?id=Sv7DazuCn8",
       "reason": "OpenReview 403，仅有标题，无法判断与具身主线关系。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.04978",
+      "reason": "编码 agent 的验证内核生成与上下文课程，不涉及机器人策略、本体或评测。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.10446",
+      "reason": "通用图像/视频扩散生成加速，不涉及机器人动作策略。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.17933",
+      "reason": "黑盒推理模型蒸馏，属通用 LLM 压缩。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.18291",
+      "reason": "低精度异步 RL 训练系统，属通用训练基础设施。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.04027",
+      "reason": "音频决策接口，与具身策略无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.20086",
+      "reason": "高中题多模态 LLM 知识基准，属通用 VLM 评测。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.18270",
+      "reason": "人脸深伪检测，属通用视觉安全。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2607.27955",
+      "reason": "科学过程 schema，属科研数据描述。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.21959",
+      "reason": "地震等级检验与排序评测审计，属统计/地球物理评测。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.21727",
+      "reason": "Video-LLM 高低帧率视觉流，属通用视频理解。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.21036",
+      "reason": "编码 agent 的 GPU 优化基准，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.21946",
+      "reason": "编码 agent 的量化金融基准，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.21970",
+      "reason": "通用 LLM agentic RL 的任务改写，非机器人策略。"
+    },
+    {
+      "url": "https://github.com/danieldaeschle/rusty-teams",
+      "reason": "Teams 桌面客户端，与具身无关。"
+    },
+    {
+      "url": "https://github.com/openai/plugins",
+      "reason": "Codex 插件示例集合，与具身无关。"
+    },
+    {
+      "url": "https://agentic.tracebit.com/agents-play-games/",
+      "reason": "AI 攻击 agent 红队实验，属通用 AI 安全。"
+    },
+    {
+      "url": "https://itsfoss.com/hugging-face-decentralized-alternatives/",
+      "reason": "模型托管与 P2P 分发，属基础设施/政策。"
+    },
+    {
+      "url": "https://teleon.ai",
+      "reason": "agent 安全红队 CI 工具，属通用 agent 安全。"
+    },
+    {
+      "url": "https://discuss.google.dev/t/trusted-automation-with-google-antigravity-scaling-secure-finance-integrations-from-40-days-to-5/383313",
+      "reason": "企业财务系统集成自动化，与具身无关。"
+    },
+    {
+      "url": "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
+      "reason": "AWS 运维 agent 提示注入，属通用 agent 安全。"
+    },
+    {
+      "url": "https://modus-lisp.github.io/",
+      "reason": "裸机 Lisp 系统，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-16/ai-cli",
+      "reason": "AI CLI 工具生态日报（通用 agent/开发工具）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-16/ai-cli-en",
+      "reason": "AI CLI 工具生态日报英文版（通用 agent/开发工具）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-16/ai-agents",
+      "reason": "ADE/agent 编排生态日报。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-16/ai-agents-en",
+      "reason": "ADE/agent 编排生态日报英文版。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-16/ai-infra",
+      "reason": "LLM 推理/服务基础设施日报。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-16/ai-infra-en",
+      "reason": "LLM 推理/服务基础设施日报英文版。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-16/ai-web",
+      "reason": "Anthropic/OpenAI 官方内容与经济指数追踪。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-16/ai-web-en",
+      "reason": "Anthropic/OpenAI 官方内容追踪英文版。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-16/ai-trending",
+      "reason": "AI 开源趋势日报（通用）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-16/ai-trending-en",
+      "reason": "AI 开源趋势日报英文版（通用）。"
     }
   ]
 }

@@ -1562,5 +1562,153 @@ window.EA_ABSORB = {
     "cause": "要用真实时间、连续物理与突发事件检验 AI 在危急驾驶中的决策，而非静态问答。",
     "transferable": "突发故障+实时时钟+明确结果分级（landed/ditched/crashed）的评测设计，对具身 agent 的长程应急评测有借鉴。",
     "evidence": "正文：`Two independent AI pilots fly a continuous-physics Boeing 737-800 inside X-Plane 12 through unannounced emergencies, live ATC vectoring, and physical QRH checklist lookups while the simulator clock runs in real time.`；结果列含 `Landed / Ditched / Excursion / Undershoot / Overshoot / Crashed`。"
+  },
+  "http://arxiv.org/abs/2612.22959v1": {
+    "anchor": [
+      "hierarchical-policy",
+      "vla"
+    ],
+    "same": "与分层策略同路：高层 LLM 出任务、低层用解析基元执行；也与 VLA 相关：系统里常配一个冻结 VLA（摘要）。",
+    "delta": "AtomHarness 把机器人操作拆到原子级：LLM agent 通过工具感知场景，再用解析基元控制机械臂，并常以冻结 VLA 作为组件（摘要止于 VLA 一词后）。",
+    "cause": "摘要没有给出明确诱因；能读到的事实是 agentic robots 在操作领域受到关注，且常把冻结 VLA 放进 LLM agent 的工具链。",
+    "transferable": "把冻结 VLA 放进 agent 工具链、由解析基元负责精确原子动作，是模块化集成的可复用做法。",
+    "evidence": "标题 `AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots`；摘要：`Agentic robots have rapidly gained traction in robot manipulation. An LLM agent perceives the scene through tools and controls the arm with analytic primitives, often with a frozen vision-language-action model (VLA) as o`（摘要止于此，可能截断）。"
+  },
+  "http://arxiv.org/abs/2612.22954v1": {
+    "anchor": [
+      "dual-system",
+      "vla"
+    ],
+    "same": "与双系统同题：慢规划器（System 2）知道操作什么、在哪里，快 VLA（System 1）知道怎么做。",
+    "delta": "不重训 VLA，而是用运动学重锚定（kinematic re-anchoring）作为几何接口，提升冻结 VLA 的空间泛化（标题与摘要）。",
+    "cause": "VLA 只在少量示教上微调，空间泛化不足；标题表明作者选择不重训而改接口。",
+    "transferable": "冻结 VLA 的空间能力可用输入/几何层的重锚定来扩展，对换场景、换物体位姿的部署有参考。",
+    "evidence": "标题 `Don't Retrain, Re-Frame: Kinematic Re-Anchoring as a Geometric Interface for Spatial Generalization of Frozen VLAs`；摘要：`Dual-system robot architectures pair a slow planner (System 2) that knows what to manipulate and where it is with a fast vision-language-action (VLA) policy (System 1) that knows how. VLAs fine-tuned from a few demonstra`（摘要止于此，可能截断）。"
+  },
+  "http://arxiv.org/abs/2612.22941v1": {
+    "anchor": [
+      "vla",
+      "discrete-token",
+      "realtime-inference"
+    ],
+    "same": "与 VLA 同题：VLM 控制机器人；与离散动作 token 同路：末端位姿目标直接落在原生 token 空间；标题还指向实时推理。",
+    "delta": "把控制机器人的 VLM 当作 robot-use agent：直接输出末端位姿目标、不依赖外部手写接口，并讨论从预训练到实时部署的扩展（摘要与标题）。",
+    "cause": "前沿 VLM 已能在原生 token 空间输出末端位姿，省掉外部手写控制接口；标题把实时部署列为下一步问题。",
+    "transferable": "用原生 token 空间统一机器人动作输出、复用 VLM 预训练；实时部署是随之而来的瓶颈。",
+    "evidence": "标题 `Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment`；摘要：`Frontier models such as GPT-6 Astra show that vision-language models (VLMs) can control robots natively as robot-use agents (RUAs), directly outputting end-effector pose targets in native token space without external har`（摘要止于此，可能截断）。"
+  },
+  "http://arxiv.org/abs/2612.22936v1": {
+    "anchor": [
+      "hierarchical-policy"
+    ],
+    "same": "与分层策略同路：MLLM 负责多模态推理并生成控制程序，低层执行操作。",
+    "delta": "PRIORA 把学习到的动作先验接进 MLLM 的推理式操作，用来补复杂物理交互（摘要止于 difficult 一词后）。",
+    "cause": "RUA 能推理并生成控制程序，但复杂的物理交互仅靠语言推理很难处理，因而需要动作先验。",
+    "transferable": "在 agent 式程序生成之上叠学习到的动作先验，可作为高层推理落地的接口。",
+    "evidence": "标题 `PRIORA: Integrating Multimodal Reasoning and Learned Action Priors for Generalist Robot Manipulation`；摘要：`Robot-use-agents (RUAs) built on multimodal large language models (MLLMs) can reason about tasks and generate control programs. However, manipulation tasks often involve complex physical interactions that are difficult t`（摘要止于此，可能截断）。"
+  },
+  "http://arxiv.org/abs/2612.22931v1": {
+    "anchor": [
+      "retargeting",
+      "teleoperation"
+    ],
+    "same": "与遥操作同题：用 VR 人体示范做数据源；与动作重定向同题：把人的动作映到机器人灵巧手。",
+    "delta": "ImPress 把接触压力当作交互表征，用它引导从 VR 人体示范到机器人的重定向，关注手—物—环境之间的接触传递。",
+    "cause": "灵巧操作取决于手与物体、物体与环境的交互；接触压力能表达这些交互，所以适合作为迁移引导。",
+    "transferable": "VR 人体示范 + 接触压力引导的重定向，是一条可扩展的灵巧操作数据路线。",
+    "evidence": "标题 `ImPress: Imitation Learning from VR Human Demonstrations via Contact Pressure-Guided Retargeting`；摘要：`Dexterous manipulation depends on how the hand interacts with an object and how the object interacts with its surroundings. Contact pressure provides a representation of these interactions and can guide their transfer fr`（摘要止于此，可能截断）。"
+  },
+  "http://arxiv.org/abs/2612.22905v1": {
+    "anchor": [
+      "wam",
+      "cross-embodiment"
+    ],
+    "same": "与世界-动作模型同题：联合预测机器人动作与未来视觉观测；与跨本体同题：要适应新的机器人本体或任务。",
+    "delta": "提出 Spotlight-WAM，为 WAM 做交互定位（Interaction Grounding），支持少样本机器人操作（标题与摘要）。",
+    "cause": "摘要指出 WAM 虽有前景，但迁到新本体或新任务往往仍需额外适配，存在少样本迁移缺口。",
+    "transferable": "WAM 的少样本/跨本体适配；交互定位让预测聚焦实际接触，对部署新任务有参考。",
+    "evidence": "标题 `Spotlight-WAM: Interaction Grounding for Few-Shot Robot Manipulation`；摘要：`World-action models (WAMs), which jointly predict robot actions and future visual observations, have emerged as a promising approach to robot manipulation. Adapting them to a new robot embodiment or task, however, often`（摘要止于此，可能截断）。"
+  },
+  "http://arxiv.org/abs/2612.22772v1": {
+    "anchor": [
+      "diffusion-policy"
+    ],
+    "same": "与扩散策略同题：用扩散过程生成动作/运动。",
+    "delta": "把文字驱动的人形控制直接作为运动扩散问题，不依赖单独训练的运动跟踪器（标题与摘要）。",
+    "cause": "现有文本驱动人形控制要么用运动生成器配独立跟踪策略，要么通过教师模仿训动作策略，二者都需要单独训练跟踪器。",
+    "transferable": "跳开“先生成再跟踪”的两段式，直接生成可执行动作，对文本到人形动作有参考。",
+    "evidence": "标题 `Direct Text-Driven Humanoid Control as Motion Diffusion`；摘要：`Text-driven humanoid control either pairs a kinematic motion generator with a separate tracking policy or trains a direct action-space policy via teacher imitation. Both paradigms still rely on a separately trained track`（摘要止于此，可能截断）。"
+  },
+  "https://huggingface.co/papers/2612.22806": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与世界模型同题：学习物理系统状态演化的预测模型。",
+    "delta": "把 PDE 算子学成潜空间里的 operator language model（用 JEPA 训练），面向 PDE 仿真预测而非机器人操作（摘要）。",
+    "cause": "标题把它定位为“有数值求解器精度的 PDE 世界模型”，目标是用学习模型快速预测；数值求解器精确但通常慢。",
+    "transferable": "latent PDE operator 世界模型对物理仿真与规划有远期参考；摘要未给出机器人迁移。",
+    "evidence": "标题 `Operator Language Model: a world model of PDEs with the precision of numerical solvers`；摘要：`An operator language model trained with a joint-embedding predictive architecture learns a latent space of PDE operators, enabling fast predictions from descriptions, measurements,`（摘要止于此，可能截断）。"
+  },
+  "https://huggingface.co/papers/2612.06975": {
+    "anchor": [
+      "semantic-navigation"
+    ],
+    "same": "与语义导航同题：视觉-语言导航（VLN），按语言指令在环境里导航。",
+    "delta": "用按操作类型区分的视觉 KV-cache 删除与精度分配信号，替代共享的注意力排序，形成免训练压缩方法以保住导航成功率（摘要）。",
+    "cause": "VLN 的视觉 KV cache 随历史增长，共享注意力排序的压缩不够细，会损伤导航成功率。",
+    "transferable": "按操作类型分配 KV 预算的压缩思路，对需要长历史感知的导航/操作推理部署有参考。",
+    "evidence": "标题 `How Far Can We Compress? On the Limits of KV Caching for Vision-and-Language Navigation`；摘要：`Operation-specific signals for visual KV-cache deletion and precision allocation, rather than a shared attention ranking, enable a training-free method to preserve navigation succe`（摘要止于此，可能截断）。"
+  },
+  "https://huggingface.co/papers/2612.22396": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与世界模型同题：不只追求画面逼真，还要忠实于物理动力学与因果后果，并走向可交互世界。",
+    "delta": "HiDream Video 系列从原生生成走向 agentic、可编程、可交互的世界（标题与摘要）。",
+    "cause": "视频生成智能取决于物理动力学与因果后果是否忠实，而不只是视觉保真度。",
+    "transferable": "把物理/因果一致性作为视频生成与具身世界模型的评价轴，对仿真和规划有参考。",
+    "evidence": "标题 `HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds`；摘要：`Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video model`（摘要止于此，可能截断）。"
+  },
+  "https://huggingface.co/papers/2612.16641": {
+    "anchor": [
+      "test-time-steering"
+    ],
+    "same": "与测试时引导同题：不改模型权重，在采样/推理时把生成分布推向目标。",
+    "delta": "OT-Steering 用最优输运引导基于粒子的扩散与流匹配生成，推向 reward-tilted 分布并保持粒子几何（摘要）。",
+    "cause": "扩散/流匹配生成要按奖励调整分布，直接引导容易破坏粒子几何；OT 给出一种保持几何的推法。",
+    "transferable": "与 diffusion-policy/flow-matching 共享生成机制，OT 引导可作为策略推理时对齐的候选；本文未在机器人上验证。",
+    "evidence": "标题 `OT-Steering: Inference-time Scaling and Steering of Diffusion Models Via Optimal Transport`；摘要：`OT-steering uses optimal transport to steer particle-based diffusion and flow-matching generation toward reward-tilted distributions while preserving particle geometry, improving q`（摘要止于此，可能截断）。"
+  },
+  "https://huggingface.co/papers/2612.22942": {
+    "anchor": [
+      "wam",
+      "video-pretraining"
+    ],
+    "same": "与世界-动作模型同题：同时预测未来场景运动与机器人动作；与视频预训练同源：复用预训练的视频扩散 3D 点跟踪器。",
+    "delta": "把预训练的视频扩散 3D 点跟踪器改造成操作策略，预测稠密 3D 场景运动并据此给出机器人动作，支持零样本真机（摘要）。",
+    "cause": "视频预训练的 3D 点跟踪器已经编码场景运动，可直接作为操作策略的预测基底。",
+    "transferable": "复用视频基础模型的场景运动表征来做策略，而不是从头训动作网络；摘要强调零样本真机。",
+    "evidence": "标题 `Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy`；摘要：`A pretrained video-diffusion 3D point tracker is repurposed as a manipulation policy that forecasts dense 3D scene motion and predicts robot actions, enabling zero-shot real-world`（摘要止于此，可能截断）。"
+  },
+  "https://huggingface.co/papers/2612.18693": {
+    "anchor": [
+      "memory"
+    ],
+    "same": "与持久记忆同题：从连续视频流增量构建可检索的空间记忆。",
+    "delta": "LiveSpace 是免训练框架，在线空间记忆配合 query-aware 的 plan-retrieve-answer，用冻结 MLLM 回答问题（摘要）。此 HF 页面与已入站的 arXiv 2612.18693v1 为同一论文。",
+    "cause": "流式空间智能需要记住已不在视野中的物体或地点，而模型本身不更新权重。",
+    "transferable": "免训练的空间记忆 + 检索式问答，对机器人长时任务的历史召回有参考。",
+    "evidence": "标题 `LiveSpace: Online Spatial Memory and Real-Time Reasoning for Streaming Spatial Intelligence`；摘要：`LiveSpace is a training-free framework that incrementally builds online spatial memory from continuous video and uses query-aware plan-retrieve-answer with a frozen MLLM to answer`（摘要止于此，可能截断）。"
+  },
+  "https://huggingface.co/papers/2612.22746": {
+    "anchor": [
+      "wam",
+      "world-model"
+    ],
+    "same": "与世界-动作模型同题，也直接分析世界表征；与本站世界模型主线同题。",
+    "delta": "ReWAM 为自动驾驶规划下的 world-action modeling 提供以表征为中心的统一分析框架，并比较 world-action 交互范式（摘要）。",
+    "cause": "世界表征如何影响驾驶规划、world 与 action 应怎样交互，缺少统一比较口径。",
+    "transferable": "对“世界模型该如何服务于动作决策”提供表征视角的分析框架；场景是自动驾驶。",
+    "evidence": "标题 `ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling`；摘要：`ReWAM provides a unified framework for analyzing how diverse world representations influence autonomous driving planning, compares world-action interaction paradigms, and introduce`（摘要止于此，可能截断）。"
   }
 };

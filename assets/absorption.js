@@ -1710,5 +1710,157 @@ window.EA_ABSORB = {
     "cause": "世界表征如何影响驾驶规划、world 与 action 应怎样交互，缺少统一比较口径。",
     "transferable": "对“世界模型该如何服务于动作决策”提供表征视角的分析框架；场景是自动驾驶。",
     "evidence": "标题 `ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling`；摘要：`ReWAM provides a unified framework for analyzing how diverse world representations influence autonomous driving planning, compares world-action interaction paradigms, and introduce`（摘要止于此，可能截断）。"
+  },
+  "http://arxiv.org/abs/2612.25144v1": {
+    "anchor": [
+      "simulation-data"
+    ],
+    "same": "与仿真数据同题：为 real2sim 提供可交互的仿真对象/数字孪生。",
+    "delta": "PokeBot 主打低成本：用手机拍摄加“戳一戳”采集，补上外观重建无法唯一确定的摩擦、质量分布等交互物理属性，产出 physics-ready 数字孪生（摘要，后文截断）。",
+    "cause": "只重建形状和外观不足以保证仿真里的交互可信；摩擦、质量这类物理属性必须单独获取。",
+    "transferable": "real2sim 数据链要把“物理属性采集”纳入流程，而不是把外观网格直接当仿真资产；低成本手机采集是降低门槛的方向。",
+    "evidence": "仅依据摘要 220 字符（截断于 'cheap and access'）：'appearance alone does not uniquely determine interaction physics properties like friction or mass distribution' 与 'PokeBot, a cheap and access' 为原句；content 为空；具体方法与实验数字未获取。"
+  },
+  "http://arxiv.org/abs/2612.25122v1": {
+    "anchor": [
+      "benchmark-protocol",
+      "data-flywheel"
+    ],
+    "same": "与 benchmark-protocol 同题：给“越用越会”的能力定评测口径；与 data-flywheel 同关切：测的是迭代改进闭环，而非一次性成功率。",
+    "delta": "把“递归自我改进（RSI）”本身作为被测对象：具身智能体通过物理交互反复改自己的代码、技能或记忆；摘要称现有成功率在上升（截断）。",
+    "cause": "基础模型让具身智能体能靠交互自改代码/技能/记忆，但如何度量这种改进还缺统一口径。",
+    "transferable": "评 RSI 要固定“改进轮次/可改对象/成功判据”，否则无法区分一次性能提升与真正闭环改进；摘要未给具体指标与任务数。",
+    "evidence": "仅依据摘要 220 字符（截断于 'rising succes'）：'iteratively refining their own code, skills, or memory -- a capability known as recursive self-improvement (RSI)' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.25045v1": {
+    "anchor": [
+      "semantic-navigation",
+      "benchmark-protocol"
+    ],
+    "same": "与 semantic-navigation 同题（按语言/环境导航）；与 benchmark-protocol 同题：给 VLM 导航推理定评测口径。",
+    "delta": "指出室内仿真缺真实视觉复杂度、真机试验又难扩展，因此把评测搬到开放世界（摘要截断，具体数据构建方式未获取）。",
+    "cause": "VLM 越来越多用于机器人导航，但开放世界下的导航推理缺少可扩展的评测。",
+    "transferable": "评测开放世界导航时，关键是把“真实视觉复杂度”与“可扩展”同时纳入设计；摘要未给样本量、任务定义与指标。",
+    "evidence": "仅依据摘要 220 字符（截断于 'costly to sca'）：'evaluating them in the open world remains difficult: indoor simulations lack real-world visual complexity, real-robot trials are costly to sca' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.24998v1": {
+    "anchor": [
+      "wam"
+    ],
+    "same": "与 wam 同题：联合预测未来视频与动作；本条质疑动作与视频预测之间的对应只是隐式学出来的。",
+    "delta": "主张把 WAM 的动作-未来观测对应“接地”到物理表征上，而不是让网络自己隐式对齐；摘要称这样能改善（截断，具体表征与指标未获取）。",
+    "cause": "WAM 借视频生成器的物理先验学策略，但联合预测的两路之间没有显式对应，模型可能学到虚假相关。",
+    "transferable": "对 WAM 的读法：除了“预测得准不准”，还要问动作与未来观测是否被显式对齐；物理表征可作为 grounding 的锚点。",
+    "evidence": "仅依据摘要 220 字符（截断于 'This su'）：'jointly predicting future videos and actions, yet leave the correspondence between the two to be learned implicitly' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.24999v1": {
+    "anchor": [
+      "hierarchical-policy"
+    ],
+    "same": "与 hierarchical-policy 同题：按抽象层级切分灵巧操作；本条是现状与未来方向综述。",
+    "delta": "把多指灵巧手视为通用具身末端，梳理分层策略学习的现状与未来，涉及“为人手设计的工具与操作策略如何被多指手复用”（摘要截断，具体分类与数据未获取）。",
+    "cause": "多指手能直接复用为人手设计的工具与操作策略，因此被认为是通用具身智能的关键末端；但高维手部控制难，分层是主线之一。",
+    "transferable": "读灵巧操作论文时可先问“高层管什么、低层管什么、切在哪”；摘要未给性能对比或代表性结果。",
+    "evidence": "仅依据摘要 220 字符（截断于 'general-purpose embodied'）：'multi-fingered dexterous hands can directly reuse the tools and manipulation strategies designed for human hands' 与 'regarded as the key end effector for general-purpose embodied' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.24939v1": {
+    "anchor": [
+      "simulation-data"
+    ],
+    "same": "与 simulation-data 同题：先在可重置的廉价环境里试错，再到真机执行。",
+    "delta": "把编码智能体的“沙箱试错”搬进机器人操作：多智能体框架在物理沙箱中按规格预演/排练，减少真机上的不可逆试错（摘要截断，沙箱实现与指标未获取）。",
+    "cause": "真机上的试错昂贵且可能不可逆；编码智能体能快速迭代是因为有廉价可重置的沙箱。",
+    "transferable": "“先在可重置物理沙箱里排练、再上真机”的范式，对数据稀缺/昂贵场景有参考；注意沙箱与真机的差距本身是新问题。",
+    "evidence": "仅依据摘要 220 字符（截断于 'recon'）：'Coding agents iterate rapidly by testing programs in cheap, resettable sandboxes' 与 'a multi-agent framework that recon' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.24933v1": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与 world-model 同题：用统一世界模型做机器人学习；摘要称把具身理解、世界预测等整合进一个模型。",
+    "delta": "主张通用机器人不能只靠机器人演示，要从更多样的“世界经验”学；HWM-0 是 Horizon World Model，统一建模多个目标（摘要截断）。",
+    "cause": "只学机器人演示覆盖不了多样的真实世界经验；统一世界模型可作为规模化学习的底座。",
+    "transferable": "“统一世界模型”的卖点要追问：哪些预测目标、哪些数据源、是否进入策略推理；摘要未给规模与结果。",
+    "evidence": "仅依据摘要 220 字符（截断于 'world predic'）：'Building generalist robots requires learning from diverse world experience beyond robot demonstrations' 与 'a unified world model that integrates embodied understanding, world predic' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.24864v1": {
+    "anchor": [
+      "vla"
+    ],
+    "same": "与 vla 同题：图像+语言→动作；本条针对接触密集操作（插入、按压）。",
+    "delta": "不加力传感器，只用相机教 VLA 学接触密集操作，核心是让视觉推断“按得有多重”（摘要截断，具体训练方式未获取）。",
+    "cause": "接触密集任务依赖按压力度，但 VLA 在纯视觉引导下仍不擅长；力传感器又有成本/集成门槛。",
+    "transferable": "若要省掉力传感，关键是把接触状态变成视觉可学的信号；摘要未给成功率与力估计误差。",
+    "evidence": "仅依据摘要 220 字符（截断于 'the robot pres'）：'they still struggle with contact-rich tasks such as insertion and pressing, which depend on how hard the robot pres' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.24847v1": {
+    "anchor": [
+      "teleoperation"
+    ],
+    "same": "与 teleoperation 同题：用人手/腕部做远程操作；本条把可及性作为目标（让手术机器人研究更易开展）。",
+    "delta": "不走整臂逆运动学，而是做“腕部映射”：避免冗余关节把姿态指令摊到近端关节、在受限空间里产生多余动作（摘要截断，映射方式与实验未获取）。",
+    "cause": "整臂 IK 会把姿态指令分配到冗余关节，导致近端运动；在狭窄术野里这不可接受。",
+    "transferable": "遥操作映射要选对控制变量：映射腕部而非整臂，等价于把人的意图限制在真正需要的自由度上。",
+    "evidence": "仅依据摘要 220 字符（截断于 'confined'）：'whole-arm inverse kinematics can distribute orientation commands across redundant joints, producing undesirable proximal motion in confined' 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.22634": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：给“System-One 决策”定跨生命周期评测口径；本条是通用 agent 文本基准。",
+    "delta": "规模为 15,696 条文本、8 个领域、80 个任务，覆盖 agent 生命周期；结论是仍有大量提升空间且存在瓶颈（摘要截断，指标未获取）。",
+    "cause": "现有评测多按单任务/单阶段，缺少覆盖生命周期、专门测“快决策/System-One”的基准。",
+    "transferable": "把“System-One 决策”单独拿出来测，对双系统路线是评测层的提醒：快系统也需要独立口径；但对象是文本 agent，不是机器人本体。",
+    "evidence": "仅依据摘要 180 字符：'AS1Bench is an agent-lifecycle benchmark of 15,696 text items across 8 domains and 80 tasks for evaluating System-One decision models, revealing substantial headroom and bottleneck' 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.24939": {
+    "anchor": [
+      "simulation-data"
+    ],
+    "same": "与 simulation-data 同题：在廉价可重置沙箱里排练机器人操作；本条是 arXiv 2612.24939 的 HuggingFace 页面，属同一论文。",
+    "delta": "同一工作：多智能体框架在物理沙箱中按规格排练，减少真机试错（本页摘要更短，细节未获取）。",
+    "cause": "同 arXiv 2612.24939：真机试错昂贵且不可逆。",
+    "transferable": "同 arXiv 2612.24939；重复条目按同一张卡处理，避免重复计数。",
+    "evidence": "标题 `RehearseBot: Specification-Grounded Rehearsal in Physical Sandboxes for Agentic Manipulation`；摘要：`Coding agents iterate rapidly by testing programs in cheap, resettable sandboxes... We introduce Rehears`（截断）。"
+  },
+  "https://huggingface.co/papers/2612.22969": {
+    "anchor": [
+      "data-flywheel"
+    ],
+    "same": "与 data-flywheel 同题：部署后从历史执行轨迹与结果里离线改技能，再回到部署。",
+    "delta": "把“技能改进”做成离线过程：不重新训练基座，而是从历史执行轨迹与观察到的结果精炼已部署 agent 的技能；摘要称在表格操作、数学推理等任务上提升（截断）。",
+    "cause": "部署后的 agent 会积累大量执行轨迹，这些轨迹带成功/失败结果，可直接作为技能改进的监督，而不必重训模型。",
+    "transferable": "对具身数据飞轮的对应：失败轨迹不只是日志，要能回流成技能修改；但对象是通用 agent，摘要未涉及机器人与真实物理。",
+    "evidence": "仅依据摘要 180 字符（截断于 'mathematical reaso'）：'SkillRefiner refines deployed agent skills offline from historical execution traces and observed outcomes, improving performance across spreadsheet manipulation, mathematical reaso' 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.15111": {
+    "anchor": [
+      "simulation-data"
+    ],
+    "same": "与 simulation-data 同题：在仿真里学习重型机械/移动机器人；本条强调物理建模（耦合动力学、接触、材料变形）。",
+    "delta": "AGX Cave 是物理based学习框架，面向重型工程机械与移动机器人，把耦合动力学、接触和材料变形放进学习环境（摘要截断，算法与结果未获取）。",
+    "cause": "这类机器人在复杂物理环境中作业，忽略接触/变形/耦合动力学的仿真无法支撑可信学习。",
+    "transferable": "sim-to-real 的瓶颈常在物理保真度：接触与材料变形要不要建、建到什么程度，是仿真数据可信度的关键；摘要未给指标。",
+    "evidence": "仅依据摘要 180 字符（截断于 'lear'）：'Robot learning for machines operating in complex physical environments requires simulation of coupled dynamics, contact, and material deformation' 与 'Integrating such models into lear' 为原句；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.24625": {
+    "anchor": [
+      "memory"
+    ],
+    "same": "与 memory 同题（持久记忆），且与本站已收的“agent 长期记忆”条目同族；本条关注记忆的可靠性。",
+    "delta": "主张长期记忆不能只靠隐式[一致性]，而要用“certain answers”给出可判定/可保证的回答；面向与用户及彼此交互数周的 LLM agent（摘要截断）。",
+    "cause": "agent 长期记忆会冲突、过期或不确定，需要一套能说明“为什么可信”的语义。",
+    "transferable": "与机器人语义地图的“何时信旧记忆”同构：记忆条目需要可信度/确定性标注，而不只是检索排序；摘要未给形式化定义与实验。",
+    "evidence": "仅依据摘要 180 字符（截断于 'an i'）：'However, existing agent memories rely on an i' 为原句，标题 `CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers`；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.24271": {
+    "anchor": [
+      "wam"
+    ],
+    "same": "与 wam 同题：世界-动作模型；本条重新审视其中“状态表示对齐”的目标。",
+    "delta": "DRAWAM 用可学习动作查询去匹配预训练 Unified Latent Action Model 的潜动作目标，把物理动力学与视觉外观分开，并提升[?]（摘要截断）。",
+    "cause": "世界-动作模型若只对齐未来帧的视觉状态，容易把外观变化和动作后果混在一起；对齐“动作目标/转移”更聚焦动力学。",
+    "transferable": "对 WAM 的评测/训练：问模型学的是“下一步长什么样”还是“动作导致了什么转移”；摘要未给基准与数值。",
+    "evidence": "仅依据摘要 180 字符（截断于 'improving'）：'DRAWAM uses learnable action queries to match latent action targets from a pretrained Unified Latent Action Model, separating physical dynamics from visual appearance and improving' 为原句；content 为空。"
   }
 };

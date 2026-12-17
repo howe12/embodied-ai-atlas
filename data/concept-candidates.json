@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-16",
-  "source": "absorb-queue.json（2026-12-16 队列 53 条 → absorb-result-38..41.json）",
+  "generatedAt": "2026-12-17",
+  "source": "absorb-queue.json（2026-12-17 队列 48 条 → absorb-result-42..45.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -18,7 +18,8 @@
       "def": "让模型不只知道“物体在哪”，还能判断距离、遮挡、拓扑、可达性与可交互区域，并据此决定下一步动作。",
       "from": [
         "https://mp.weixin.qq.com/s/yKiOzM1CVQ0UgC3nkiBRXw",
-        "http://arxiv.org/abs/2612.11628v1"
+        "http://arxiv.org/abs/2612.11628v1",
+        "https://huggingface.co/papers/2612.20218"
       ],
       "reason": "该条主张三维视觉从“恢复空间”转向“利用空间”；概念表的 object-centric 讲物体锚点、semantic-navigation 讲语言导航，都不覆盖“几何+语言的空间关系推理”。"
     },
@@ -201,7 +202,8 @@
       "from": [
         "http://arxiv.org/abs/2612.17322v1",
         "http://arxiv.org/abs/2612.17096v1",
-        "http://arxiv.org/abs/2612.18679v1"
+        "http://arxiv.org/abs/2612.18679v1",
+        "http://arxiv.org/abs/2612.24982v1"
       ],
       "reason": "概念表全是单机概念（感知、动作生成、评测），没有\"多机之间传什么、怎么分工、布局怎么定\"这一层；两条同日入队（仓储布局多目标优化、GBP 消息量化压缩）都落在这个缺口上。"
     },
@@ -373,6 +375,52 @@
         "http://arxiv.org/abs/2612.22782v1"
       ],
       "reason": "概念表没有驾驶任务层；Reins 的 agentic driving 与 KKT 的安全-进度规划都需要一个驾驶锚点。"
+    },
+    {
+      "id": "traffic-behavior-modeling",
+      "name": "交通参与者行为建模",
+      "def": "用图结构或多智能体强化学习建模环岛等高交互场景中其他驾驶员的行为与反应，为自动驾驶仿真与预测提供交互模型；对象是交通参与者，不是自车策略。",
+      "from": [
+        "http://arxiv.org/abs/2612.25046v1",
+        "http://arxiv.org/abs/2612.25028v1"
+      ],
+      "reason": "概念表与候选 autonomous-driving 只覆盖自车端到端驾驶，没有“其他交通参与者如何反应”的交互行为建模层；同日两条（图表示+MARL、参数共享 MARL）都落在这个缺口。"
+    },
+    {
+      "id": "signal-temporal-logic",
+      "name": "信号时序逻辑规约控制",
+      "def": "用信号时序逻辑（STL）描述带时间约束的机器人任务，并在事件相机等异步信号上定义时空鲁棒性、做控制合成。",
+      "from": [
+        "http://arxiv.org/abs/2612.24940v1"
+      ],
+      "reason": "概念表缺少形式化任务规约/STL 层；本条把鲁棒性与控制合成扩展到事件信号的时空维度。"
+    },
+    {
+      "id": "dexterous-manipulation",
+      "name": "灵巧操作",
+      "def": "多指灵巧手/全身协调对物体（含铰接物体）的操作数据与策略；难点在高维手部控制、接触与全身协调。",
+      "from": [
+        "https://huggingface.co/papers/2612.19799"
+      ],
+      "reason": "概念表只有 hierarchical-policy 等策略结构，没有灵巧手/多指操作这一任务层；本条合成全身+灵巧手对铰接物体的操作（摘要称 human-object interaction，是否面向机器人未明说）。"
+    },
+    {
+      "id": "metric-3d-tracking",
+      "name": "野外度量 3D 跟踪",
+      "def": "从视频中持续跟踪物体在真实尺度 3D 空间中的位置/状态与轨迹，而不只是 2D 框；难点在尺度、遮挡与相机运动。",
+      "from": [
+        "https://huggingface.co/papers/2612.12963"
+      ],
+      "reason": "概念表有 3dgs（场景表示）与 pose-retrieval（位姿检索），没有“物体持续 3D 轨迹/度量跟踪”这一感知层；它是机器人语义地图与操作记忆的上游。"
+    },
+    {
+      "id": "active-perception",
+      "name": "主动感知",
+      "def": "模型/机器人在算力或时间预算下自主决定看哪里、保留什么信息、何时作答或行动，把感知当作主动选择而非一次性前向。",
+      "from": [
+        "https://huggingface.co/papers/2612.20089"
+      ],
+      "reason": "概念表没有主动感知/观测选择层；本条把视觉推理定义为算力受限的主动感知推理，并主张评测要测响应性。"
     }
   ],
   "unmapped": [
@@ -1583,6 +1631,106 @@
     {
       "url": "https://duanyytop.github.io/agents-radar/#2026-12-16/ai-trending-en",
       "reason": "AI 开源趋势日报英文版（通用）。"
+    },
+    {
+      "url": "http://arxiv.org/abs/2612.24990v1",
+      "reason": "上下文强化学习（权重空间 ICRL）的通用序列模型方法，摘要未涉及机器人本体或具身任务。"
+    },
+    {
+      "url": "http://arxiv.org/abs/2612.24852v1",
+      "reason": "FIWARE IoRT 远程临床监测平台，属医疗物联网系统集成，未涉及具身策略/控制/数据概念。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.25016",
+      "reason": "指令式视频编辑的身份保持后训练，属生成模型应用，与机器人策略无直接关系。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.25075",
+      "reason": "Theta 权重基础模型（神经网络权重的自编码表征），属模型表征研究，非机器人本体或策略。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.12715",
+      "reason": "STAMP 多模态规划的训练任务合成，属通用 LLM agent 方法，未涉及机器人环境或本体。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.25078",
+      "reason": "LLM 服务延迟估计（roofline + 学习修正），属推理基础设施，非机器人控制周期。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.21921",
+      "reason": "Fish Audio 流式语音轮次检测，属语音对话组件，未涉及机器人与具身策略。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.18018",
+      "reason": "InferGen 通用 PyTorch 模型到 LLM 推理的编译器/运行时，属推理基础设施。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.24482",
+      "reason": "对地观测语义分割的轻量适配框架，属遥感视觉，与机器人策略/本体无直接关系。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.24280",
+      "reason": "LLM 多智能体“回声”/反向通道方法，属通用 agent 协作，未涉及机器人。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.24502",
+      "reason": "TileStream 视频理解多模态模型，属视频理解，不是机器人策略/动作模型。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.07945",
+      "reason": "CutTex 网格热核纹理渲染，属图形学外观表示，与机器人无关。"
+    },
+    {
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "reason": "Claude Code 编码智能体最佳实践合集，通用 agent 工程实践，无机器人内容。"
+    },
+    {
+      "url": "https://github.com/Zaneris/passenger",
+      "reason": "Passenger C#/.NET IDE，含给 coding agent 的 MCP server，属开发工具，无机器人内容。"
+    },
+    {
+      "url": "https://github.com/jamwithai/production-agentic-rag-course",
+      "reason": "生产级 agentic RAG 项目式课程，属通用 RAG/agent 工程，无机器人内容。"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend",
+      "reason": "vllm-ascend 是 vLLM 的 Ascend 硬件插件，属 LLM 推理硬件生态，非机器人推理运行时。"
+    },
+    {
+      "url": "https://github.com/aquasecurity/trivy",
+      "reason": "Trivy 容器/依赖/基础设施安全扫描器，属 DevSecOps 工具，无机器人内容。"
+    },
+    {
+      "url": "https://github.com/gofiber/fiber",
+      "reason": "Fiber Go Web 框架，属通用软件开发，无机器人内容。"
+    },
+    {
+      "url": "https://aippt.org/compress-ppt",
+      "reason": "浏览器端 PPTX 压缩工具，属办公/前端工具，无机器人内容。"
+    },
+    {
+      "url": "https://getlago.com/future-of-ai-billing",
+      "reason": "AI 用量计量与计费，属 AI 商业计费模型，无机器人技术内容。"
+    },
+    {
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/developers-build-an-open-source-os-that-runs-ai-agents-inside-an-nvidia-gpu-gcpu-ditches-cpu-round-trips-to-run-bash-git-and-python-in-vram-claims-sandboxes-130x-faster-than-on-a-cpu",
+      "reason": "GCPU 在 GPU 内运行 AI agent 的开源 OS，属 agent 运行时/沙箱架构，未涉及机器人。"
+    },
+    {
+      "url": "https://www.macrumors.com/2026/12/16/ai-risk-lawsuit-states/",
+      "reason": "美国四州起诉 AI 公司及高风险模型监管诉求，属 AI 安全政策/法律，无机器人技术内容。"
+    },
+    {
+      "url": "https://epyhia.com/ai-driven-attacks-are-here-governance-is-not",
+      "reason": "AI 驱动攻击与治理滞后的评论文章，属 AI 安全/治理，无机器人技术内容。"
+    },
+    {
+      "url": "https://pluralis.ai/blog/decentralized-serving-of-1t-models/",
+      "reason": "跨地域消费级 GPU 分布式推理 1T+ 模型，属 LLM 基础设施，未涉及机器人。"
+    },
+    {
+      "url": "https://hexagonmath.org/pdf/2612.02490v1",
+      "reason": "椭圆曲线离散对数亚指数算法，属密码学理论/数学，无机器人内容。"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17",
-  "source": "absorb-queue.json（2026-12-17 队列 48 条 → absorb-result-42..45.json）",
+  "generatedAt": "2026-12-18",
+  "source": "absorb-queue.json（2026-12-18 队列 57 条 → absorb-result-46..49.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -49,7 +49,8 @@
         "https://mp.weixin.qq.com/s/ki9xu_JytDSn10SnLjOKLA",
         "http://arxiv.org/abs/2612.13510v1",
         "http://arxiv.org/abs/2612.17163v1",
-        "http://arxiv.org/abs/2612.18760v1"
+        "http://arxiv.org/abs/2612.18760v1",
+        "http://arxiv.org/abs/2612.26967v1"
       ],
       "reason": "概念表覆盖动作生成、跨本体与评测，但没有任何“触觉/力反馈”概念；而灵巧操作缺的正是这条信息通道，评测口径（一致性 > 峰值）也无处挂。"
     },
@@ -233,7 +234,8 @@
       "from": [
         "http://arxiv.org/abs/2612.19001v1",
         "http://arxiv.org/abs/2612.18951v1",
-        "http://arxiv.org/abs/2612.18814v1"
+        "http://arxiv.org/abs/2612.18814v1",
+        "http://arxiv.org/abs/2612.26910v1"
       ],
       "reason": "概念表只有 pose-retrieval（用位姿挑参考视图），缺上游的状态估计环节；同日无人机竞速 VIO、人形本体状态估计、EKF 学习残差三条都落在此缺口，已有 calibration-free-vio、6dof-tracking 候选也指向同一层。"
     },
@@ -372,7 +374,8 @@
       "def": "从传感器输入直接产生轨迹/控制的驾驶策略，可与 VLA、世界模型和规划器结合；核心矛盾是安全约束与行驶进度的权衡。",
       "from": [
         "http://arxiv.org/abs/2612.22840v1",
-        "http://arxiv.org/abs/2612.22782v1"
+        "http://arxiv.org/abs/2612.22782v1",
+        "https://github.com/commaai/openpilot"
       ],
       "reason": "概念表没有驾驶任务层；Reins 的 agentic driving 与 KKT 的安全-进度规划都需要一个驾驶锚点。"
     },
@@ -421,6 +424,33 @@
         "https://huggingface.co/papers/2612.20089"
       ],
       "reason": "概念表没有主动感知/观测选择层；本条把视觉推理定义为算力受限的主动感知推理，并主张评测要测响应性。"
+    },
+    {
+      "id": "compliant-control",
+      "name": "柔顺/导纳控制",
+      "def": "用阻抗/导纳控制与在线自适应，让机器人在接触、协作与物理人机交互中按力调整运动；核心是无传感器力估计、稳定性与柔顺性。",
+      "from": [
+        "http://arxiv.org/abs/2612.27036v1"
+      ],
+      "reason": "概念表覆盖策略、数据与评测，但没有“接触期的力-运动关系如何闭环”这一控制层；本条提出无力/力矩传感器的学习型自适应导纳控制，属于该缺口。"
+    },
+    {
+      "id": "dynamic-manipulation",
+      "name": "动态操作与拦截",
+      "def": "在很短的时间预算内预测并接住或拦截运动物体（如抛掷物），要求视觉预测、手臂到位与手指闭合按时间对齐；与静态抓取不同，动作必须对动态目标及时响应。",
+      "from": [
+        "http://arxiv.org/abs/2612.26945v1"
+      ],
+      "reason": "概念表有 action-chunk、realtime-inference、retargeting，但没有“动态目标 + 时间预算 + 拦截/接取”这一任务层；现有 dexterous-manipulation 候选也只泛讲多指手操作。"
+    },
+    {
+      "id": "viewpoint-generalization",
+      "name": "相机视角泛化",
+      "def": "让机器人视觉策略对训练中未见过的相机配置（外参、视角数量、机位）保持性能；办法是把相机几何显式建模进策略，而不是靠数据增广记忆固定视角。",
+      "from": [
+        "http://arxiv.org/abs/2612.26913v1"
+      ],
+      "reason": "概念表只有 visual-corruption（受控图像损坏）与 pose-retrieval（用位姿选参考视图），都不覆盖“相机配置本身变了策略还能不能用”；跨视角一致性候选度量的是两视角场景是否一致，也不是策略视角泛化。"
     }
   ],
   "unmapped": [
@@ -1731,6 +1761,150 @@
     {
       "url": "https://hexagonmath.org/pdf/2612.02490v1",
       "reason": "椭圆曲线离散对数亚指数算法，属密码学理论/数学，无机器人内容。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.25282",
+      "reason": "面向通用 AI agent 的递归自我改进（rolling verification + batched 反馈流），与机器人本体/策略无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.21142",
+      "reason": "AI 编码 agent 的计算机体系结构设计评测，属通用编码 agent 基准。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.25388",
+      "reason": "GAN 判别器与图像生成，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.15943",
+      "reason": "视觉谜题的潜空间前瞻/推理蒸馏，属通用 VLM 推理。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.25636",
+      "reason": "企业通用 agent 后训练，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.26372",
+      "reason": "LLM 上下文蒸馏训练方法，不涉及机器人策略。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.26861",
+      "reason": "LLM agent 的网站搜索接口/联邦检索，属检索工具层。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.27220",
+      "reason": "音乐源分离模型，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.26601",
+      "reason": "语言模型子词分词器，非机器人动作离散 token。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.09835",
+      "reason": "LLM 激活空间可解释表示，与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.26249",
+      "reason": "全景摄影/感知/编辑多模态模型，与机器人策略无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.07094",
+      "reason": "小/大语言模型分步协作，属文本推理 agent。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2611.09218",
+      "reason": "通用 agent harness 递归自我改进，无机器人内容。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.26213",
+      "reason": "云基础设施物理的世界模型（云运维），非机器人环境模型。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.25958",
+      "reason": "长时高分辨率视频生成，无机器人策略/评测。"
+    },
+    {
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "reason": "Gemini API/agent 技能库，属 agent 工具与知识供给。"
+    },
+    {
+      "url": "https://petapixel.com/2026/12/14/adobes-record-revenue-is-overshadowed-by-its-awkward-ai-balancing-act/",
+      "reason": "页面被 Cloudflare 拦截，正文不可读，仅标题。"
+    },
+    {
+      "url": "https://www.eff.org/deeplinks/2026/12/google-dont-stop-schools-give-everyone-choice-over-ai-search",
+      "reason": "EFF 评论 Google 搜索 AI 开关与监管，属政策议题。"
+    },
+    {
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+      "reason": "Anthropic Claude 桌面端听写产品功能，属消费级 AI。"
+    },
+    {
+      "url": "https://grubel.ai/notes/co-specialization-of-model-and-harness.html",
+      "reason": "法律大文件室中模型与 harness 协同，属通用 agent 工程。"
+    },
+    {
+      "url": "https://unemploymentlabs.com/checkpoint-forensics-2",
+      "reason": "AI 芯片出口管制取证，属硬件政策/安全。"
+    },
+    {
+      "url": "https://sofatofu.com/",
+      "reason": "面向 AI agent 的 CRM 产品，属企业 SaaS。"
+    },
+    {
+      "url": "https://aiautomationforbeginners.com",
+      "reason": "新手 AI 自动化技能包，属通用办公自动化。"
+    },
+    {
+      "url": "https://raspberrytrades.com/ai",
+      "reason": "美股数据远程 MCP 服务，属金融数据工具。"
+    },
+    {
+      "url": "https://opentools.ai/news/google-workspace-mcp-requirement-february-2027-ai-agents-gmail-drive-30-day-rule-guide",
+      "reason": "Google Workspace 要求外部 agent 走 MCP，属企业平台政策；正文仅见相关新闻列表，细节待核。"
+    },
+    {
+      "url": "https://dev.to/dhaval_agrvat_6e65394a83/understanding-debt-are-we-shipping-faster-than-we-understand-4p3h",
+      "reason": "AI 生成代码的“理解债”评论，属软件工程。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-cli",
+      "reason": "AI CLI 工具社区日报（6 个编码代理工具），属开发工具生态。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-cli-en",
+      "reason": "AI CLI 工具社区日报英文版（与 ai-cli 同源）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-agents",
+      "reason": "ADE/agent 桌面生态日报（Orca 等 10 个项目），属 agent 开发环境。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-agents-en",
+      "reason": "ADE/agent 桌面生态日报英文版（与 ai-agents 同源）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-infra",
+      "reason": "LLM 推理/服务基础设施日报（vLLM/SGLang 等），属服务栈。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-infra-en",
+      "reason": "LLM 推理/服务基础设施日报英文版（与 ai-infra 同源）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-web",
+      "reason": "Anthropic/OpenAI 官方内容追踪（经济指数、MHS 等），属行业/政策动态。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-web-en",
+      "reason": "Anthropic/OpenAI 官方内容追踪英文版（与 ai-web 同源）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-trending",
+      "reason": "GitHub AI 开源趋势日报（agent 基础设施/本地优先），属行业信号。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-trending-en",
+      "reason": "GitHub AI 开源趋势日报英文版（与 ai-trending 同源）。"
     }
   ]
 }

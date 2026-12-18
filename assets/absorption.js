@@ -1862,5 +1862,161 @@ window.EA_ABSORB = {
     "cause": "世界-动作模型若只对齐未来帧的视觉状态，容易把外观变化和动作后果混在一起；对齐“动作目标/转移”更聚焦动力学。",
     "transferable": "对 WAM 的评测/训练：问模型学的是“下一步长什么样”还是“动作导致了什么转移”；摘要未给基准与数值。",
     "evidence": "仅依据摘要 180 字符（截断于 'improving'）：'DRAWAM uses learnable action queries to match latent action targets from a pretrained Unified Latent Action Model, separating physical dynamics from visual appearance and improving' 为原句；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.27229v1": {
+    "anchor": [
+      "wam"
+    ],
+    "same": "与 wam 同题：联合预测未来视频与动作；本条讨论动作 token 对“想象出的未来”的依赖程度。",
+    "delta": "指出两类极端策略：联合建模策略始终完全依赖想象出的未来，video-free 策略则从不依赖；标题表明 Cardea 学的是“该依赖多少”。",
+    "cause": "动作注意力若固定依赖想象出的未来，模型就无法按状态决定何时该信想象、何时只用当前观测。",
+    "transferable": "把“用不用未来预测”做成可学习的门控，而不是整条策略的二选一；具体门控形式与实验数字未获取。",
+    "evidence": "标题 `Cardea: Learning How Much Robot Policies Should Rely on Imagination`；摘要：'The joint-modeling policy always fully relies on it and the video-free policy never do'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.27226v1": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 LIBERO/SimplerEnv 等机器人操作基准同域：给出任务设定与评测口径；本条提出 late-bound 设定。",
+    "delta": "任务指令在机器人收集经验之后才给出；摘要说明机器人先收集经验、再收到后续请求所需的细节（截断）。",
+    "cause": "人类日常先经历事件，之后才知道哪个细节会被用到；机器人也要在不知道任务时先积累经验。",
+    "transferable": "评测可把“任务何时给定”作为变量：先验任务指令 vs 后验任务指令，考的是先前经验能否被后续目标利用。",
+    "evidence": "标题 `MOSAIC: Benchmarking Late-Bound Robotic Manipulation`；摘要：'we formulate late-bound manipulation, where a robot collects experience before receiving its task instructi'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.27170v1": {
+    "anchor": [
+      "wam",
+      "diffusion-policy"
+    ],
+    "same": "与 wam 同题：世界-动作模型；与 diffusion-policy 同族：动作仍需迭代去噪生成。",
+    "delta": "用 L₁ 微调把 WAM 的动作去噪压成单步，直接针对“迭代动作去噪”这一推理瓶颈（标题与摘要）。",
+    "cause": "即便未来想象已经提速，迭代动作去噪仍成为 WAM 推理的主要瓶颈。",
+    "transferable": "“少步化”的收益来自训练目标调整，而非只改采样器；摘要未给具体改法与数值。",
+    "evidence": "标题 `You Only Denoise Once: $L_1$ Fine-Tuning for One-Step Action Prediction in World Action Models`；摘要：'many of these methods still retain iterative action denoising, which is becoming a major bottleneck of WAM'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.27082v1": {
+    "anchor": [
+      "memory",
+      "object-centric"
+    ],
+    "same": "与 memory 同题：把交互中获取的信息留存供后续规划；与 object-centric 同题：信息挂在铰接物体而非整帧。",
+    "delta": "物体外观不足以说明如何交互；一次短交互只能揭示部分运动学，后续规划要求持续保留并更新这部分信息（摘要截断）。",
+    "cause": "铰接物体的运动学无法从静态外观完全读出，需要在交互中逐步探测并更新。",
+    "transferable": "把“会动的物体”的交互经验做成可演化的物体记忆，而不是一次性感知；具体表示与更新规则未获取。",
+    "evidence": "标题 `Act to See: Evolving Articulated Memory for Vision-Language Manipulation`；摘要：'A short interaction can reveal part of the object's kinematics, but planning subsequent actions requires retaining and updati'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.27056v1": {
+    "anchor": [
+      "hierarchical-policy"
+    ],
+    "same": "与 hierarchical-policy 同题：决策跨多个抽象/自主层级；本条关注这些层级之间的安全保证。",
+    "delta": "提出 Safety Handshakes：让不同层级的自主系统互相给出保证/确认，而不是只在单层做安全（标题与摘要）。",
+    "cause": "能力增强后决策跨越异构自主层，传统安全机制虽能给出物理保证，但不足以覆盖跨层交互（摘要截断）。",
+    "transferable": "安全不能只在底层控制器；跨层的“双向保证”接口是可复用的拆分；具体形式化与实验未获取。",
+    "evidence": "标题 `Safety Handshakes: Bidirectional Assurances for Hierarchical Embodied Systems`；摘要：'ensuring safety becomes increasingly difficult as decisions span heterogeneous layers of autonomy. Conventional safety mechanisms provide physically grounded guarantees but'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.26939v1": {
+    "anchor": [
+      "world-model",
+      "video-pretraining"
+    ],
+    "same": "与 world-model 同题：预测机器人环境演化；与 video-pretraining 同题：借大型视频模型的时序先验。",
+    "delta": "把 33B MiniMax-H3 适配为分钟级机器人世界模型，通过显式转移预测等机制维持动作跟随与交互一致性（标题与摘要）。",
+    "cause": "机器人世界建模要求动作跟随和交互一致性在数分钟内持续，而不只是短视频片段。",
+    "transferable": "长时世界模型的难点从单帧质量转到“分钟级一致性”；具体适配层与指标未获取。",
+    "evidence": "标题 `EtherWM: Large Video Models for Minute-Long Robot World Modeling`；摘要：'adapts 33B MiniMax-H3 through explicit transition prediction an'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.26920v1": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与 world-model 同题：用预测模型支撑真实机器人上的决策/训练；本条用于认证人类干预。",
+    "delta": "提出 TrustIntervene：借世界模型认证真机 agentic 强化学习中的干预，目标是减少人机回环 RL 所需的大量人工监督（标题与摘要）。",
+    "cause": "真机 HIL-RL 学习精确操作依赖大量人工干预；如何在有限人类介入下保证干预可信，是标题所指的问题。",
+    "transferable": "世界模型不仅是规划器，也可作为干预的“认证器”；具体认证条件与实验未获取。",
+    "evidence": "标题 `TrustIntervene: Certified Interventions via World Modeling for Real-Robot Agentic Reinforcement Learning`；摘要：'its training relies on extensive interventions from human supervisors. Recent work introduces interven'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.26909v1": {
+    "anchor": [
+      "vla"
+    ],
+    "same": "与 vla 同题：视觉-语言-动作策略；本条以 π0.5 为对象检查表征质量与闭环控制的关系。",
+    "delta": "发现策略能把机械臂位姿编码得更准，却在陌生初始配置下更常失败；用成对的闭环操作 rollout 研究这一落差（标题与摘要）。",
+    "cause": "表征质量与闭环控制成功不是同一件事；陌生初始配置下，好表征不一定转化为好动作。",
+    "transferable": "评测 VLA 不能只看表征/离线误差，要在闭环与分布外初始状态上测；具体实验数字未获取。",
+    "evidence": "标题 `Knowing Is Not Acting: When Better Representations Fail to Improve Robot Control`；摘要：'A robot policy can encode its arm pose more accurately yet fail more often when deployed from an unfamiliar starting configuration'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.26902v1": {
+    "anchor": [
+      "realtime-inference",
+      "hierarchical-policy"
+    ],
+    "same": "与 realtime-inference 同题：把机器人决策压进交互时间尺度；与 hierarchical-policy 同题：计划与执行的节奏差。",
+    "delta": "提出 StreamRUA 全双工流式机器人 agent；指出把桌面亚秒级命令流搬到 3D 机器人会因时间尺度倒置而失败，并指出生成完整计划时存在空转（标题与摘要）。",
+    "cause": "机器人代理在生成完整计划期间处于闲置，而 3D 操作的时间尺度与桌面命令流不同（摘要截断）。",
+    "transferable": "流式不是把 token 速度调快就行，要处理计划延迟与物理执行的时间尺度不匹配；具体流式协议未获取。",
+    "evidence": "标题 `StreamRUA: Full-Duplex Streaming Robot-Use Agents`；摘要：'Robot-Use Agents (RUAs) generalize zero-shot across manipulation tasks but idle while generating full plans'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.26898v1": {
+    "anchor": [
+      "cross-embodiment",
+      "wam"
+    ],
+    "same": "与 cross-embodiment 同题：用多本体经验训练操作；与 wam 同题：基于视频的世界-动作模型。",
+    "delta": "提出 WAIM（World Action Image Models），以视频式 WAM 跨本体扩展操作能力，减少每个平台逐技能示范（标题与摘要）。",
+    "cause": "跨本体经验可提升操作能力、降低对逐平台示范的依赖。",
+    "transferable": "统一的图像式世界动作建模是跨本体迁移的一条路径；具体动作空间与实验数字未获取。",
+    "evidence": "标题 `WAIM: Scaling Cross-Embodiment Manipulation with World Action Image Models`；摘要：'Learning from experience collected across embodiments can improve manipulation capabilities'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.24873": {
+    "anchor": [
+      "memory"
+    ],
+    "same": "与 memory 同题（持久记忆）：把经历沉淀下来供后续任务/改进使用；本条对象是通用生物医学语言模型 agent。",
+    "delta": "Distilled Memory Evolution 把无标注的尝试蒸馏成人类可读的原则，使固定 LM agent 能从科学经验中持续改进（摘要截断）。",
+    "cause": "固定权重的 agent 没有在线训练，需要把交互经验转成可复用的记忆/原则。",
+    "transferable": "与机器人记忆的“把失败经验抽象成可检索规则”同构，但这里是文本科学任务，不涉及本体与物理执行；具体蒸馏与评测未获取。",
+    "evidence": "标题 `Memory Enables Continual Improvement of Biomedical AI Agents`；摘要：'Distilled Memory Evolution enables fixed language-model agents to continually improve from scientific experience by distilling unlabeled attempts into human-readable principles'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.27029": {
+    "anchor": [
+      "memory"
+    ],
+    "same": "与 memory 同题（持久/外部记忆）：给固定上下文窗口的模型补记忆；本条以快速权重编程做外部神经记忆。",
+    "delta": "通过 fast weight programming 给预训练语言模型加外部神经记忆，使固定窗口模型能召回被逐出上下文的长上下文信息（摘要截断）。",
+    "cause": "固定上下文窗口会丢掉旧信息；外部记忆是补回的办法。",
+    "transferable": "与机器人记忆的“窗口之外如何保留历史”同构，但对象是语言模型文本记忆，不是观测/地图；具体机制与指标未获取。",
+    "evidence": "标题 `Fast Weight External Memory`；摘要：'augments pretrained language models with an external neural memory via fast weight programming, enabling fixed-window models to recall evicted long-context information'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.27224": {
+    "anchor": [
+      "3dgs"
+    ],
+    "same": "与 3dgs 同题：用可编辑的高斯基元表示场景并实时渲染；本条面向视频回放与物体编辑。",
+    "delta": "NanoRelive 把场景存成可编辑 Gaussian proxies 与紧凑 tokens，支持静态/动态场景的实时高保真回放和物体编辑。",
+    "cause": "要同时做到实时回放、高保真与可编辑，需要紧凑且可编辑的场景表示。",
+    "transferable": "3DGS 作为可编辑场景代理，与机器人参考记忆/场景回放的用途相通；本条不含机器人实验。",
+    "evidence": "标题 `NanoRelive: Interactive Video Replay in Real Time`；摘要：'stores scenes as editable Gaussian proxies and compact tokens to enable real-time, high-fidelity video replay and object editing across static and dynamic scenes.'；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.19034": {
+    "anchor": [
+      "vla",
+      "dual-system"
+    ],
+    "same": "与本站已收的 arXiv 版（2612.19034v1）同文：仍是 VLA 执行 + 通用 agent 推理的双系统思路。",
+    "delta": "同一工作（更短摘要）：PLAMI 用通用 agent 规划、监控并干预冻结的 VLA 策略，提升长程操作成功率并降低推理成本（摘要截断）。",
+    "cause": "同 arXiv 版：VLA 高效执行但长程推理与失败恢复有限。",
+    "transferable": "同 arXiv 版；重复条目按同一工作处理，避免重复计数。",
+    "evidence": "标题 `PLAMI: Efficient Robot Agents for Long-Horizon Manipulation`；摘要：'an agentic framework that plans, monitors, and intervenes with a frozen vision-language-action policy'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.27229": {
+    "anchor": [
+      "wam"
+    ],
+    "same": "与 wam 同题：世界-动作模型；也是队列第 1 条 Cardea 的 HuggingFace 版。",
+    "delta": "摘要给出机制：可学习的、状态相关的门控缩放动作 token 对“想象出的未来”的注意力，使策略在完全使用与忽略该未来之间切换并提升表现（摘要截断）。",
+    "cause": "对未来想象的依赖不应固定，应随状态调整。",
+    "transferable": "把“何时信想象”做成状态相关门控；与第 1 条同一工作，重复条目按同一工作处理。",
+    "evidence": "标题 `Cardea: Learning How Much Robot Policies Should Rely on Imagination`；摘要：'A learned state-dependent gate scales attention from action tokens to an imagined future'（截断）；content 为空。"
   }
 };

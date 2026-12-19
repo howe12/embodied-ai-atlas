@@ -2018,5 +2018,314 @@ window.EA_ABSORB = {
     "cause": "对未来想象的依赖不应固定，应随状态调整。",
     "transferable": "把“何时信想象”做成状态相关门控；与第 1 条同一工作，重复条目按同一工作处理。",
     "evidence": "标题 `Cardea: Learning How Much Robot Policies Should Rely on Imagination`；摘要：'A learned state-dependent gate scales attention from action tokens to an imagined future'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.29441v1": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与 world-model 同题：用隐式世界模型做零样本机器人操作规划。",
+    "delta": "现有方法通常只用单相机视角，摘要称这限制了规划精度；MEO-WM 面向多视角的“效率导向”世界模型（标题）。",
+    "cause": "单视角世界模型难以提供规划所需的精度，多视角是补足信息的方向。",
+    "transferable": "把“用几路相机、看多少信息”当作世界模型的效率/精度变量；具体融合方式与实验数字未获取。",
+    "evidence": "标题 `MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning`；摘要：'Existing approaches typically rely on a single camera view, limiting the precision'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.29429v1": {
+    "anchor": [
+      "simulation-data"
+    ],
+    "same": "与 simulation-data 同题：为仿真中的物理计算提供梯度，供策略学习使用。",
+    "delta": "指出 GPU 批量可微仿真器通常靠对前向动力学做源码级自动微分取梯度；摘要说这样得到的稳定梯度……（截断，未给出混合解析/自动微分的具体做法）。",
+    "cause": "源码自动微分在张量框架里实现，稳定梯度难以保证。",
+    "transferable": "仿真器梯度质量决定可微仿真训练能否稳定；具体解析/混合拆分方案未获取。",
+    "evidence": "标题 `Hybrid Analytic Differentiability for Physics Simulation`；摘要：'GPU-batched differentiable simulators usually obtain gradients through source-to-source auto-differentiation ... Obtaining stable gradients this way c'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.29411v1": {
+    "anchor": [
+      "teleoperation",
+      "data-flywheel"
+    ],
+    "same": "与 teleoperation 同题：数据来自人类演示；与 data-flywheel 同题：数据质量筛选决定策略训练。",
+    "delta": "指出即使成功的演示也可能缺少与动作相关的信息，并用“可观测性估计”做数据整理/筛选（标题）。",
+    "cause": "模仿学习性能取决于演示数据质量，而“成功”不等于“包含了做对动作所需的信息”。",
+    "transferable": "数据筛选要问“策略能不能从这帧里看到动作依据”，而不只看任务是否成功；具体估计量与实验未获取。",
+    "evidence": "标题 `What Your Policy Cannot See: Robot Data Curation via Observability Estimation`；摘要：'Even successful demonstrations may omit action-relevant information, an aspect of data quality that remains underexplored in r'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.29375v1": {
+    "anchor": [
+      "wam",
+      "world-model"
+    ],
+    "same": "与 wam 同题：联合预测未来视频与动作；与 world-model 同题：用未来预测支撑策略。",
+    "delta": "把 WAM 当作研究对象，系统比较什么在起作用；摘要说 WAM 训练成本高，因此其训练……（截断）。",
+    "cause": "WAM 训练成本高，需要知道哪些设计真正重要。",
+    "transferable": "对 WAM 这类架构，先做“什么重要”的分析/消融比继续堆规模更有价值；具体结论与数值未获取。",
+    "evidence": "标题 `WAMology: What Matters in World Action Modeling`；摘要：'Because WAMs are expensive to train, their numer'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.29367v1": {
+    "anchor": [
+      "world-model",
+      "simulation-data"
+    ],
+    "same": "与 world-model 同题：预测未来驾驶场景；与 simulation-data 同题：生成仿真场景供策略训练与评测。",
+    "delta": "现有世界模型主要用安全驾驶片段训练，因此偏向安全；DangerWorld 要学习安全关键/危险驾驶世界模型（标题）。",
+    "cause": "只在安全片段上训练的世界模型无法覆盖危险情形，导致安全评测与训练失真。",
+    "transferable": "安全评测需要能可控生成“危险未来”的世界模型，而不只拟合正常数据分布；具体可控机制与数字未获取。",
+    "evidence": "标题 `DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies`；摘要：'current world models are predominantly trained on safe driving clips and are therefore biased toward'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.29351v1": {
+    "anchor": [
+      "video-pretraining",
+      "cross-embodiment"
+    ],
+    "same": "与 video-pretraining 同题：用视频中的时序动态学操作；与 cross-embodiment 同题：把人类第一视角经验迁移到机器人。",
+    "delta": "第一视角人类视频可大规模提供多样操作，但相比遥操作数据缺少可靠动作标签；EgoCraft 给出把人类经验转成机器人技能的做法（标题）。",
+    "cause": "人类视频没有遥操作那样可靠的动作标注，动作标签是 human→robot 迁移的缺口。",
+    "transferable": "无动作标签的第一视角视频要转成可训练机器人技能，核心是补出/推断动作监督；具体配方未获取。",
+    "evidence": "标题 `EgoCraft: A Recipe for Turning Human Experience into Robot Skills`；摘要：'unlike robot teleoperation data, they lack reliable action lab'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.29342v1": {
+    "anchor": [
+      "wam",
+      "realtime-inference"
+    ],
+    "same": "与 wam 同题：世界-动作模型；与 realtime-inference 同题：面向实时操作执行。",
+    "delta": "对比 RUA（泛化广但慢）与 WAM（适合快速、领域专用执行）；指出现有 WAM 依赖数十亿参数预训练视频模型，SwiftWAM 要做从零训练的滚动多时域隐式 WAM（标题）。",
+    "cause": "实时操作需要小而快的世界-动作模型，而大预训练视频骨干太重。",
+    "transferable": "为实时控制，“从零训小 WAM”是与“从大视频模型适配”并行的路线；具体规模与延迟数字未获取。",
+    "evidence": "标题 `SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation`；摘要：'recent WAMs rely on multi-billion-parameter pretrained v'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.29337v1": {
+    "anchor": [
+      "simulation-data"
+    ],
+    "same": "与 simulation-data 同题：为机器人策略训练/迁移提供仿真物理。",
+    "delta": "Metamorphysics 是面向 Real2Sim2Real 的 GPU 物理引擎，结合 Bullet 4 与来自……的关节动力学（摘要截断）。",
+    "cause": "sim-to-real 需要高保真的 real-to-sim 建模与可并行的仿真。",
+    "transferable": "物理引擎的定位是把真机场景建成可训练仿真；具体求解器/性能数字未获取。",
+    "evidence": "标题 `Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics`；摘要：'combines Bullet 4, the next generation of Bullet Physics, with articulated dynamics from t'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.29333v1": {
+    "anchor": [
+      "vla"
+    ],
+    "same": "与 vla 同题：用视觉-语言模型的任务知识驱动机器人操作。",
+    "delta": "WISP 不在每个控制步查询 VLM，而是通过“权重空间迭代合成”让 VLM 设计/写出灵巧手策略（标题）。",
+    "cause": "逐步查询 VLM 控制高频灵巧手代价高；把 VLM 知识一次性写进策略权重可避开每步查询。",
+    "transferable": "VLM 可以充当离线策略设计者而非在线控制器；权重空间合成的具体做法与效果未获取。",
+    "evidence": "标题 `WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming`；摘要：'Can a vision-language model (VLM) use its knowledge of a task to control a dexterous hand without being queried at every control step?'；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.29330v1": {
+    "anchor": [
+      "flow-matching"
+    ],
+    "same": "与 flow-matching 同题：用流模型生成多峰动作的机器人策略。",
+    "delta": "指出用在线 RL 优化流策略在交互数据和多步生成两方面都很贵；提出可引导编辑的优化（标题）。",
+    "cause": "流策略的在线 RL 受多步去噪采样成本拖累，需降低生成/交互开销。",
+    "transferable": "优化流策略要同时算生成步数与交互成本的账；具体编辑机制与实验数字未获取。",
+    "evidence": "标题 `Flow Policy Optimization with Steerable Editing`；摘要：'optimizing them with online reinforcement learning remains costly in both interaction data and multi-step generation'；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.29272v1": {
+    "anchor": [
+      "data-flywheel"
+    ],
+    "same": "与 data-flywheel 同题：用真机交互数据持续后训练策略，形成部署—采集—训练闭环。",
+    "delta": "DexLoop 是异步边云基础设施，目标是降低真机后训练在时间、算力与人力上的成本（摘要）。",
+    "cause": "真机部署级策略的后训练仍昂贵，需要边云异步来分担。",
+    "transferable": "后训练的数据/算力调度可以独立于策略结构优化；具体架构与指标未获取。",
+    "evidence": "标题 `DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training`；摘要：'we present DexLoop, an asynchronous edge-cloud infrastructure for efficient real-ro'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.29267v1": {
+    "anchor": [
+      "world-model",
+      "simulation-data"
+    ],
+    "same": "与 world-model 同题：用可微世界模型学动力学；与 simulation-data 同题：在仿真 rollout 上学多智能体策略。",
+    "delta": "对比无模型 MARL（如 MAPPO）从采样回报估梯度，MA-BPTT 用可微世界模型做 BPTT 扩展多智能体 RL（标题）。",
+    "cause": "多智能体信用分配需要跨时间反传；无模型方法只能靠采样回报，样本效率低。",
+    "transferable": "把可微世界模型当作多智能体策略梯度的传播路径；具体稳定性处理与规模未获取。",
+    "evidence": "标题 `MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models`；摘要：'learn from simulator rollouts and estimate each agent's policy gradient from sampled returns'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.29261v1": {
+    "anchor": [
+      "world-model",
+      "data-flywheel"
+    ],
+    "same": "与 world-model 同题：为机器人世界模型训练采集数据；与 data-flywheel 同题：以自动采集支撑模型迭代。",
+    "delta": "指出世界模型精度的最重要驱动是训练数据；提出“模仿式自主玩乐”来收集这类数据（标题）。",
+    "cause": "世界模型能力受数据覆盖限制，需要自主采集多样交互数据。",
+    "transferable": "世界模型的数据获取可交给机器人自主玩乐而非示范；具体采集策略与效果未获取。",
+    "evidence": "标题 `Imitative Autonomous Play for Robotic World Model Data Collection`；摘要：'One of the most important drivers for the accuracy of a world model is its training d'（截断）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.29249v1": {
+    "anchor": [
+      "flow-matching"
+    ],
+    "same": "与 flow-matching 同题：用流生成的多峰驾驶策略。",
+    "delta": "BC 训练的端到端驾驶策略在自主行驶时，小错会把车带到示范少的状态并累积误差；提出闭环后训练（标题）。",
+    "cause": "行为克隆的分布偏移与误差累积需要闭环修正。",
+    "transferable": "用闭环后训练补 BC 的 distribution shift；具体 RL/优化形式与实验数字未获取。",
+    "evidence": "标题 `Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving`；摘要：'small mistakes can take it into states its demonstrations rarely cover, and errors compound.'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.28290": {
+    "anchor": [
+      "data-flywheel"
+    ],
+    "same": "与 data-flywheel 同题：用自生成数据与异步 RL 形成持续改进闭环；对象是检索 agent，不是机器人。",
+    "delta": "35B 搜索 agent 在本地类 Web 语料中，用自生成问题+异步 RL 训练，提升长程搜索准确率（摘要）。",
+    "cause": "长程搜索能力要靠在能力边界上不断自造任务来练。",
+    "transferable": "与机器人自改进的数据飞轮同构（自生成任务→RL 提升）；具体任务合成与训练细节未获取。",
+    "evidence": "标题 `Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis`；摘要：'trained with self-generated questions and asynchronous reinforcement learning in a local web-like corpus'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.29393": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：给具身能力定评测口径。",
+    "delta": "研究“具身流体智能”：从第一人称视角高效推断并利用陌生环境中可行动结构的能力，并在沉浸式……中评测（摘要截断）。",
+    "cause": "要测的不只是成功率，而是面对陌生环境时多快看出该怎么行动。",
+    "transferable": "评测可把“陌生环境中的可行动结构推断”单列成能力，而非只测既定任务；具体场景与指标未获取。",
+    "evidence": "标题 `Benchmarking Embodied Fluid Intelligence`；摘要：'the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.25628": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：给 agent 能力定评测口径；对象是实验室里操作设备的 agent。",
+    "delta": "FEAL 是面向 agentic laboratories 的首个考试：部分实验室里 agent 已开始操作设备（摘要截断）。",
+    "cause": "agent 开始真正操作实验设备，需要独立评测来检验其能力。",
+    "transferable": "评测对象从“问答/代码”转向“操作物理设备”，与机器人评测同属具身化方向；具体任务与指标未获取。",
+    "evidence": "标题 `FEAL: The First Exam for Agentic Laboratories`；摘要：'In some laboratories, agents now operate equipment a'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.29367": {
+    "anchor": [
+      "world-model",
+      "simulation-data"
+    ],
+    "same": "与 arXiv 版 2612.29367v1 同一工作；与 world-model 同题（预测驾驶未来）、simulation-data 同题（生成场景供训练/评测）。",
+    "delta": "可控安全关键世界模型：由视觉历史、自车 meta-action 与安全标签生成安全/不安全驾驶未来，支持安全基准和策略……（摘要截断）。",
+    "cause": "安全评测需要能同时生成安全与危险未来的可控世界模型。",
+    "transferable": "同 arXiv 版；重复条目按同一工作处理，避免重复计数。",
+    "evidence": "标题 `DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies`；摘要：'A controllable safety-critical world model generates safe and unsafe driving futures from visual history, ego meta-action, and safety labels'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.28528": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与 world-model 同题：用 JEPA 世界模型做目标条件规划。",
+    "delta": "结合 action excitation 与 action inference，改善 JEPA 世界模型在专家示范之外目标上的目标条件规划（摘要）。",
+    "cause": "世界模型在训练示范之外的目标上规划能力有限；需要更好地推断动作后果。",
+    "transferable": "把“探索动作以看清后果”和“从后果反推动作”结合，可扩展世界模型的规划目标范围；具体机制未获取。",
+    "evidence": "标题 `A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models`；摘要：'improve goal-conditioned planning in JEPA world models on goals beyond expert demonstrations'；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.28106": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：给客服语音 agent 的决策能力定评测。",
+    "delta": "DECIDE Benchmark 评测语音 AI 通话里的决策；系统正从脚本化 IVR 转向更像人的对话（摘要截断）。",
+    "cause": "语音通话系统从固定菜单走向自由对话，需要新的决策评测。",
+    "transferable": "与机器人策略评测同属“在真实交互中测决策”；对象是电话语音，不含物理执行；具体任务与指标未获取。",
+    "evidence": "标题 `DECIDE Benchmark: Decision Evaluation in Calls`；摘要：'Voice AI call systems are rapidly transforming from scripted interactive voice response menus to smarter systems'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.28814": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：评测 LLM 生成物是否忠实于输入；对象是推荐系统的自然语言用户画像。",
+    "delta": "区分静态描述性与动态……的用户画像，检验其是否忠实于用户历史（摘要截断）。",
+    "cause": "LLM 生成的用户画像可能不忠实于真实用户历史。",
+    "transferable": "“生成文本是否忠实于观测历史”的评测与机器人记忆/摘要忠实性同型；具体指标未获取。",
+    "evidence": "标题 `FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation`；摘要：'distinguishing static descriptive from dynamic'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.28817": {
+    "anchor": [
+      "benchmark-protocol",
+      "simulation-data"
+    ],
+    "same": "与 benchmark-protocol 同题：给 agent 能力定评测；与 simulation-data 同题：在仿真 3D 环境中评任务执行。",
+    "delta": "ARC-AGI-3D 是一个基于物理的基准，覆盖 12 个场景、五个域……（摘要截断），要求 agent 从抽象目标出发通过视觉交互完成任务。",
+    "cause": "要测 agent 能否只靠视觉交互、从抽象目标执行 3D 任务。",
+    "transferable": "抽象目标+视觉交互的 3D 任务基准，比固定任务指令更接近通用具身评测；具体场景与指标未获取。",
+    "evidence": "标题 `ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments`；摘要：'We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five dom'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.29437": {
+    "anchor": [
+      "discrete-token"
+    ],
+    "same": "与 discrete-token 同族：把生成单位变成词表 token 并行解码；本条对象是语言 token，不是动作 token。",
+    "delta": "离散扩散语言模型可并行生成多 token，但通常每步内各 token 独立采样；低步数时质量急剧下降（摘要）。",
+    "cause": "并行但独立采样丢失了同一步内 token 之间的相关性，步数一少质量就崩。",
+    "transferable": "token 空间生成要保留 token 间依赖，才敢用少步并行；对动作 token 的少步生成有方法参考；具体机制与指标未获取。",
+    "evidence": "标题 `Joint Discrete Diffusion`；摘要：'typically sample each token independently within a step. Quality breaks down drastically at low step co'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.28870": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与 world-model 同题：从 RGB 预测未来；本条预测物理合理的 4D 未来。",
+    "delta": "PhyState 不预测像素，而预测物体将在 3D 何处、运动多快以及……（摘要截断），得到从 RGB 出发的物理 grounded 4D 隐式世界模型。",
+    "cause": "像素预测难以保证物理一致；改在 3D/4D 状态空间预测。",
+    "transferable": "世界模型输出从像素转向“3D 位置+速度”等物理状态可提升物理合理性；具体表示与评测未获取。",
+    "evidence": "标题 `PhyState: From RGB to Physics-Grounded 4D Latent World Models`；摘要：'Instead of predicting pixels, PhyState predicts where things will be in 3D, how fast they'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.29449": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与 world-model 同题：预测未来运动；本条是世界运动模型，从单 RGB 图+语言指令预测接触与度量 3D 运动（标题/摘要）。",
+    "delta": "把“未来”当作查询（query）来预测接触与随后的度量 3D 运动（摘要）。",
+    "cause": "要从图像与语言指令推演接触和物体后续 3D 轨迹，需要以未来结果为查询。",
+    "transferable": "把未来查询作为接口，让模型预测接触与 3D 运动，而不只生成像素；具体架构与实验未获取。",
+    "evidence": "标题 `AMoMo: The Future as a Query for World Motion Models`；摘要：'uses the future as a query to predict contact and the subsequent metric 3D motion from a single RGB image and a language instruction'；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.23279": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：跨数据集/基准评测；对象是语音深伪检测。",
+    "delta": "指出在各自基准上看似解决的语音深伪检测器，面对新生成器、新语言与新信道会失效；AASIST4 做大规模跨基础模型/数据/基准研究（摘要）。",
+    "cause": "检测器过拟合了同分布基准，泛化到真实新条件下崩溃。",
+    "transferable": "“在自家基准上解决了，换分布就失效”的评测警示，与具身策略的分布外评测同型；具体数据与指标未获取。",
+    "evidence": "标题 `AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks`；摘要：'detectors that look solved on their own benchmark break down on audio from new generators, languages and channels'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.29327": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：专家评审的领域基准；对象是地下测井解释，与机器人无关。",
+    "delta": "给出专家评审的基准与领域专用 LLM，用于长程、多变量、按深度索引的测井测量推理（摘要截断）。",
+    "cause": "测井解释需要专业领域知识与长程多变量推理，通用模型不够。",
+    "transferable": "领域专家评审基准+专用模型的做法可参考，但无机器人内容；具体任务与指标未获取。",
+    "evidence": "标题 `Expert-Reviewed Benchmark and Domain-Specialized LLM for Subsurface Well-Log Interpretation`；摘要：'requires reasoning over long, multivariate, depth-indexed measurements. The oil and gas industry relies on it'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.28044": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：给长时运行 agent 定评测口径。",
+    "delta": "单任务 agent 运行时间已拉长到数小时；Ageval 是可组合、可持久化的评测框架，支持在固定任务与评分标准下跨模型、harness、环境比较（摘要）。",
+    "cause": "长时 agent 需要稳定复现的评测基础设施，否则跨模型/harness 的结果不可比。",
+    "transferable": "评测框架本身要经得起数小时运行与组件可组合；具体设计未获取。",
+    "evidence": "标题 `Ageval: Composable and Durable Framework for Evaluating Long-Running Agents`；摘要：'evaluation frameworks must support comparisons across models, harnesses, and environments under fixed tasks and grading criteria'（截断）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.17766": {
+    "anchor": [
+      "diffusion-policy"
+    ],
+    "same": "与 diffusion-policy 同题：用扩散策略做机器人控制；本条研究在线 RL 后训练。",
+    "delta": "在线 RL 可以后训练扩散式通用机器人策略，但探索发生在高维……（摘要截断）。",
+    "cause": "扩散策略的动作空间高维且多峰，探索是 RL 后训练的瓶颈。",
+    "transferable": "后训练扩散策略时，探索策略比奖励设计更关键；具体探索机制与实验数字未获取。",
+    "evidence": "标题 `Rethinking Exploration in Online RL with Diffusion-Based Robot Policies`；摘要：'RL offers a promising approach to post-training diffusion-based generalist robot policies through interaction. However, exploration spans a high-dimensiona'（截断）；content 为空。"
+  },
+  "https://avartha.ai/blog/cascaded-approach-to-duplex/": {
+    "anchor": [
+      "realtime-inference"
+    ],
+    "same": "与 realtime-inference 同题：推理延迟直接决定系统架构与交互能力。",
+    "delta": "讨论全双工语音交互：人边听边说且随时修正，agent 在保持对话的同时还要完成任务推理与外部系统交互；在更紧的推理约束下重新设计架构（正文）。",
+    "cause": "流式对话模型之外，推理/任务执行延迟会决定能否真正“边听边说边做”。",
+    "transferable": "延迟约束会反过来决定架构（对话 vs 推理/任务）；与机器人端到端延迟问题同型；具体级联方案未读完（正文截断）。",
+    "evidence": "正文：'Human conversation is inherently full duplex ... A voice agent has the additional responsibility of accomplishing the task at hand ...'；正文截断于 1200 字符。"
   }
 };

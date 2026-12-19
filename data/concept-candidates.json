@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18",
-  "source": "absorb-queue.json（2026-12-18 队列 57 条 → absorb-result-46..49.json）",
+  "generatedAt": "2026-12-19",
+  "source": "absorb-queue.json（2026-12-19 队列 54 条 → absorb-result-50..53.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -451,6 +451,24 @@
         "http://arxiv.org/abs/2612.26913v1"
       ],
       "reason": "概念表只有 visual-corruption（受控图像损坏）与 pose-retrieval（用位姿选参考视图），都不覆盖“相机配置本身变了策略还能不能用”；跨视角一致性候选度量的是两视角场景是否一致，也不是策略视角泛化。"
+    },
+    {
+      "id": "executable-contracts",
+      "name": "可执行合约与版本选择",
+      "def": "把设备/科研控制软件的能力写成可执行合约，并按版本选择保留“已验证过的物理能力”；跨隔离会话交接时，归档每次修订并不等于保住能力。",
+      "from": [
+        "http://arxiv.org/abs/2612.29296v1"
+      ],
+      "reason": "概念表没有“agent 跨会话交接时如何保持已验证的物理/设备能力”这一层；本条建在 OmniForge 上做科研控制软件，属实验室自动化的具身边缘，记候选。"
+    },
+    {
+      "id": "geo-localization",
+      "name": "视觉地理定位（无 GNSS 定位）",
+      "def": "不依赖 GNSS，用机载相机（可见光/热成像）与地图或跨视角影像匹配来解算绝对位置与朝向；难点在昼夜变化、旋转与重复纹理。",
+      "from": [
+        "https://huggingface.co/papers/2612.23820"
+      ],
+      "reason": "概念表有 pose-retrieval（用候选位姿选参考视图）与 semantic-navigation（语言指令导航），但没有“无 GNSS 的绝对定位/地理定位”这一感知层；本条是 UAV 热成像地理定位。"
     }
   ],
   "unmapped": [
@@ -1905,6 +1923,94 @@
     {
       "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-trending-en",
       "reason": "GitHub AI 开源趋势日报英文版（与 ai-trending 同源）。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.22924",
+      "reason": "从稀疏视角生成可相机控制的 360° 视频（点云渲染条件+持久 3D 条件），属视频生成，无机器人策略内容。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.27739",
+      "reason": "高能物理标准模型之外的力与物质图谱（BSM Atlas），与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.29445",
+      "reason": "多事件并发视频生成的物理合理性（OctoPhys），属视频生成，无机器人策略内容。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.27545",
+      "reason": "统一因果阶梯（发现/观察/干预/反事实）的因果基础模型（ULoC），非具身/机器人。"
+    },
+    {
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "reason": "给 coding agent 用的动效/宣传片生成技能（Cinetic）。"
+    },
+    {
+      "url": "https://github.com/php/php-src",
+      "reason": "PHP 解释器源码仓库。"
+    },
+    {
+      "url": "https://github.com/unitycatalog/unitycatalog",
+      "reason": "面向数据、AI 与 agent 的统一目录与治理平台（含 MCP/ontology）。"
+    },
+    {
+      "url": "https://github.com/fastrepl/anarlog",
+      "reason": "本地优先的私密会议 AI 笔记应用。"
+    },
+    {
+      "url": "https://metr.org/blog/2026-12-15-monitorability/",
+      "reason": "AI 控制评估：agent 隐藏行动与 monitor 检测能力，非机器人。"
+    },
+    {
+      "url": "https://github.com/citizenadam/kingbalancemusic",
+      "reason": "本地自托管 AI 音乐工作室。"
+    },
+    {
+      "url": "https://github.com/Dmytroportianka/local-ai-toolkit",
+      "reason": "基于 llama.cpp 的本地终端 AI 工具与 Markdown 知识。"
+    },
+    {
+      "url": "https://telosplatforms.com/products/distribution-factory",
+      "reason": "用 Claude Code/Codex 管理广告投放的 MCP 产品。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-cli",
+      "reason": "AI CLI 工具社区动态日报（中文），属开发工具生态。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-cli-en",
+      "reason": "AI CLI 工具社区动态日报（英文，与中文版同源）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-agents",
+      "reason": "ADE（agent 桌面环境）生态日报（中文），属 agent 开发环境。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-agents-en",
+      "reason": "ADE 生态日报（英文，与中文版同源）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-infra",
+      "reason": "AI 基础设施日报（vLLM/SGLang 等推理与服务栈，中文）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-infra-en",
+      "reason": "AI 基础设施日报（英文，与中文版同源）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-trending",
+      "reason": "AI 开源趋势日报（GitHub Trending/Search，中文），属行业信号。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-trending-en",
+      "reason": "AI 开源趋势日报（英文，与中文版同源）。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-hn",
+      "reason": "Hacker News AI 社区动态日报（中文），属社区资讯。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-hn-en",
+      "reason": "Hacker News AI 社区动态日报（英文，与中文版同源）。"
     }
   ]
 }

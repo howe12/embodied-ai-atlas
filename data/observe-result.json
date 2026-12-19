@@ -1,1028 +1,920 @@
 [
   {
-    "id": "obs-898",
-    "title": "Cardea: Learning How Much Robot Policies Should Rely on Imagination",
-    "url": "http://arxiv.org/abs/2612.27229v1",
-    "date": "2026-12-16",
+    "title": "MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning",
+    "url": "http://arxiv.org/abs/2612.29441v1",
+    "date": "2026-12-17",
     "channel": "论文",
     "layer": "控制 · 世界-行动模型",
-    "problem": "世界-行动模型（WAM）会为每个动作块生成想象未来并让动作对其注意力；但策略应在多大程度上依赖这种想象，此前只有“始终依赖”或“从不依赖”两种极端。",
-    "idea": "学习一个状态相关的门控，缩放动作 token 对想象未来的注意力，使策略能在完全使用与忽略想象之间自适应切换（依据 HF 版摘要）。",
-    "innovation": "相对联合建模策略“始终完全依赖想象”与无视频策略“从不依赖想象”，改为按状态连续调节依赖程度。",
+    "problem": "零样本机器人操作规划用隐式世界模型时，现有方法通常只依赖单个相机视角，精度受限。",
+    "idea": "MEO-WM 提出面向多视角、效率导向的世界模型，用于更好的零样本机器人规划。",
+    "innovation": "相对只用单相机视角的世界模型改为多视角输入；具体效率设计摘要截断。",
     "knowledge": [
-      "联合视频-动作模型为每个动作块生成未来想象，动作通过注意力读取它",
-      "两种已有设定分别对应始终依赖与从不依赖想象",
-      "方法用状态相关的可学习门控控制动作对想象的依赖"
-    ],
-    "confidence": "mid",
-    "basis": "arXiv 摘要（截断）+ HF 论文摘要"
-  },
-  {
-    "id": "obs-899",
-    "title": "MOSAIC: Benchmarking Late-Bound Robotic Manipulation",
-    "url": "http://arxiv.org/abs/2612.27226v1",
-    "date": "2026-12-16",
-    "channel": "论文",
-    "layer": "数据与评测 · 基准",
-    "problem": "人类常先经历事件、之后才收到需要其中细节的任务请求；此前操作策略通常假设任务指令在收集经验前已知。",
-    "idea": "提出“后绑定操作”（late-bound manipulation）设定与基准 MOSAIC：机器人先收集经验，随后才收到任务指令。",
-    "innovation": "相对指令先行的常规设定，把任务指令后置，使经验收集与任务目标解耦。",
-    "knowledge": [
-      "late-bound manipulation 指机器人先收集经验再收到任务指令",
-      "论文将其形式化为基准 MOSAIC",
-      "设定源于人类先经历事件、后知请求需要哪些细节"
-    ],
-    "confidence": "mid",
-    "basis": "arXiv 摘要（截断）"
-  },
-  {
-    "id": "obs-900",
-    "title": "You Only Denoise Once: $L_1$ Fine-Tuning for One-Step Action Prediction in World Action Models",
-    "url": "http://arxiv.org/abs/2612.27170v1",
-    "date": "2026-12-16",
-    "channel": "论文",
-    "layer": "控制 · 世界-行动模型",
-    "problem": "WAM 已减少推理时未来想象的耗时，但许多方法仍保留迭代式动作去噪，成为推理瓶颈。",
-    "idea": "提出“You Only Denoise Once”：用 L1 微调实现一步动作预测，去掉迭代动作去噪。",
-    "innovation": "相对仍保留迭代动作去噪的 WAM，把动作生成改为单步预测。",
-    "knowledge": [
-      "WAM 推理中迭代动作去噪成为主要瓶颈",
-      "方法以 L1 微调做 one-step action prediction",
-      "标题指向“只去噪一次”的单步动作预测"
-    ],
-    "confidence": "mid",
-    "basis": "arXiv 摘要（截断）+ 标题"
-  },
-  {
-    "id": "obs-901",
-    "title": "Act to See: Evolving Articulated Memory for Vision-Language Manipulation",
-    "url": "http://arxiv.org/abs/2612.27082v1",
-    "date": "2026-12-16",
-    "channel": "论文",
-    "layer": "感知 · 铰接物体",
-    "problem": "铰接物体的外观不足以确定机器人应如何与之交互；短交互可揭示部分运动学，但后续规划需要保留并更新这些知识。",
-    "idea": "通过“行动—观察”循环演化铰接记忆（articulated memory），用于视觉-语言操作；具体记忆结构摘要截断。",
-    "innovation": "相对只依赖外观的视觉-语言操作，引入通过交互获取并持续更新的铰接运动学记忆。",
-    "knowledge": [
-      "铰接物体外观不能唯一确定可交互方式",
-      "短交互可揭示部分运动学信息",
-      "后续规划需保留并更新记忆"
-    ],
-    "confidence": "mid",
-    "basis": "arXiv 摘要（截断）"
-  },
-  {
-    "id": "obs-902",
-    "title": "Safety Handshakes: Bidirectional Assurances for Hierarchical Embodied Systems",
-    "url": "http://arxiv.org/abs/2612.27056v1",
-    "date": "2026-12-16",
-    "channel": "论文",
-    "layer": "安全 · 分层具身系统",
-    "problem": "具身系统能力增长后，决策跨越异构自主层，安全保证更难；传统安全机制能提供物理层面的保证，但覆盖跨层决策的方式受限（摘要截断）。",
-    "idea": "提出“安全握手”（Safety Handshakes），在分层具身系统的各层之间建立双向保证。",
-    "innovation": "相对只提供物理层面保证的传统安全机制，扩展为跨层双向保证；具体机制摘要截断。",
-    "knowledge": [
-      "分层具身系统的决策跨越异构自主层级",
-      "安全握手强调层间双向保证",
-      "传统安全机制侧重物理层面的保证"
-    ],
-    "confidence": "mid",
-    "basis": "arXiv 摘要（截断）"
-  },
-  {
-    "id": "obs-903",
-    "title": "Force Sensorless Learning-Based Adaptive Admittance Control for Cooperative Dual-Arm Manipulations",
-    "url": "http://arxiv.org/abs/2612.27036v1",
-    "date": "2026-12-16",
-    "channel": "论文",
-    "layer": "控制 · 力控与柔顺",
-    "problem": "双臂物理人机交互（pHRI）需要可靠力反馈与自适应柔顺，但力/力矩传感器成本高且测量噪声大。",
-    "idea": "提出无传感器、基于学习的自适应导纳控制，用于协作式双臂操作。",
-    "innovation": "相对依赖力/力矩传感器的导纳控制，去掉力传感器并以学习方式实现自适应柔顺。",
-    "knowledge": [
-      "双臂物理人机交互需要力反馈与自适应柔顺",
-      "力/力矩传感器增加硬件成本且测量噪声较大",
-      "方法为无传感器的基于学习的自适应导纳控制"
-    ],
-    "confidence": "mid",
-    "basis": "arXiv 摘要（截断）"
-  },
-  {
-    "id": "obs-904",
-    "title": "Efficient Graph-based Tactile Processing with Canonical Marker Coding",
-    "url": "http://arxiv.org/abs/2612.26967v1",
-    "date": "2026-12-16",
-    "channel": "论文",
-    "layer": "感知 · 触觉处理",
-    "problem": "marker-VBTS 的离散标记特征适合图处理，但现有方法依赖前一参考或邻域为每个标记分配索引（摘要截断），缺少统一规范。",
-    "idea": "提出 Canonical Marker Coding，使基于图的触觉处理更高效。",
-    "innovation": "相对现有按上一参考等分配标记索引的方法，改用规范化标记编码；具体细节摘要截断。",
-    "knowledge": [
-      "marker-VBTS 输出离散标记特征，适合图方法",
-      "现有方法按前一参考等为标记分配索引",
-      "论文提出规范化标记编码以高效处理触觉图"
-    ],
-    "confidence": "mid",
-    "basis": "arXiv 摘要（截断）"
-  },
-  {
-    "id": "obs-905",
-    "title": "MonoCatch: Learning to Intercept and Secure Thrown Objects with a Dexterous Hand",
-    "url": "http://arxiv.org/abs/2612.26945v1",
-    "date": "2026-12-16",
-    "channel": "论文",
-    "layer": "控制 · 灵巧手操作",
-    "problem": "近距离拦截投掷物留给机器人的时间很短；即使手掌及时到位，刚性物体也可能在手指闭合前弹开。",
-    "idea": "MonoCatch 用单个固定 RGB 相机的头几帧学习拦截并抓稳投掷物，使用灵巧手。",
-    "innovation": "相对只保证手掌到位的拦截，MonoCatch 同时处理手指闭合前的反弹与抓稳问题；控制细节摘要截断。",
-    "knowledge": [
-      "近距离拦截留给机器人反应的时间很短",
-      "刚性物体可能在手爪闭合前从掌心弹开",
-      "MonoCatch 仅用单个固定 RGB 相机的头几帧做学习"
-    ],
-    "confidence": "mid",
-    "basis": "arXiv 摘要（截断）"
-  },
-  {
-    "id": "obs-906",
-    "title": "EtherWM: Large Video Models for Minute-Long Robot World Modeling",
-    "url": "http://arxiv.org/abs/2612.26939v1",
-    "date": "2026-12-16",
-    "channel": "论文",
-    "layer": "生成 · 机器人世界模型",
-    "problem": "把大视频模型适配为机器人世界模型，需要动作跟随与交互一致性在分钟尺度上保持。",
-    "idea": "EtherWM 通过显式转移预测等机制适配 33B MiniMax-H3，实现分钟级机器人世界建模（摘要截断）。",
-    "innovation": "相对时间尺度有限的世界模型，目标是在分钟级保持动作跟随与交互一致性。",
-    "knowledge": [
-      "机器人世界模型需在分钟尺度保持动作跟随与交互一致性",
-      "EtherWM 基于 33B MiniMax-H3 适配",
-      "方法包含显式转移预测（摘要截断）"
-    ],
-    "confidence": "mid",
-    "basis": "arXiv 摘要（截断）"
-  },
-  {
-    "id": "obs-907",
-    "title": "TrustIntervene: Certified Interventions via World Modeling for Real-Robot Agentic Reinforcement Learning",
-    "url": "http://arxiv.org/abs/2612.26920v1",
-    "date": "2026-12-16",
-    "channel": "论文",
-    "layer": "训练 · 人在回路强化学习",
-    "problem": "人在回路强化学习（HIL-RL）能让机器人学习真实世界精密操作，但训练依赖大量人类监督者干预。",
-    "idea": "提出 TrustIntervene：基于世界模型生成认证干预，用于真实机器人智能体强化学习（摘要截断）。",
-    "innovation": "相对依赖人类监督者大量干预的 HIL-RL，尝试用世界模型提供可认证的干预。",
-    "knowledge": [
-      "HIL-RL 依赖人类监督者提供大量干预",
-      "真实世界精密操作的人机协同学习成本高",
-      "方法名为 TrustIntervene，结合世界模型与认证干预"
-    ],
-    "confidence": "mid",
-    "basis": "arXiv 摘要（截断）"
-  },
-  {
-    "id": "obs-908",
-    "title": "Learn Your Geometry: Camera Geometry-Aware Multi-View Transformers for View-Robust Robot Imitation Policies",
-    "url": "http://arxiv.org/abs/2612.26913v1",
-    "date": "2026-12-16",
-    "channel": "论文",
-    "layer": "感知 · 多视角视觉策略",
-    "problem": "视觉模仿策略对相机配置变化敏感，难以泛化到训练视角之外。",
-    "idea": "提出相机几何感知的多视角 Transformer，把相机几何显式纳入策略。",
-    "innovation": "相对让策略自行推断视角等现有方法，改为显式几何感知建模（摘要截断）。",
-    "knowledge": [
-      "视觉机器人模仿策略易受相机配置变化影响",
-      "现有方法或依赖策略自行推断视角（摘要截断）",
-      "论文提出相机几何感知的多视角 Transformer"
-    ],
-    "confidence": "mid",
-    "basis": "arXiv 摘要（截断）"
-  },
-  {
-    "id": "obs-909",
-    "title": "Combining Adequate Symmetry Choices with Unscented Equivariant Filtering",
-    "url": "http://arxiv.org/abs/2612.26910v1",
-    "date": "2026-12-16",
-    "channel": "论文",
-    "layer": "感知 · 状态估计",
-    "problem": "扩展卡尔曼滤波（EKF）的性能关键取决于实现坐标系；选择不当会把线性化误差“固化”进协方差。",
-    "idea": "结合恰当的对称性选择与无迹等变滤波（unscented equivariant filtering）。",
-    "innovation": "相对依赖固定坐标选择的 EKF/等变滤波，把对称性选择与无迹等变滤波结合；具体对比摘要截断。",
-    "knowledge": [
-      "EKF 性能关键依赖实现坐标系的选取",
-      "坐标选择差会让线性化误差进入协方差",
-      "论文结合对称性选择与无迹等变滤波"
-    ],
-    "confidence": "mid",
-    "basis": "arXiv 摘要（截断）"
-  },
-  {
-    "id": "obs-910",
-    "title": "Knowing Is Not Acting: When Better Representations Fail to Improve Robot Control",
-    "url": "http://arxiv.org/abs/2612.26909v1",
-    "date": "2026-12-16",
-    "channel": "论文",
-    "layer": "控制 · 表征与控制",
-    "problem": "策略可以更准确地编码机械臂姿态，却在不熟悉初始构型下更常失败。",
-    "idea": "以 π0.5 为对象，通过配对的闭环操作实验（rollout）研究“表征更好但控制更差”的差异。",
-    "innovation": "相对以表征精度衡量策略的假设，揭示表征与闭环控制表现脱节。",
-    "knowledge": [
-      "更准确的姿态表征不保证更好的部署控制",
-      "研究以 π0.5 做配对闭环操作实验",
-      "差异出现在不熟悉初始构型下"
-    ],
-    "confidence": "mid",
-    "basis": "arXiv 摘要（截断）"
-  },
-  {
-    "id": "obs-911",
-    "title": "StreamRUA: Full-Duplex Streaming Robot-Use Agents",
-    "url": "http://arxiv.org/abs/2612.26902v1",
-    "date": "2026-12-16",
-    "channel": "论文",
-    "layer": "控制 · 机器人使用智能体",
-    "problem": "Robot-Use Agent（RUA）可零样本泛化，但生成完整计划时会空闲；把桌面亚秒级指令流移植到 3D 机器人又遇到时间尺度反转的障碍（摘要截断）。",
-    "idea": "提出 StreamRUA：全双工的流式 Robot-Use Agent。",
-    "innovation": "相对先生成完整计划再执行的 RUA，以及亚秒级桌面指令流，改为适配 3D 机器人的全双工流式执行。",
-    "knowledge": [
-      "RUAs 可零样本泛化但生成完整计划时会空闲",
-      "桌面端指令流是亚秒级",
-      "3D 机器人存在时间尺度反转的障碍"
-    ],
-    "confidence": "mid",
-    "basis": "arXiv 摘要（截断）"
-  },
-  {
-    "id": "obs-912",
-    "title": "WAIM: Scaling Cross-Embodiment Manipulation with World Action Image Models",
-    "url": "http://arxiv.org/abs/2612.26898v1",
-    "date": "2026-12-16",
-    "channel": "论文",
-    "layer": "控制 · 跨具身操作",
-    "problem": "跨具身经验可提升操作能力、减少在每个平台上演示每项技能的需要；视频式世界-行动模型试图借此实现。",
-    "idea": "提出 WAIM（World Action Image Models），用世界-行动图像模型做跨具身操作扩展。",
-    "innovation": "摘要未给出对比（摘要截断）。",
-    "knowledge": [
-      "跨具身学习可复用不同平台的经验",
-      "视频式世界-行动模型是跨具身操作路线之一",
-      "WAIM 指 World Action Image Models"
+      "隐式世界模型可支持无任务特定训练的零样本操作规划",
+      "单视角输入是既有方法精度受限的原因",
+      "多视角与效率是该方法标题中的两个设计轴"
     ],
     "confidence": "low",
-    "basis": "arXiv 摘要（截断）+ 标题"
+    "basis": "arXiv 标题与摘要（截断）"
   },
   {
-    "id": "obs-913",
-    "title": "RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in Batched Data Streams",
-    "url": "https://huggingface.co/papers/2612.25282",
-    "date": "2026-12-15",
-    "channel": "模型",
-    "layer": "训练 · 自进化",
-    "problem": "AI 智能体需要从有噪声的交互反馈中持续改进，但反馈噪声大、难以直接信任。",
-    "idea": "提出滚动验证的递归自我改进：在批量数据流上提出改动，并在后续任务上验证。",
-    "innovation": "摘要未给出对比（摘要截断）。",
+    "title": "Hybrid Analytic Differentiability for Physics Simulation",
+    "url": "http://arxiv.org/abs/2612.29429v1",
+    "date": "2026-12-17",
+    "channel": "论文",
+    "layer": "训练 · 可微分仿真",
+    "problem": "可微分仿真器通常对前向动力学做源到源的自动微分、以张量运算实现，稳定地获得梯度并不容易。",
+    "idea": "提出物理仿真的混合解析可微分方案（Hybrid Analytic Differentiability）。",
+    "innovation": "相对纯自动微分求梯度，改为解析与自动微分混合；具体机制摘要截断。",
     "knowledge": [
-      "自我改进可来自带噪声的交互反馈",
-      "方法在批量数据流上滚动验证：提出改动并在后续任务验证",
-      "目标是在后续任务上获得更好的留出表现（摘要截断）"
-    ],
-    "confidence": "mid",
-    "basis": "HF 论文摘要（截断）"
-  },
-  {
-    "id": "obs-914",
-    "title": "Evaluating AI Agents on Open-Ended Computer Architecture Design",
-    "url": "https://huggingface.co/papers/2612.21142",
-    "date": "2026-12-12",
-    "channel": "模型",
-    "layer": "数据与评测 · 基准",
-    "problem": "如何评测 AI 智能体在开放式计算机体系结构设计上的能力。",
-    "idea": "构建基准基础设施与任务套件，评估 AI 编码智能体在体系结构设计任务上的表现。",
-    "innovation": "相对已发表基线，当前 AI 编码智能体优于已发表基线，但未超过改进后的基线（摘要截断）。",
-    "knowledge": [
-      "论文发布开放式体系结构设计的基准基础设施与套件",
-      "当前 AI 编码智能体超过已发表基线",
-      "但未超过改进后的基线（摘要截断）"
-    ],
-    "confidence": "mid",
-    "basis": "HF 论文摘要（截断）"
-  },
-  {
-    "id": "obs-915",
-    "title": "Magnitude-preserving Discriminators Enable Efficient GANs",
-    "url": "https://huggingface.co/papers/2612.25388",
-    "date": "2026-12-14",
-    "channel": "模型",
-    "layer": "生成 · 图像生成",
-    "problem": "R3GAN 的判别器存在激活幅值增长问题，影响 FID 与参数效率。",
-    "idea": "重新设计 R3GAN 的判别器以阻止激活幅值增长。",
-    "innovation": "相对 R3GAN 原判别器，加入幅值保持设计，改善 FID 与参数效率。",
-    "knowledge": [
-      "R3GAN 判别器存在激活幅值增长",
-      "新判别器以幅值保持为设计目标",
-      "报告在图像生成 GAN 上改善 FID 与参数效率"
-    ],
-    "confidence": "mid",
-    "basis": "HF 论文摘要"
-  },
-  {
-    "id": "obs-916",
-    "title": "Memory Enables Continual Improvement of Biomedical AI Agents",
-    "url": "https://huggingface.co/papers/2612.24873",
-    "date": "2026-12-15",
-    "channel": "模型",
-    "layer": "智能体 · AI for Science",
-    "problem": "固定语言模型智能体如何从科学经验中持续改进。",
-    "idea": "提出 Distilled Memory Evolution：把未标注尝试蒸馏成人类可读原则，使固定 LM 智能体持续改进（摘要截断）。",
-    "innovation": "摘要未给出对比（摘要截断）。",
-    "knowledge": [
-      "对象是固定语言模型的生物医学智能体",
-      "方法把未标注尝试蒸馏为人类可读的原则",
-      "原则作为记忆支持持续改进（摘要截断）"
-    ],
-    "confidence": "mid",
-    "basis": "HF 论文摘要（截断）"
-  },
-  {
-    "id": "obs-917",
-    "title": "Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles",
-    "url": "https://huggingface.co/papers/2612.15943",
-    "date": "2026-12-09",
-    "channel": "模型",
-    "layer": "智能体 · 视觉推理",
-    "problem": "长时程视觉谜题需要多步前瞻，但视觉-语言智能体通常缺少显式前瞻与记忆。",
-    "idea": "PLAR 把特权求解器计划蒸馏为潜在的多步前瞻与记忆，提升谜题成功率，并使用少量 latent 与强化学习。",
-    "innovation": "摘要未给出对比（摘要截断）。",
-    "knowledge": [
-      "PLAR 以特权求解器计划作为蒸馏来源",
-      "蒸馏目标是潜在空间的多步前瞻与记忆",
-      "用于视觉-语言智能体的长时程谜题"
-    ],
-    "confidence": "mid",
-    "basis": "HF 论文摘要（截断）"
-  },
-  {
-    "id": "obs-918",
-    "title": "Apriel Agent Preview: Efficient Post-Training for Enterprise Agents",
-    "url": "https://huggingface.co/papers/2612.25636",
-    "date": "2026-12-14",
-    "channel": "模型",
-    "layer": "基础模型 · 企业智能体",
-    "problem": "企业场景需要高效的智能体后训练配方。",
-    "idea": "发布 Apriel Agent Preview：从 google/gemma4-26B-A4B-it 后训练得到的开放权重企业智能体，并给出后训练配方（摘要截断）。",
-    "innovation": "摘要未给出对比（摘要截断）。",
-    "knowledge": [
-      "Apriel Agent Preview 是开放权重企业智能体",
-      "基座为 google/gemma4-26B-A4B-it",
-      "论文给出面向企业场景的后训练配方"
-    ],
-    "confidence": "mid",
-    "basis": "HF 论文摘要（截断）"
-  },
-  {
-    "id": "obs-919",
-    "title": "Fast Weight External Memory",
-    "url": "https://huggingface.co/papers/2612.27029",
-    "date": "2026-12-16",
-    "channel": "模型",
-    "layer": "智能体 · 上下文与记忆",
-    "problem": "固定窗口语言模型会逐出长上下文信息，无法召回。",
-    "idea": "用快速权重编程（fast weight programming）为预训练 LM 增加外部神经记忆，使固定窗口模型能召回被逐出的信息。",
-    "innovation": "相对只依赖上下文窗口的 LM，增加外部快速权重记忆以保留被逐出信息。",
-    "knowledge": [
-      "固定窗口模型会丢失被逐出窗口的长上下文",
-      "方法用 fast weight programming 增加外部神经记忆",
-      "目标是召回被逐出的信息"
-    ],
-    "confidence": "mid",
-    "basis": "HF 论文摘要"
-  },
-  {
-    "id": "obs-920",
-    "title": "Online Context Distillation: Learning from a Single Forward Pass",
-    "url": "https://huggingface.co/papers/2612.26372",
-    "date": "2026-12-16",
-    "channel": "模型",
-    "layer": "智能体 · 上下文蒸馏",
-    "problem": "常规上下文蒸馏需要单独训练流水线学习适配器，再做生命周期管理与部署。",
-    "idea": "提出 Online Context Distillation：从单次前向传播中学习。",
-    "innovation": "相对需要单独训练并管理适配器的上下文蒸馏，改为单次前向在线蒸馏（摘要截断）。",
-    "knowledge": [
-      "常规上下文蒸馏需单独训练适配器并做生命周期管理",
-      "新方法名为 Online Context Distillation",
-      "其特点是从单次前向传播中学习"
-    ],
-    "confidence": "mid",
-    "basis": "HF 论文摘要（截断）+ 标题"
-  },
-  {
-    "id": "obs-921",
-    "title": "WebSearchActions: Harnessing Site Search Endpoints for Agentic and Federated Search",
-    "url": "https://huggingface.co/papers/2612.26861",
-    "date": "2026-12-16",
-    "channel": "模型",
-    "layer": "智能体 · 浏览器与搜索工具",
-    "problem": "LLM 智能体如何跨网站专用搜索引擎做联邦搜索。",
-    "idea": "利用 schema.org SearchAction 标记发现站点搜索端点，让智能体跨站点搜索，并给出基准（摘要截断）。",
-    "innovation": "相对依赖通用检索的智能体搜索，改为经 schema.org 发现站内搜索端点做联邦搜索；基准显示 LLM 重排器显著优于（摘要截断）。",
-    "knowledge": [
-      "站点可通过 schema.org SearchAction 标记暴露搜索端点",
-      "方法让智能体发现并调用站点搜索做联邦搜索",
-      "基准中 LLM reranker 显著优于（摘要截断）"
-    ],
-    "confidence": "mid",
-    "basis": "HF 论文摘要（截断）"
-  },
-  {
-    "id": "obs-922",
-    "title": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems",
-    "url": "https://huggingface.co/papers/2612.27220",
-    "date": "2026-12-15",
-    "channel": "模型",
-    "layer": "生成 · 音频源分离",
-    "problem": "音乐源分离通常限于四轨（stems），难以分离更多乐器组。",
-    "idea": "DeFormer 将音乐混合分离为 12 个乐器组 stem，结合跨源交互与训练（摘要截断）。",
-    "innovation": "相对最多四 stem 的源分离，扩展到 12 个乐器组，并在客观与主观指标上改善。",
-    "knowledge": [
-      "DeFormer 做音乐源分离并输出 12 个乐器组 stem",
-      "方法结合跨源交互",
-      "在客观与主观指标上优于基线"
-    ],
-    "confidence": "mid",
-    "basis": "HF 论文摘要（截断）"
-  },
-  {
-    "id": "obs-923",
-    "title": "Implicit Neural Tokenizers",
-    "url": "https://huggingface.co/papers/2612.26601",
-    "date": "2026-12-16",
-    "channel": "模型",
-    "layer": "基础模型 · 分词器",
-    "problem": "将分词器与语言模型端到端联合训练此前需要（摘要截断）。",
-    "idea": "提出 Implicit Neural Tokenizers（INTs）：子词分词器的神经代理。",
-    "innovation": "摘要未给出对比（摘要截断）。",
-    "knowledge": [
-      "INTs 是子词分词器的神经代理",
-      "目标是支持分词器与语言模型端到端训练",
-      "该方向此前需要（摘要截断）"
+      "可微分仿真器通过梯度支持策略学习与系统辨识",
+      "源到源自动微分把前向动力学展开为张量框架中的运算",
+      "梯度稳定性是长时程仿真求导的主要难点"
     ],
     "confidence": "low",
-    "basis": "HF 论文摘要（截断）"
+    "basis": "arXiv 标题与摘要（截断）"
   },
   {
-    "id": "obs-924",
-    "title": "NanoRelive: Interactive Video Replay in Real Time",
-    "url": "https://huggingface.co/papers/2612.27224",
-    "date": "2026-12-15",
-    "channel": "模型",
-    "layer": "生成 · 交互式视频",
-    "problem": "如何实现跨静态与动态场景的实时高保真视频回放与物体编辑。",
-    "idea": "把场景存为可编辑高斯代理与紧凑 token，支持实时高保真回放与物体编辑。",
-    "innovation": "摘要未给出对比（摘要截断）。",
+    "title": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
+    "url": "http://arxiv.org/abs/2612.29411v1",
+    "date": "2026-12-17",
+    "channel": "论文",
+    "layer": "数据与评测 · 演示数据筛选",
+    "problem": "机器人模仿学习性能高度依赖演示数据质量；即使是成功的演示也可能缺少动作相关信息。",
+    "idea": "用可观测性估计（Observability Estimation）来筛选机器人演示数据，识别策略“看不到”关键信息的样本。",
+    "innovation": "相对只以任务是否成功来判定数据质量，增加“策略能否观测到动作相关线索”这一筛选维度。",
     "knowledge": [
-      "场景表示为可编辑的高斯代理",
-      "使用紧凑 token",
-      "支持静态与动态场景的实时回放与物体编辑"
+      "模仿学习的数据质量不只等于任务成功率",
+      "成功的演示也可能缺少决策所需的信息",
+      "可观测性可从数据中估计并用于数据整理"
     ],
     "confidence": "mid",
-    "basis": "HF 论文摘要"
+    "basis": "arXiv 标题与摘要（截断）"
   },
   {
-    "id": "obs-925",
-    "title": "Words as Coordinates: Replacing Sparse Autoencoders with Counterfactual Lexical Bases",
-    "url": "https://huggingface.co/papers/2612.09835",
-    "date": "2026-12-05",
-    "channel": "模型",
-    "layer": "基础模型 · 可解释性",
-    "problem": "用稀疏自编码器解释语言模型特征之外，是否存在替代的可解释基。",
-    "idea": "用反事实词汇基替代 SAE：替换自然文本中的单个词，得到多层隐藏状态方向（摘要截断）。",
-    "innovation": "相对用稀疏自编码器解释特征，改用词替换诱导的隐藏方向作为反事实词汇基。",
-    "knowledge": [
-      "在 GPT-2 Small、Gemma-2-2B、Llama-3.1-8B 上研究",
-      "替换单个词会诱导逐层的隐藏状态方向",
-      "这些方向能泛化到未见上下文（摘要截断）"
-    ],
-    "confidence": "mid",
-    "basis": "HF 论文摘要（截断）"
-  },
-  {
-    "id": "obs-926",
-    "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
-    "url": "https://huggingface.co/papers/2612.19034",
-    "date": "2026-12-10",
-    "channel": "模型",
-    "layer": "控制 · 长时程操作",
-    "problem": "冻结的视觉-语言-动作（VLA）策略做长时程操作时成功率与推理成本不理想。",
-    "idea": "PLAMI 作为智能体框架，对冻结 VLA 策略做规划、监控与干预，提升长时程任务成功率并降低推理成本（摘要截断）。",
-    "innovation": "相对直接用冻结 VLA 策略执行，增加规划/监控/干预的智能体层。",
-    "knowledge": [
-      "PLAMI 是指挥冻结 VLA 策略的智能体框架",
-      "包含规划、监控与干预",
-      "目标是在长时程操作中提升成功率并降低推理成本"
-    ],
-    "confidence": "mid",
-    "basis": "HF 论文摘要（截断）"
-  },
-  {
-    "id": "obs-927",
-    "title": "Lorikeet: A Unified Multimodal Model for Panoramic Photography, Perception, and Editing",
-    "url": "https://huggingface.co/papers/2612.26249",
-    "date": "2026-12-15",
-    "channel": "模型",
-    "layer": "生成 · 全景多模态",
-    "problem": "全景摄影、感知与编辑任务分散，输入格式不一。",
-    "idea": "Lorikeet 在单一多模态框架中统一 13 项全景摄影/感知/编辑任务，兼容未拼接双鱼眼与等距柱状输入（摘要截断）。",
-    "innovation": "相对分别处理各全景任务，统一到一个多模态框架。",
-    "knowledge": [
-      "统一 13 项全景摄影、感知与编辑任务",
-      "接受未拼接双鱼眼与等距柱状两种输入",
-      "采用单一多模态框架（摘要截断）"
-    ],
-    "confidence": "mid",
-    "basis": "HF 论文摘要（截断）"
-  },
-  {
-    "id": "obs-928",
-    "title": "Cardea: Learning How Much Robot Policies Should Rely on Imagination",
-    "url": "https://huggingface.co/papers/2612.27229",
-    "date": "2026-12-15",
-    "channel": "模型",
+    "title": "WAMology: What Matters in World Action Modeling",
+    "url": "http://arxiv.org/abs/2612.29375v1",
+    "date": "2026-12-17",
+    "channel": "论文",
     "layer": "控制 · 世界-行动模型",
-    "problem": "世界-行动模型（WAM）让动作 token 关注自己生成的想象未来；策略应在多大程度上依赖该未来，此前只有“始终依赖”或“从不依赖”两种极端。",
-    "idea": "学习状态相关的门控来缩放动作 token 对想象未来的注意力，使策略能在完全使用与忽略未来之间自适应。",
-    "innovation": "相对始终依赖想象的联合建模策略与从不依赖的无视频策略，改为按状态在两者之间自适应。",
+    "problem": "世界-行动模型（WAM）训练昂贵，哪些设计因素真正决定效果缺少系统答案。",
+    "idea": "WAMology 对世界-行动模型的关键设计选择做系统研究。",
+    "innovation": "相对各自提出新模型，转为系统梳理 WAM 的关键因素；具体结论摘要截断。",
     "knowledge": [
-      "利用状态相关的可学习门控调节对想象未来的注意力",
-      "使策略能在完全使用与忽略想象之间切换",
-      "目标是在两种极端策略之间取得更优表现（摘要截断）"
+      "WAM 联合预测未来视频与动作",
+      "现有 WAM 通常建立在预训练的语言条件视频模型上",
+      "训练成本高是系统研究 WAM 要素的动机"
     ],
-    "confidence": "mid",
-    "basis": "HF 论文摘要（截断）+ 标题"
+    "confidence": "low",
+    "basis": "arXiv 标题与摘要（截断）"
   },
   {
-    "id": "obs-929",
-    "title": "Accept, Repair, or Restart: Step-Level Risk-Aware SLM-LLM Collaboration",
-    "url": "https://huggingface.co/papers/2612.07094",
-    "date": "2026-12-03",
+    "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
+    "url": "http://arxiv.org/abs/2612.29367v1",
+    "date": "2026-12-17",
+    "channel": "论文",
+    "layer": "生成 · 安全关键世界模型",
+    "problem": "现有自动驾驶世界模型主要在安全驾驶片段上训练，生成场景因而偏向安全，难以覆盖危险情况。",
+    "idea": "DangerWorld 学习安全关键的世界模型，用于训练与评测更安全的自动驾驶策略。",
+    "innovation": "相对以安全驾驶片段为主的训练分布，转向安全关键（含危险）场景的生成。",
+    "knowledge": [
+      "世界模型可扩展自动驾驶场景的生成",
+      "只在安全片段上训练会带来安全偏置",
+      "安全关键场景对策略训练与评测都重要"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 标题与摘要（截断）"
+  },
+  {
+    "title": "EgoCraft: A Recipe for Turning Human Experience into Robot Skills",
+    "url": "http://arxiv.org/abs/2612.29351v1",
+    "date": "2026-12-17",
+    "channel": "论文",
+    "layer": "数据与评测 · 人类视频转技能",
+    "problem": "第一人称人类视频可大规模提供日常操作交互与场景多样性，但与遥操作数据不同，缺少可靠的动作标签。",
+    "idea": "EgoCraft 提出一套把人类经验（第一人称视频）转化为机器人技能的方法配方。",
+    "innovation": "相对带动作标签的机器人遥操作数据，处理“缺少可靠动作标注”的人类视频来源。",
+    "knowledge": [
+      "自我中心视频可大规模捕捉日常操作",
+      "遥操作数据有动作标签，人类视频缺少",
+      "补齐动作标签是把人类经验转为技能的关键"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 标题与摘要（截断）"
+  },
+  {
+    "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+    "url": "http://arxiv.org/abs/2612.29342v1",
+    "date": "2026-12-17",
+    "channel": "论文",
+    "layer": "控制 · 世界-行动模型",
+    "problem": "robot-use agent 泛化广但运行慢；世界-行动模型适合快速专用执行，却依赖数十亿参数的预训练视频模型。",
+    "idea": "SwiftWAM 从零训练滚动多时程的隐世界-行动模型，用于实时操作。",
+    "innovation": "相对依赖多十亿参数预训练视频模型的 WAM，改为从零训练的多时程模型。",
+    "knowledge": [
+      "robot-use agent 泛化广但速度慢",
+      "WAM 更适合快速、领域特定的执行",
+      "现有 WAM 依赖大规模预训练视频模型"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 标题与摘要（截断）"
+  },
+  {
+    "title": "Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics",
+    "url": "http://arxiv.org/abs/2612.29337v1",
+    "date": "2026-12-17",
+    "channel": "论文",
+    "layer": "仿真 · 物理引擎",
+    "problem": "真机到仿真的建模、仿真中策略训练和 sim-to-real 迁移需要统一的 GPU 物理引擎支撑。",
+    "idea": "Metamorphysics（MMP）是用于 real2sim2real 机器人的 GPU 物理引擎，结合 Bullet 4 与关节动力学。",
+    "innovation": "相对只剩刚体或单一来源的物理引擎，整合 Bullet 4 与关节（articulated）动力学以覆盖 real2sim2real。",
+    "knowledge": [
+      "Bullet 4 是 Bullet Physics 的下一代",
+      "real2sim 建模是 sim-to-real 迁移的前提",
+      "GPU 批量物理仿真可支撑策略训练"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 标题与摘要（截断）"
+  },
+  {
+    "title": "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming",
+    "url": "http://arxiv.org/abs/2612.29333v1",
+    "date": "2026-12-17",
+    "channel": "论文",
+    "layer": "控制 · 灵巧操作",
+    "problem": "视觉-语言模型虽有任务知识，但若在每个控制步都查询它来驱动灵巧手，代价过高。",
+    "idea": "WISP 用权重空间迭代合成策略：让 VLM 设计/合成操作策略，而不是每步查询。",
+    "innovation": "相对每个控制步都查询 VLM，改为让 VLM 在权重空间迭代产出策略。",
+    "knowledge": [
+      "VLM 具备任务知识但逐步查询延迟高",
+      "权重空间编程直接把策略参数作为输出",
+      "灵巧手控制需要高频决策"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 标题与摘要（截断）"
+  },
+  {
+    "title": "Flow Policy Optimization with Steerable Editing",
+    "url": "http://arxiv.org/abs/2612.29330v1",
+    "date": "2026-12-17",
+    "channel": "论文",
+    "layer": "训练 · 在线强化学习",
+    "problem": "流策略能建模多模态动作并扩展到通用机器人控制，但在线强化学习在交互数据与多步生成上代价都高。",
+    "idea": "提出带可控编辑（steerable editing）的流策略优化方法。",
+    "innovation": "相对先前对流派做“倾斜”的方法，改为可控编辑；具体机制摘要截断。",
+    "knowledge": [
+      "流策略可表示多模态动作分布",
+      "在线 RL 依赖与环境交互并需多步生成",
+      "多步生成使梯度回传成本高"
+    ],
+    "confidence": "low",
+    "basis": "arXiv 标题与摘要（截断）"
+  },
+  {
+    "title": "Executable contracts and version selection govern capability retention in artificial intelligence agents",
+    "url": "http://arxiv.org/abs/2612.29296v1",
+    "date": "2026-12-17",
+    "channel": "论文",
+    "layer": "智能体 · 能力保持与版本治理",
+    "problem": "AI 智能体在隔离会话间交接科学控制软件时，即使归档每个修订版本，仍可能丢失已验证的物理能力。",
+    "idea": "基于 OmniForge 形式化 TENET（可执行契约），约束能力的保留。",
+    "innovation": "相对仅归档版本做交接，改用可执行契约与版本选择来保证能力保留。",
+    "knowledge": [
+      "会话隔离下的交接需要显式记录已验证能力",
+      "TENET 形式化在 OmniForge 之上",
+      "版本选择是可复现交接的一部分"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 标题与摘要（截断）"
+  },
+  {
+    "title": "DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training",
+    "url": "http://arxiv.org/abs/2612.29272v1",
+    "date": "2026-12-17",
+    "channel": "论文",
+    "layer": "训练 · 真实机器人后训练",
+    "problem": "从真实交互得到高性能、可部署的机器人策略，在时间、算力与人力上都代价高昂。",
+    "idea": "DexLoop 提出异步边缘-云端基础设施，用于高效的真实机器人后训练。",
+    "innovation": "相对同步的采集与训练流程，改为边缘与云端异步协同。",
+    "knowledge": [
+      "真实机器人后训练依赖与环境交互",
+      "异步边云架构可解耦数据采集与训练",
+      "可部署性能与训练成本都是约束"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 标题与摘要（截断）"
+  },
+  {
+    "title": "MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models",
+    "url": "http://arxiv.org/abs/2612.29267v1",
+    "date": "2026-12-17",
+    "channel": "论文",
+    "layer": "训练 · 多智能体强化学习",
+    "problem": "无模型多智能体 RL（如 MAPPO）从模拟器 rollout 估计各智能体策略梯度，只使用采样回报。",
+    "idea": "MA-BPTT 借助可微分世界模型扩展多智能体强化学习。",
+    "innovation": "相对无模型 MAPPO 用采样回报估计梯度，改为经过可微分世界模型反向传播。",
+    "knowledge": [
+      "MAPPO 是多智能体版本的 PPO",
+      "BPTT 需要可微的动力学才能沿时间反传",
+      "可微分世界模型的误差会累积"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 标题与摘要（截断）"
+  },
+  {
+    "title": "Imitative Autonomous Play for Robotic World Model Data Collection",
+    "url": "http://arxiv.org/abs/2612.29261v1",
+    "date": "2026-12-17",
+    "channel": "论文",
+    "layer": "数据与评测 · 世界模型数据采集",
+    "problem": "世界模型预测环境动力学，其精度最重要的驱动因素之一是训练数据；如何采集充分的数据是瓶颈。",
+    "idea": "Imitative Autonomous Play 用模仿式自主游玩为机器人世界模型采集数据。",
+    "innovation": "相对依赖人工遥操作采集，改为让机器人以模仿式自主游玩的方式采集数据。",
+    "knowledge": [
+      "世界模型的精度由训练数据驱动",
+      "自主游玩可减少人工采集",
+      "世界模型可用于策略改进与评测"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 标题与摘要（截断）"
+  },
+  {
+    "title": "Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving",
+    "url": "http://arxiv.org/abs/2612.29249v1",
+    "date": "2026-12-17",
+    "channel": "论文",
+    "layer": "训练 · 闭环后训练",
+    "problem": "端到端驾驶策略大多用人类数据做行为克隆，上路后小错误会把策略带入演示少见的状态并累积。",
+    "idea": "对 flow-matching 策略做闭环后训练，使其在自身运行中产生的状态分布上改进。",
+    "innovation": "相对只在人类数据上做行为克隆，改为闭环后训练；具体算法摘要截断。",
+    "knowledge": [
+      "行为克隆在闭环执行时会出现分布偏移",
+      "flow-matching 可用于生成式动作建模",
+      "闭环后训练使用策略自身诱导的轨迹"
+    ],
+    "confidence": "mid",
+    "basis": "arXiv 标题与摘要（截断）"
+  },
+  {
+    "title": "Surround: Camera-Controllable 360° Video Generation from Sparse Views via Persistent 3D Conditioning",
+    "url": "https://huggingface.co/papers/2612.22924",
+    "date": "2026-12-14",
     "channel": "模型",
-    "layer": "智能体 · 模型协作",
-    "problem": "小模型与大语言模型协作时，何时以及如何干预。",
-    "idea": "风险感知框架在步骤级别动态决定何时、如何干预，改善推理准确率并平衡成本（摘要截断）。",
-    "innovation": "相对固定协作/干预策略，改为步骤级风险感知的动态干预。",
+    "layer": "生成 · 新视角视频生成",
+    "problem": "从无序的稀疏视角图像生成相机可控的 360° 视频，需要保持 3D 一致性。",
+    "idea": "Surround 以点云渲染条件微调视频扩散模型，并蒸馏出相机可控的 360° 视频生成。",
+    "innovation": "相对纯 2D 视频生成，引入持久的 3D 条件（点云渲染）来控制相机视角。",
     "knowledge": [
-      "小-大语言模型协作",
-      "框架在步骤级选择干预时机与方式",
-      "标题给出三种动作：接受、修复、重启"
+      "360° 视频生成需要跨视角几何一致",
+      "点云渲染可提供几何条件",
+      "蒸馏可提升扩散生成效率"
     ],
     "confidence": "mid",
-    "basis": "HF 论文摘要（截断）"
+    "basis": "HuggingFace 论文摘要（截断）"
   },
   {
-    "id": "obs-930",
-    "title": "BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization",
-    "url": "https://huggingface.co/papers/2611.09218",
+    "title": "BSM Atlas: Forces and Matter Beyond the Standard Model",
+    "url": "https://huggingface.co/papers/2612.27739",
+    "date": "2026-12-16",
+    "channel": "模型",
+    "layer": "生态 · 科学知识库",
+    "problem": "超出标准模型的物理模型数量众多，缺少统一分类起点。",
+    "idea": "BSM Atlas 以标准模型中的力与物质为起点，对超出标准模型的扩展分类并收录条目。",
+    "innovation": "摘要未给出对比（摘要截断，仅说明分类起点与站点）。",
+    "knowledge": [
+      "标准模型中的力与物质是对 BSM 扩展分类的出发点",
+      "BSM 指超出标准模型的物理",
+      "bsm-atlas.org 为条目记录的公开站点"
+    ],
+    "confidence": "low",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
+    "url": "https://huggingface.co/papers/2612.28290",
+    "date": "2026-12-17",
+    "channel": "模型",
+    "layer": "训练 · 搜索智能体自进化",
+    "problem": "搜索智能体要在长时程任务上持续变强，需要能随能力前沿提升的训练任务。",
+    "idea": "用自生成问题加异步强化学习，在本地类网页语料上训练 35B 搜索智能体。",
+    "innovation": "相对固定任务集训练，改为由策略引导合成任务、自我提升到能力前沿。",
+    "knowledge": [
+      "35B 参数搜索智能体可用自生成问题训练",
+      "异步强化学习可缩短训练等待",
+      "本地类网页语料用于训练搜索智能体"
+    ],
+    "confidence": "mid",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "Benchmarking Embodied Fluid Intelligence",
+    "url": "https://huggingface.co/papers/2612.29393",
+    "date": "2026-12-17",
+    "channel": "模型",
+    "layer": "数据与评测 · 具身智能基准",
+    "problem": "智能体能否在陌生环境中从第一人称视角快速推断并利用环境的可行动结构（具身流体智力），缺少系统评测。",
+    "idea": "构建基准测量具身流体智力：在沉浸式第一人称环境中推断并利用未知环境的可行动结构。",
+    "innovation": "相对以任务成功率为主的评测，显式提出并测量“具身流体智力”这一能力维度；细节摘要截断。",
+    "knowledge": [
+      "具身流体智力指对陌生环境可行动结构的快速推断",
+      "评测采用沉浸式第一人称视角",
+      "环境陌生程度需被控制"
+    ],
+    "confidence": "mid",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "FEAL: The First Exam for Agentic Laboratories",
+    "url": "https://huggingface.co/papers/2612.25628",
+    "date": "2026-12-14",
+    "channel": "模型",
+    "layer": "数据与评测 · AI for Science 基准",
+    "problem": "AI 智能体开始设计实验、操作设备，但缺少对“智能体实验室”能力的统一考试。",
+    "idea": "FEAL 是首个面向智能体实验室（agentic laboratories）的考试。",
+    "innovation": "相对分散的单任务科学智能体评测，把整间实验室的自主科研设为一个考试。",
+    "knowledge": [
+      "智能体已参与假设生成、实验设计与数据解读",
+      "部分实验室中智能体可直接操作设备",
+      "FEAL 自称是首个此类考试"
+    ],
+    "confidence": "mid",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
+    "url": "https://huggingface.co/papers/2612.29367",
+    "date": "2026-12-16",
+    "channel": "模型",
+    "layer": "生成 · 安全关键世界模型",
+    "problem": "自动驾驶策略的安全评测需要可控地生成安全与危险的未来，而现有世界模型偏向安全场景。",
+    "idea": "可控的安全关键世界模型从视觉历史、自车元动作与安全标签生成安全/不安全的驾驶未来。",
+    "innovation": "相对只在安全片段上训练的模型，增加安全标签与自车元动作条件以实现安全/危险未来可控生成。",
+    "knowledge": [
+      "世界模型可生成用于策略训练与评测的场景",
+      "安全标签使危险未来可控",
+      "自车元动作与视觉历史是模型输入"
+    ],
+    "confidence": "mid",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+    "url": "https://huggingface.co/papers/2612.28528",
+    "date": "2026-12-17",
+    "channel": "模型",
+    "layer": "控制 · 世界模型规划",
+    "problem": "JEPA 世界模型在超出专家演示范围的目标上做目标条件规划时效果不佳。",
+    "idea": "A²-JEPA 把动作激发（action excitation）与动作推断（action inference）结合起来改进目标条件规划。",
+    "innovation": "相对仅面向演示内目标的规划，扩展到演示之外的目标。",
+    "knowledge": [
+      "JEPA 是联合嵌入预测架构",
+      "目标条件规划需要推断达成目标的动作",
+      "动作激发用于探索动作空间"
+    ],
+    "confidence": "mid",
+    "basis": "HuggingFace 论文摘要"
+  },
+  {
+    "title": "DECIDE Benchmark: Decision Evaluation in Calls",
+    "url": "https://huggingface.co/papers/2612.28106",
+    "date": "2026-12-17",
+    "channel": "模型",
+    "layer": "数据与评测 · 语音智能体基准",
+    "problem": "语音呼叫 AI 正从脚本式 IVR 菜单转向拟人对话，需要衡量其在通话中的决策能力。",
+    "idea": "DECIDE 基准面向通话场景评测决策能力。",
+    "innovation": "摘要未给出对比（摘要截断于“widely ado”）。",
+    "knowledge": [
+      "传统 IVR 是脚本式语音菜单",
+      "语音呼叫系统正在向自然对话演进",
+      "决策是通话任务要衡量的核心能力"
+    ],
+    "confidence": "low",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "OctoPhys: Orthogonal Disentanglement of Concurrent Events for Physically Plausible Video Generation",
+    "url": "https://huggingface.co/papers/2612.29445",
+    "date": "2026-12-16",
+    "channel": "模型",
+    "layer": "生成 · 视频物理合理性",
+    "problem": "视频生成模型在多个事件同时发生时，生成结果的物理合理性会变差。",
+    "idea": "OctoPhys 分离相互独立的并发事件，并分别与合理的物理演化对齐。",
+    "innovation": "相对把并发事件混在一起生成，改为正交解耦后分别对齐各自的物理合理性。",
+    "knowledge": [
+      "并发事件相互干扰会破坏物理合理性",
+      "解耦后可分别对齐各事件的物理演化",
+      "物理合理性需要额外的物理先验或约束"
+    ],
+    "confidence": "mid",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
+    "url": "https://huggingface.co/papers/2612.28814",
+    "date": "2026-12-17",
+    "channel": "模型",
+    "layer": "数据与评测 · 推荐系统忠实性",
+    "problem": "LLM 推荐系统用自然语言用户画像描述用户，但画像是否忠实于用户历史未被衡量。",
+    "idea": "FaithProfile-Bench 评估 LLM 生成的自然语言用户画像对用户历史的忠实性，并区分静态描述与动态画像。",
+    "innovation": "相对只看推荐效果，改为检查画像与用户历史是否一致，且区分静态与动态两类。",
+    "knowledge": [
+      "LLM 推荐器会用自然语言画像表示用户",
+      "画像忠实性指画像与用户历史一致",
+      "静态描述与动态画像需分别评估"
+    ],
+    "confidence": "mid",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+    "url": "https://huggingface.co/papers/2612.28817",
+    "date": "2026-12-17",
+    "channel": "模型",
+    "layer": "数据与评测 · 3D 智能体基准",
+    "problem": "智能体能否仅凭抽象目标、通过视觉交互在 3D 环境中执行任务，缺少物理化基准。",
+    "idea": "ARC-AGI-3D 是物理化的基准，覆盖 12 个场景、五个领域。",
+    "innovation": "相对 2D/抽象网格式的抽象推理任务，把“从抽象目标执行任务”放到物理 3D 环境中评测。",
+    "knowledge": [
+      "ARC-AGI 系列以抽象推理任务著称",
+      "三维视觉交互需要空间理解与操作",
+      "基准含 12 个场景与五个领域"
+    ],
+    "confidence": "mid",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "Joint Discrete Diffusion",
+    "url": "https://huggingface.co/papers/2612.29437",
+    "date": "2026-12-17",
+    "channel": "模型",
+    "layer": "生成 · 离散扩散语言模型",
+    "problem": "离散扩散语言模型一步内并行生成多个 token 时通常各自独立采样，低步数下质量急剧下降。",
+    "idea": "Joint Discrete Diffusion 联合建模一步内的多个 token（具体机制摘要截断）。",
+    "innovation": "相对一步内独立采样各 token 的离散扩散，改为联合（joint）采样。",
+    "knowledge": [
+      "离散扩散可并行生成多个 token",
+      "独立采样在低步数时误差放大",
+      "token 间的联合分布是改进的着力点"
+    ],
+    "confidence": "mid",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "PhyState: From RGB to Physics-Grounded 4D Latent World Models",
+    "url": "https://huggingface.co/papers/2612.28870",
+    "date": "2026-12-17",
+    "channel": "模型",
+    "layer": "生成 · 4D 世界模型",
+    "problem": "从 RGB 预测未来通常生成像素，缺少物理 grounded 的 3D 位置与运动。",
+    "idea": "PhyState 从 RGB 预测物理 grounded 的 4D 未来：预测物体将处在 3D 的何处、运动多快，而非预测像素。",
+    "innovation": "相对像素级未来预测，改为预测物理 grounded 的 4D 隐状态。",
+    "knowledge": [
+      "世界模型可从 RGB 预测未来",
+      "4D 指含时间维的 3D 表示",
+      "物理 grounded 预测关注位置与速度等量"
+    ],
+    "confidence": "mid",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "ULoC: A Sparse Foundation Model for the Unified Ladder of Causation",
+    "url": "https://huggingface.co/papers/2612.27545",
+    "date": "2026-12-16",
+    "channel": "模型",
+    "layer": "基础模型 · 因果推断",
+    "problem": "因果图发现、观测预测、干预、数据融合与个体反事实推断通常由彼此分离的方法处理。",
+    "idea": "ULoC 是预训练的 prior-data fitted network，统一因果之梯上的多级因果任务。",
+    "innovation": "相对面向单一因果任务分别设计方法，改为用一个预训练 PFN 统一覆盖多级任务。",
+    "knowledge": [
+      "因果之梯包含关联、干预、反事实三层",
+      "PFN 用预训练在上下文中做推断",
+      "模型采用稀疏设计控制规模"
+    ],
+    "confidence": "mid",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "AMoMo: The Future as a Query for World Motion Models",
+    "url": "https://huggingface.co/papers/2612.29449",
+    "date": "2026-12-17",
+    "channel": "模型",
+    "layer": "控制 · 世界运动模型",
+    "problem": "从单张 RGB 图像与语言指令出发，预测接触事件及其后续的度量 3D 运动缺少统一建模。",
+    "idea": "AMoMo 把“未来”作为查询（future as query），预测接触与随后的度量 3D 运动。",
+    "innovation": "相对逐帧式的预测，改为以未来为查询的运动模型。",
+    "knowledge": [
+      "接触预测是操作运动规划的关键",
+      "度量 3D 运动需要真实尺度",
+      "语言指令为任务提供条件"
+    ],
+    "confidence": "mid",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "Rotation-Aware UAV Thermal Geo-localization with Uncertainty-Guided Heading Search",
+    "url": "https://huggingface.co/papers/2612.23820",
+    "date": "2026-12-15",
+    "channel": "模型",
+    "layer": "感知 · 热成像地理定位",
+    "problem": "无人机在无 GNSS 的昼夜场景下需要靠热成像匹配定位，未知的朝向增加了匹配难度。",
+    "idea": "提出旋转感知的热成像地理定位，并用不确定性引导朝向搜索。",
+    "innovation": "相对忽略朝向或只做单次匹配的做法，显式建模旋转并用不确定性引导朝向搜索。",
+    "knowledge": [
+      "热成像可支持昼夜无 GNSS 定位",
+      "地理定位通过图像与已知地图匹配完成",
+      "朝向未知是匹配的主要不确定性来源"
+    ],
+    "confidence": "mid",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+    "url": "https://huggingface.co/papers/2612.23279",
     "date": "2026-12-13",
     "channel": "模型",
-    "layer": "智能体 · 自改进",
-    "problem": "自动 harness 优化可从轨迹与任务反馈学习，但现有离线方法依赖参考答案优化后复用（摘要截断）。",
-    "idea": "BOXBOX：面向长时程性能优化的递归 harness 自我改进（标题）。",
-    "innovation": "相对使用参考答案的离线 harness 优化，改为递归式自我改进（摘要截断）。",
+    "layer": "安全 · 语音伪造检测",
+    "problem": "语音深伪检测器在自有基准上看似解决，换到新生成器、新语言与新信道就失效。",
+    "idea": "AASIST4 做跨基础模型、数据与基准的大规模语音深伪检测研究。",
+    "innovation": "相对在单一自有基准上评测，改为跨生成器、语言与信道的系统评测。",
     "knowledge": [
-      "harness 优化可从轨迹与任务反馈中学习",
-      "现有离线方法依赖参考答案",
-      "BOXBOX 做递归 harness 自我改进"
+      "深伪检测存在严重的域外泛化问题",
+      "自有基准高分不代表真实部署表现",
+      "生成器、语言与信道都是分布偏移来源"
     ],
     "confidence": "mid",
-    "basis": "HF 论文摘要（截断）+ 标题"
+    "basis": "HuggingFace 论文摘要（截断）"
   },
   {
-    "id": "obs-931",
-    "title": "Digital World Models: Foresight on Cloud by Learning the Physics of Infrastructure",
-    "url": "https://huggingface.co/papers/2612.26213",
-    "date": "2026-12-15",
+    "title": "Expert-Reviewed Benchmark and Domain-Specialized LLM for Subsurface Well-Log Interpretation",
+    "url": "https://huggingface.co/papers/2612.29327",
+    "date": "2026-12-17",
     "channel": "模型",
-    "layer": "生成 · 数字世界模型",
-    "problem": "云基础设施宕机已造成巨大损失；能否学习云的“物理”以预见故障。",
-    "idea": "提出 Digital World Models（DWMs）：学习云基础设施物理的一类世界模型，用于对云基础设施的预见。",
-    "innovation": "摘要未给出对比（摘要截断）。",
+    "layer": "应用 · 能源领域大模型",
+    "problem": "测井解释要对长序列、多变量、按深度索引的测量做推理，油气行业依赖它识别含油气层并估算储层。",
+    "idea": "构建专家评审的基准与领域专用 LLM，用于地下测井解释。",
+    "innovation": "相对通用 LLM，改为领域专用模型并配套专家评审的基准。",
     "knowledge": [
-      "数字世界模型学习云基础设施的物理",
-      "应用方向是对云宕机进行预见",
-      "云宕机代价高昂（摘要截断）"
+      "测井曲线是按深度索引的多变量测量序列",
+      "测井解释用于识别含油气层与估算储层",
+      "专家评审用于保障领域基准质量"
     ],
     "confidence": "mid",
-    "basis": "HF 论文摘要（截断）"
+    "basis": "HuggingFace 论文摘要（截断）"
   },
   {
-    "id": "obs-932",
-    "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
-    "url": "https://huggingface.co/papers/2612.25958",
-    "date": "2026-12-15",
+    "title": "Ageval: Composable and Durable Framework for Evaluating Long-Running Agents",
+    "url": "https://huggingface.co/papers/2612.28044",
+    "date": "2026-12-17",
     "channel": "模型",
-    "layer": "生成 · 视频生成",
-    "problem": "视频生成需要更可靠、少依赖试错，且要长时长、高分辨率的全模态生成。",
-    "idea": "PixVerse-Omni：单一骨干原生生成 90 秒、2K 分辨率视频，并支持（摘要截断）多模态生成。",
-    "innovation": "相对此前视频模型，作者称其为首个原生生成 90 秒、2K 分辨率视频的模型。",
+    "layer": "数据与评测 · 长时智能体评测",
+    "problem": "单任务智能体运行时长可达数小时，评测需在固定任务与评分标准下支持跨模型、harness 与环境的比较。",
+    "idea": "Ageval 提供可组合、持久（durable）的框架来评测长时运行的智能体。",
+    "innovation": "相对短时任务评测，把运行时长、可组合的环境与持久状态纳入比较。",
     "knowledge": [
-      "PixVerse-Omni 原生生成 90 秒视频",
-      "分辨率达 2K",
-      "单一骨干支持生成任务（摘要截断）"
+      "智能体单任务运行时正在变长",
+      "harness 会改变同一模型的表现",
+      "评测需固定任务与评分标准"
     ],
     "confidence": "mid",
-    "basis": "HF 论文摘要（截断）"
+    "basis": "HuggingFace 论文摘要（截断）"
   },
   {
-    "id": "obs-933",
-    "title": "google-gemini / gemini-skills",
-    "url": "https://github.com/google-gemini/gemini-skills",
+    "title": "Rethinking Exploration in Online RL with Diffusion-Based Robot Policies",
+    "url": "https://huggingface.co/papers/2612.17766",
+    "date": "2026-12-10",
+    "channel": "模型",
+    "layer": "训练 · 在线强化学习",
+    "problem": "用在线强化学习后训练扩散式通用机器人策略时，探索要在高维空间中展开，效率低。",
+    "idea": "重新思考扩散式机器人策略的在线 RL 探索方式（具体机制摘要截断）。",
+    "innovation": "摘要未给出对比（摘要截断于“spans a high-dimensiona”）。",
+    "knowledge": [
+      "扩散策略可表示多模态动作",
+      "在线 RL 通过与环境交互来后训练策略",
+      "高维动作空间的探索是效率瓶颈"
+    ],
+    "confidence": "low",
+    "basis": "HuggingFace 论文摘要（截断）"
+  },
+  {
+    "title": "Leonxlnx / cinetic",
+    "url": "https://github.com/Leonxlnx/cinetic",
     "date": "",
     "channel": "代码",
-    "layer": "生态与商业化 · 技能沉淀",
-    "problem": "LLM 知识固定在训练时点，软件栈与 SDK 变化快，模型对自身新 API 与最佳实践存在知识缺口。",
-    "idea": "发布面向 Gemini API/SDK 与模型/智能体交互的技能库（skills），以轻量上下文注入方式让智能体生成符合最佳实践的 API 代码。",
-    "innovation": "相对仅依赖模型固有知识，改为按需注入技能上下文；文中评测称 API 代码正确率分别达 87%（Gemini 3 Flash）与 96%（Gemini 3.1 Pro）。",
-    "knowledge": [
-      "技能是给智能体添加上下文的轻量技术",
-      "仓库中的技能面向 Gemini API 应用开发",
-      "评测称加入技能后 API 代码正确率为 87% 与 96%"
-    ],
-    "confidence": "mid",
-    "basis": "GitHub README 摘录"
-  },
-  {
-    "id": "obs-934",
-    "title": "commaai / openpilot",
-    "url": "https://github.com/commaai/openpilot",
-    "date": "",
-    "channel": "代码",
-    "layer": "控制 · 端到端驾驶",
-    "problem": "面向机器人的操作系统如何为量产车辆的驾驶辅助提供统一软件栈。",
-    "idea": "openpilot 定位为机器人的操作系统，当前在 325+ 款受支持车辆上升级驾驶辅助系统，以 MIT 许可开源并提供安装脚本。",
-    "innovation": "摘要未给出对比。",
-    "knowledge": [
-      "openpilot 定位为面向机器人的操作系统",
-      "当前支持 325+ 款车辆",
-      "以 MIT 许可证开源并提供安装脚本"
-    ],
-    "confidence": "low",
-    "basis": "GitHub README 摘录"
-  },
-  {
-    "id": "obs-935",
-    "title": "Adobe's Record Revenue Is Overshadowed by Its Awkward AI Balancing Act",
-    "url": "https://petapixel.com/2026/12/14/adobes-record-revenue-is-overshadowed-by-its-awkward-ai-balancing-act/",
-    "date": "2026-12-17",
-    "channel": "社区",
-    "layer": "生态与商业化 · 行业快讯",
-    "problem": "创纪录营收背后，Adobe 需要在 AI 转型中平衡传统业务与 AI 产品。",
-    "idea": "标题称其处于“笨拙的 AI 平衡术”（awkward AI balancing act）；正文被拦截，无更多信息。",
-    "innovation": "摘要未给出对比。",
-    "knowledge": [
-      "标题称 Adobe 营收创纪录",
-      "标题称其 AI 策略处于尴尬平衡",
-      "正文被 Cloudflare 拦截，无法读取"
-    ],
-    "confidence": "low",
-    "basis": "标题（正文被 Cloudflare 拦截）"
-  },
-  {
-    "id": "obs-936",
-    "title": "Google, Don't Stop with Schools. Give Everyone a Choice over AI in Search",
-    "url": "https://www.eff.org/deeplinks/2026/12/google-dont-stop-schools-give-everyone-choice-over-ai-search",
-    "date": "2026-12-17",
-    "channel": "社区",
-    "layer": "应用 · 社会观察",
-    "problem": "Google 将 AI Overviews 捆绑进搜索，用户没有关闭开关；FTC 和解只允许学校选择关闭 AI 的搜索版本。",
-    "idea": "EFF 主张把这种选择权扩展到所有用户，并推出 Just The Links 扩展用于关闭 AI overviews。",
-    "innovation": "相对当前仅学校和家长可选择、普通用户无关闭入口，要求所有用户拥有对 AI 搜索功能的控制权。",
-    "knowledge": [
-      "FTC 和解后 Google 将允许学校选择不含 AI 的搜索版本",
-      "EFF 认为 AI Overviews 被绑定在搜索中且无关闭开关",
-      "EFF 推出 Just The Links 扩展用于关闭 AI overviews"
-    ],
-    "confidence": "mid",
-    "basis": "EFF 文章正文摘录"
-  },
-  {
-    "id": "obs-937",
-    "title": "Anthropic launches quick write universal dictation through Claude desktop app",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
-    "date": "2026-12-17",
-    "channel": "社区",
-    "layer": "应用与工具 · 桌面语音输入",
-    "problem": "此前语音转文字需在 Claude 应用内听写再复制到其他应用。",
-    "idea": "Claude 桌面应用新增 quick write 测试功能：在 Windows/Mac/Linux 上通过快捷键在几乎任意其他应用或网站中听写，另有快捷键可让 Claude 生成草稿。",
-    "innovation": "相对仅限 Claude 应用的听写，扩展到跨应用、几乎任意文本输入框（终端与密码框除外）。",
-    "knowledge": [
-      "quick write 支持 Windows、Mac 与 Linux",
-      "在别的应用中用键盘快捷键听写",
-      "不适用于终端与密码输入框"
-    ],
-    "confidence": "mid",
-    "basis": "The Verge 文章正文摘录"
-  },
-  {
-    "id": "obs-938",
-    "title": "Co-specialization of model and harness for legal work in large data rooms",
-    "url": "https://grubel.ai/notes/co-specialization-of-model-and-harness.html",
-    "date": "2026-12-17",
-    "channel": "社区",
-    "layer": "智能体 · 法律尽调",
-    "problem": "大型数据室尽调需按大量标准筛选文件，通用 agent harness 与通用模型适配不足。",
-    "idea": "协同特化 agent harness 与筛选模型（screener），针对 Harvey 法律智能体基准（LAB）的尽调任务。",
-    "innovation": "相对标准 LAB harness，协同特化后最多通过 80% 标准（文中称为该基准已报告最佳），并降低每任务延迟。",
-    "knowledge": [
-      "针对 Harvey Legal Agent Benchmark 的尽调任务",
-      "协同特化 harness 与筛选模型",
-      "文中称最多通过 80% 标准且延迟下降"
-    ],
-    "confidence": "mid",
-    "basis": "文章正文摘录"
-  },
-  {
-    "id": "obs-939",
-    "title": "Checkpoint Forensics 2: Blackwell Clusters, Disguised B300s, 6 Chinese AI Labs",
-    "url": "https://unemploymentlabs.com/checkpoint-forensics-2",
-    "date": "2026-12-17",
-    "channel": "社区",
-    "layer": "生态与商业化 · 算力与出口管制",
-    "problem": "受出口管制的 NVIDIA Blackwell GPU 是否被用于中国实验室训练模型，以及如何从公开信息取证。",
-    "idea": "通过模型数值指纹与性能日志取证：报告称腾讯 Hy4-flash、阿里 Qwen4-35B-A3B 出现 Blackwell 数值模式，并称在阿里日志中把 48 块 Blackwell GPU 与乌兰察布/上海主机名关联。",
-    "innovation": "相对其 11 月报告（涉及 DeepSeek、Moonshot AI、MiniMax、Ant Group），将识别范围扩至腾讯与阿里，共六家中国实验室。",
-    "knowledge": [
-      "报告称在腾讯、阿里新模型中发现 Blackwell 数值指纹",
-      "阿里日志中 48 个 GPU 标识与乌兰察布/上海主机名同现",
-      "此前 11 月报告已点名四家中国实验室"
-    ],
-    "confidence": "mid",
-    "basis": "文章正文摘录（报告方主张）"
-  },
-  {
-    "id": "obs-940",
-    "title": "Show HN: Sofatofu, a CRM not designed for humans",
-    "url": "https://sofatofu.com/",
-    "date": "2026-12-17",
-    "channel": "社区",
-    "layer": "应用与工具 · 智能体原生应用",
-    "problem": "传统 CRM 面向人类操作界面，AI 智能体难以直接作为第一使用者。",
-    "idea": "构建面向 AI agent 的 CRM：通过 ChatGPT/Claude 等一键接入，让智能体管理联系人、交易与销售活动，示例显示 record_search、record_create 等记录型工具调用。",
-    "innovation": "相对面向人类界面的 CRM，改为以智能体为使用者、围绕记录检索与创建组织交互。",
-    "knowledge": [
-      "Sofatofu 是面向 AI agent 的 CRM",
-      "提供 record_search、record_create 等记录操作示例",
-      "支持 ChatGPT、Claude 及 Claude Code、Cursor 等接入"
-    ],
-    "confidence": "mid",
-    "basis": "产品落地页摘录"
-  },
-  {
-    "id": "obs-941",
-    "title": "Show HN: A free starter kit for getting real use from AI at work (no coding)",
-    "url": "https://aiautomationforbeginners.com",
-    "date": "2026-12-17",
-    "channel": "社区",
-    "layer": "应用 · 个人成长",
-    "problem": "AI 新手不知道如何在真实工作中使用 AI，工具与术语门槛高。",
-    "idea": "提供免费、无需编程的 AI 入门工具包：面向非技术用户的技能清单与每日更新，兼容 ChatGPT/Claude/Grok/Gemini，免注册。",
-    "innovation": "相对需要编程或厂商术语的教程，主打无代码、无术语的入门示例（落地页自述）。",
-    "knowledge": [
-      "面向非 AI 用户的免费工具包",
-      "无需编程、无需注册，兼容多种通用 AI 助手",
-      "提供每日更新的“经筛选技能”"
-    ],
-    "confidence": "mid",
-    "basis": "产品落地页摘录（推广文案）"
-  },
-  {
-    "id": "obs-942",
-    "title": "Show HN: Remote MCP server for US stock data (SEC insiders, filings, screener)",
-    "url": "https://raspberrytrades.com/ai",
-    "date": "2026-12-17",
-    "channel": "社区",
-    "layer": "交互与智能体 · 工具协议生态",
-    "problem": "AI 智能体需要美国股票与 SEC 数据，但依赖本地安装或复杂鉴权。",
-    "idea": "提供远程 MCP 服务器（Streamable HTTP），12 个只读工具覆盖 SEC 文件、内部人交易、公司账目、新闻与约 3,500 只美股的每日扫描；无 key 可用 6 个工具（每小时 30 次、每日 100 次），答案带来源与读取时间。",
-    "innovation": "相对需本地安装或自定义对接的数据工具，改为远程 MCP 端点、免安装试用。",
-    "knowledge": [
-      "远程 MCP 提供 12 个只读工具",
-      "覆盖 SEC 文件、内部人交易、公司账目、新闻与约 3,500 只美股扫描",
-      "无 key 可用 6 个工具，限额 30 次/小时、100 次/天"
-    ],
-    "confidence": "mid",
-    "basis": "产品落地页摘录"
-  },
-  {
-    "id": "obs-943",
-    "title": "Google Workspace will force outside AI agents onto its MCP servers on Feb 1,2027",
-    "url": "https://opentools.ai/news/google-workspace-mcp-requirement-february-2027-ai-agents-gmail-drive-30-day-rule-guide",
-    "date": "2026-12-17",
-    "channel": "社区",
-    "layer": "交互与智能体 · 工具协议生态",
-    "problem": "外部 AI 智能体接入 Gmail、Drive 等 Google Workspace 的方式需要统一（据标题）。",
-    "idea": "标题称 Google 将从 2027-02-01 起要求外部 AI 智能体使用其 MCP 服务器；正文摘录仅为站内相关新闻列表，细节不可用。",
-    "innovation": "摘要未给出对比。",
-    "knowledge": [
-      "标题称 Google Workspace 将强制外部 AI 智能体走其 MCP 服务器",
-      "标题给出的生效日期为 2027-02-01",
-      "正文摘录为站内相关新闻，未含本文细节"
-    ],
-    "confidence": "low",
-    "basis": "标题（正文为相关新闻列表）"
-  },
-  {
-    "id": "obs-944",
-    "title": "Understanding Debt: Are We Shipping Faster Than We Understand?",
-    "url": "https://dev.to/dhaval_agrvat_6e65394a83/understanding-debt-are-we-shipping-faster-than-we-understand-4p3h",
-    "date": "2026-12-16",
-    "channel": "社区",
     "layer": "应用与工具 · 代码智能体",
-    "problem": "AI 生成代码被快速交付，但团队对其理解不足、难以维护。",
-    "idea": "提出“理解债”（Understanding Debt）概念：交付未理解到足以维护的 AI 生成代码的成本。",
-    "innovation": "相对技术债（代码捷径的成本），把焦点转向理解不足的长期成本。",
+    "problem": "制作发布影片与动态设计通常依赖专业动效软件和手动剪辑。",
+    "idea": "Cinetic 让编码智能体用代码生成发布影片与动态设计：Cinetic Studio 写脚本、动画、配乐并检查导出。",
+    "innovation": "相对人工动效流程，改为由编码智能体用代码产出影片，同时留下可修改的代码。",
     "knowledge": [
-      "技术债是代码捷径的成本",
-      "理解债是交付 AI 生成代码却未理解到可维护的成本",
-      "文章主题是交付速度与理解程度的落差"
+      "Cinetic v3 是面向编码智能体的动态设计 skill",
+      "产出包含影片与可编辑的源代码",
+      "示例影片为 60 秒 1080p60"
     ],
     "confidence": "mid",
-    "basis": "Dev.to 摘要"
+    "basis": "GitHub README（截断）"
   },
   {
-    "id": "obs-945",
-    "title": "AI CLI 工具社区动态日报 2026-12-17",
-    "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-cli",
-    "date": "Thu, 17 Dec 2026",
+    "title": "php / php-src",
+    "url": "https://github.com/php/php-src",
+    "date": "",
+    "channel": "代码",
+    "layer": "生态 · 开源项目",
+    "problem": "PHP 是尤擅 Web 开发的通用脚本语言，需要持续维护的解释器实现与测试。",
+    "idea": "php/php-src 是 PHP 官方解释器仓库，含 CI 测试、模糊测试与文档入口。",
+    "innovation": "摘要未给出对比（仅 README 项目介绍）。",
+    "knowledge": [
+      "PHP 是通用脚本语言，尤擅 Web 开发",
+      "PHP 以 Modified BSD（BSD-3-Clause）许可分发",
+      "仓库含 GitHub Actions 测试与 OSS-Fuzz 模糊测试"
+    ],
+    "confidence": "low",
+    "basis": "GitHub README（截断）"
+  },
+  {
+    "title": "unitycatalog / unitycatalog",
+    "url": "https://github.com/unitycatalog/unitycatalog",
+    "date": "",
+    "channel": "代码",
+    "layer": "生态与商业化 · 数据与 AI 治理",
+    "problem": "表格数据、非结构化资产、智能体与 MCP 分散治理，缺少统一的目录与治理界面。",
+    "idea": "Unity Catalog 提供开放、多模态的数据与 AI 目录及治理平台，并规划 Unity Ontology 上下文层。",
+    "innovation": "相对分散的目录，统一治理表格、非结构化资产、agent 与 AI 资产，并规划本体层原型。",
+    "knowledge": [
+      "兼容 Apache Hive metastore API 与 Iceberg REST catalog API",
+      "采用 Apache 2.0 许可，是 LF AI & Data 的沙盒项目",
+      "Unity Ontology 原型计划在 1.0 提供受治理的上下文层"
+    ],
+    "confidence": "mid",
+    "basis": "GitHub README（截断）"
+  },
+  {
+    "title": "fastrepl / anarlog",
+    "url": "https://github.com/fastrepl/anarlog",
+    "date": "",
+    "channel": "代码",
+    "layer": "应用与工具 · 本地 AI",
+    "problem": "会议记录与转录工具常依赖云端或机器人入会，隐私与离线场景受限。",
+    "idea": "anarlog 是开源、本地优先的 AI 会议记事本：无 bot、本地 SQLite、自带密钥（BYOK），Rust/GPUI 原生界面，定位为 Granola 替代。",
+    "innovation": "相对依赖云端或 bot 入会的会议助手，改为本地 SQLite 加自带密钥、无 bot 参与。",
+    "knowledge": [
+      "local-first 指数据默认留在本机",
+      "BYOK 指使用用户自己的模型密钥",
+      "界面采用原生 Rust/GPUI 实现"
+    ],
+    "confidence": "mid",
+    "basis": "GitHub README（截断）"
+  },
+  {
+    "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+    "url": "https://metr.org/blog/2026-12-15-monitorability/",
+    "date": "2026-12-18",
+    "channel": "社区",
+    "layer": "安全 · AI 控制与可监控性",
+    "problem": "需要评估 AI 智能体隐藏偏离主任务行动的能力，以及看不到推理时监控器检出这种行动的能力。",
+    "idea": "用“主任务 + 侧任务”设定（监控器只知道主任务）评估 13 个模型作 agent、27 个作 monitor，覆盖 491 对任务与约 36.7 万组合、164 万观测，并把两种能力拟合到同一尺度。",
+    "innovation": "相对单点红队评估，把 agent 的隐藏能力与 monitor 的检测能力放在共同尺度上、对照模型发布日期，并特别考察监控器无法访问推理时的表现。",
+    "knowledge": [
+      "评估覆盖 13 个 agent 模型与 27 个 monitor 模型",
+      "任务对来自 SHUSHCAST 与 LinuxArena，共 491 对",
+      "从 2024 年 8 月到 2026 年 7 月，agent 隐藏被提示的侧任务的能力有提升"
+    ],
+    "confidence": "mid",
+    "basis": "METR 博客正文（截断）"
+  },
+  {
+    "title": "Show HN: AI Music Self Hosted Studio",
+    "url": "https://github.com/citizenadam/kingbalancemusic",
+    "date": "2026-12-18",
+    "channel": "社区",
+    "layer": "应用与工具 · AI 音乐生成",
+    "problem": "本地运行音乐生成模型缺少易于使用的界面入口。",
+    "idea": "King Balance Studio 用 Go 后端监管 Python 推理运行时、Rust/egui 编译为 WASM 渲染单个画布界面，为 King Balance 预览模型提供本地 Web 工作室。",
+    "innovation": "相对云端音乐生成服务，改为本地自托管；界面不用 HTML/CSS，而用 Rust/egui 画布渲染。",
+    "knowledge": [
+      "模型 king balance preview 与 king diverse preview 由 longyu1315 发布",
+      "推理运行时基于 ACE Music V1 Flash",
+      "工作室代码采用 MIT，模型权重采用 ACE 社区许可"
+    ],
+    "confidence": "mid",
+    "basis": "GitHub README（截断）"
+  },
+  {
+    "title": "Show HN: Local AI terminal tools over llama.cpp and Markdown knowledge",
+    "url": "https://github.com/Dmytroportianka/local-ai-toolkit",
+    "date": "2026-12-18",
+    "channel": "社区",
+    "layer": "应用与工具 · 本地 AI 终端",
+    "problem": "基于本地 llama.cpp 的终端 AI 工具配置要适配具体硬件、系统与 shell，门槛较高。",
+    "idea": "让编码智能体读取仓库并交互式安装、调校终端 AI 工具集（如 ai 文本问答、aicmd 自然语言转 shell 命令），后端使用本地 llama.cpp。",
+    "innovation": "相对手工配置，改为由编码智能体按用户硬件、系统与 shell 自动配置；默认只允许环回地址推理。",
+    "knowledge": [
+      "默认只允许 127.0.0.1/::1/localhost 的明文 HTTP 推理",
+      "需要设置 LOCAL_AI_ALLOW_REMOTE=1 才允许远程主机",
+      "工具集含 ai 文本问答与 aicmd 命令生成"
+    ],
+    "confidence": "mid",
+    "basis": "GitHub README（截断）"
+  },
+  {
+    "title": "A Cascaded Approach to Duplex Problems",
+    "url": "https://avartha.ai/blog/cascaded-approach-to-duplex/",
+    "date": "2026-12-18",
+    "channel": "社区",
+    "layer": "语音 · 全双工对话",
+    "problem": "对话语音 AI 需要全双工（边说边听、边听边修正），但推理延迟约束会限制可采用的架构。",
+    "idea": "提出“级联”方法处理全双工问题，在更紧的推理约束下重新考虑系统架构选择。",
+    "innovation": "相对单一的全双工语音到语音模型，改为级联式架构（细节见正文截断）。",
+    "knowledge": [
+      "人类对话天然是全双工的",
+      "GPT-Live 等模型在自然度与全双工上取得进展",
+      "语音智能体还需边对话边完成任务与调用外部系统"
+    ],
+    "confidence": "low",
+    "basis": "博客正文（截断）"
+  },
+  {
+    "title": "Show HN: Distribution Factory – Manage Ad Campaigns from Claude Code or Codex",
+    "url": "https://telosplatforms.com/products/distribution-factory",
+    "date": "2026-12-18",
+    "channel": "社区",
+    "layer": "应用与工具 · 营销自动化",
+    "problem": "广告投放的竞品研究、素材起草、落地页制作与预算调整都由人力完成，且每次改动都涉及花钱风险。",
+    "idea": "通过 MCP server 把广告活动管理接入 Codex/Claude Code：研究竞品、起草广告、建落地页、分析注册成本并建议预算调整，每次发布由用户批准。",
+    "innovation": "相对全自动投放，采用人在回路：每次发布与预算调整都需用户批准；用每次注册成本比较来建议预算迁移。",
+    "knowledge": [
+      "通过 MCP server 接入 Codex 或 Claude Code",
+      "软件为 MIT 免费，广告平台费用与模型费用另计",
+      "示例中按每次注册成本在 Google 与 Reddit 间迁移 10 美元预算"
+    ],
+    "confidence": "mid",
+    "basis": "产品页面正文（截断）"
+  },
+  {
+    "title": "AI CLI 工具社区动态日报 2026-12-18",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-cli",
+    "date": "Fri, 18 Dec 2026",
     "channel": "简报",
     "layer": "生态观测 · AI CLI 工具",
-    "problem": "AI CLI 开发者工具生态快速演进，工具间在企业治理、容错与跨平台一致性上出现分化。",
-    "idea": "生成日报覆盖 6 个工具（Claude Code、OpenAI Codex、Antigravity CLI、OpenCode、Pi、Qwen Code），给出横向对比与活动数据。",
-    "innovation": "相对单一工具视角，提供跨工具生态对比；文中称生态正从实验阶段转向生产级可靠性。",
+    "problem": "AI CLI 工具生态快速迭代、代理编排渐成熟，但可靠性、会话持久性与用户控制权短板普遍，计量不透明与隐私担忧拖慢采纳。",
+    "idea": "日报对比 6 个工具（Claude Code、OpenAI Codex、Antigravity CLI、OpenCode、Pi、Qwen Code）的活跃度、发布与跨工具生态。",
+    "innovation": "摘要未给出对比（日报为聚合报道）。",
     "knowledge": [
       "覆盖 6 个 AI CLI 工具",
-      "Claude Code 与 OpenAI Codex 通过 MCP 和实时事件推进深度集成",
-      "关注企业治理、会话容错与跨平台一致性"
+      "Claude Code 发布 v2.1.352 稳定版，Codex 发布 v0.179.0 稳定版与 v0.180.0-alpha.3 预发布版",
+      "报告称生态正从实验原型转向生产级开发环境"
     ],
     "confidence": "mid",
-    "basis": "agents-radar 简报摘要（截断）"
+    "basis": "简报正文（摘要截断）"
   },
   {
-    "id": "obs-946",
-    "title": "AI CLI Tools Digest 2026-12-17",
-    "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-cli-en",
-    "date": "Thu, 17 Dec 2026",
+    "title": "AI CLI Tools Digest 2026-12-18",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-cli-en",
+    "date": "Fri, 18 Dec 2026",
     "channel": "简报",
     "layer": "生态观测 · AI CLI 工具",
-    "problem": "AI CLI 开发者工具生态快速演进，工具间在企业治理、容错与跨平台一致性上出现分化（英文版日报）。",
-    "idea": "日报覆盖同样的 6 个工具并给出跨工具对比，面向技术决策者与开发者。",
-    "innovation": "相对单一工具视角，提供跨工具生态对比；文中称生态正从实验阶段转向生产级可靠性。",
+    "problem": "AI CLI 工具生态快速迭代、代理编排渐成熟，但可靠性、会话持久性与用户控制权短板普遍，计量不透明与隐私担忧拖慢采纳。",
+    "idea": "英文日报对比 6 个工具（Claude Code、OpenAI Codex、Antigravity CLI、OpenCode、Pi、Qwen Code）的活跃度、发布与跨工具生态。",
+    "innovation": "摘要未给出对比（日报为聚合报道）。",
     "knowledge": [
       "覆盖 6 个 AI CLI 工具",
-      "Claude Code 与 OpenAI Codex 通过 MCP 和实时事件推进深度集成",
-      "关注企业治理、会话容错与跨平台一致性"
+      "Claude Code 发布 v2.1.352 稳定版，Codex 发布 v0.179.0 稳定版与 v0.180.0-alpha.3 预发布版",
+      "报告称生态正从实验原型转向生产级开发环境"
     ],
     "confidence": "mid",
-    "basis": "agents-radar 简报摘要（截断，英文版）"
+    "basis": "简报正文（摘要截断）"
   },
   {
-    "id": "obs-947",
-    "title": "ADE 生态日报 2026-12-17",
-    "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-agents",
-    "date": "Thu, 17 Dec 2026",
+    "title": "ADE 生态日报 2026-12-18",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-agents",
+    "date": "Fri, 18 Dec 2026",
     "channel": "简报",
     "layer": "生态观测 · Agent 开发环境（ADE）",
-    "problem": "开发者需跟踪众多 ADE 项目（10 个）的版本、功能与社区活跃度。",
-    "idea": "日报汇总 10 个项目；Orca v1.4.312 新增应用轨道、活动中心、/usage 命令、公开插件市场与跨机器文件夹等，并称过去 24 小时更新 500 个 issue 与 500 个 PR。",
-    "innovation": "摘要未给出对比。",
+    "problem": "ADE 生态项目活跃，但多代理工作台功能对齐、CLI 可扩展性与会话管理的需求在增长，需要跨项目动态总览。",
+    "idea": "ADE 生态日报汇总 10 个项目（Orca、T3 Code、Paseo、Orchestrator、Paradev、cmux、Emdash、Maestro、Nimbalyst、Zeron）的 issue/PR 与发布，重点报道 Orca v1.4.313。",
+    "innovation": "摘要未给出对比（日报为聚合报道）。",
     "knowledge": [
-      "覆盖 Orca、T3 Code、Paseo 等 10 个 ADE 项目",
-      "Orca v1.4.312 增加应用轨道与活动中心",
-      "Orca 还新增 /usage、插件市场与跨机器文件夹（摘要截断）"
+      "日报覆盖 10 个项目、500 个 issue 与 500 个 PR",
+      "Orca v1.4.313 支持将文件与图片原生发送到 Telegram、飞书/Lark、iMessage",
+      "Orca v1.4.313 支持按终端独立切换账户"
     ],
     "confidence": "mid",
-    "basis": "agents-radar 简报摘要（截断）"
+    "basis": "简报正文（摘要截断）"
   },
   {
-    "id": "obs-948",
-    "title": "ADE Ecosystem Digest 2026-12-17",
-    "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-agents-en",
-    "date": "Thu, 17 Dec 2026",
+    "title": "ADE Ecosystem Digest 2026-12-18",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-agents-en",
+    "date": "Fri, 18 Dec 2026",
     "channel": "简报",
     "layer": "生态观测 · Agent 开发环境（ADE）",
-    "problem": "开发者需跟踪众多 ADE 项目（10 个）的版本、功能与社区活跃度（英文版日报）。",
-    "idea": "日报汇总 10 个项目；Orca v1.4.312 带来应用轨道、活动中心、/usage 命令、插件市场与跨机器文件夹等更新。",
-    "innovation": "摘要未给出对比。",
+    "problem": "ADE 生态项目活跃，但多代理工作台功能对齐、CLI 可扩展性与会话管理的需求在增长，需要跨项目动态总览。",
+    "idea": "英文日报汇总 10 个项目（Orca、T3 Code、Paseo、Orchestrator、Paradev、cmux、Emdash、Maestro、Nimbalyst、Zeron）的 issue/PR 与发布，重点报道 Orca v1.4.313。",
+    "innovation": "摘要未给出对比（日报为聚合报道）。",
     "knowledge": [
-      "覆盖 Orca、T3 Code、Paseo 等 10 个 ADE 项目",
-      "Orca v1.4.312 增加应用轨道与活动中心",
-      "Orca 还新增 /usage、插件市场与跨机器文件夹（摘要截断）"
+      "日报覆盖 10 个项目、500 个 issue 与 500 个 PR",
+      "Orca v1.4.313 支持将文件与图片原生发送到 Telegram、飞书/Lark、iMessage",
+      "Orca v1.4.313 支持按终端独立切换账户"
     ],
     "confidence": "mid",
-    "basis": "agents-radar 简报摘要（截断，英文版）"
+    "basis": "简报正文（摘要截断）"
   },
   {
-    "id": "obs-949",
-    "title": "AI 基础设施日报 2026-12-17",
-    "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-infra",
-    "date": "Thu, 17 Dec 2026",
+    "title": "AI 基础设施日报 2026-12-18",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-infra",
+    "date": "Fri, 18 Dec 2026",
     "channel": "简报",
     "layer": "生态观测 · 推理基础设施",
-    "problem": "推理基础设施需在高性能服务、跨平台运行时与代理原生工具间融合，稳定性（ROCm、Apple Silicon、长时 agent 负载）仍是瓶颈。",
-    "idea": "日报覆盖 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth，对比 7 日 issue/PR 与版本，并指出新模型/硬件集成驱动活跃度。",
-    "innovation": "摘要未给出对比。",
+    "problem": "推理引擎、agent 原生运行时与跨硬件部署栈正在收敛，缺少横向对比。",
+    "idea": "AI 基础设施日报汇总并对比 6 个项目（vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth）。",
+    "innovation": "摘要未给出对比（日报为聚合报道）。",
     "knowledge": [
-      "覆盖 6 个推理基础设施项目",
-      "llama.cpp v1.2.0 已发布，LiteLLM v1.115.0-rc.1 为 RC",
-      "关注硬件无关加速、MoE 优化与解耦推理"
+      "覆盖 6 个基础设施项目",
+      "vLLM 与 SGLang 在 KV cache、batch-invariant 推理与分布式执行上推进优化",
+      "报告称生态正趋向高性能推理引擎、agent 原生运行时与多模态跨硬件部署栈的融合"
     ],
     "confidence": "mid",
-    "basis": "agents-radar 简报摘要（截断）"
+    "basis": "简报正文（摘要截断）"
   },
   {
-    "id": "obs-950",
-    "title": "AI Infrastructure Digest 2026-12-17",
-    "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-infra-en",
-    "date": "Thu, 17 Dec 2026",
+    "title": "AI Infrastructure Digest 2026-12-18",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-infra-en",
+    "date": "Fri, 18 Dec 2026",
     "channel": "简报",
     "layer": "生态观测 · 推理基础设施",
-    "problem": "推理基础设施需在高性能服务、跨平台运行时与代理原生工具间融合，稳定性仍是瓶颈（英文版日报）。",
-    "idea": "日报覆盖同样的 6 个项目并做跨项目对比；摘要称生态正聚焦硬件无关加速、多模态、MoE 优化与解耦推理。",
-    "innovation": "摘要未给出对比。",
+    "problem": "推理引擎、agent 原生运行时与跨硬件部署栈正在收敛，缺少横向对比。",
+    "idea": "英文 AI 基础设施日报汇总并对比 6 个项目（vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth）。",
+    "innovation": "摘要未给出对比（日报为聚合报道）。",
     "knowledge": [
-      "覆盖 6 个推理基础设施项目",
-      "llama.cpp v1.2.0 已发布，LiteLLM v1.115.0-rc.1 为 RC",
-      "关注硬件无关加速、MoE 优化与解耦推理"
+      "覆盖 6 个基础设施项目",
+      "vLLM 与 SGLang 在 KV cache、batch-invariant 推理与分布式执行上推进优化",
+      "报告称生态正趋向高性能推理引擎、agent 原生运行时与多模态跨硬件部署栈的融合"
     ],
     "confidence": "mid",
-    "basis": "agents-radar 简报摘要（截断，英文版）"
+    "basis": "简报正文（摘要截断）"
   },
   {
-    "id": "obs-951",
-    "title": "AI 官方内容追踪报告 2026-12-17",
-    "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-web",
-    "date": "Thu, 17 Dec 2026",
+    "title": "AI 开源趋势日报 2026-12-18",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-trending",
+    "date": "Fri, 18 Dec 2026",
     "channel": "简报",
-    "layer": "生态与商业化 · 厂商内容追踪",
-    "problem": "跟踪 Anthropic、OpenAI 官方新发布内容（当日新增 9 篇）。",
-    "idea": "日报汇总当日内容；亮点包括 Anthropic 经济指数报告、与 Arm 的模型硬件标准（MHS）进展、嵌入式独立评估机构（IVOs）政策框架等。",
-    "innovation": "摘要未给出对比。",
+    "layer": "生态观测 · AI 开源趋势",
+    "problem": "GitHub 上的 AI 开源项目良莠混杂，需要过滤与分类后才能观察趋势。",
+    "idea": "AI 开源趋势日报用 GitHub Trending 加 Search API，过滤非 AI 仓库并按主导功能分类。",
+    "innovation": "摘要未给出对比（日报为聚合报道）。",
     "knowledge": [
-      "当日新增 9 篇：Anthropic 8 篇、OpenAI 1 篇",
-      "亮点包括 Anthropic 经济指数报告",
-      "还提到 MHS（与 Arm）与 IVOs 评估机构框架"
+      "数据来源为 GitHub Trending 与 GitHub Search API",
+      "过滤后保留 LLM、agent、RAG、推理引擎、agent 工作流与训练基础设施",
+      "多类别项目按主导功能归类（如 langchain 归入 AI Agents / Workflows）"
     ],
     "confidence": "mid",
-    "basis": "agents-radar 简报摘要（截断）"
+    "basis": "简报正文（摘要截断）"
   },
   {
-    "id": "obs-952",
-    "title": "Official AI Content Report 2026-12-17",
-    "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-web-en",
-    "date": "Thu, 17 Dec 2026",
+    "title": "AI Open Source Trends 2026-12-18",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-trending-en",
+    "date": "Fri, 18 Dec 2026",
     "channel": "简报",
-    "layer": "生态与商业化 · 厂商内容追踪",
-    "problem": "跟踪 Anthropic、OpenAI 官方新发布内容（当日新增 9 篇，英文版日报）。",
-    "idea": "日报汇总同样的 9 篇新内容，并列出 Anthropic 的经济指数报告、MHS、IVOs 等亮点。",
-    "innovation": "摘要未给出对比。",
+    "layer": "生态观测 · AI 开源趋势",
+    "problem": "GitHub 上的 AI 开源项目良莠混杂，需要过滤与分类后才能观察趋势。",
+    "idea": "英文 AI 开源趋势日报用 GitHub Trending 加 Search API，过滤非 AI 仓库并按主导功能分类。",
+    "innovation": "摘要未给出对比（日报为聚合报道）。",
     "knowledge": [
-      "当日新增 9 篇：Anthropic 8 篇、OpenAI 1 篇",
-      "亮点包括 Anthropic 经济指数报告",
-      "还提到 MHS（与 Arm）与 IVOs 评估机构框架"
+      "数据来源为 GitHub Trending 与 GitHub Search API",
+      "过滤后保留 LLM、agent、RAG、推理引擎、agent 工作流与训练基础设施",
+      "多类别项目按主导功能归类（如 langchain 归入 AI Agents / Workflows）"
     ],
     "confidence": "mid",
-    "basis": "agents-radar 简报摘要（截断，英文版）"
+    "basis": "简报正文（摘要截断）"
   },
   {
-    "id": "obs-953",
-    "title": "AI 开源趋势日报 2026-12-17",
-    "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-trending",
-    "date": "Thu, 17 Dec 2026",
+    "title": "Hacker News AI 社区动态日报 2026-12-18",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-hn",
+    "date": "Fri, 18 Dec 2026",
     "channel": "简报",
-    "layer": "生态 · 开源趋势",
-    "problem": "跟踪 GitHub 上 AI 开源项目趋势。",
-    "idea": "日报指出代理原生基础设施爆发、本地优先自托管代理系统兴起；点名 Agent-Reach、Firecrawl、Affaan-M/ECC、OpenWebUI、AnythingLLM、QwenPaw 等；称 HeyGen Hyperframes 当日新增 2,118 star。",
-    "innovation": "摘要未给出对比。",
+    "layer": "生态观测 · 社区讨论（Hacker News）",
+    "problem": "Hacker News 上的 AI 讨论分散，需要聚合当日热点与争议。",
+    "idea": "Hacker News AI 社区动态日报聚合 30 条讨论，涵盖 Mistral 5 Nano/Flash 发布、AI 取代工作的社会影响、Anthropic 相关争议、AI SDK 臃肿与提示注入风险等。",
+    "innovation": "摘要未给出对比（日报为聚合报道）。",
     "knowledge": [
-      "代理原生基础设施与本地优先自托管是当日两大趋势",
-      "HeyGen Hyperframes 当日新增 2,118 star",
-      "榜单包括 affaan-m/ECC 与 ollama 等项目"
+      "日报覆盖 30 条 Hacker News 讨论",
+      "今日亮点为 Mistral 5 Nano and Flash 发布，标题显示 955 分、260 评论",
+      "讨论涉及设备端 AI、AI 对社会的影响与开源替代方案"
     ],
     "confidence": "mid",
-    "basis": "agents-radar 简报摘要（截断）"
+    "basis": "简报正文（摘要截断）"
   },
   {
-    "id": "obs-954",
-    "title": "AI Open Source Trends 2026-12-17",
-    "url": "https://duanyytop.github.io/agents-radar/#2026-12-17/ai-trending-en",
-    "date": "Thu, 17 Dec 2026",
+    "title": "Hacker News AI Community Digest 2026-12-18",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-hn-en",
+    "date": "Fri, 18 Dec 2026",
     "channel": "简报",
-    "layer": "生态 · 开源趋势",
-    "problem": "跟踪 GitHub 上 AI 开源项目趋势（英文版日报）。",
-    "idea": "日报指出代理原生基础设施与本地优先、自托管的代理系统兴起，并点名 Agent-Reach、Firecrawl、Affaan-M/ECC 等项目。",
-    "innovation": "摘要未给出对比。",
+    "layer": "生态观测 · 社区讨论（Hacker News）",
+    "problem": "Hacker News 上的 AI 讨论分散，需要聚合当日热点与争议。",
+    "idea": "英文 Hacker News AI 社区动态日报聚合 30 条讨论，涵盖 Mistral 5 Nano/Flash 发布、AI 取代工作的社会影响、对专有模型的质疑、AI SDK 臃肿与提示注入风险等。",
+    "innovation": "摘要未给出对比（日报为聚合报道）。",
     "knowledge": [
-      "代理原生基础设施与本地优先自托管是当日两大趋势",
-      "HeyGen Hyperframes 当日新增 2,118 star",
-      "榜单包括 affaan-m/ECC 与 ollama 等项目"
+      "日报覆盖 30 条 Hacker News 讨论",
+      "今日亮点为 Mistral 5 Nano and Flash 发布",
+      "讨论涉及设备端 AI、AI 对社会的影响与开源替代方案"
     ],
     "confidence": "mid",
-    "basis": "agents-radar 简报摘要（截断，英文版）"
+    "basis": "简报正文（摘要截断）"
   }
 ]

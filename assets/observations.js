@@ -18143,5 +18143,221 @@ window.EA_OBS = [
       "讨论涉及设备端 AI、AI 对社会的影响与开源替代方案"
     ],
     "confidence": "mid"
+  },
+  {
+    "id": "obs-1",
+    "date": "2026-12-14",
+    "channel": "模型",
+    "basis": "HuggingFace 论文标题与摘要（截断）",
+    "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+    "url": "https://huggingface.co/papers/2612.23707",
+    "layer": "安全 · 多轮对话安全",
+    "problem": "模型对单轮直接请求的有害内容会拒绝，但面对多轮拆解目标并自适应调整后续追问的对手时往往会响应。",
+    "idea": "提出面向多轮安全的对抗性自博弈（Adversarial Self-Play）方法（标题所示）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "单轮直接拒答不等于多轮对话安全",
+      "对手可把有害目标拆分到多轮并自适应调整后续追问以绕过防护",
+      "标题显示该方法用对抗性自博弈训练多轮安全能力"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-2",
+    "date": "2026-12-20",
+    "channel": "代码",
+    "basis": "GitHub README 正文（摘要截断）",
+    "title": "google / GNM",
+    "url": "https://github.com/google/GNM",
+    "layer": "感知 · 3D 人体建模",
+    "problem": "3D 可塑模型（3DMM）广泛用于视觉、图形与生成式 AI，但需要更准确、更完整的 3D 参数化人体模型。",
+    "idea": "GNM 构建参数化人体模型与感知栈的开源生态；当前开源 GNM Head（高保真头部统计 3D 模型）与 GNM Prediction（单目推理与拟合套件）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "3DMM 用于表示人体的几何与外观",
+      "GNM 当前开源 GNM Head 与 GNM Prediction（单目推理与拟合套件）",
+      "项目以 Apache 2.0 许可证发布，允许商用与非商用"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-3",
+    "date": "2026-12-20",
+    "channel": "代码",
+    "basis": "GitHub README 正文（摘要截断）",
+    "title": "sickn33 / agentic-awesome-skills",
+    "url": "https://github.com/sickn33/agentic-awesome-skills",
+    "layer": "智能体 · Agent 技能库",
+    "problem": "AI 编程 agent 的可复用技能分散，缺少本地可发现、可由 agent 自主选择的技能目录。",
+    "idea": "agentic-awesome-skills 汇集 3,823+ 个可复用 AI agent 技能，覆盖 Claude Code、Codex、Cursor 与 Gemini CLI；AAS Core 提供本地目录发现、agent 自主选择与计划预览，并提供 CLI、MCP 与插件。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "仓库称提供 3,823+ 个可复用 AI agent 技能，面向 Claude Code、Codex、Cursor、Gemini CLI",
+      "AAS Core 增加本地目录发现、agent 自主选择与计划预览",
+      "注册表同步信息显示 version=22.8.0、skills=3873、stars=51986"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-4",
+    "date": "2026-12-20",
+    "channel": "代码",
+    "basis": "GitHub README 正文（摘要截断）",
+    "title": "HiveForensics-AI / knolo-core",
+    "url": "https://github.com/HiveForensics-AI/knolo-core",
+    "layer": "智能体 · 知识共享",
+    "problem": "agent 之间的知识共享通常以不透明上下文困在应用内，难以检查、验证、迁移与运行。",
+    "idea": "Knolo 把知识打包为可移植、可验证的 Knowledge Image，用摘要（digest）固定，经 MCP 在本地挂载，并证明使用了哪些知识。",
+    "innovation": "相对“不透明上下文困在应用内”，改为可检查、验证、迁移、运行的知识资产，且本地优先、确定性、无需向量数据库。",
+    "knowledge": [
+      "知识镜像用摘要固定，经 MCP 本地挂载，另一个 agent 可核对镜像与摘要",
+      "查询返回 receipt id 与 state root，receipt 留在执行查询的机器上；这是完整性校验，不代表主张已被证明",
+      "Knolo 不调用模型也不运行 agent；V6 增加 KAR，从 V5 Knowledge Image 与 Committed Evidence Graph 中确定性检索最小证据集"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-5",
+    "date": "2026-12-20",
+    "channel": "代码",
+    "basis": "GitHub README 正文（摘要截断）",
+    "title": "NVIDIA / physicsnemo",
+    "url": "https://github.com/NVIDIA/physicsnemo",
+    "layer": "训练 · 物理 AI 框架",
+    "problem": "物理 AI 模型的研究、实现、训练与部署缺少统一的开源框架。",
+    "idea": "NVIDIA PhysicsNeMo 是基于 PyTorch 的开源框架，用于研究、实现、训练和部署 Physics-AI 模型。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "PhysicsNeMo 是开源 Physics-AI 框架",
+      "基于 PyTorch 构建、训练与扩展物理 AI 模型",
+      "覆盖研究、实现、训练与部署环节"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-6",
+    "date": "2026-12-20",
+    "channel": "代码",
+    "basis": "GitHub README 正文（摘要截断）",
+    "title": "antirez / ds4",
+    "url": "https://github.com/antirez/ds4",
+    "layer": "基础设施 · 本地推理",
+    "problem": "在消费者自有硬件上运行高质量大模型，需要高效且实际可拥有的本地推理方案。",
+    "idea": "DwarfStar（antirez/ds4）是面向 Metal、CUDA、ROCm 的小型原生推理引擎，首要优化 DeepSeek V4 Flash 等一批大模型。",
+    "innovation": "相对通用 GGUF runner，改为自包含、刻意收窄的引擎，只使用项目自己产出的 GGUF 文件。",
+    "knowledge": [
+      "支持 Metal、CUDA、ROCm，目标是在消费者硬件上运行少量优秀大模型",
+      "优先优化 DeepSeek V4 Flash/V4.1 Flash 等模型，也支持 Mistral 5、GLM、Qwen 系列",
+      "不是通用 GGUF runner，需使用项目产出的 GGUF 文件；Metal 为主要目标，64GB Mac 用于 Qwen Flash Next、96GB 以上用于 DeepSeek 与 GLM"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-7",
+    "date": "2026-12-20",
+    "channel": "代码",
+    "basis": "GitHub README 正文（摘要截断）",
+    "title": "0x4m4 / hexstrike-ai",
+    "url": "https://github.com/0x4m4/hexstrike-ai",
+    "layer": "安全 · 自动化渗透测试",
+    "problem": "LLM 与真实安全工具之间缺少桥接，自动化渗透测试、漏洞发现与安全研究难以由 agent 自主完成。",
+    "idea": "HexStrike AI 是 MCP 服务器，让 Claude、GPT、Copilot 等 AI agent 自主运行 150+ 网络安全工具，并提供 12+ 自主 AI agent。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "HexStrike AI 是 MCP 服务器，桥接 LLM 与真实攻防安全能力",
+      "覆盖自动化渗透、漏洞发现、漏洞赏金与安全研究",
+      "提供 150+ 安全工具与 12+ 自主 AI agent（v6.0）"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-8",
+    "date": "2026-12-20",
+    "channel": "代码",
+    "basis": "GitHub README 正文（摘要截断）",
+    "title": "seemoo-lab / openhaystack",
+    "url": "https://github.com/seemoo-lab/openhaystack",
+    "layer": "感知 · 蓝牙定位追踪",
+    "problem": "个人蓝牙设备缺少低成本广域追踪手段，而苹果 Find My 网络规模庞大、通常只服务官方配件。",
+    "idea": "OpenHaystack 让用户制作自己的追踪标签，借助苹果 Find My 网络追踪个人蓝牙设备，可附在钥匙扣、背包等物体上或集成进其他蓝牙设备。",
+    "innovation": "相对只能使用苹果官方配件，改为用户自制标签并接入 Find My 网络。",
+    "knowledge": [
+      "OpenHaystack 通过苹果 Find My 网络追踪个人蓝牙设备",
+      "可自制标签附着在物理物品上，或集成到笔记本等蓝牙设备",
+      "仓库提供应用来创建被 Find My 网络追踪的自制配件"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-9",
+    "date": "2026-12-20",
+    "channel": "代码",
+    "basis": "GitHub README 正文（仅标题与徽章）",
+    "title": "immich-app / immich",
+    "url": "https://github.com/immich-app/immich",
+    "layer": "应用 · 自托管媒体管理",
+    "problem": "照片与视频管理常依赖云服务，需要高性能且可自托管的方案。",
+    "idea": "Immich 是高性能自托管照片和视频管理方案。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "Immich 是自托管的照片与视频管理方案",
+      "定位为高性能",
+      "项目以 AGPLv3 许可发布"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-10",
+    "date": "2026-12-19",
+    "channel": "社区",
+    "basis": "Hacker News 条目页面摘录（片段）",
+    "title": "Show HN: MerlonWAF – Self Hosted, AI Assisted WAF",
+    "url": "https://merlonwaf.com/",
+    "layer": "安全 · Web 应用防火墙",
+    "problem": "Web 应用防火墙需要在低延迟内拦截攻击，同时可能希望由 AI 辅助处理更复杂的判定。",
+    "idea": "MerlonWAF 是自托管、AI 辅助的 WAF：快速层用 Rust 实现 OWASP Core Rule Set 签名、限流与 IP 信誉，在请求模型前先做规则判定。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "快速规则层以 Rust 编写，包含 OWASP CRS 签名、限流与 IP 信誉",
+      "页面称该层在基准中为 p99 增加约 1.4 ms，且发生在询问模型之前",
+      "采用分层决策，示例显示 tier 1 风险分、CRS 规则失败后升级到 Tier 2"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-11",
+    "date": "2026-12-19",
+    "channel": "社区",
+    "basis": "Hacker News 条目页面摘录（片段）",
+    "title": "Show HN: AI Plan Diff – Compare AI subscription prices and usage limits",
+    "url": "https://aiplandiff.com/",
+    "layer": "生态与商业化 · AI 订阅比价",
+    "problem": "AI 订阅方案的价格与用量限制不同，用户难以横向比较。",
+    "idea": "AI Plan Diff 比较 AI 订阅价格与用量限制，页面展示 ChatGPT 各档位的功能与用量估算。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "AI Plan Diff 用于比较 AI 订阅价格与用量限制",
+      "摘录显示 ChatGPT Plus 为 $20/月，并列出各档位的编码、写作与研究、图像与视频等功能差异",
+      "摘录给出 GPT-6.2 Sol 约每月 1.52B tokens 的粗略用量估算"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-12",
+    "date": "2026-12-16",
+    "channel": "社区",
+    "basis": "Dev.to 文章摘要",
+    "title": "Understanding Debt: Are We Shipping Faster Than We Understand?",
+    "url": "https://dev.to/dhvl_agrvt/understanding-debt-are-we-shipping-faster-than-we-understand-4p3h",
+    "layer": "工程 · AI 生成代码维护",
+    "problem": "团队发布 AI 生成的代码，但对其理解不足以支撑维护，会形成新的成本。",
+    "idea": "作者提出“Understanding Debt（理解债务）”概念：发布尚未理解到可维护程度的 AI 生成代码所产生的成本。",
+    "innovation": "相对“技术债务是代码走捷径的成本”，增加“理解不足”这一维度。",
+    "knowledge": [
+      "技术债务被定义为代码中走捷径的成本",
+      "理解债务被定义为发布理解不足、难以维护的 AI 生成代码的成本",
+      "文章的问题意识是：我们是否发布得比理解得更快"
+    ],
+    "confidence": "low"
   }
 ];

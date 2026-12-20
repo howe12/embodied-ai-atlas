@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-19",
-  "source": "absorb-queue.json（2026-12-19 队列 54 条 → absorb-result-50..53.json）",
+  "generatedAt": "2026-12-20",
+  "source": "absorb-queue.json（2026-12-20 队列 12 条 → absorb-result-54.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -469,6 +469,15 @@
         "https://huggingface.co/papers/2612.23820"
       ],
       "reason": "概念表有 pose-retrieval（用候选位姿选参考视图）与 semantic-navigation（语言指令导航），但没有“无 GNSS 的绝对定位/地理定位”这一感知层；本条是 UAV 热成像地理定位。"
+    },
+    {
+      "id": "parametric-human-model",
+      "name": "参数化人体模型",
+      "def": "用低维统计参数表示人体/头部的几何与外观（3DMM 一类），可从单目图像拟合姿态与形状，作为人体感知、动作重定向与数字人驱动的统一表征。",
+      "from": [
+        "https://github.com/google/GNM"
+      ],
+      "reason": "概念表没有“人体/头部参数化表征”这一层：3dgs 是场景表示、object-centric 是物体锚点、retargeting 是动作映射；GNM 开源参数化人体模型与单目拟合，可作为人体感知与遥操作/数字人驱动的上游表示，属具身边缘，记候选。"
     }
   ],
   "unmapped": [
@@ -2011,6 +2020,50 @@
     {
       "url": "https://duanyytop.github.io/agents-radar/#2026-12-18/ai-hn-en",
       "reason": "Hacker News AI 社区动态日报（英文，与中文版同源）。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.23707",
+      "reason": "LLM 多轮越狱安全/对抗自博弈，属语言模型安全对齐，不涉及机器人本体或动作。"
+    },
+    {
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "reason": "编码 agent 技能库，属 agent 工程，与具身无关。"
+    },
+    {
+      "url": "https://github.com/HiveForensics-AI/knolo-core",
+      "reason": "agent 间知识共享/MCP 镜像，属 agent 上下文基础设施，与具身无关。"
+    },
+    {
+      "url": "https://github.com/NVIDIA/physicsnemo",
+      "reason": "物理 AI/科学计算训练框架（物理约束模型等），未涉及机器人策略、仿真数据或本体。"
+    },
+    {
+      "url": "https://github.com/antirez/ds4",
+      "reason": "本地 LLM 推理引擎，属推理服务运行时，无具身任务内容；相关缺口已并入候选 on-device-inference。"
+    },
+    {
+      "url": "https://github.com/0x4m4/hexstrike-ai",
+      "reason": "自主渗透测试 agent/MCP，属安全自动化，与具身无关。"
+    },
+    {
+      "url": "https://github.com/seemoo-lab/openhaystack",
+      "reason": "蓝牙追踪/Find My 网络工具，属消费级定位，无机器人内容。"
+    },
+    {
+      "url": "https://github.com/immich-app/immich",
+      "reason": "自托管照片视频管理，属个人媒体工具，与具身无关。"
+    },
+    {
+      "url": "https://merlonwaf.com/",
+      "reason": "自托管 WAF，属 Web 安全基础设施，与具身无关。"
+    },
+    {
+      "url": "https://aiplandiff.com/",
+      "reason": "AI 订阅价格与用量比价站点，属消费信息，与具身无关。"
+    },
+    {
+      "url": "https://dev.to/dhvl_agrvt/understanding-debt-are-we-shipping-faster-than-we-understand-4p3h",
+      "reason": "AI 生成代码“理解债”评论，属软件工程治理，与具身无关。"
     }
   ]
 }

@@ -2327,5 +2327,25 @@ window.EA_ABSORB = {
     "cause": "流式对话模型之外，推理/任务执行延迟会决定能否真正“边听边说边做”。",
     "transferable": "延迟约束会反过来决定架构（对话 vs 推理/任务）；与机器人端到端延迟问题同型；具体级联方案未读完（正文截断）。",
     "evidence": "正文：'Human conversation is inherently full duplex ... A voice agent has the additional responsibility of accomplishing the task at hand ...'；正文截断于 1200 字符。"
+  },
+  "https://github.com/tchekov/bonsai-mac": {
+    "anchor": [
+      "distillation-quantization"
+    ],
+    "same": "与 distillation-quantization 同题：用低比特表示压缩模型以适配有限内存；对象是编码 agent 而非机器人策略。",
+    "delta": "Ternary Bonsai 2.5 27B 训练到 2 bits，模型文件 6.0 GB，在 16 GB Apple Silicon Mac 上经 llama.cpp 运行，由 Pi 或 Kilo 驱动并带面向长任务的 runner（正文）。",
+    "cause": "27B 模型无法原样驻留 16 GB 内存，需要极低比特量化把模型压到 6 GB。",
+    "transferable": "与机器人端侧策略部署同构的“低比特换内存/延迟、牺牲精度”取舍；本条无机器人实验。",
+    "evidence": "标题 'Show HN: Bonsai-Mac – local coding agent on 16+GB Macs for long running tasks'；正文：'a 27B model trained to 2 bits, as a coding agent on an Apple Silicon Mac with 16 GB of memory'；'The model file is 6.0 GB'；content 截断于 1200 字符。"
+  },
+  "https://estatedrawer.com/blog/estatebench/": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：以固定 held-out 文件集与统一口径比较模型；对象是个人文档处理而非机器人。",
+    "delta": "EstateBench 用 226 个来自杂乱个人电脑的 held-out 文件、零 OCR，测试 13 个云端前沿/决策模型；一个 439M 本地 EmbeddingGemma 2 模型以每文件 $0.00、49ms 胜出 12/13，且 10/13 云端模型误判了一封 14 行 Fastmail 收据（正文）。",
+    "cause": "文件整理任务在真实杂乱文档上尚未解决，模型会在看似简单的收据上集体出错。",
+    "transferable": "评测口径（held-out、无 OCR、按文件成本/延迟对比）可类比具身策略评测；本条无机器人内容。",
+    "evidence": "标题 'Why Ten Frontier AI Models Missed a $90 Fastmail Receipt'；正文：'EstateBench—226 held-out files from a messy personal computer, with zero OCR—a 439M local EmbeddingGemma 2 model beat 12 of 13 ... cloud frontier and decision models at $0.00 and 49 milliseconds a file.'；content 截断于 1200 字符。"
   }
 };

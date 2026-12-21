@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20",
-  "source": "absorb-queue.json（2026-12-20 队列 12 条 → absorb-result-54.json）",
+  "generatedAt": "2026-12-21",
+  "source": "absorb-queue.json（2026-12-21 队列 22 条 → absorb-result-55..56.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -2064,6 +2064,86 @@
     {
       "url": "https://dev.to/dhvl_agrvt/understanding-debt-are-we-shipping-faster-than-we-understand-4p3h",
       "reason": "AI 生成代码“理解债”评论，属软件工程治理，与具身无关。"
+    },
+    {
+      "url": "https://github.com/ag-ui-protocol/ag-ui",
+      "reason": "agent 与前端应用交互协议（AG-UI），属通用 agent 工程，不涉及机器人本体或策略。"
+    },
+    {
+      "url": "https://github.com/1jehuang/jcode",
+      "reason": "Rust 编码 agent harness（并行多 agent 共享后台进程），属开发工具，与具身无关。"
+    },
+    {
+      "url": "https://github.com/google-research/harness2",
+      "reason": "通用 agent harness/JobBench 基准，未涉及机器人策略或仿真。"
+    },
+    {
+      "url": "https://github.com/SnailSploit/Claude-Red",
+      "reason": "Claude 攻防安全技能库（78 个 SKILL.md），属网络安全，与具身无关。"
+    },
+    {
+      "url": "https://github.com/openhackai/OpenHack",
+      "reason": "本地 AI 安全扫描/渗透测试 harness，与具身无关。"
+    },
+    {
+      "url": "https://www.rand.org/pubs/research_reports/RRA5162-1.html",
+      "reason": "前沿 AI 实验室内部人员风险治理报告，属安全政策，无机器人技术内容。"
+    },
+    {
+      "url": "https://github.com/jimratliff/linkler",
+      "reason": "macOS 书签管理器，属个人效率工具，与具身无关。"
+    },
+    {
+      "url": "https://monzo.com/blog/using-ai-agents-to-test-our-banks-security",
+      "reason": "银行用 AI agent 做安全测试，属安全自动化，未涉及机器人。"
+    },
+    {
+      "url": "https://github.com/simoneamico-ux-dev/allowance",
+      "reason": "Claude Code/Codex 额度菜单栏工具，属开发者用量监控，与具身无关。"
+    },
+    {
+      "url": "https://banyek.net/language/en/universal-paperclips-2/",
+      "reason": "让 AI agent 玩《Universal Paperclips》的游戏体验，属通用 agent 趣闻，无机器人内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-cli",
+      "reason": "AI CLI 开发工具社区日报（中文），属开发工具生态，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-cli-en",
+      "reason": "AI CLI 工具日报英文版（与同日中文版同源），与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-agents",
+      "reason": "ADE（agent 桌面环境）生态日报（中文），属 agent 编排工具，与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-agents-en",
+      "reason": "ADE 生态日报英文版（与同日中文版同源），与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-infra",
+      "reason": "AI 推理/服务基础设施日报（中文），属 LLM 推理运行时，无机器人策略内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-infra-en",
+      "reason": "AI 推理基础设施日报英文版（与同日中文版同源），与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-web",
+      "reason": "Anthropic/OpenAI 官方内容追踪（中文），属通用大模型与安全政策动态。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-web-en",
+      "reason": "Anthropic/OpenAI 官方内容追踪英文版（与同日中文版同源），与具身无关。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-trending",
+      "reason": "AI 开源趋势日报（中文）汇总；其中 GNM 与 PhysicsNeMo 的具身相关缺口已分别由候选 parametric-human-model 与既有 unmapped 记录覆盖。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-trending-en",
+      "reason": "AI 开源趋势日报英文版（与同日中文版同源）；GNM 候选缺口已由 parametric-human-model 覆盖。"
     }
   ]
 }

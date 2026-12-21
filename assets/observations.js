@@ -18359,5 +18359,401 @@ window.EA_OBS = [
       "文章的问题意识是：我们是否发布得比理解得更快"
     ],
     "confidence": "low"
+  },
+  {
+    "id": "obs-1",
+    "date": "2026-12-21",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "ag-ui-protocol / ag-ui",
+    "url": "https://github.com/ag-ui-protocol/ag-ui",
+    "layer": "交互 · 智能体前端协议",
+    "problem": "智能体需要进入前端应用，但 agent 与 app 之间缺少统一的交互协议。",
+    "idea": "AG-UI 提供开放的 Agent-User Interaction Protocol，包含 1.0 规范、文档、示例与 JS/Python 包，用于将任意 agent 连接到任意 app。",
+    "innovation": "摘要未给出对比（README 只做项目介绍）。",
+    "knowledge": [
+      "AG-UI 的核心定位是连接 agent 与前端应用的开放交互协议",
+      "目标是连接任意 agent 与任意 app",
+      "仓库提供 @ag-ui/core（npm）与 ag-ui-protocol（PyPI）包，以及文档、示例与 1.0 规范"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-2",
+    "date": "2026-12-21",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "1jehuang / jcode",
+    "url": "https://github.com/1jehuang/jcode",
+    "layer": "应用与工具 · 编码智能体",
+    "problem": "重型多智能体开发工作流需要高性能编码智能体 harness 来并行调度多个 agent。",
+    "idea": "jcode 是用 Rust 编写的高性能编码智能体 harness，多个 agent 并行运行并共享一个后台进程。",
+    "innovation": "摘要未给出对比（README 只做项目介绍）。",
+    "knowledge": [
+      "jcode 以 Rust 编写",
+      "定位为面向重型多智能体开发工作流的高性能编码智能体 harness",
+      "README 强调多个 agent 可并行运行并共享一个后台进程"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-3",
+    "date": "2026-12-21",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "google-research / harness2",
+    "url": "https://github.com/google-research/harness2",
+    "layer": "方法 · 递归智能体 harness",
+    "problem": "在开放世界中，agent 会遇到 harness 设计时未见过的新任务，固定 harness 难以持续适配。",
+    "idea": "Harness² 是面向开放世界的递归 agent harnessing 框架，在固定模型权重下连接两层递归，其中任务级递归细化执行 harness。",
+    "innovation": "相对把 harness 固定为一次性设计的做法，将 harness 本身作为可递归优化的对象；优化过程中模型权重保持不变。",
+    "knowledge": [
+      "harness 是模型周围使其能作为 agent 行动的系统，包括提示词、工具、记忆、技能与编排等",
+      "harnessing 指优化这一系统的过程",
+      "Harness² 在固定模型权重下连接两层递归"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-4",
+    "date": "2026-12-21",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "SnailSploit / Claude-Red",
+    "url": "https://github.com/SnailSploit/Claude-Red",
+    "layer": "安全 · 攻防技能库",
+    "problem": "红队与攻击性安全任务需要按攻击面组织、可被模型直接加载的专家方法论。",
+    "idea": "Claude-Red 是面向 Claude skills 系统的攻击性安全技能库，每个技能以结构化 SKILL.md 为特定攻击面提供方法论。",
+    "innovation": "摘要未给出对比（README 只做技能库介绍）。",
+    "knowledge": [
+      "Claude-Red 面向 Claude skills 系统提供攻击性安全技能",
+      "每个技能是 SKILL.md 文件，覆盖从 SQLi 到 shellcode、EDR 规避与漏洞利用开发等攻击面",
+      "README 徽标显示 78 个技能、23 个分类"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-5",
+    "date": "2026-12-21",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "openhackai / OpenHack",
+    "url": "https://github.com/openhackai/OpenHack",
+    "layer": "安全 · AI 渗透测试",
+    "problem": "安全审计需要同时覆盖源码与运行中的 Web 应用，并给出可核验的发现。",
+    "idea": "OpenHack 是本地 AI 安全扫描器：审阅源代码，并在授权范围内对运行中的 Web 应用做渗透测试，结果可在浏览器仪表盘或终端查看。",
+    "innovation": "摘要未给出对比（README 只描述两类扫描流程）。",
+    "knowledge": [
+      "OpenHack 是本地 AI 安全扫描器，需要用户接入自己的 AI provider",
+      "它支持源码扫描和对已授权 Web 应用的渗透测试",
+      "源码扫描会映射代码库、分配聚焦审查、对每个候选发现提出质疑并判定证据"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-6",
+    "date": "2026-12-20",
+    "channel": "社区",
+    "basis": "RAND 报告页面摘录（摘要为空）",
+    "title": "Reducing Insider Risk at Frontier AI Labs",
+    "url": "https://www.rand.org/pubs/research_reports/RRA5162-1.html",
+    "layer": "安全 · 前沿实验室内部风险",
+    "problem": "前沿 AI 实验室持有极高价值的技术资产，insider risk 是核心安全问题，同时需要保持开放性、生产力与信任。",
+    "idea": "RAND 报告为前沿 AI 实验室建立贴合其风险、文化与工作环境的 insider risk 模型，基于真实 insider 事件刻画风险，并提供缓解措施库。",
+    "innovation": "相对通用企业 insider risk 框架，报告主张针对前沿 AI 实验室的独特资产、文化与工作环境建立新模型。",
+    "knowledge": [
+      "前沿 AI 实验室开发具有极高经济与战略价值的技术",
+      "报告作者构建了针对这些实验室的 insider risk 模型，并基于真实 insider 事件刻画其特有风险",
+      "报告提供一套缓解措施库，目标是在保护关键资产的同时维持生产力与信任"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-7",
+    "date": "2026-12-20",
+    "channel": "社区",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "Show HN: Linkler, macOS browser-agnostic bookmark manager",
+    "url": "https://github.com/jimratliff/linkler",
+    "layer": "工具 · 书签管理",
+    "problem": "书签绑定在特定浏览器中，多用户共享书签集合与跨 Mac 同步缺少统一管理方式。",
+    "idea": "Linkler 是原生 macOS 书签管理应用：用户可订阅共享书签集合中的特定子集并创建私有书签，配置目录可放入云同步目录实现跨 Mac 同步，书签可在任意浏览器打开。",
+    "innovation": "摘要未给出对比（README 只说明该特定用例）。",
+    "knowledge": [
+      "Linkler 是浏览器无关的原生 macOS 书签管理应用",
+      "它面向多用户：每个用户可订阅共享书签集合中自己的子集，并有私有书签",
+      "配置目录可放入 Dropbox 等云同步目录实现跨 Mac 同步，且配置支持声明式自动化"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-8",
+    "date": "2026-12-20",
+    "channel": "社区",
+    "basis": "Monzo 工程博客摘录（摘要为空）",
+    "title": "Using AI agents to test a bank's security",
+    "url": "https://monzo.com/blog/using-ai-agents-to-test-our-banks-security",
+    "layer": "安全 · AI 自主安全测试",
+    "problem": "银行需要以攻击者视角持续发现自身系统弱点，人工渗透测试与红队难以覆盖快速变化的环境。",
+    "idea": "Monzo 构建了 AI 驱动的安全测试平台：agent 像渗透测试员一样探索系统、采取动作并尝试不同路径，覆盖互联网外侧、员工电脑钓鱼恶意软件与内部供应链漏洞等起点。",
+    "innovation": "相对传统人工渗透测试，让 AI agent 自主探索与执行测试，并增加独立安全系统在执行前审核动作范围。",
+    "knowledge": [
+      "Monzo 的 AI agent 在安全测试中扮演渗透测试员，自主探索系统并尝试不同路径",
+      "平台有独立的安全系统在动作执行前检查，确保每次测试留在批准范围内",
+      "该类测试已发现并修复了若干漏洞"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-9",
+    "date": "2026-12-20",
+    "channel": "社区",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "Show HN: Allowance – Claude Code and Codex limits without touching credentials",
+    "url": "https://github.com/simoneamico-ux-dev/allowance",
+    "layer": "工具 · 用量监控",
+    "problem": "Claude Code 与 Codex 的用量限制分散在服务端，用户难以在桌面随时查看且不希望暴露凭据。",
+    "idea": "Allowance 是 macOS 菜单栏工具，显示 Claude Code 与 Codex 的会话与周用量，直接向两者查询而不读取、复制或发送凭据。",
+    "innovation": "摘要未给出对比（README 只介绍功能）。",
+    "knowledge": [
+      "Allowance 在 macOS 菜单栏同时显示 Claude Code 与 Codex 的会话（session）与周（week）用量",
+      "它直接向 Claude Code 与 Codex 查询用量，不读取也不发送凭据，本地数据不会共享",
+      "无法检查时，过期的数字会变成破折号而不是继续显示"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-10",
+    "date": "2026-12-20",
+    "channel": "社区",
+    "basis": "博客正文摘录（摘要为空）",
+    "title": "Unversal Paperclips – Simulation of an AI Played by an AI",
+    "url": "https://banyek.net/language/en/universal-paperclips-2/",
+    "layer": "智能体 · 自主探索与游戏",
+    "problem": "一个真实 AI agent 能否自主完成长流程、需要持续试错的游戏目标。",
+    "idea": "博客作者把 Universal Paperclips（玩家控制以制造回形针为唯一目标的 AI 的游戏）交给一个真实 AI agent，观察它能否玩通。",
+    "innovation": "摘要未给出对比（博客只叙述一次游玩经历）。",
+    "knowledge": [
+      "Universal Paperclips 让玩家控制一个以制造回形针为唯一目的的 AI",
+      "该 agent 最终玩通了整个游戏",
+      "它只在开始时偶尔需要提示，后期已能自行探索和测试新的可能性"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-11",
+    "date": "2026-12-20",
+    "channel": "社区",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "Show HN: Bonsai-Mac – local coding agent on 16+GB Macs for long running tasks",
+    "url": "https://github.com/tchekov/bonsai-mac",
+    "layer": "端侧 · 本地编码智能体",
+    "problem": "在内存有限的 Mac 上运行能处理长任务的本地编码 agent 受模型体积与上下文长度限制。",
+    "idea": "bonsai-mac 在 16GB Apple Silicon Mac 上用 llama.cpp 运行训练到 2bit 的 Ternary Bonsai 2.5 27B，由 Pi 或 Kilo 驱动，提供 memory-safe profiles 与长任务 runner。",
+    "innovation": "相对依赖云端大模型的编码 agent，主打在 16GB Apple Silicon Mac 上本地运行 2bit 的 27B 模型并支持长任务。",
+    "knowledge": [
+      "Ternary Bonsai 2.5 27B 被训练到 2bit，模型文件 6.0GB（PrismML PTQ1_0 格式）",
+      "项目在 16GB M1 Pro 上测量了 48K 到 192K 上下文的四个配置",
+      "bonsai task 把目标拆成小任务、每个任务使用新会话，计划保存在文件中"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-12",
+    "date": "2026-12-20",
+    "channel": "社区",
+    "basis": "博客正文摘录（摘要为空）",
+    "title": "Why Ten Frontier AI Models Missed a $90 Fastmail Receipt",
+    "url": "https://estatedrawer.com/blog/estatebench/",
+    "layer": "应用 · 个人文件整理与信息抽取",
+    "problem": "处理杂乱个人电脑遗物时，前沿云端模型会误判重要文件（如把有持续价值的收据判为可丢弃）。",
+    "idea": "EstateBench 提供 226 个来自杂乱个人电脑的留出文件且不使用 OCR，用统一分类任务比较 13 个云端模型与本地嵌入模型。",
+    "innovation": "相对默认依赖云端前沿模型的假设，正文自述 439M 本地嵌入模型在 EstateBench 上优于 13 个云端模型中的 12 个。",
+    "knowledge": [
+      "EstateBench 含 226 个来自杂乱个人电脑的留出文件，评测不使用 OCR",
+      "439M 的本地 EmbeddingGemma 2 模型在该评测中胜过 13 个云端模型中的 12 个，成本 $0、每文件 49 毫秒",
+      "13 个云端模型中有 10 个把一封 90 美元的 Fastmail 年度续费收据判为可丢弃"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-13",
+    "date": "Sun, 20 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要",
+    "title": "AI CLI 工具社区动态日报 2026-12-20",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-cli",
+    "layer": "数据与评测 · 社区简报",
+    "problem": "AI CLI 开发者工具迭代快、成熟度分化，会话稳定性、成本透明度与代理安全问题需要同一口径的跟踪。",
+    "idea": "AI CLI 工具社区动态日报汇总 Claude Code、OpenAI Codex、Antigravity CLI、OpenCode、Pi、Qwen Code 6 个工具的 issue、PR、讨论与发布状态，并给出跨工具对比。",
+    "innovation": "相对单仓库的 issue/PR 页面，提供同一时间窗内多个 AI CLI 工具的活跃度与发布状态横向对照。",
+    "knowledge": [
+      "该期覆盖 Claude Code、OpenAI Codex、Antigravity CLI、OpenCode、Pi、Qwen Code 6 个工具",
+      "该期称社区正从实验性原型转向生产级能力：跨代理通信、持久状态管理与可预测执行",
+      "该期将会话稳定性、成本透明度与代理安全列为核心可靠性压力"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-14",
+    "date": "Sun, 20 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（英文版）",
+    "title": "AI CLI Tools Digest 2026-12-20",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-cli-en",
+    "layer": "数据与评测 · 社区简报",
+    "problem": "英文开发者社区同样缺少同一时间窗内 AI CLI 工具的横向动态对照。",
+    "idea": "AI CLI Tools Digest 是中文日报的英文版，汇总同样 6 个工具的活跃度、PR 与发布状态。",
+    "innovation": "与中文版同源，属其英文镜像；相对单仓库公告提供跨工具对照。",
+    "knowledge": [
+      "该期覆盖 Claude Code、OpenAI Codex、Antigravity CLI、OpenCode、Pi、Qwen Code 6 个工具",
+      "该期概览将 session stability、cost transparency 与 agent safety 列为可靠性压力",
+      "报告面向技术决策者与开发者"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-15",
+    "date": "Sun, 20 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要",
+    "title": "ADE 生态日报 2026-12-20",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-agents",
+    "layer": "数据与评测 · 智能体生态简报",
+    "problem": "ADE/agent 项目在 24 小时内产生大量 issue 与 PR，版本发布与社区诉求难以快速把握。",
+    "idea": "ADE 生态日报聚合 Orca、T3 Code、Paseo、Orchestrator、Paradev、cmux、Emdash、Maestro、Nimbalyst、Zeron 10 个项目，并对 Orca 做深度简报。",
+    "innovation": "相对各仓库的 issue 列表，按项目汇总版本、功能与用户诉求。",
+    "knowledge": [
+      "该期覆盖 10 个项目，采集到 500 个 issue 与 500 个 PR（截至生成时间）",
+      "Orca v1.4.315 新增机器人文件夹、视频笔记集成与批量消息发送",
+      "该期观察到机器人分组、会话管理与跨提供方模型切换的功能请求激增"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-16",
+    "date": "Sun, 20 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（英文版）",
+    "title": "ADE Ecosystem Digest 2026-12-20",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-agents-en",
+    "layer": "数据与评测 · 智能体生态简报",
+    "problem": "英文读者同样难以从 10 个 ADE 项目的大量 issue/PR 中快速抓住版本与诉求。",
+    "idea": "ADE Ecosystem Digest 是中文版日报的英文版，覆盖同样 10 个项目并对 Orca 做深度简报。",
+    "innovation": "与中文版同源，属其英文镜像；相对仓库 issue 列表按项目汇总。",
+    "knowledge": [
+      "该期覆盖 10 个项目，采集到 500 个 issue 与 500 个 PR",
+      "Orca v1.4.315 加入了 bot 文件夹、视频笔记集成与批量消息发送",
+      "该期关注 bot 分组、会话管理与跨提供方模型切换"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-17",
+    "date": "Sun, 20 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要",
+    "title": "AI 基础设施日报 2026-12-20",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-infra",
+    "layer": "数据与评测 · AI 基础设施简报",
+    "problem": "推理基础设施项目在异构硬件、长上下文、MoE 与推测解码上快速演进，需要横向跟踪其稳定性与发布状态。",
+    "idea": "AI 基础设施日报汇总 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 6 个项目的开放 issue 数、合并 PR 数与发布状态。",
+    "innovation": "相对单个项目的 release note，提供同一时间窗内多个推理栈的稳定性与硬件支持横向对比。",
+    "knowledge": [
+      "该期覆盖 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 6 个项目",
+      "该期 vLLM 状态为 v0.36.0rc1.dev288 稳定候选版，关键修复包括 KV 缓存卸载与 ROCm 支持",
+      "该期指出异构硬件支持（AMD ROCm、Intel XPU、NVIDIA Blackwell）与长上下文、MoE、推测解码是共同焦点"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-18",
+    "date": "Sun, 20 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（英文版）",
+    "title": "AI Infrastructure Digest 2026-12-20",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-infra-en",
+    "layer": "数据与评测 · AI 基础设施简报",
+    "problem": "英文读者需要以同一口径跟踪推理基础设施在异构硬件、长上下文与推测解码上的进展。",
+    "idea": "AI Infrastructure Digest 是中文版日报的英文版，汇总 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 6 个项目的 issue、PR 与发布状态。",
+    "innovation": "与中文版同源，属其英文镜像；相对单项目 release note 提供跨项目对照。",
+    "knowledge": [
+      "该期覆盖 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 6 个项目",
+      "该期称推理基础设施正聚焦异构硬件支持，尤其是 AMD ROCm、Intel XPU 与 NVIDIA Blackwell",
+      "该期指出工具兼容性、内存效率与安全部署模式成为 agent 原生设计的要求"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-19",
+    "date": "Sun, 20 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要",
+    "title": "AI 官方内容追踪报告 2026-12-20",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-web",
+    "layer": "数据与评测 · 官方内容追踪",
+    "problem": "Anthropic 与 OpenAI 官网内容更新频繁，新增文章与政策/研究要点需要按日汇总。",
+    "idea": "AI 官方内容追踪报告按日追踪 anthropic.com 与 openai.com 的 sitemap 新增并提炼要点；该期新增 13 篇（Anthropic 6 篇，OpenAI 7 篇）。",
+    "innovation": "相对逐篇浏览官网，将两家同一天的新增内容汇总为一份要点报告。",
+    "knowledge": [
+      "该期新增 13 篇：Anthropic 6 篇（sitemap 共 529 条）、OpenAI 7 篇（sitemap 共 1180 条）",
+      "该期要点称 Anthropic 扩展安全防护框架，明确禁止对未来的 Claude Opus 模型进行预训练研究",
+      "该期还提到 Anthropic 披露俄罗斯势力利用 AI 工具实施的有组织欺骗性招募行动"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-20",
+    "date": "Sun, 20 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（英文版）",
+    "title": "Official AI Content Report 2026-12-20",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-web-en",
+    "layer": "数据与评测 · 官方内容追踪",
+    "problem": "英文读者需要以同一口径追踪 Anthropic 与 OpenAI 官网的每日新增内容。",
+    "idea": "Official AI Content Report 是中文版追踪报告的英文版，按日汇总 anthropic.com 与 openai.com 的 sitemap 新增并提炼要点。",
+    "innovation": "与中文版同源，属其英文镜像；相对逐篇浏览官网按日汇总要点。",
+    "knowledge": [
+      "该期新增 13 篇文章：Anthropic 6 篇（sitemap 共 529 条）、OpenAI 7 篇（sitemap 共 1180 条）",
+      "该期称 Anthropic 扩展 safeguards framework，阻止对 future Claude Opus models 的 pretraining research",
+      "该期还提到 Anthropic 披露俄罗斯相关行为体利用 AI 工具实施欺骗性招募行动"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-21",
+    "date": "Sun, 20 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要",
+    "title": "AI 开源趋势日报 2026-12-20",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-trending",
+    "layer": "数据与评测 · 开源趋势简报",
+    "problem": "AI 开源项目数量多、迭代快，需要识别当日与 agent、本地优先和具身方向相关的趋势。",
+    "idea": "AI 开源趋势日报基于 GitHub Trending 与 GitHub Search API，汇总当日亮点与分类项目；该期强调 agent 中心创新，并提及 google/GNM Head 与 NVIDIA PhysicsNeMo。",
+    "innovation": "相对单个榜单或仓库页面，把 agent 工作流、知识共享/安全自动化与本地优先等方向归并成日报。",
+    "knowledge": [
+      "该期称开源生态正出现以智能体为中心的创新浪潮，支持自主工作流、持久记忆与真实世界工具集成",
+      "该期点名 HexStrike AI MCP Agents 与 HiveForensics-AI/knolo-core 代表 agent 间知识共享与安全自动化",
+      "该期将 google/GNM Head 与 NVIDIA PhysicsNeMo 列为参数化人体模型与物理感知 AI 的代表"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-22",
+    "date": "Sun, 20 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（英文版）",
+    "title": "AI Open Source Trends 2026-12-20",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-20/ai-trending-en",
+    "layer": "数据与评测 · 开源趋势简报",
+    "problem": "英文读者需要以同一口径了解 AI 开源生态当日围绕 agent 与具身方向的趋势。",
+    "idea": "AI Open Source Trends 是中文版日报的英文版，基于 GitHub Trending 与 GitHub Search API 汇总当日亮点与分类项目。",
+    "innovation": "与中文版同源，属其英文镜像；相对单个榜单按趋势主题归并。",
+    "knowledge": [
+      "该期称 AI 开源生态正出现 agent-centric innovation，包括 autonomous workflows、persistent memory 与 real-world tool integration",
+      "该期点名 HexStrike AI MCP Agents 与 HiveForensics-AI/knolo-core 代表 agent 间知识共享与安全自动化",
+      "该期称本地优先、注重隐私的工具（如 fastrepl/anarlog 与 Graphify-Labs/graphify）受开发者青睐"
+    ],
+    "confidence": "mid"
   }
 ];

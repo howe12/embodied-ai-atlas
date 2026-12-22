@@ -2347,5 +2347,129 @@ window.EA_ABSORB = {
     "cause": "文件整理任务在真实杂乱文档上尚未解决，模型会在看似简单的收据上集体出错。",
     "transferable": "评测口径（held-out、无 OCR、按文件成本/延迟对比）可类比具身策略评测；本条无机器人内容。",
     "evidence": "标题 'Why Ten Frontier AI Models Missed a $90 Fastmail Receipt'；正文：'EstateBench—226 held-out files from a messy personal computer, with zero OCR—a 439M local EmbeddingGemma 2 model beat 12 of 13 ... cloud frontier and decision models at $0.00 and 49 milliseconds a file.'；content 截断于 1200 字符。"
+  },
+  "http://arxiv.org/abs/2612.31359v1": {
+    "anchor": [
+      "retargeting"
+    ],
+    "same": "与 retargeting 相邻：都把参考动作当作模仿训练的目标；本条反过来主张去掉任务特定的运动参考（Mimic-Free）。",
+    "delta": "提出 Mimic-Free 人形 loco-manipulation，并用 agentic reset synthesis 替代依赖参考动作的训练流程；摘要只交代参考采集/生成昂贵、需要泛化到多样起点与目标配置（摘要截断，方法细节未见）。",
+    "cause": "任务特定运动参考的采集/生成成本高，且固定参考难以覆盖多样的起始与目标配置。",
+    "transferable": "对依赖动捕/遥操作参考的人形操作数据管线，提示把“重置/参考”改成可自动合成的过程；具体机制需读全文。",
+    "evidence": "标题 `Mimic-Free Humanoid Loco-Manipulation via Agentic Reset Synthesis`；摘要：'Learning humanoid loco-manipulation often relies on task-specific motion references and imitation-based training. Collecting or generating these references is costly, and generalizing to diverse start and goal configurat'（截断于 220 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.31345v1": {
+    "anchor": [
+      "vla"
+    ],
+    "same": "与 vla 同题：把视觉-语言模型变成会操作机器人的策略；本条问如何用开源 VLM 训练 robot-use agent。",
+    "delta": "提出 AuroRUA 与 Reflective Fine-Tuning，针对“专有 VLM 在机器人操作上已表现很强、开源 robot-use agent 的训练配方仍是开放问题”这一空白；摘要未给出训练细节（截断）。",
+    "cause": "闭源 VLM 强而开源 robot-use agent 的训练方法尚未定型，能力难以复现到开源模型。",
+    "transferable": "若配方成立，可把开源 VLM 后训练为操作 agent，降低对闭源模型的依赖；需读全文核实数据与指标。",
+    "evidence": "标题 `AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning`；摘要：'While proprietary vision-language models (VLMs) have demonstrated remarkable performance in robot manipulation, the recipe for training a corresponding open-source robot-use agent remains an open question. To this end, w'（截断于 220 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.31228v1": {
+    "anchor": [
+      "real-robot-eval"
+    ],
+    "same": "与 real-robot-eval 同题：在真实机器人上执行任务来测能力；本条测的是“模型是否会拒绝有害指令”。",
+    "delta": "让六个前沿多模态语言模型通过真实机器人执行 19 个不安全任务，检验拒答能力是否随具身形态可靠泛化；摘要未给结果数字（截断）。",
+    "cause": "语言层面的安全对齐可能不会迁移到控制真实机器人的场景。",
+    "transferable": "把真实机器人安全拒答纳入评测口径的提醒；与 benchmark-protocol 相关但本条方法未展开。",
+    "evidence": "标题 `Refusal Does Not Reliably Generalize When Models Are Embodied`；摘要：'We study whether frontier multimodal language models (LMs) reliably refuse instructions that could harm humans when controlling real robots. We ask six frontier models to execute 19 unsafe tasks by: (a) issuing end-effec'（截断于 220 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.31145v1": {
+    "anchor": [
+      "diffusion-policy",
+      "action-chunk"
+    ],
+    "same": "与 diffusion-policy / action-chunk 同题：生成式策略一次生成一段动作；本条关注训练时的腐蚀/加噪分布。",
+    "delta": "指出标准高斯腐蚀不显式建模动作时域（action horizon）内跨步的依赖，提出 Geometry-First Corruption（GFC）；摘要未给出几何定义与基准结果（截断）。",
+    "cause": "动作块内各步相互依赖，独立高斯噪声的腐蚀方式忽略了这种结构。",
+    "transferable": "若有效，可改进扩散/流匹配策略的动作块训练；具体几何形式需读全文。",
+    "evidence": "标题 `GFC: Geometry-First Corruption for Generative Imitation Learning`；摘要：'Generative policies model expressive action distributions for robotic manipulation, but standard Gaussian corruption does not explicitly account for dependencies across the action horizon. To address this issue, we propo'（截断于 220 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.31136v1": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与 world-model 同题：用联合嵌入预测（JEPA）学习潜空间表征与动态，供规划/最优控制使用，而不重建观测。",
+    "delta": "从谱几何与“可控仿射动态”角度讨论如何设计面向控制的 JEPA；摘要只给出适用性存疑的问题设定（截断）。",
+    "cause": "JEPA 表征紧凑、无需重建，但是否适合连续控制/最优控制尚需分析其谱几何与动力学结构。",
+    "transferable": "为以世界模型做规划提供表征层面的设计线索；摘要未给实验结论或具体架构。",
+    "evidence": "标题 `Designing JEPAs for Control: Spectral Geometry and Controllable Affine Dynamics`；摘要：'Joint-embedding predictive world models learn visual representations and latent dynamics without reconstructing observations, offering a compact space for planning and optimal control. However, their suitability for cont'（截断于 220 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.31068v1": {
+    "anchor": [
+      "memory"
+    ],
+    "same": "与 memory 同题：让 agent 保留并复用过去的经验，从一次性的 episodic 执行走向 continual。",
+    "delta": "面向长时程移动操作，把通用 robot-use agent 从 episodic 推向 continual：摘要指出常规 RUA 受限于……（截断），未给出记忆或学习载体。",
+    "cause": "长时程移动操作只有单次执行不足以复用经验，需要跨任务的持续机制。",
+    "transferable": "与持久记忆/持续改进的讨论同构；具体是外部记忆、技能库还是权重更新，摘要未能确认。",
+    "evidence": "标题 `From Episodic to Continual Robot-Use Agents for Long-Horizon Mobile Manipulation`；摘要：'General-purpose robot-use agents (RUAs) offer a flexible way to perform mobile manipulation by composing perception and control skills through tool interfaces without task-specific pipelines. However, conventional RUAs r'（截断于 220 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.31059v1": {
+    "anchor": [
+      "world-model",
+      "simulation-data"
+    ],
+    "same": "与 world-model / simulation-data 同题：把具身视频转成可仿真、可执行的世界，作为仿真数据来源。",
+    "delta": "ExecWorld 让多模态 LLM agent 从具身操作视频经代码合成构建 sim-ready 世界；指出既有 agent 主要靠视觉检查与无依据的自我评估，引入 task-execution feedback 做校验（摘要截断）。",
+    "cause": "视觉上像不够，生成的世界必须能跑任务；仅靠视觉检查与自评不可靠。",
+    "transferable": "为“视频→仿真资产→策略训练”的管线补充执行反馈校验；摘要未给任务、指标与成功率。",
+    "evidence": "标题 `ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback`；摘要：'Multimodal LLM agents offer a promising paradigm for building simulation-ready worlds from embodied manipulation videos via code synthesis. However, existing agents rely primarily on visual checks, ungrounded self-assess'（截断于 220 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.30970v1": {
+    "anchor": [
+      "semantic-navigation"
+    ],
+    "same": "与 semantic-navigation 同题：按自然语言指令在室内环境导航；本条把载体换成无人机并要求机载 3D 理解。",
+    "delta": "SARA-3D 是单个语言模型，让室内无人机听懂自然语言请求：理解房间三维结构、规划飞行，并在指令含糊时主动提问；其 3D 编码器细节摘要截断。",
+    "cause": "语言指令需与三维空间推理及安全飞行规划结合，含糊请求应由系统反问。",
+    "transferable": "相关缺口可对应既有候选 spatial-reasoning、aerial-navigation；本条未给任务集与成功率。",
+    "evidence": "标题 `Onboard 3D Spatial Reasoning for Safe and Interactive Language-Guided UAV Planning`；摘要：'We present SARA-3D, a single language model that lets an indoor drone follow natural-language requests: it understands the room in 3D, plans its own flight, and asks when a request is ambiguous. Its 3D encoder captures t'（截断于 220 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.13841": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与 world-model 同题：把环境动态学进模型权重，用模型内 rollout 代替真实环境交互。",
+    "delta": "神经世界模型通过离散化预测状态克隆 Atari 游戏，支持精确长时程 rollout，并让在模型内训练的策略迁移回原游戏（摘要截断）。",
+    "cause": "若世界模型足够精确，可在模型内低成本训练策略。",
+    "transferable": "对模型内训练/策略迁移到真实环境有直接类比；这里是游戏而非机器人。",
+    "evidence": "标题 `Cloning Atari Worlds: Learning Games in the Weights`；摘要：'A neural world model can clone Atari games by discretizing predicted states, enabling exact long-horizon rollouts and transfer of policies trained inside it to the original games.'（摘要 179 字符，已完整显示）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.19990": {
+    "anchor": [
+      "video-pretraining"
+    ],
+    "same": "与 video-pretraining 同题：评估视频生成模型是否学到可泛化的视觉推理，而非只拟合任务模式。",
+    "delta": "发现仅做后训练不能让视频生成模型学会可泛化的视觉推理：它们在熟悉任务模式上提升，但在未见或组合规则任务上失败（标题与摘要）。",
+    "cause": "视频生成能力不等于可迁移的推理能力。",
+    "transferable": "提醒把视频预训练当作机器人动态/推理先验时需额外验证泛化；这里对象是视频生成模型。",
+    "evidence": "标题 `Can Video Generation Models Really Learn to Reason?`；摘要：'Post-training alone does not make video generation models learn generalizable visual reasoning; they improve only on familiar task patterns and fail on unseen or combined-rule task'（截断于 180 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.31059": {
+    "anchor": [
+      "world-model",
+      "simulation-data"
+    ],
+    "same": "与 world-model / simulation-data 同题，且与 arXiv 版 2612.31059v1 为同文（本条为 Hugging Face 镜像）：从具身视频合成可仿真世界。",
+    "delta": "同 arXiv 版：多模态 LLM agent 经代码合成从具身操作视频构建 sim-ready 世界，并用 task-execution feedback 替代仅视觉检查与无依据自评（摘要截断）。",
+    "cause": "同 arXiv 版。",
+    "transferable": "同 arXiv 版；为视频→仿真资产管线补执行反馈校验。",
+    "evidence": "标题 `ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback`；摘要：'Multimodal LLM agents offer a promising paradigm for building simulation-ready worlds from embodied manipulation videos via code synthesis. However, existing agents rely primarily'（截断于 180 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.28879": {
+    "anchor": [
+      "vla",
+      "wam"
+    ],
+    "same": "与 vla / wam 同题：用视觉-语言-动作或世界-动作模型驱动操作；本条主张“超越动作策略”的 robot-use agent。",
+    "delta": "Native-RUA 指出机器人操作不仅需要精确运动，还需要在场景变化或动作失败时改计划；摘要开篇对比 VLA 与 WAM 的局限（截断）。",
+    "cause": "固定动作策略缺少失败识别与计划修正。",
+    "transferable": "面向需要 replan 的长时程操作；摘要未给训练数据、评测任务或结果。",
+    "evidence": "标题 `Native-RUA: Learning to Use Robots Beyond Action Policies`；摘要：'Robot manipulation requires precise motion and the ability to revise a plan when the scene changes or a motion fails. Vision-language-action (VLA) and world-action models (WAMs) le'（截断于 180 字符）；content 为空。"
   }
 };

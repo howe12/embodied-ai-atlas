@@ -2471,5 +2471,168 @@ window.EA_ABSORB = {
     "cause": "固定动作策略缺少失败识别与计划修正。",
     "transferable": "面向需要 replan 的长时程操作；摘要未给训练数据、评测任务或结果。",
     "evidence": "标题 `Native-RUA: Learning to Use Robots Beyond Action Policies`；摘要：'Robot manipulation requires precise motion and the ability to revise a plan when the scene changes or a motion fails. Vision-language-action (VLA) and world-action models (WAMs) le'（截断于 180 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.35513v1": {
+    "anchor": [
+      "simulation-data"
+    ],
+    "same": "与 simulation-data 同题：用高保真驾驶仿真替代真实数据采集，服务于感知、规划与策略学习；属自动驾驶而非机器人操作。",
+    "delta": "提出 Driving-LRM（面向驾驶场景的 4D 大重建模型）；摘要强调仿真正在成为真实数据采集的可扩展替代（细节截断）。",
+    "cause": "自动驾驶真实数据采集成本高，仿真需同时具备照片级真实感与 4D 时序一致性。",
+    "transferable": "属自动驾驶仿真资产构建；其中“重建→可仿真场景”的思路对机器人仿真环境生成有参考。",
+    "evidence": "标题 `Driving-LRM: 4D Large Reconstruction Model for Driving Scenes`；摘要：'High-fidelity driving simulation is essential for advancing autonomous driving systems in perception, planning, and policy learning. As simulation becomes a scalable alternative to real-world data collection, photorealis'（截断于 220 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.35449v1": {
+    "anchor": [
+      "vla"
+    ],
+    "same": "与 vla 同题：把视觉-语言模型能力从数字域延伸到物理执行，面向智能体灵巧操作扩展具身基础模型。",
+    "delta": "提出 DexWLA；摘要指出直接依赖 VLM 做物理执行会带来很高的计算开销（架构与实验截断，细节未见）。",
+    "cause": "VLM 直接驱动物理执行时算力/延迟开销高，难以支撑灵巧操作。",
+    "transferable": "对“VLM 直接出动作”路线的开销问题给出专门的基础模型方向；需读全文看其是解耦动作模块还是分层。",
+    "evidence": "标题 `DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation`；摘要：'Agentic robotics extends the capabilities of vision-language models (VLMs) from the digital realm to the physical world. However, directly relying on VLMs for physical execution often incurs high computational overhead a'（截断于 220 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.35354v1": {
+    "anchor": [
+      "vla"
+    ],
+    "same": "与 vla 同题：以文本为条件生成人形 loco-manipulation 的全身协调动作，把语言语义落到可执行运动。",
+    "delta": "提出 CoLM 做可控制的文本驱动生成；摘要强调运动需语义对齐、接触一致、空间可控且物理可执行，并指出现有遥操作采集数据昂贵（截断）。",
+    "cause": "遥操作采集全身 loco-manipulation 数据成本高，难以覆盖语义多样、接触一致的动作。",
+    "transferable": "对语言条件的人形全身动作生成/数据扩增有参考；若落地人形仍需接触与可执行性校验。",
+    "evidence": "标题 `CoLM: Controllable Generation for Text-Driven Humanoid Loco-Manipulation`；摘要：'Humanoid loco-manipulation requires coordinated whole-body motion that is semantically aligned, contact-consistent, spatially controllable, and physically executable. However, collecting such motion data through teleoper'（截断于 220 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.35352v1": {
+    "anchor": [
+      "vla"
+    ],
+    "same": "与 vla 同层：让机器人从指令推断任务并执行；本条把指令通道换成视觉演示（what + how）。",
+    "delta": "正式定义 visual instruction following（VIF）：从演示推断任务，并研究机器人是否真的按演示执行；摘要强调演示承载难以言说的空间与程序细节（截断）。",
+    "cause": "语言难以表达空间/程序细节，演示能示范做什么和怎么做，但策略是否跟随演示尚缺形式化评估。",
+    "transferable": "为“看演示办事”的机器人策略提供问题定义与评测方向；方法细节需读全文。",
+    "evidence": "标题 `RoboVIF: Do Robots Follow What They Are Shown?`；摘要：'A demonstration can communicate both what to do and how to do it, including spatial and procedural details that are cumbersome to express in words. We formally study visual instruction following (VIF): inferring the task'（截断于 220 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.35292v1": {
+    "anchor": [
+      "flow-matching",
+      "realtime-inference"
+    ],
+    "same": "与 flow-matching 同方法、与 realtime-inference 同诉求：用条件流匹配替代多步扩散，在相机帧率下估计布料完整 3D 状态。",
+    "delta": "FlowCloth 从单张深度视图估计布料全 3D（含自遮挡层）；摘要指出扩散估计器能表达歧义但迭代慢，故改用 conditional flow matching（截断）。",
+    "cause": "闭环布料操作需要实时拿到完整 3D 状态，扩散的多步迭代拖慢反馈回路。",
+    "transferable": "把少步流匹配用于高频状态估计（替代扩散）对机器人实时感知回路有借鉴。",
+    "evidence": "标题 `FlowCloth: Real-Time Cloth State Estimation for Robotic Manipulation via Conditional Flow Matching`；摘要：'Closed-loop cloth manipulation needs the full 3D state of the cloth, including its self-occluded layers, from a single depth view at camera rate. Diffusion-based estimators can represent this ambiguity, but their iterati'（截断于 220 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.35284v1": {
+    "anchor": [
+      "teleoperation",
+      "memory"
+    ],
+    "same": "与 teleoperation 同题：以单次遥操作演示为起点学习操作技能；与 memory 同题：策略靠持久记忆积累并复用经验。",
+    "delta": "研究 agentic manipulation policies（AMP）的自主 agentic 学习：前沿模型留在控制回路中通过代码与工具指挥机器人，并借助 persistent memory 可在多次尝试后学会技能（细节截断）。",
+    "cause": "单条遥操作演示信息有限，需要跨次尝试积累经验；前沿模型在环可用代码/工具做自主迭代。",
+    "transferable": "对“少演示 + 自主试错 + 持久记忆”的技能获取路线有参考；需读全文看失败恢复与安全边界。",
+    "evidence": "标题 `Autonomous Agentic Learning of Manipulation Skills from a Single Teleoperation Demonstration`；摘要：'Agentic manipulation policies (AMP), in which a frontier model stays in the control loop and commands the robot through code and tools, have recently achieved strong results, and with a persistent memory they can learn f'（截断于 220 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.35259v1": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：质疑固定测试实例的成功率评测——编码智能体写机器人程序正快速使基准饱和、失去排序与诊断能力。",
+    "delta": "提出 RoboNemesis 做 agentic 机器人程序的主动测试（active testing），在基准饱和后继续区分能力（细节截断）。",
+    "cause": "固定实例基准饱和后既不能排序也不能度量程序质量，需要自适应地产生测试。",
+    "transferable": "给具身评测设计提供“主动测试/自适应出题”的思路，而非再刷固定集成功率。",
+    "evidence": "标题 `RoboNemesis: Active Testing of Agentic Robotics`；摘要：'Robotic benchmarks evaluate policies by their success rate on fixed test instances, yet coding agents writing robot programs are rapidly saturating these benchmarks. Once saturated, a benchmark can neither rank programs'（截断于 220 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.32299": {
+    "anchor": [
+      "distillation-quantization",
+      "realtime-inference"
+    ],
+    "same": "与 distillation-quantization 同题：图像扩散模型从 50–100 步蒸馏到 4–8 步；与 realtime-inference 同题：多模型目录下的低延迟服务。",
+    "delta": "提出 Rosace，服务大量少步扩散模型的 model-as-a-service 平台；摘要只交代背景（蒸馏步数压缩）与问题，系统细节截断。",
+    "cause": "生成/编辑模型目录越来越大，模型多为少步蒸馏版，仍要低延迟服务多租户。",
+    "transferable": "属图像生成服务系统，非机器人；少步蒸馏模型的批量服务调度对端侧生成/VLA 推理基础设施有间接参考。",
+    "evidence": "标题 `Rosace: Serving Many Few-Step Diffusion Models for Image Generation and Editing`；摘要：'Model-as-a-service platforms serve a growing catalog of image generation and editing models, many of which are now distilled from 50-100 denoising steps down to 4-8. Serving such c'（截断于 180 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.31846": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与 world-model 同题：从当前切片预测未来观测（下一张串行病理切片），且只学习变化量。",
+    "delta": "HistoDelta 用“只学变化”的世界模型预测尚未切/染的下一张切片；摘要强调每张切片成本高且结果在切染前未知（细节截断）。",
+    "cause": "串行切片/额外染色昂贵且结果在切染前未知，希望提前预测以指导取材。",
+    "transferable": "属医学影像预测，非机器人；增量式世界模型思路对低变化场景预测有借鉴。",
+    "evidence": "标题 `HistoDelta: Forecasting Serial Histology by Learning Only What Changes`；摘要：'Pathologists cut serial sections for extra stains and deeper levels, yet each costly section stays unknown until it is cut and stained. A world model that forecasts, from the curre'（截断于 180 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.18871": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：为防御型 agent 在真实事件中的处置能力定义评测（行动速度 vs 维持生产的张力）。",
+    "delta": "提出 ITDRBench（live incident 场景），核心是变更在某刻可能紧急、之后就不再值得；如何平衡遏制攻击与不停机是考点（细节截断）。",
+    "cause": "防御 agent 的“紧急行动”与“保持生产运行”相互冲突，静态/离线任务难刻画时序权衡。",
+    "transferable": "属安全运营 agent 评测，非机器人；对可逆/不可逆行动的时序决策评测有借鉴。",
+    "evidence": "标题 `ITDRBench: An Agent in a China Shop`；摘要：'In a live incident, a defensive agent must manage the tension between acting quickly to contain the attacker and keeping production workloads running. A change can be urgent before'（截断于 180 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.30011": {
+    "anchor": [
+      "3dgs"
+    ],
+    "same": "与 3dgs 同题：用高斯基元表示场景并渲染新视角；本条面向动态（4D）场景，追求快且紧凑。",
+    "delta": "指出每个基元都带完整角度-时间基函数代价高、且各高斯贡献不均等；Flash4DGS 据此压缩/加速 4D 建模（细节截断）。",
+    "cause": "动态场景的时间+视角建模维度高，显式高斯全基函数成本大。",
+    "transferable": "属动态场景渲染，非策略；可作为机器人动态环境重建/仿真的表示候选。",
+    "evidence": "标题 `Flash4DGS: Fast and Compact 4D Gaussian Splatting for Dynamic Scene Rendering`；摘要：'Capturing view- and time-dependent appearance with explicit Gaussian models can be costly when every primitive receives a full angular-temporal basis. Gaussians contribute unequall'（截断于 180 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.33656": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：指出代码检索基准因“隐藏正例”低估模型质量，并统一评测协议。",
+    "delta": "用 LLM 判定的统一评估协议 + 193M 对语义筛选数据集，使代码检索嵌入模型超过更大基线。",
+    "cause": "基准数据集漏标/未召回正例，导致对模型排序失真。",
+    "transferable": "属代码检索评测，非机器人；对“标注不完备如何影响基准结论”有方法警示。",
+    "evidence": "标题 `Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality`；摘要：'A unified LLM-judged evaluation protocol and a 193M-pair semantically curated dataset enable code retrieval embedding models to outperform larger baselines.'（摘要完整，156 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.35160": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：为 AI 生成文本检测建立基准，比较不同学术写作任务与 humanizer 改写对可检测性的影响。",
+    "delta": "SciDet-Bench 显示检测器召回低（low detector recall）并提供互补评估；摘要称不同写作任务/改写会影响可检测性（细节截断）。",
+    "cause": "AI 生成文本在学术写作中经 humanizer 改写后更难检出，需统一基准暴露检测器短板。",
+    "transferable": "属文本检测/学术诚信，非具身。",
+    "evidence": "标题 `SciDet-Bench: Benchmarking AI-Generated Text Detection in Academic Writing`；摘要：'A benchmark evaluates how different academic writing tasks and humanizer rewrites affect the detectability of AI-generated text, revealing low detector recall and complementary eva'（截断于 180 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.32383": {
+    "anchor": [
+      "realtime-inference"
+    ],
+    "same": "与 realtime-inference 同题：全双工语音智能体要求实时响应，同时异步执行工具。",
+    "delta": "LiveAct 把 floor control 与异步工具执行解耦，在实时、工具使用与口语对话上取得强结果（细节截断）。",
+    "cause": "工具调用延迟不可预测，与全双工对话的抢话/轮次控制需要解耦。",
+    "transferable": "属语音对话 agent，非机器人；异步工具执行与轮次控制的解耦对机器人对话/任务执行有借鉴。",
+    "evidence": "标题 `LiveAct: A Lightweight Agentic Full-Duplex Speech-to-Speech Framework`；摘要：'LiveAct is a lightweight agentic full-duplex speech framework that separates floor control from asynchronous tool execution and achieves strong real-time, tool-use, and spoken dial'（截断于 180 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.35038": {
+    "anchor": [
+      "benchmark-protocol"
+    ],
+    "same": "与 benchmark-protocol 同题：度量具身 AI 在自主科学实验中的进展，并把“计算型 AI 科学家”与“自驱动实验室”两条脱节路线放到同一评价框架。",
+    "delta": "摘要指出现有两条线（面向文献/代码的 AI 科学家、自驱动实验室）相互脱节，本文要 measuring progress in embodied AI（细节截断）。",
+    "cause": "AI 科学发现的两条路线各自推进，缺统一进展度量。",
+    "transferable": "为具身科研自动化立评测框架；对“机器人 + 科学实验”的任务定义有参考。",
+    "evidence": "标题 `Measuring progress in embodied AI for autonomous scientific experimentation`；摘要：'Artificial intelligence advances scientific discovery along two disconnected tracks: computational AI scientists reasoning over literature and code, and self-driving laboratories b'（截断于 180 字符）；content 为空。"
+  },
+  "https://engineering.drawthings.ai/p/llm-and-quantization": {
+    "anchor": [
+      "distillation-quantization"
+    ],
+    "same": "与 distillation-quantization 同题：用更少比特表示 LLM 权重换取端侧内存/推理效率，并权衡分布内/外能力保持。",
+    "delta": "Draw Things/Local Code 团队分享：从矢量量化到 flexible trellis coding、比特分配、层重建与模型蒸馏，用于 iPhone/iPad/Mac 本地 LLM（正文截断）。",
+    "cause": "在端侧内存/算力限制下跑本地 LLM 与编码 agent，需要压缩模型体积同时保住能力。",
+    "transferable": "属端侧 LLM 量化工程，非机器人；VLA 上机的权重压缩与校准可参考其“分布外能力保持”口径。",
+    "evidence": "标题 `LLM & Quantization`；content：'From vector quantization to flexible trellis coding, bit allocation, layer reconstruction, and model distillation, we share the research and engineering behind Local Code’s quantized models.' 与 'Since early April this year, we’ve shifted our focus toward running large language models locally.'（content 截断于 1200 字符）；summary 为空。"
   }
 };

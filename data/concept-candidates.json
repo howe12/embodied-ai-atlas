@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22",
-  "source": "absorb-queue.json（2026-12-22 队列 62 条 → absorb-result-57..61.json）",
+  "generatedAt": "2026-12-23",
+  "source": "absorb-queue.json（2026-12-23 队列 61 条 → absorb-result-62..66.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -19,7 +19,8 @@
       "from": [
         "https://mp.weixin.qq.com/s/yKiOzM1CVQ0UgC3nkiBRXw",
         "http://arxiv.org/abs/2612.11628v1",
-        "https://huggingface.co/papers/2612.20218"
+        "https://huggingface.co/papers/2612.20218",
+        "https://huggingface.co/papers/2612.31362"
       ],
       "reason": "该条主张三维视觉从“恢复空间”转向“利用空间”；概念表的 object-centric 讲物体锚点、semantic-navigation 讲语言导航，都不覆盖“几何+语言的空间关系推理”。"
     },
@@ -52,7 +53,8 @@
         "http://arxiv.org/abs/2612.17163v1",
         "http://arxiv.org/abs/2612.18760v1",
         "http://arxiv.org/abs/2612.26967v1",
-        "http://arxiv.org/abs/2612.30865v1"
+        "http://arxiv.org/abs/2612.30865v1",
+        "http://arxiv.org/abs/2612.35391v1"
       ],
       "reason": "概念表覆盖动作生成、跨本体与评测，但没有任何“触觉/力反馈”概念；而灵巧操作缺的正是这条信息通道，评测口径（一致性 > 峰值）也无处挂。"
     },
@@ -338,7 +340,8 @@
       "def": "在同一个人形策略里处理运动跟踪、平衡、搬运等全身任务，并按任务调度已有运动跟踪器/全身控制器；难点是安全约束与技能组合。",
       "from": [
         "http://arxiv.org/abs/2612.22962v1",
-        "http://arxiv.org/abs/2612.22832v1"
+        "http://arxiv.org/abs/2612.22832v1",
+        "http://arxiv.org/abs/2612.35238v1"
       ],
       "reason": "队列连续出现人形全身运动跟踪与跟踪器能力匹配，概念表只有通用动作表示与（候选）legged-locomotion，没有人形全身控制层。"
     },
@@ -413,7 +416,8 @@
       "name": "灵巧操作",
       "def": "多指灵巧手/全身协调对物体（含铰接物体）的操作数据与策略；难点在高维手部控制、接触与全身协调。",
       "from": [
-        "https://huggingface.co/papers/2612.19799"
+        "https://huggingface.co/papers/2612.19799",
+        "http://arxiv.org/abs/2612.35449v1"
       ],
       "reason": "概念表只有 hierarchical-policy 等策略结构，没有灵巧手/多指操作这一任务层；本条合成全身+灵巧手对铰接物体的操作（摘要称 human-object interaction，是否面向机器人未明说）。"
     },
@@ -498,6 +502,60 @@
         "http://arxiv.org/abs/2612.30865v1"
       ],
       "reason": "概念表只有 object-centric（物体锚点）与（候选）dexterous-manipulation（多指操作），没有“跨工具使用的力/接触泛化”这一任务层；本条以力感知关键点做视触觉工具使用泛化，记候选。"
+    },
+    {
+      "id": "agentic-motion-synthesis",
+      "name": "智能体运动合成",
+      "def": "用编码智能体（推理、工具调用、持续学习）自动合成并迭代改进人形/机器人全身运动，替代逐条人工设计或动捕参考；难点在物理可执行性与闭环验证。",
+      "from": [
+        "http://arxiv.org/abs/2612.35514v1"
+      ],
+      "reason": "概念表只有动作表示（action-chunk/diffusion-policy）与遥操作数据，缺“由智能体自主生成/改进运动参考”这一层；SIMON 正缺此锚点。"
+    },
+    {
+      "id": "tamp-uncertainty",
+      "name": "不确定性下的任务运动规划",
+      "def": "在状态估计与动作结果不确定时，把执行期的感知与修复能力纳入任务与运动规划的评价和求解，而非只看名义可行性。",
+      "from": [
+        "http://arxiv.org/abs/2612.35510v1"
+      ],
+      "reason": "概念表有（候选）motion-planning 与（候选）uncertainty-aware-control，但缺“TAMP + 闭环可适应性评估”这一交叉层；本条正是此缺口。"
+    },
+    {
+      "id": "equivariant-policy",
+      "name": "等变策略与源分布相容性",
+      "def": "让生成式机器人策略对旋转/平移等等变变换保持一致；关键不止网络等变，还要求生成源分布与观测同变换。",
+      "from": [
+        "http://arxiv.org/abs/2612.35371v1"
+      ],
+      "reason": "概念表只有 diffusion-policy/flow-matching 等动作生成表示，没有“等变性与源分布相容性”这一约束层；本条指出仅等变传输不足以保证策略等变。"
+    },
+    {
+      "id": "inclusive-robot-design",
+      "name": "公共空间机器人通用设计",
+      "def": "让末端配送等服务机器人在人行道等共享空间与不同能力的行人共处，把无障碍/通用设计原则编码进外形、行为与交互，而非按“标准行人”假设设计。",
+      "from": [
+        "http://arxiv.org/abs/2612.35364v1"
+      ],
+      "reason": "概念表全是技术层（策略、数据、评测），没有“公共空间/无障碍设计”这类 HRI 规范锚点；本条与 LMDR 人行道布设相关但非运动控制。"
+    },
+    {
+      "id": "embodied-sandbox-infra",
+      "name": "具身沙盒基础设施",
+      "def": "为场景级具身智能体提供可规模化、标准化的沙盒环境与交互基础设施，支撑训练、评测与复现。",
+      "from": [
+        "http://arxiv.org/abs/2612.35350v1"
+      ],
+      "reason": "概念表有 simulation-data（数据来源）与 benchmark-protocol（评测口径），但缺“承载大规模交互的沙盒底座”这一层；MoMaInf 主张标准化此层。"
+    },
+    {
+      "id": "embodied-agent-harness",
+      "name": "具身智能体运行时（harness）",
+      "def": "把基础模型预测接到可靠机器人动作之间的运行时系统，负责 grounding、闭环控制与跨步骤连续性；与策略网络本身分层。",
+      "from": [
+        "https://huggingface.co/papers/2612.33998"
+      ],
+      "reason": "概念表只有策略/动作表示与单点评测，缺“模型→动作之间那层运行时系统”的锚点；本条专论具身 agent harness 的解剖。"
     }
   ],
   "unmapped": [
@@ -2328,6 +2386,150 @@
     {
       "url": "https://duanyytop.github.io/agents-radar/#2026-12-21/ai-hf-en",
       "reason": "Hugging Face 热门模型周报英文版（与同日中文版同源），与具身无关。"
+    },
+    {
+      "url": "http://arxiv.org/abs/2612.35342v1",
+      "reason": "数字孪生 + AI/ML 的微服务治理架构，面向社会系统预测/决策，未涉及机器人本体、策略或具身评测。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.35377",
+      "reason": "音频语言模型的英语口音偏见（语音公平性），与具身无关。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.34617",
+      "reason": "东南亚伊斯兰文本的 Unicode 基准与神经符号工具包，属多语言 NLP/数字人文。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.31735",
+      "reason": "印尼语 AI 套件与 NusaBench 基准，属区域语言模型与评测。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.31683",
+      "reason": "Lean 形式化与自然语言定理表征的对齐分析，属数学表征/可解释性。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.24815",
+      "reason": "循环扩散语言模型的跨 loop 状态传递，属 LLM 架构效率。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.35519",
+      "reason": "OmegaLoop 循环 LLM 的统一训练配方，属 LLM 架构/训练。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.35428",
+      "reason": "Intellect-4 长程 agentic 工作的后训练数据/环境/harness/RL 协同，属通用 LLM agent。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.29217",
+      "reason": "LLM 按用户信念定制政治信息的信息环境研究，属信息传播。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.31817",
+      "reason": "LoRA 微调能力漂移的事后修复，属 LLM 微调/对齐。"
+    },
+    {
+      "url": "https://huggingface.co/papers/2612.34300",
+      "reason": "推荐系统排序架构 UniMixer-V2（特征交互与序列建模协同缩放），与具身无关。"
+    },
+    {
+      "url": "https://github.com/NVIDIA/NOCA",
+      "reason": "NVIDIA NOCA 是桌面/浏览器/终端的 computer-use agent 与 CLI，属通用计算机 agent，非机器人。"
+    },
+    {
+      "url": "https://github.com/deepseek-ai/3FS",
+      "reason": "面向 AI 训练/推理的高性能分布式文件系统，属数据中心存储基础设施。"
+    },
+    {
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "reason": "把网站逆向成类型化 API 客户端的开发工具，属网络逆向/开发工具。"
+    },
+    {
+      "url": "https://github.com/google/skills",
+      "reason": "Google 产品与技术的 Agent Skills 仓库，属通用 agent 技能生态。"
+    },
+    {
+      "url": "https://github.com/alibaba/open-code-review",
+      "reason": "确定性流水线 + LLM agent 的代码评审工具，属开发工具。"
+    },
+    {
+      "url": "https://github.com/MengTo/Skills",
+      "reason": "面向设计师/构建者的 agent 技能集合（网页/游戏/影片），属设计/编码技能。"
+    },
+    {
+      "url": "https://github.com/saeed-mh/amt-pilot",
+      "reason": "德国行政流程的 AI 辅助应用，属政务服务。"
+    },
+    {
+      "url": "https://openrouter.ai/blog/announcements/tee-encrypted-inference/",
+      "reason": "OpenRouter 的 TEE 加密推理，属云端隐私推理基础设施。"
+    },
+    {
+      "url": "https://www.moonbounce.ai/blog/what-is-art",
+      "reason": "“什么是艺术”的判断编码交互文章，属审美/价值判断软件。"
+    },
+    {
+      "url": "https://loopibot.com/",
+      "reason": "Loopi 桌面 AI/自动化效率工具集，属桌面自动化。"
+    },
+    {
+      "url": "https://getbloggable.com/blog/how-to-write-a-year-in-review-blog-post-that-earns-ai-citati",
+      "reason": "面向 AI 引用的年度回顾博客写作指南，属内容营销/SEO。"
+    },
+    {
+      "url": "https://developer.confluent.io/blog/finding-bugs-early-with-ai/",
+      "reason": "用 AI 辅助写 TLA+/Lean/Python 验证程序，属分布式系统形式化验证。"
+    },
+    {
+      "url": "https://www.obvious.ai/automerge",
+      "reason": "AI 评审低风险 PR 的合并保险产品，属代码评审/保险。"
+    },
+    {
+      "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
+      "reason": "AWS 清理 agent 误指生产的事故复盘，属云端运维 agent 安全。"
+    },
+    {
+      "url": "https://tufalabs.ai/research/tufazip/",
+      "reason": "神经网络文本压缩（10 亿字节 Wikipedia），属压缩/在线学习。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-22/ai-cli",
+      "reason": "AI CLI 编码工具社区日报，与具身主线无重叠。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-22/ai-cli-en",
+      "reason": "AI CLI 工具社区日报英文版，与中文版同源，无具身内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-22/ai-agents",
+      "reason": "ADE 生态日报，覆盖 agent 开发环境项目，无具身内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-22/ai-agents-en",
+      "reason": "ADE 生态日报英文版，与中文版同源，无具身内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-22/ai-infra",
+      "reason": "AI 推理基础设施日报，属推理引擎/运行时，无具身内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-22/ai-infra-en",
+      "reason": "AI 推理基础设施日报英文版，与中文版同源，无具身内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-22/ai-web",
+      "reason": "Anthropic/OpenAI 官网内容追踪报告，属 AI 公司动态，无具身内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-22/ai-web-en",
+      "reason": "官网内容追踪报告英文版，与中文版同源，无具身内容。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-22/ai-trending",
+      "reason": "开源趋势日报以 agent 编排为主；仅一句提及 VoiceStudio/GNM Head 推动具身边界，未给出技术细节，记 unmapped。"
+    },
+    {
+      "url": "https://duanyytop.github.io/agents-radar/#2026-12-22/ai-trending-en",
+      "reason": "开源趋势日报英文版，与中文版同源；仅一句提及具身相关项目，记 unmapped。"
     }
   ]
 }

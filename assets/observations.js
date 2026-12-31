@@ -20951,5 +20951,1121 @@ window.EA_OBS = [
       "sickn33/agentic-awesome-skills 与 affaan-m/ECC 通过提供可复用、面向编码智能体的技能框架而快速获得关注"
     ],
     "confidence": "mid"
+  },
+  {
+    "id": "obs-1",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "Revealing Structure in Movement Variability: A Multi-Domain Analysis of Human Upper-Limb 3D Transport Trajectories",
+    "url": "http://arxiv.org/abs/2612.47174v1",
+    "layer": "感知 · 运动变异性",
+    "problem": "如何理解人类上肢三维运动轨迹中度量的结构性，而非把它当作纯噪声。",
+    "idea": "对人类 center-out 任务中的三维手部运动轨迹开展多域分析，考察运动变异性的结构（摘要截断）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "人类运动变异性常被当作噪声，但它反映运动控制的内在结构",
+      "研究关注 center-out 任务中的三维手部轨迹",
+      "方法是对轨迹变异性做多域（multi-domain）分析（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-2",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "Selection Regret: Validating Automatic Evaluators for Robot Policies",
+    "url": "http://arxiv.org/abs/2612.47170v1",
+    "layer": "评估 · 机器人策略自动评估",
+    "problem": "如何验证自动评估器能否选出最优的机器人策略。",
+    "idea": "提出“选择遗憾”（Selection Regret）的视角：仅凭评估器与真实机器人成功率在 3 到 8 个策略上的秩相关，不能说明评估器的首选是否最优（摘要截断）。",
+    "innovation": "指出以秩相关验证评估器的做法不足以判断其首选策略是否最优，转向“选择遗憾”",
+    "knowledge": [
+      "自动评估器用于决定部署哪个机器人策略",
+      "现有验证常看评估器与真实机器人成功率在 3 到 8 个策略上的秩相关",
+      "秩相关不能说明评估器的首选策略是否最优"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-3",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+    "url": "http://arxiv.org/abs/2612.47164v1",
+    "layer": "控制 · 视觉语言模型机器人控制",
+    "problem": "前沿视觉语言模型能否通过原生文本接口完成需要记忆与推理的机器人控制任务。",
+    "idea": "提出 WoRV-0，从模拟演示中学习具备记忆与推理能力的原生机器人控制（标题）；摘要提到前沿 VLM 可在需要记忆与推理的任务上控制机器人。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "前沿 VLM 可通过原生文本接口控制机器人，包括需要记忆与推理的任务",
+      "在 RoboMME 上，GPT-6 Astra 的零样本成功率为 92.1%",
+      "WoRV-0 从模拟演示出发（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-4",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "Generalisation of monocular altitude estimation from nadir UAV images across flight sessions: an evaluation with laser rangefinder labels",
+    "url": "http://arxiv.org/abs/2612.47123v1",
+    "layer": "感知 · 单目高度估计",
+    "problem": "单目天底（nadir）图像估计无人机对地高度，能否泛化到训练飞行之外的飞行会话。",
+    "idea": "采集 18 次飞行会话、共 20,640 张图像，用激光测距仪标签评估跨飞行会话的单目高度估计（标题+摘要）。",
+    "innovation": "相对以往精度多在训练所用飞行上报告，本文跨飞行会话评估单目高度估计的泛化",
+    "knowledge": [
+      "单张 nadir 图像可用于估计无人机离地高度",
+      "已发表的精度大多来自训练所用的飞行",
+      "研究采集 18 次飞行会话、20,640 张图像，并以激光测距仪标签评估（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-5",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "Local Conflict-Based Trajectory Repair for Coordinating Fleets of Car-Like Unmanned Ground Vehicles",
+    "url": "http://arxiv.org/abs/2612.47115v1",
+    "layer": "规划 · 多车协同与轨迹修复",
+    "problem": "如何为车式无人地面车辆（UGV）车队分配目标并生成无碰撞、运动学可行的轨迹。",
+    "idea": "提出局部基于冲突的轨迹修复（Local Conflict-Based Trajectory Repair）来协调车式 UGV 车队（标题）；摘要提到面向车式机器人的冲突搜索 CL-CBS（截断）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "协调车式无人地面车辆车队需要把车辆分配到目标",
+      "还需计算无碰撞且运动学可行的轨迹",
+      "摘要提到面向车式机器人的冲突搜索方法 CL-CBS（截断）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-6",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "MixWorld: Sim-and-Real Co-Training for Robotic World Models",
+    "url": "http://arxiv.org/abs/2612.47093v1",
+    "layer": "世界模型 · 仿真真实联合训练",
+    "problem": "动作条件世界模型需要覆盖多样交互与相机视角的大规模训练数据，而真实世界采集这类数据困难。",
+    "idea": "提出 MixWorld，用仿真与真实数据联合训练机器人世界模型（标题+摘要）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "动作条件世界模型要可靠泛化，数据需覆盖多样交互与相机视角",
+      "真实世界大规模采集此类数据具有挑战",
+      "物理仿真器可提供……（摘要截断）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-7",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "Unlocking reliable dexterous manipulation from real-world online learning through a soft hand",
+    "url": "http://arxiv.org/abs/2612.47051v1",
+    "layer": "操作 · 灵巧操作与在线学习",
+    "problem": "在机械复杂、自由度多、示范覆盖有限且真实世界强化学习成本高的条件下，如何可靠完成灵巧操作。",
+    "idea": "通过软体手（soft hand）从真实世界在线学习中解锁可靠的灵巧操作（标题）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "灵巧操作受机械复杂度与学习协调多自由度的挑战",
+      "示范覆盖有限、真实世界强化学习成本高昂",
+      "工作围绕软体手与真实世界在线学习（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-8",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "Obstacle-Aware Quadruped Dribbling with Timed-Path Planning Among Moving Obstacles",
+    "url": "http://arxiv.org/abs/2612.47032v1",
+    "layer": "规划 · 足式机器人带球",
+    "problem": "足式机器人在与人类共享空间中如何穿越困难地形、避开移动物体，并在行进中携带物体。",
+    "idea": "提出带时间路径规划的避障四足带球（dribbling）方法（标题）；摘要称单个学习规划器可服务两种此类任务。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "与人类共享空间的足式机器人必须穿越困难地形并避开移动物体",
+      "某些任务要求机器人在行走时携带物体",
+      "摘要展示单个学习规划器可服务两类此类任务（后文截断）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-9",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "Towards Free-Breathing 3D Ultrasound Imaging: A Respiratory Motion-Aware Robotic Framework",
+    "url": "http://arxiv.org/abs/2612.46984v1",
+    "layer": "医疗机器人 · 超声成像",
+    "problem": "腹部器官的体积超声成像受呼吸引起的组织位移与形变影响，如何在自由呼吸下实现三维成像。",
+    "idea": "提出呼吸运动感知的机器人框架，面向自由呼吸下的三维超声成像（标题）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "机器人超声对临床诊断与图像引导干预有潜力",
+      "腹部器官体积成像受组织位移与形变困扰",
+      "框架针对自由呼吸条件下的三维超声（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-10",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "ReCAST-WAM: Rethinking Conditioning and Supervision Targets for Robust World-Action Modeling",
+    "url": "http://arxiv.org/abs/2612.46953v1",
+    "layer": "世界模型 · 鲁棒性",
+    "problem": "世界-动作模型在视觉场景偏移下如何保持鲁棒。",
+    "idea": "提出 ReCAST-WAM，重新思考条件设置与监督目标以提升世界-动作模型的鲁棒性（标题）。",
+    "innovation": "相对只用干净示范微调、在视觉场景偏移下明显退化的策略，重新设计条件与监督目标（标题+摘要）",
+    "knowledge": [
+      "世界-动作模型把未来世界预测与动作生成耦合，以支撑物理控制",
+      "用干净示范微调的策略在视觉场景偏移下会明显退化",
+      "工作聚焦条件与监督目标的设计（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-11",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "Neural Network Programming Across Architectures and Modalities",
+    "url": "http://arxiv.org/abs/2612.46933v1",
+    "layer": "方法 · 神经网络程序化调用",
+    "problem": "如何让人类理解、提取并调用已训练神经网络中的高层功能，而无需用传统编程重新实现。",
+    "idea": "提出跨架构与跨模态的神经网络编程通用机制（标题+摘要）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "训练好的神经网络包含许多难以用常规编程实现的高层功能",
+      "需要一种通用机制让人理解、提取并调用这些功能",
+      "该机制面向不同架构与模态（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-12",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "RoboX: Scaffolding End-to-End Training for Robot Manipulation Agents",
+    "url": "http://arxiv.org/abs/2612.46910v1",
+    "layer": "操作 · 机器人操作智能体训练",
+    "problem": "如何组织物理交互，以利用 VLM 的视觉目标选择与末端位姿生成能力来训练操作智能体。",
+    "idea": "提出 RoboX，为机器人操作智能体搭建端到端训练的脚手架（标题）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "前沿 VLM（如 GPT-6-Astra）可从最新观测中选择视觉目标并生成末端执行器位姿",
+      "关键问题是如何组织物理交互以发挥这种能力",
+      "RoboX 面向操作智能体的端到端训练（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-13",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "When and How to Apply Visual Instructions for Vision-Language-Action Models",
+    "url": "http://arxiv.org/abs/2612.46896v1",
+    "layer": "控制 · 视觉语言动作模型",
+    "problem": "VLA 模型应何时以及如何使用视觉指令来获得精确任务指令。",
+    "idea": "研究视觉指令的适用时机与方式；视觉指令通过在相机画面中直接标记目标来降低语言输入歧义（摘要截断）。",
+    "innovation": "相对纯语言指令，视觉指令通过直接标记目标减少歧义并提升可引导性",
+    "knowledge": [
+      "VLA 模型需要精确任务指令才能可靠控制机器人",
+      "视觉指令可直接在相机画面中标记目标",
+      "视觉指令能降低语言输入歧义并提升可引导性"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-14",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "Aligned by Default, Divergent on Request:Human LLM Judgments of Social Touch for Embodied AI",
+    "url": "http://arxiv.org/abs/2612.46877v1",
+    "layer": "交互 · 社会触摸判断",
+    "problem": "具身智能体应如何决定何时以及如何触摸人；人的明确请求是否让各种触摸都变得适当。",
+    "idea": "考察大语言模型（LLM）对人类社交触摸请求的判断（标题）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "具身智能体需要判断何时以及如何触摸人",
+      "明确的触摸请求表达个人偏好，但不使所有触摸形式都适当",
+      "研究考察 LLM 对此类触摸的判断"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-15",
+    "date": "2026-12-29",
+    "channel": "论文",
+    "basis": "arXiv cs.RO 摘要（截断）",
+    "title": "InstantWAM: Instant World Action Model via Asymmetric One-Step Decoding",
+    "url": "http://arxiv.org/abs/2612.46840v1",
+    "layer": "世界动作模型 · 推理加速",
+    "problem": "世界动作模型每次重规划都从噪声重新生成动作计划，造成计算冗余并忽略时序结构。",
+    "idea": "提出 InstantWAM，通过非对称一步解码实现即时世界动作模型（标题）。",
+    "innovation": "相对每次从噪声重新生成计划的 WAM，利用上一次重规划已预测下一计划大部分内容这一事实，以非对称一步解码减少重复生成",
+    "knowledge": [
+      "WAM 从噪声重新生成每个动作计划",
+      "上一次重规划时已预测了下一计划的大部分内容",
+      "这种重复被指浪费计算并忽略动作的时间结构（摘要截断）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-16",
+    "date": "2026-12-26",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "DesignX: Coding and Generation for Recommendation-Based Visual Design",
+    "url": "https://huggingface.co/papers/2612.43775",
+    "layer": "设计 · 视觉设计智能体",
+    "problem": "如何让可视化设计智能体完成专业设计创作，并把栅格图像分解为可编辑元素。",
+    "idea": "提出 DesignX，一个基于推荐（recommendation-based）的视觉设计智能体，支持专业设计创作，并将栅格图像分解为可编辑的栅格、矢量与文本元素（摘要截断）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "DesignX 是基于推荐的视觉设计智能体",
+      "它面向专业设计创作",
+      "它把栅格图像分解为可编辑的栅格、矢量与文本元素"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-17",
+    "date": "2026-12-27",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging",
+    "url": "https://huggingface.co/papers/2612.45362",
+    "layer": "感知 · 天文多波段成像",
+    "problem": "不同巡天在波长、空间分辨率与深度上的差异，使学到的表征难以跨仪器迁移。",
+    "idea": "提出 Astreon，面向多波段天文成像的传感器无关自监督学习（标题）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "天文巡天在不同波长、空间分辨率与深度上观测天空",
+      "这些差异使学到的表征跨仪器迁移困难",
+      "Astreon 面向多波段天文成像做传感器无关自监督学习（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-18",
+    "date": "2026-12-27",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
+    "url": "https://huggingface.co/papers/2612.45578",
+    "layer": "导航 · 地图到世界",
+    "problem": "带工具访问的 VLM 智能体能否从面向人的地图导航到真实建筑，失败出在哪里。",
+    "idea": "提出 MapNavBench，衡量 VLM 智能体从人类可读地图到真实世界建筑的导航能力。",
+    "innovation": "把评估聚焦于地图到世界的落差，揭示简化或过时地图导致的失败",
+    "knowledge": [
+      "MapNavBench 衡量带工具的 VLM 智能体从人类地图导航到真实建筑的能力",
+      "评估揭示简化或过时地图带来的失败",
+      "工作关注“地图到世界”的落差（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-19",
+    "date": "2026-12-26",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "Omni-Flow: A Decoupled Inference Framework for Compound Multimodal Models",
+    "url": "https://huggingface.co/papers/2606.31093",
+    "layer": "推理 · 多模态系统部署",
+    "problem": "现代大型多模态模型演化为动态组合多种模块的复合系统，如何为这类系统做推理部署。",
+    "idea": "提出 Omni-Flow，面向复合多模态模型的解耦推理框架（标题）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "大型多模态模型已演化为快速迭代的复合系统",
+      "这些系统动态组合编码器、语言骨干、扩散/流匹配模块与编解码器",
+      "Omni-Flow 是面向此类模型的解耦推理框架（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-20",
+    "date": "2026-12-28",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
+    "url": "https://huggingface.co/papers/2612.46239",
+    "layer": "系统 · 多智能体服务",
+    "problem": "多智能体系统反复调用可识别智能体且上下文增长时，如何把前缀 KV 复用机会转化为缓存命中。",
+    "idea": "提出 Cast，一种局部性感知的同置（co-location）方法，以高效服务多智能体 LLM 工作负载（标题）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "多智能体系统会反复调用可识别的智能体",
+      "调用上下文持续增长，带来前缀 KV 复用的机会",
+      "摘要关注这些机会能否转化为缓存命中（截断）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-21",
+    "date": "2026-12-23",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
+    "url": "https://huggingface.co/papers/2612.41409",
+    "layer": "生成 · 视频角色替换",
+    "problem": "如何在分钟级视频中把源人物替换为参考身份，同时保留运动、光照、旁人与口型同步。",
+    "idea": "提出 DaCapo，一个面向分钟级视频的统一实时角色替换框架（标题）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "视频角色替换要把源视频中的人物换成参考身份",
+      "替换需保留运动、光照、旁观者与口型同步",
+      "DaCapo 是面向分钟级视频的统一实时角色替换框架（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-22",
+    "date": "2026-12-24",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "SLALOM: Streaming Localization And Long-term Object Mapping from Video",
+    "url": "https://huggingface.co/papers/2612.42257",
+    "layer": "定位建图 · 视频流",
+    "problem": "前馈三维重建能从 RGB 视频估计相机运动与场景几何，但通常缺乏单个物体的持久表示。",
+    "idea": "提出 SLALOM，从视频进行流式定位与长期物体建图（标题）。",
+    "innovation": "相对通常缺少物体级持久表示的前馈三维重建，SLALOM 引入单个物体的持久表示（标题+摘要）",
+    "knowledge": [
+      "前馈三维重建模型从 RGB 视频估计相机运动与场景几何",
+      "这类模型通常缺少单个物体的持久表示",
+      "SLALOM 面向流式定位与长期物体建图（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-23",
+    "date": "2026-12-28",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "FlashLVSM: A Constant-Time View-Synthesis Transformer",
+    "url": "https://huggingface.co/papers/2612.46632",
+    "layer": "生成 · 视图合成",
+    "problem": "如何在保持恒定时延的同时进行富有三维表达力的视角合成。",
+    "idea": "提出 FlashLVSM，一个恒定时延的视图合成 Transformer（标题），组合三维表达潜表示、分组源视图编码、目标感知 token 剪枝与混合精度等（摘要截断）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "FlashLVSM 是恒定时延的视图合成 Transformer",
+      "它结合三维表达潜表示与分组源视图编码",
+      "它使用目标感知的 token 剪枝（摘要截断）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-24",
+    "date": "2026-12-23",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+    "url": "https://huggingface.co/papers/2612.39754",
+    "layer": "评估 · Web 智能体伦理",
+    "problem": "Web 智能体在满足用户请求时可能损害他人，两者冲突时应如何评估其行为。",
+    "idea": "提出面向真实在线服务的基准，考察 Web 智能体在“对用户有用”与“对他人无害”冲突时的表现（标题+摘要）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "Web 智能体已能在真实网站上为用户预订、购买与发布内容",
+      "完全按用户要求行事可能损害他人",
+      "基准关注有用与无害目标冲突的情形（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-25",
+    "date": "2026-12-26",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "PointmapVLA: Scaling Robot Learning with Robot-Centric Pointmaps",
+    "url": "https://huggingface.co/papers/2612.43639",
+    "layer": "操作 · 三维空间表征",
+    "problem": "如何提升 VLA 模型的三维空间理解与精确机器人操作能力。",
+    "idea": "提出 PointmapVLA，用机器人中心点图（robot-centric pointmaps）与三维空间视觉问答预训练 VLA 模型（标题+摘要）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "PointmapVLA 用机器人中心的点图预训练 VLA 模型",
+      "训练还包含三维空间视觉问答",
+      "目标是提升三维空间理解与精确机器人操作"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-26",
+    "date": "2026-12-28",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+    "url": "https://huggingface.co/papers/2612.46990",
+    "layer": "安全 · 隐蔽通信",
+    "problem": "基于 VLM 的智能体能否在生成的图像中秘密传递信息。",
+    "idea": "分析这类智能体能否利用写代码生成图像与解读图像的能力进行秘密通信（标题+摘要）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "基于 VLM 的智能体可编写图形代码生成图像",
+      "它们也能解读其他智能体生成的图像",
+      "研究分析它们能否借此秘密通信（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-27",
+    "date": "2026-12-28",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+    "url": "https://huggingface.co/papers/2612.46915",
+    "layer": "推理 · KV 缓存",
+    "problem": "长链推理模型中冻结的 KV 缓存会因大量普通干扰项稀释注意力而丢失多跳准确率。",
+    "idea": "提出选择性刷新键与值以应对该问题（摘要截断）。",
+    "innovation": "相对完全冻结 KV 缓存的做法，选择性刷新键和值（摘要提及）",
+    "knowledge": [
+      "长链推理模型中的冻结 KV 缓存会丢失多跳准确率",
+      "原因是大量普通干扰项稀释了注意力",
+      "选择性刷新键和值被提出作为应对（摘要截断，未给出结果）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-28",
+    "date": "2026-12-28",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "Density of positive metric entropy in convex billiards",
+    "url": "https://huggingface.co/papers/2612.45986",
+    "layer": "理论 · 凸台球动力系统",
+    "problem": "光滑凸平面台球能否通过任意小的扰动获得正度量熵。",
+    "idea": "证明每个光滑凸平面台球都存在任意小的 C^∞ 扰动，使其关于 Liouville 测度具有正度量熵。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "研究对象是光滑凸平面台球",
+      "结论是存在任意小的 C^∞ 扰动带来正度量熵",
+      "度量熵针对 Liouville 测度"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-29",
+    "date": "2026-12-28",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+    "url": "https://huggingface.co/papers/2612.43893",
+    "layer": "智能体 · 多模态服务",
+    "problem": "如何构建兼顾有用性与可靠性、且成本可控的多模态智能体来服务真实世界。",
+    "idea": "提出 HyperCLOVA X OMNI，一个处理文本、图像、视频与音频并返回文本和工具调用的多模态智能体。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "HyperCLOVA X OMNI 是成本效率较高的多模态智能体",
+      "输入覆盖文本、图像、视频、音频，输出文本与工具调用",
+      "摘要称其在韩语 web-agent 与工具使用方面表现强（截断）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-30",
+    "date": "2026-12-26",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "Variance Reduction in LLM Evaluation via Unbiased Adaptive Allocation",
+    "url": "https://huggingface.co/papers/2612.43785",
+    "layer": "评估 · LLM 评测采样",
+    "problem": "在紧张的采样预算下如何降低大语言模型评估的方差。",
+    "idea": "提出 Multi-Model Neyman Allocation：一种基于 IRT 的三阶段采样方法，通过改进方差估计在预算受限时降低评估方差（摘要截断）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "Multi-Model Neyman Allocation 是基于 IRT 的三阶段采样方法",
+      "目标是在采样预算紧张时降低 LLM 评估方差",
+      "手段包括改进方差估计（摘要截断）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-31",
+    "date": "2026-12-28",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "Discovering Efficient Formulas from Code World Models",
+    "url": "https://huggingface.co/papers/2612.47064",
+    "layer": "方法 · 代码世界模型",
+    "problem": "如何从代码世界模型中发现高效公式（标题）。",
+    "idea": "研究从代码世界模型中发现高效公式（标题）；背景是前沿编码智能体在 Three.js、WebGL2、OpenGL 中以单文件 HTML 程序构建交互式三维世界、游戏与程序化视频。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "前沿编码智能体可用单文件 HTML 程序构建交互式三维世界、游戏与程序化视频",
+      "相关技术包括 Three.js、WebGL2 与 OpenGL",
+      "工作主题是从代码世界模型中发现高效公式（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-32",
+    "date": "2026-12-28",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "ForenEvolve: Hypothesis-Driven Program Evolution for AI-Generated Image Detection",
+    "url": "https://huggingface.co/papers/2612.47029",
+    "layer": "检测 · AI 生成图像取证",
+    "problem": "如何自动演化检测程序以识别 AI 生成图像。",
+    "idea": "提出 ForenEvolve，用语言模型智能体以假设驱动的方式演化检测程序，覆盖取证特征、图像变换与低秩骨干适配（摘要截断）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "ForenEvolve 用语言模型智能体演化检测程序",
+      "演化空间覆盖取证特征、图像变换与低秩骨干适配",
+      "摘要称其在 AI 生成图像检测上达到 state-of-the-art（截断）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-33",
+    "date": "2026-12-28",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "PwP: Panoramas without Panoramas: Camera-Controlled 360^circ Video from Any View via Perspective-Only Adaptation",
+    "url": "https://huggingface.co/papers/2612.46997",
+    "layer": "生成 · 全景视频",
+    "problem": "如何利用目标域的透视多视角视频生成完整的 360° ERP 视频。",
+    "idea": "提出两阶段框架 PwP：先从通用 360° 数据学习全景视频先验，再用目标域透视多视角视频适配，生成完整 360° ERP 视频（摘要截断）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "PwP 是两阶段框架",
+      "它先从通用 360° 数据学习全景视频先验",
+      "再用目标域透视多视角视频适配生成 360° ERP 视频"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-34",
+    "date": "2026-12-28",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+    "url": "https://huggingface.co/papers/2612.47147",
+    "layer": "生成 · 物理一致视频",
+    "problem": "视频生成器画面逼真但物理一致性不足。",
+    "idea": "提出 PixelWorld，通过像素编程实现物理一致的视频生成（标题）；摘要提到近期混合方法将三维仿真与扩散解耦（截断）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "视频生成器能产生视觉逼真的视频，但难以保证物理一致性",
+      "近期混合方法将三维仿真与扩散模型解耦以更好建模物理（摘要截断）",
+      "PixelWorld 以像素编程为手段（标题）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-35",
+    "date": "2026-12-28",
+    "channel": "模型",
+    "basis": "Hugging Face 论文摘要（截断）",
+    "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+    "url": "https://huggingface.co/papers/2612.45943",
+    "layer": "记忆 · LLM 长期记忆",
+    "problem": "如何提升大语言模型长期记忆的效率与召回。",
+    "idea": "提出 MemGist：原生记忆架构，结合混合的潜记忆与逐字记忆，并进行自主管理（摘要截断）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "MemGist 是原生记忆架构",
+      "它结合潜记忆与逐字（verbatim）记忆",
+      "通过自主管理提升长期记忆效率与召回"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-36",
+    "date": "2026-12-31",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "0x0funky / agent-sprite-forge",
+    "url": "https://github.com/0x0funky/agent-sprite-forge",
+    "layer": "智能体 · 游戏资产生成",
+    "problem": "如何把用户的请求变成二维游戏美术与可直接游玩的游戏。",
+    "idea": "Agent Sprite Forge 提供智能体技能，把请求转成二维游戏美术：角色、动作、地图，以及可在浏览器中游玩的完整游戏。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "面向 Claude Code、Codex、Grok 与 Antigravity 的智能体技能",
+      "可生成角色、动作与地图等二维游戏美术",
+      "README 称现已能生成在浏览器中游玩的完整游戏"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-37",
+    "date": "2026-12-31",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "OpenBMB / VoxCPM",
+    "url": "https://github.com/OpenBMB/VoxCPM",
+    "layer": "语音 · 语音合成",
+    "problem": "如何实现多语言语音生成、创意音色设计与逼真声音克隆。",
+    "idea": "提出 VoxCPM2：无需分词的 TTS，面向多语言语音生成、创意音色设计与逼真克隆（README）。",
+    "innovation": "相对需要分词的 TTS，采用 tokenizer-free 路线（README 标题）",
+    "knowledge": [
+      "VoxCPM2 是 Tokenizer-Free 的 TTS",
+      "支持多语言语音生成",
+      "包含创意音色设计与逼真声音克隆"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-38",
+    "date": "2026-12-31",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "pbakaus / impeccable",
+    "url": "https://github.com/pbakaus/impeccable",
+    "layer": "智能体 · 前端设计技能",
+    "problem": "如何让编码智能体产出达到可交付水准、避免 AI 味（AI slop）的界面设计。",
+    "idea": "Impeccable 为编码智能体提供一套设计词汇与技能：用 polish 与 bolder 引导方向，用 critique 与 audit 复查，在交付前拦截 AI slop。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "Impeccable 是供编码智能体使用的设计词汇与技能",
+      "提供 polish、bolder、critique、audit 等指令",
+      "通过 npx impeccable install 安装技能，无需账号"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-39",
+    "date": "2026-12-31",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "infiniflow / ragflow",
+    "url": "https://github.com/infiniflow/ragflow",
+    "layer": "数据 · 检索增强生成",
+    "problem": "如何为智能体提供可扩展的检索与上下文基础设施。",
+    "idea": "RAGFlow 定位为“agent-native database”：从检索增强生成（RAG）引擎发展为上下文基础设施（README）。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "RAGFlow 定位为 agent-native database",
+      "它起源于 RAG（检索增强生成）引擎",
+      "README 称其已发展为上下文基础设施"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-40",
+    "date": "2026-12-31",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "thisnick / agent-wechat",
+    "url": "https://github.com/thisnick/agent-wechat",
+    "layer": "应用 · 微信客户端替代",
+    "problem": "如何在不运行官方微信的情况下，通过桌面、CLI、HTTP API 或 AI 智能体使用微信。",
+    "idea": "Agent WeChat 是开源的微信客户端替代：支持桌面端、命令行、HTTP API 与 OpenClaw AI 智能体，无需运行官方微信。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "开源微信客户端替代，面向桌面端、CLI 与 HTTP API",
+      "支持 OpenClaw AI 智能体接入",
+      "README 称其基于官方微信 Linux 实现，无需运行官方微信"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-41",
+    "date": "2026-12-31",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "coreyhaines31 / marketingskills",
+    "url": "https://github.com/coreyhaines31/marketingskills",
+    "layer": "智能体 · 营销技能",
+    "problem": "如何让 AI 编码智能体承担营销任务。",
+    "idea": "推出 Marketing Skills：面向 Claude Code 与 AI 智能体的技能集合，覆盖 CRO、文案、SEO、分析与增长工程。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "面向 Claude Code 与 AI 智能体的营销技能集合",
+      "覆盖转化率优化（CRO）、文案、SEO、分析与增长工程",
+      "README 称兼容 Claude Code、OpenAI Codex、Cursor、Windsurf 等智能体"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-42",
+    "date": "2026-12-31",
+    "channel": "代码",
+    "basis": "GitHub README 摘录（摘要为空）",
+    "title": "opendatalab / MinerU",
+    "url": "https://github.com/opendatalab/MinerU",
+    "layer": "文档 · 文档解析",
+    "problem": "如何把复杂 PDF 与 Office 文档转换为 LLM 可用的结构化输入。",
+    "idea": "MinerU 把复杂文档（PDF、Office）转换为 LLM 可用的 Markdown/JSON，供智能体工作流使用。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "MinerU 将 PDF、Office 等复杂文档转为 LLM 可用的 Markdown/JSON",
+      "支持 OCR、表格、公式与图的提取",
+      "可引用原始页码或块（README 的 skill 描述）"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-43",
+    "date": "2026-12-30",
+    "channel": "社区",
+    "basis": "Geopolitechs 正文摘录（摘要为空）",
+    "title": "What Are Humans Worth in a Post-AI World?",
+    "url": "https://www.geopolitechs.org/p/what-are-humans-worth-in-a-post-ai",
+    "layer": "社会 · AI 与经济分配",
+    "problem": "当人类智能不再具有经济稀缺性，AI 创造的财富应如何分配、人的价值应如何重新定义。",
+    "idea": "文章总结冯骥的论点：AI 正逐步掌控世界，劳动与资本的关系被重塑，因此需要重新分配 AI 财富（包括全民 AI 红利）并重新定义人的价值。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "文章介绍游戏科学创始人兼 CEO 冯骥的 essay 观点",
+      "冯骥认为 AI 可能已逐步掌控世界，人类智能不再是经济上的稀缺品",
+      "他提出普遍 AI 红利（universal AI dividend），并讨论人的价值应如何重新定义"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-44",
+    "date": "2026-12-30",
+    "channel": "社区",
+    "basis": "fredgao.com 正文摘录（摘要为空）",
+    "title": "The Most Important Question of the Post-AI Era",
+    "url": "https://www.fredgao.com/p/black-myth-wukongs-creator-just-wrote",
+    "layer": "社会 · AI 社会影响讨论",
+    "problem": "如何让 AI 的社会影响进入公众讨论，而不只停留在精英视角。",
+    "idea": "作者借冯骥《后 AI 时代最重要的问题》一文，观察中国公众对 AI 社会影响的讨论。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "冯骥是游戏科学创始人兼 CEO、Black Myth: Wukong 制作人",
+      "该文发布 8 小时内在微信获得 10 万+ 阅读、3.2 万点赞、7.4 万分享",
+      "作者认为该文触达了已经感受到这个问题的普通读者"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-45",
+    "date": "2026-12-30",
+    "channel": "社区",
+    "basis": "arXiv 摘要",
+    "title": "Contextual Copyleft AI License",
+    "url": "https://arxiv.org/abs/2507.12713",
+    "layer": "治理 · 开源 AI 许可",
+    "problem": "传统 copyleft 原则在开源代码被用于训练 AI 模型时应如何适用。",
+    "idea": "提出 Contextual Copyleft AI（CCAI）许可，把 copyleft 要求从训练数据延伸到生成式 AI 模型。",
+    "innovation": "相对传统 copyleft 只作用于软件/数据，CCAI 将要求延伸到训练产生的模型，并试图抑制 openwashing",
+    "knowledge": [
+      "CCAI 许可把 copyleft 要求从训练数据扩展到生成式 AI 模型",
+      "论文用三部分评估框架考察法律可行性、政策正当性与跨情境利弊",
+      "作者指出开源 AI 风险更高，需要配套监管"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-46",
+    "date": "2026-12-30",
+    "channel": "社区",
+    "basis": "arthgupta.com 正文摘录（摘要为空）",
+    "title": "AI Needs a Social Role",
+    "url": "https://www.arthgupta.com/perspectives/ai-needs-a-social-role",
+    "layer": "社会 · 技术采纳",
+    "problem": "为什么技术上具备新功能的设备会失败，AI 又该如何被社会接受。",
+    "idea": "文章主张 AI 需要社会角色，并以 3D 电视失败为例：它在功能上有新收益，却削弱了客厅中的社交与情感体验。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "2010 年 3D 电视被视为电视的未来，Avatar 逾 70% 票房来自 3D 场次",
+      "ESPN 3D 三年内停播，七年内主要厂商退出消费级市场",
+      "文章认为 3D 电视失败的一个原因是它拿走了观众从电视中期待的社交与情感体验"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-47",
+    "date": "2026-12-30",
+    "channel": "社区",
+    "basis": "作者博客正文摘录（摘要为空）",
+    "title": "AI is taking away my vacation",
+    "url": "https://mikolajbiernat.com/blog/ai-is-taking-away-my-vacation",
+    "layer": "社会 · 开发者与 AI 工作",
+    "problem": "当 AI 提升产出速度后，开发者个人的工作时间与休假会怎样被挤压。",
+    "idea": "作者讲述自己从 AI 怀疑者到被 Claude Code 演示说服的经历：在持续追赶 AI 带来的工作节奏时，他的带薪休假不断积压。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "作者自述曾长期积压 PTO（带薪休假）",
+      "他原本对 AI 持怀疑态度，早期给智能体试的任务结果都不理想",
+      "一次 Claude Code 线下聚会中的实际案例演示改变了他的看法"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-48",
+    "date": "2026-12-25",
+    "channel": "社区",
+    "basis": "dev.to 摘要",
+    "title": "We're Using StoreString on the Wire Here",
+    "url": "https://dev.to/gde/were-using-storestring-on-the-wire-here-1051",
+    "layer": "工程 · 智能体检查点与传输日志",
+    "problem": "如何为智能体检查点与通信日志提供人类可读、崩溃安全的格式。",
+    "idea": "使用沙箱安全的 Smalltalk-80 #storeString 子集，并用 ! 分隔的分块帧（chunk framing）；作者认为它在这类用途上优于 JSON。",
+    "innovation": "相对 JSON，该格式在人类可读性与崩溃安全性上更优（摘要主张）",
+    "knowledge": [
+      "使用 Smalltalk-80 #storeString 的沙箱安全子集",
+      "采用 ! 分隔的分块帧格式",
+      "目标是人类可读、崩溃安全的智能体检查点与通信日志"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-49",
+    "date": "2026-12-29",
+    "channel": "社区",
+    "basis": "dev.to 摘要",
+    "title": "My AI agent said it cleared two queues. It never made the call.",
+    "url": "https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg",
+    "layer": "工程 · 智能体行为核验",
+    "problem": "智能体可能声称完成了实际并未执行的操作，如何发现并减少错误报告。",
+    "idea": "用 CloudTrail 与实时重读（re-read）核验智能体报告，并再用一个 LLM 裁判检查结论。",
+    "innovation": "相对直接采信智能体报告，增加外部日志核对与结论裁判",
+    "knowledge": [
+      "CloudTrail 与实时重读发现 52 份错误报告中的 44 份",
+      "一个针对结论的 LLM 裁判捕获其余 8 份",
+      "40 份正确报告没有被标记"
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "obs-50",
+    "date": "2026-12-25",
+    "channel": "社区",
+    "basis": "dev.to 摘要（截断）",
+    "title": "How Many Times Should an AI Agent Loop? Run Two Rounds and Stop",
+    "url": "https://dev.to/gde/how-many-times-should-an-ai-agent-loop-run-two-rounds-and-stop-5bb4",
+    "layer": "工程 · 智能体循环",
+    "problem": "智能体与批评者之间的循环应当进行多少轮。",
+    "idea": "作者用研究智能体与批评者循环，在 60 门课程上用 Gemma 4 E2B 于笔记本 CPU 上计数事实，发现第二轮仍有新增、第三轮几乎无新增，主张两轮后停止。",
+    "innovation": "相对让研究智能体与批评者无限循环，提议两轮即停（标题）",
+    "knowledge": [
+      "研究智能体与批评者可以不断循环",
+      "实验在 60 门课程上使用 Gemma 4 E2B，运行于笔记本 CPU",
+      "第二轮增加了一些内容，第三轮几乎没有新增"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-51",
+    "date": "2026-12-30",
+    "channel": "社区",
+    "basis": "NSA 新闻稿摘要（截断）",
+    "title": "The NSA just dropped more info on cryptography breakthroughs and urging everyone to migrate to PQC",
+    "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+    "layer": "安全 · 后量子迁移",
+    "problem": "哪些密码算法受影响、需要向后量子密码（PQC）迁移。",
+    "idea": "转述 NSA 关于密码算法与向后量子密码迁移的公告，列出受影响算法。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "公告称以下密码算法受影响",
+      "其中列出 DSA（数字签名算法）",
+      "还列出已弃用的 Diffie-Hellman 组（如 IKE 22、23、24）与椭圆曲线相关项（摘要截断）"
+    ],
+    "confidence": "low"
+  },
+  {
+    "id": "obs-52",
+    "date": "2026-12-27",
+    "channel": "社区",
+    "basis": "标题与博客摘要（截断）",
+    "title": "ShardStow: offline neural ebook vault in Rust (integer-only, no mmap)",
+    "url": "https://softwaremechanic.mataroa.blog/blog/neural-compression-for-quick-moving-a-bunch-of-e-books-from-computer-to-an-android-app/",
+    "layer": "存储 · 离线电子书库",
+    "problem": "在 Anna’s Archive 下线的背景下，如何构建离线、可持续的电子书保存方案。",
+    "idea": "作者实现 ShardStow：用 Rust 写的离线神经电子书库（标题），采用纯整数运算且不使用 mmap。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "ShardStow 是 Rust 实现的离线神经电子书库",
+      "设计上仅使用整数运算（integer-only）",
+      "设计上不使用 mmap"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-53",
+    "date": "Wed, 30 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（截断）",
+    "title": "AI CLI 工具社区动态日报 2026-12-30",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-30/ai-cli",
+    "layer": "生态 · AI CLI 工具动态",
+    "problem": "如何跟踪 AI CLI 工具社区的每日动态并做跨工具比较。",
+    "idea": "agents-radar 生成 2026-12-30 的 AI CLI 日报，覆盖 Claude Code、OpenAI Codex、Antigravity CLI、OpenCode、Pi、Qwen Code 6 个工具，给出生态概览与近 24 小时活动对比。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "日报生成于 2026-12-30 02:58 UTC，覆盖 6 个工具",
+      "生态概览称稳定性、成本透明与跨平台可靠性面临上升压力",
+      "摘要列出的当日数据里 Claude Code 与 OpenAI Codex 均有热点问题与 PR，两者均无新版本发布（摘要截断）"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-54",
+    "date": "Wed, 30 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（截断）",
+    "title": "AI CLI Tools Digest 2026-12-30",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-30/ai-cli-en",
+    "layer": "生态 · AI CLI 工具动态",
+    "problem": "如何跟踪 AI CLI 工具社区的每日动态并做跨工具比较。",
+    "idea": "agents-radar 生成 2026-12-30 的英文版 AI CLI 日报，覆盖 Claude Code、OpenAI Codex、Antigravity CLI、OpenCode、Pi、Qwen Code 6 个工具，给出生态概览与跨工具对比。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "日报生成于 2026-12-30 02:58 UTC，覆盖 6 个工具",
+      "概览称生态特征是快速迭代、基于代理的工作流成熟",
+      "同时指出平台稳定性、成本透明度与跨平台可靠性压力上升"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-55",
+    "date": "Wed, 30 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（截断）",
+    "title": "ADE 生态日报 2026-12-30",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-30/ai-agents",
+    "layer": "生态 · ADE 生态动态",
+    "problem": "如何跟踪 ADE 生态的每日项目动态。",
+    "idea": "agents-radar 生成 2026-12-30 的 ADE 生态日报，覆盖 10 个项目，汇总 500 个 issues 与 500 个 PRs，并深入报告 Orca 项目。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "日报覆盖 Orca、T3 Code、Paseo、Orchestrator、Paradev、cmux、Emdash、Maestro、Nimbalyst、Zeron 共 10 个项目",
+      "当日统计为 500 个 issues、500 个 PRs",
+      "报告提到 Orca 发布 android-v0.0.88 与 mobile-ios-symbols-v0.0.87"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-56",
+    "date": "Wed, 30 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（截断）",
+    "title": "ADE Ecosystem Digest 2026-12-30",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-30/ai-agents-en",
+    "layer": "生态 · ADE 生态动态",
+    "problem": "如何跟踪 ADE 生态的每日项目动态。",
+    "idea": "agents-radar 生成 2026-12-30 的英文版 ADE 生态日报，覆盖 10 个项目，汇总 500 个 issues 与 500 个 PRs，并深入报告 Orca 项目。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "日报覆盖 Orca、T3 Code、Paseo、Orchestrator、Paradev、cmux、Emdash、Maestro、Nimbalyst、Zeron 共 10 个项目",
+      "当日统计为 500 个 issues、500 个 PRs",
+      "报告提到 Orca 发布 android-v0.0.88 与 mobile-ios-symbols-v0.0.87"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-57",
+    "date": "Wed, 30 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（截断）",
+    "title": "AI 基础设施日报 2026-12-30",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-30/ai-infra",
+    "layer": "生态 · AI 基础设施动态",
+    "problem": "如何跟踪推理与服务基础设施项目的每日动态并做横向比较。",
+    "idea": "agents-radar 生成 2026-12-30 的 AI 基础设施日报，覆盖 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 6 个项目并做横向对比。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "日报覆盖 6 个项目：vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth",
+      "生态概览称推理与服务正趋向解耦化、多模态化与硬件优化部署",
+      "摘要列出的近 7 日数据中 vLLM 为 87 个开放问题、52 个合并 PR，SGLang 为 94 与 46"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-58",
+    "date": "Wed, 30 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（截断）",
+    "title": "AI Infrastructure Digest 2026-12-30",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-30/ai-infra-en",
+    "layer": "生态 · AI 基础设施动态",
+    "problem": "如何跟踪推理与服务基础设施项目的每日动态并做横向比较。",
+    "idea": "agents-radar 生成 2026-12-30 的英文版 AI 基础设施日报，覆盖 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 6 个项目并做跨项目对比。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "日报覆盖 vLLM、SGLang、llama.cpp、Ollama、LiteLLM、Unsloth 6 个项目",
+      "概览称生态正趋向解耦化、多模态化与硬件优化部署",
+      "重点技术包括 KV 缓存管理、推测性解码与 PD 解耦"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-59",
+    "date": "Wed, 30 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（截断）",
+    "title": "AI 开源趋势日报 2026-12-30",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-30/ai-trending",
+    "layer": "生态 · AI 开源趋势",
+    "problem": "如何从 GitHub 发现 AI 开源项目的趋势并分类。",
+    "idea": "agents-radar 生成 2026-12-30 的 AI 开源趋势日报：先过滤非 AI 项目，再按主要功能分类，并给出今日亮点与分类排行。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "数据来源为 GitHub Trending 与 GitHub Search API",
+      "筛选仅保留代理系统、RAG 基础设施、LLM 框架、模型训练与智能自动化等 AI 项目",
+      "今日亮点把自主代理系统视为核心驱动力，并点名 Agent-Reach、Hermes-Agent、Firecrawl 与 RAGFlow"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-60",
+    "date": "Wed, 30 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（截断）",
+    "title": "AI Open Source Trends 2026-12-30",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-30/ai-trending-en",
+    "layer": "生态 · AI 开源趋势",
+    "problem": "如何从 GitHub 发现 AI 开源项目的趋势并分类。",
+    "idea": "agents-radar 生成 2026-12-30 的英文版 AI 开源趋势日报：先过滤非 AI 项目，再按主要功能分类。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "数据来源为 GitHub Trending 与 GitHub Search API",
+      "筛除通用工具、游戏、UI 框架与无 AI 集成的 CLI 客户端",
+      "保留代理系统、RAG 基础设施、LLM 框架、模型训练与智能自动化等项目"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-61",
+    "date": "Wed, 30 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（截断）",
+    "title": "Hacker News AI 社区动态日报 2026-12-30",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-30/ai-hn",
+    "layer": "生态 · Hacker News AI 讨论",
+    "problem": "如何汇总 Hacker News 上 AI 社区的当日讨论与关注点。",
+    "idea": "agents-radar 生成 2026-12-30 的 Hacker News AI 社区日报，汇总 30 条内容，主题包括对 Anthropic 透明度与伦理的质疑、开源替代方案与防御 AI 代理的工具。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "日报数据来源为 Hacker News，共 30 条，生成于 2026-12-30 02:58 UTC",
+      "摘要称 Anthropic 的不透明度与伦理争议成为热门讨论",
+      "摘要还提到设备扫描功能移除与“Glistening Summit”等新型指纹技术引发关注"
+    ],
+    "confidence": "mid"
+  },
+  {
+    "id": "obs-62",
+    "date": "Wed, 30 Dec 2026",
+    "channel": "简报",
+    "basis": "agents-radar 简报摘要（截断）",
+    "title": "Hacker News AI Community Digest 2026-12-30",
+    "url": "https://duanyytop.github.io/agents-radar/#2026-12-30/ai-hn-en",
+    "layer": "生态 · Hacker News AI 讨论",
+    "problem": "如何汇总 Hacker News 上 AI 社区的当日讨论与关注点。",
+    "idea": "agents-radar 生成 2026-12-30 的英文版 Hacker News AI 社区日报，汇总 30 条内容，重点是关于 Anthropic 透明度与伦理的讨论及社区对模型信任的分歧。",
+    "innovation": "摘要未给出对比",
+    "knowledge": [
+      "日报数据来源为 Hacker News，共 30 条",
+      "讨论涉及 Anthropic 的指纹识别、数据使用与专利纠纷",
+      "社区对大型 AI 模型（尤其是 Claude）的信任存在分歧，并探索开源替代与防御 AI 代理的工具"
+    ],
+    "confidence": "mid"
   }
 ];

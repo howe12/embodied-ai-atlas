@@ -2634,5 +2634,133 @@ window.EA_ABSORB = {
     "cause": "在端侧内存/算力限制下跑本地 LLM 与编码 agent，需要压缩模型体积同时保住能力。",
     "transferable": "属端侧 LLM 量化工程，非机器人；VLA 上机的权重压缩与校准可参考其“分布外能力保持”口径。",
     "evidence": "标题 `LLM & Quantization`；content：'From vector quantization to flexible trellis coding, bit allocation, layer reconstruction, and model distillation, we share the research and engineering behind Local Code’s quantized models.' 与 'Since early April this year, we’ve shifted our focus toward running large language models locally.'（content 截断于 1200 字符）；summary 为空。"
+  },
+  "http://arxiv.org/abs/2612.47170v1": {
+    "anchor": [
+      "real-robot-eval",
+      "benchmark-protocol"
+    ],
+    "same": "与 real-robot-eval / benchmark-protocol 同题：自动评估器最终要用真机成功率验证，涉及评测口径与排序效度。",
+    "delta": "指出现有验证只覆盖 3–8 个策略上的秩相关，回答不了“评估器挑出的第一名是否真是最好”，并提出 selection regret 这一选择损失视角（摘要截断）。",
+    "cause": "部署时只在候选里选一个策略，排序相关高不代表选中的就是最优，评估误差会直接变成选择损失。",
+    "transferable": "评测报告除相关性外，还应报告与“最终只选一个”决策相关的指标，避免被高相关误导。",
+    "evidence": "标题 `Selection Regret: Validating Automatic Evaluators for Robot Policies`；摘要：'Automatic evaluators choose which robot policy to deploy, yet they are validated by rank correlation with real-robot success over three to eight policies. A rank correlation does not say whether the evaluator's top pick'（截断于 200 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.47164v1": {
+    "anchor": [
+      "vla",
+      "memory",
+      "simulation-data"
+    ],
+    "same": "与 vla / memory / simulation-data 同题：用 VLM 的原生文本接口控制机器人，任务需要记忆与推理，数据来自仿真演示。",
+    "delta": "在 RoboMME 上报告零样本差距：GPT-6 Astra 成功率达 92.1%，而对比项只有 2.6–18.5（摘要截断，单位与对比对象未完整给出）；标题强调从仿真演示学习记忆与推理。",
+    "cause": "原生可用的前沿 VLM 在需要记忆/推理的机器人任务上落差明显，零样本不足。",
+    "transferable": "记忆与推理应作为单独评测维度；仿真演示是补齐 VLM 短板的可行数据来源。",
+    "evidence": "标题 `WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations`；摘要：'On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5'（截断于 200 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.47093v1": {
+    "anchor": [
+      "world-model",
+      "simulation-data"
+    ],
+    "same": "与 world-model / simulation-data 同题：动作条件世界模型的训练数据与仿真补充。",
+    "delta": "提出仿真与真实联合训练（co-training）来补真实交互与相机视角多样性的不足；摘要截断，配比与增益未给出。",
+    "cause": "世界模型要泛化需覆盖多样交互与视角，而真机大规模采集困难。",
+    "transferable": "世界模型训练可让仿真做数据增广源，但需验证 sim-to-real 的视觉/物理差。",
+    "evidence": "标题 `MixWorld: Sim-and-Real Co-Training for Robotic World Models`；摘要：'Action-conditioned world models require training data spanning diverse interactions and camera viewpoints to generalize reliably, yet collecting such data at scale in the real world is challenging.'（截断于 200 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.46953v1": {
+    "anchor": [
+      "wam",
+      "visual-corruption"
+    ],
+    "same": "与 wam / visual-corruption 同题：世界-动作模型，以及在视觉场景变化下的鲁棒性。",
+    "delta": "指出在干净演示上微调的 WAM 遇到视觉场景偏移会明显退化，并重新审视条件输入与监督目标（标题即 Rethinking Conditioning and Supervision Targets）。",
+    "cause": "干净演示容易让模型依赖与场景耦合的捷径，环境视觉一变就失效。",
+    "transferable": "WAM 微调应显式考虑视觉扰动，而非只用干净演示。",
+    "evidence": "标题 `ReCAST-WAM: Rethinking Conditioning and Supervision Targets for Robust World-Action Modeling`；摘要：'World-action models (WAMs) couple future world prediction with action generation to ground physical control, yet policies fine-tuned on clean demonstrations degrade sharply under visual scene shifts.'（截断于 200 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.46910v1": {
+    "anchor": [
+      "vla"
+    ],
+    "same": "与 vla 同题：用前沿 VLM 选视觉目标并生成末端位姿，再组织物理交互做操作。",
+    "delta": "RoboX 试图以“脚手架”方式组织端到端训练，把 VLM 的观测→目标/位姿能力接到操作上（摘要截断，细节未见）。",
+    "cause": "VLM 已能选目标与给位姿，但从单步能力到完整操作还缺组织物理交互的框架。",
+    "transferable": "强调 VLM 的定位/位姿输出需由外层训练与交互组织承接。",
+    "evidence": "标题 `RoboX: Scaffolding End-to-End Training for Robot Manipulation Agents`；摘要：'A key question is how to organize physical interaction so this capability '（截断于 200 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.46896v1": {
+    "anchor": [
+      "vla"
+    ],
+    "same": "与 vla 同题：研究视觉指令（在相机画面中标注目标）如何补足语言指令的歧义。",
+    "delta": "不止问“要不要给视觉指令”，还问“何时、如何给”，以提高可控性（摘要截断）。",
+    "cause": "VLA 需要精确任务指令，语言描述有歧义；直接在画面标记目标可减少歧义。",
+    "transferable": "多模态指令的“何时注入、以什么形式注入”可作为独立设计维度。",
+    "evidence": "标题 `When and How to Apply Visual Instructions for Vision-Language-Action Models`；摘要：'Visual instructions can reduce the ambiguity of language inputs and improve steerability by marking targets directly in ca'（截断于 200 字符）；content 为空。"
+  },
+  "http://arxiv.org/abs/2612.46840v1": {
+    "anchor": [
+      "wam",
+      "realtime-inference"
+    ],
+    "same": "与 wam / realtime-inference 同题：世界-动作模型的推理效率，强调即时解码。",
+    "delta": "指出现有 WAM 每次重规划都从噪声重新生成整段动作，而其中很多已在上一轮预测过；InstantWAM 用非对称一步解码复用时序结构（标题）。",
+    "cause": "重复从噪声重规划浪费算力，也忽略动作计划的时间结构。",
+    "transferable": "重规划应复用上一轮已预测的部分；动作生成可做增量式解码。",
+    "evidence": "标题 `InstantWAM: Instant World Action Model via Asymmetric One-Step Decoding`；摘要：'World Action Models (WAMs) regenerate every action plan from noise, even though much of the next plan was already predicted at the previous replan.'（截断于 200 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.45578": {
+    "anchor": [
+      "semantic-navigation",
+      "benchmark-protocol"
+    ],
+    "same": "与 semantic-navigation / benchmark-protocol 同题：VLM 智能体按人类可读地图导航到真实建筑，并给出基准。",
+    "delta": "名称即指示“地图到现实”的落差（Map-to-World Gaps）：评估带工具访问的 VLM 代理，并揭示简化或过期地图导致的失败（摘要截断）。",
+    "cause": "人类可读地图与真实世界存在表示差异与时效差异，照地图导航会失败。",
+    "transferable": "导航评测应把地图质量（简化/过期）作为变量显式控制。",
+    "evidence": "标题 `MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps`；摘要：'MapNavBench measures how well vision-language agents with tool access navigate from human-oriented maps to real-world buildings, revealing failures with simplified or outdated maps'（截断于 200 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.42257": {
+    "anchor": [
+      "memory",
+      "object-centric"
+    ],
+    "same": "与 memory / object-centric 同题：从视频流做长期物体建图，给每个物体持久表示。",
+    "delta": "指出现有前馈 3D 重建能估计相机运动与场景几何，但缺单个物体的持久表示；SLALOM 补上物体级长期映射（摘要截断）。",
+    "cause": "场景级重建不足以支持按物体查询/记忆，需要物体槽位跨时间保持。",
+    "transferable": "机器人长期记忆最好按物体而非按帧组织；本条无机器人实验。",
+    "evidence": "标题 `SLALOM: Streaming Localization And Long-term Object Mapping from Video`；摘要：'Feed-forward 3D reconstruction models estimate camera motion and scene geometry from RGB video, but typically lack persistent representations of individual objects.'（截断于 200 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.43639": {
+    "anchor": [
+      "vla"
+    ],
+    "same": "与 vla 同题：用机器人中心点图（pointmap）与 3D 空间视觉问答预训练 VLA。",
+    "delta": "把 3D 空间理解做成预训练信号（机器人中心 pointmaps + 3D 空间 VQA），而非只喂 RGB（摘要截断）。",
+    "cause": "VLA 的 3D 空间理解与精细操作能力不足，需要显式 3D 预训练。",
+    "transferable": "VLA 预训练可从 2D 语料转向 3D 几何；代价是要有点图这类空间监督。",
+    "evidence": "标题 `PointmapVLA: Scaling Robot Learning with Robot-Centric Pointmaps`；摘要：'PointmapVLA pretrains vision-language-action models with robot-centric pointmaps and 3D spatial visual question answering to improve 3D spatial understanding and precise robot mani'（截断于 200 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.47064": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与 world-model 同题：把交互式三维世界/程序当作世界模型来研究。",
+    "delta": "编码代理能直接写单文件 Three.js/WebGL 世界，本条从这类代码世界模型中“发现高效公式”（标题）；摘要截断，公式形式与任务未给出。",
+    "cause": "代码世界模型已易得，希望从中提取可复用的紧凑规律/公式。",
+    "transferable": "若代码世界模型能替代部分真机经验，是有价值的仿真来源；但本条是否面向机器人未见。",
+    "evidence": "标题 `Discovering Efficient Formulas from Code World Models`；摘要：'Frontier coding agents increasingly build interactive three-dimensional worlds, games, and procedural videos as standalone single-file HTML programs in Three.js, WebGL2, and OpenGL'（截断于 200 字符）；content 为空。"
+  },
+  "https://huggingface.co/papers/2612.47147": {
+    "anchor": [
+      "world-model"
+    ],
+    "same": "与 world-model 同题：用视频生成建模物理世界演化，追求物理一致性。",
+    "delta": "指出现有视频生成视觉逼真但物理一致性不足，混合方法把 3D 仿真与扩散解耦；PixelWorld 用像素编程（标题）弥合（摘要截断）。",
+    "cause": "要让生成视频遵守物理，需把仿真结构与生成模型结合。",
+    "transferable": "世界模型若用于机器人规划，物理一致性比视觉逼真更关键；本条无机器人实验。",
+    "evidence": "标题 `PixelWorld: Physically Consistent Video Generation with Pixel Programming`；摘要：'Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diff'（截断于 200 字符）；content 为空。"
   }
 };

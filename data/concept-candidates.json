@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23",
-  "source": "absorb-queue.json（2026-12-23 队列 61 条 → absorb-result-62..66.json）",
+  "generatedAt": "2026-12-31",
+  "source": "absorb-queue.json（2026-12-31 队列 62 条 → absorb-result-67..71.json）",
   "note": "anchor 留空且内容与具身主线相关的条目，其概念缺口记入 candidates；与具身主线无关的条目记入 unmapped，不提议新概念，以免污染概念表。",
   "candidates": [
     {
@@ -211,7 +211,8 @@
         "http://arxiv.org/abs/2612.17096v1",
         "http://arxiv.org/abs/2612.18679v1",
         "http://arxiv.org/abs/2612.24982v1",
-        "http://arxiv.org/abs/2612.30835v1"
+        "http://arxiv.org/abs/2612.30835v1",
+        "http://arxiv.org/abs/2612.47115v1"
       ],
       "reason": "概念表全是单机概念（感知、动作生成、评测），没有\"多机之间传什么、怎么分工、布局怎么定\"这一层；两条同日入队（仓储布局多目标优化、GBP 消息量化压缩）都落在这个缺口上。"
     },
@@ -253,7 +254,8 @@
       "from": [
         "http://arxiv.org/abs/2612.18940v1",
         "http://arxiv.org/abs/2612.31283v1",
-        "http://arxiv.org/abs/2612.31010v1"
+        "http://arxiv.org/abs/2612.31010v1",
+        "http://arxiv.org/abs/2612.47032v1"
       ],
       "reason": "概念表有策略/数据/评测，缺运动规划层；本条是采样运动规划算法。"
     },
@@ -417,7 +419,8 @@
       "def": "多指灵巧手/全身协调对物体（含铰接物体）的操作数据与策略；难点在高维手部控制、接触与全身协调。",
       "from": [
         "https://huggingface.co/papers/2612.19799",
-        "http://arxiv.org/abs/2612.35449v1"
+        "http://arxiv.org/abs/2612.35449v1",
+        "http://arxiv.org/abs/2612.47051v1"
       ],
       "reason": "概念表只有 hierarchical-policy 等策略结构，没有灵巧手/多指操作这一任务层；本条合成全身+灵巧手对铰接物体的操作（摘要称 human-object interaction，是否面向机器人未明说）。"
     },
@@ -556,6 +559,51 @@
         "https://huggingface.co/papers/2612.33998"
       ],
       "reason": "概念表只有策略/动作表示与单点评测，缺“模型→动作之间那层运行时系统”的锚点；本条专论具身 agent harness 的解剖。"
+    },
+    {
+      "id": "human-motion-variability",
+      "name": "运动变异性",
+      "def": "人类运动轨迹中的变异不是纯噪声，而是运动控制的结构性反映；需要区分哪些变异应保留、哪些应平滑，供模仿学习与动作重定向使用。",
+      "from": [
+        "http://arxiv.org/abs/2612.47174v1"
+      ],
+      "reason": "概念表有 retargeting（跨本体映射）与候选 parametric-human-model（几何/外观拟合），缺“人类演示的运动变异结构”这一层。"
+    },
+    {
+      "id": "monocular-altitude",
+      "name": "单目对地高度估计",
+      "def": "用单张俯视图像估计无人机离地高度，并评测跨飞行架次/场景的泛化；常用激光测距等真值标签。",
+      "from": [
+        "http://arxiv.org/abs/2612.47123v1"
+      ],
+      "reason": "候选 metric-depth 讲用已知尺寸物体定标，本条依赖测距标签且核心是跨会话泛化，属独立缺口。"
+    },
+    {
+      "id": "robotic-ultrasound",
+      "name": "机器人超声成像",
+      "def": "机械臂持探头在人体上扫描并重建三维图像；难点是在呼吸与组织形变下做运动感知与补偿。",
+      "from": [
+        "http://arxiv.org/abs/2612.46984v1"
+      ],
+      "reason": "候选 surgical-autonomy 指手术中的自主辅助动作，不覆盖超声成像与呼吸运动补偿。"
+    },
+    {
+      "id": "social-touch",
+      "name": "社交触摸",
+      "def": "具身智能体决定何时、以何种形式触碰人；显式请求只是偏好，不等同于所有触摸都合适，还需社会规范判断。",
+      "from": [
+        "http://arxiv.org/abs/2612.46877v1"
+      ],
+      "reason": "候选 human-robot-interaction 讲多用户指令连续性与任务状态，不覆盖人际触碰的适当性判断。"
+    },
+    {
+      "id": "novel-view-synthesis",
+      "name": "新视角合成",
+      "def": "从少量源视图渲染目标视角；3DGS 是其显式高斯实现，隐式/Transformer 版本追求常数时间推理；可作参考记忆的采样器。",
+      "from": [
+        "https://huggingface.co/papers/2612.46632"
+      ],
+      "reason": "3dgs 锚点限定为高斯基元表示，本条是 Transformer 隐式视角合成，故留空并提议。"
     }
   ],
   "unmapped": [
